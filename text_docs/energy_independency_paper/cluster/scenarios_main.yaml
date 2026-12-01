@@ -1,0 +1,56 @@
+# Main cases of the paper (2026-12-01): a, b-fuel, b-total on the reference path, all with the LULUCF
+# correction (EEA 2026), fast electrification of land transport (all new vehicles zero-emission from 2030)
+# and CO2 storage at the PyPSA-Eur default path (250 Mt/yr from 2045). Built from tr_a1, tr_b1 and imp_b1
+# (with gas/oil/coal per-carrier limits set non-binding, 99999) plus the s250 storage path.
+main_a1:
+  like_for_like: true
+  lulucf_deviation: true
+  fossil_limit: false
+  energy_limit_per_carrier: false
+  sector:
+    solid_biomass_import: {enable: true, max_amount: 1390}
+    land_transport_electric_share: {2020: 0, 2025: 0.05, 2030: 0.28, 2035: 0.61, 2040: 0.89, 2045: 1, 2050: 1}
+    land_transport_ice_share: {2020: 1, 2025: 0.95, 2030: 0.72, 2035: 0.39, 2040: 0.11, 2045: 0, 2050: 0}
+    co2_sequestration_potential: {2020: 0, 2025: 0, 2030: 40, 2035: 100, 2040: 180, 2045: 250, 2050: 250}
+main_bf1:
+  like_for_like: true
+  lulucf_deviation: true
+  fossil_limit: true
+  fossil_limit_values: {2025: 2859.0, 2030: 1932.0, 2035: 984.1, 2040: 734.4, 2045: 671.3, 2050: 613.2}
+  energy_limit_per_carrier: true
+  energy_limit_per_carrier_values:
+    gas: {2025: 734.3, 2030: 501.9, 2035: 246.3, 2040: 169.2, 2045: 134.9, 2050: 102.5}
+    oil: {2025: 1544.5, 2030: 918.1, 2035: 291.5, 2040: 133.6, 2045: 104.8, 2050: 79.2}
+    coal: {2025: 276.4, 2030: 208.3, 2035: 142.4, 2040: 127.8, 2045: 127.8, 2050: 127.8}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+  sector:
+    solid_biomass_import:
+      enable: true
+      max_amount: {2025: 21.5, 2030: 11.6, 2035: 2.1, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+    land_transport_electric_share: {2020: 0, 2025: 0.05, 2030: 0.28, 2035: 0.61, 2040: 0.89, 2045: 1, 2050: 1}
+    land_transport_ice_share: {2020: 1, 2025: 0.95, 2030: 0.72, 2035: 0.39, 2040: 0.11, 2045: 0, 2050: 0}
+    co2_sequestration_potential: {2020: 0, 2025: 0, 2030: 40, 2035: 100, 2040: 180, 2045: 250, 2050: 250}
+main_bt1:
+  like_for_like: true
+  lulucf_deviation: true
+  fossil_limit: false
+  energy_limit_per_carrier: true
+  sector:
+    solid_biomass_import:
+      enable: true
+      max_amount: {2025: 21.5, 2030: 11.6, 2035: 2.1, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+    land_transport_electric_share: {2020: 0, 2025: 0.05, 2030: 0.28, 2035: 0.61, 2040: 0.89, 2045: 1, 2050: 1}
+    land_transport_ice_share: {2020: 1, 2025: 0.95, 2030: 0.72, 2035: 0.39, 2040: 0.11, 2045: 0, 2050: 0}
+    co2_sequestration_potential: {2020: 0, 2025: 0, 2030: 40, 2035: 100, 2040: 180, 2045: 250, 2050: 250}
+  fossil_import_cap: true
+  fossil_import_cap_values: {2025: 1742.2, 2030: 943.7, 2035: 171.6, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap_domestic:
+    gas: {2025: 359.0, 2030: 298.6, 2035: 209.4, 2040: 169.2, 2045: 134.9, 2050: 102.5}
+    oil: {2025: 326.2, 2030: 258.1, 2035: 171.5, 2040: 133.6, 2045: 104.8, 2050: 79.2}
+    coal: {2025: 127.8, 2030: 127.8, 2035: 127.8, 2040: 127.8, 2045: 127.8, 2050: 127.8}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+  energy_limit_per_carrier_values:
+    gas: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    oil: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    coal: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}

@@ -1,0 +1,89 @@
+# True import-cap sensitivity (2026-11-30): core b and c with a cap on total fossil imports sum_c max(0, use_c - P_c) <= M(t) instead of the per-carrier same-pace limits; all else as core6. Lignite limited to its European production (not traded).
+# 2026-12-01: gas, oil and coal set explicitly to 99999 MtCO2 (non-binding) in energy_limit_per_carrier_values.
+# Scenario values are deep-merged with config.default.yaml, so listing only lignite kept the default gas/oil/coal
+# limits active (loose in 2030-2045, equal to the cap in 2050, coal binding in 2025). Only the total import cap
+# and the lignite cap (European production, not traded) remain.
+imp_b0:
+  like_for_like: true
+  lulucf_deviation: false
+  fossil_limit: false
+  energy_limit_per_carrier: true
+  sector:
+    solid_biomass_import:
+      enable: true
+      max_amount: {2025: 21.5, 2030: 12.1, 2035: 3.2, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap: true
+  fossil_import_cap_values: {2025: 1796.6, 2030: 1013.2, 2035: 267.7, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap_domestic:
+    gas: {2025: 359.0, 2030: 298.6, 2035: 209.4, 2040: 169.2, 2045: 134.9, 2050: 102.5}
+    oil: {2025: 326.2, 2030: 258.1, 2035: 171.5, 2040: 133.6, 2045: 104.8, 2050: 79.2}
+    coal: {2025: 127.8, 2030: 127.8, 2035: 127.8, 2040: 127.8, 2045: 127.8, 2050: 127.8}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+  energy_limit_per_carrier_values:
+    gas: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    oil: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    coal: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+imp_b1:
+  like_for_like: true
+  lulucf_deviation: true
+  fossil_limit: false
+  energy_limit_per_carrier: true
+  sector:
+    solid_biomass_import:
+      enable: true
+      max_amount: {2025: 21.5, 2030: 11.6, 2035: 2.1, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap: true
+  fossil_import_cap_values: {2025: 1742.2, 2030: 943.7, 2035: 171.6, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap_domestic:
+    gas: {2025: 359.0, 2030: 298.6, 2035: 209.4, 2040: 169.2, 2045: 134.9, 2050: 102.5}
+    oil: {2025: 326.2, 2030: 258.1, 2035: 171.5, 2040: 133.6, 2045: 104.8, 2050: 79.2}
+    coal: {2025: 127.8, 2030: 127.8, 2035: 127.8, 2040: 127.8, 2045: 127.8, 2050: 127.8}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+  energy_limit_per_carrier_values:
+    gas: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    oil: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    coal: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+imp_c0:
+  like_for_like: true
+  lulucf_deviation: false
+  fossil_limit: false
+  energy_limit_per_carrier: true
+  sector:
+    solid_biomass_import:
+      enable: true
+      max_amount: {2025: 21.5, 2030: 3.2, 2035: 0.3, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap: true
+  fossil_import_cap_values: {2025: 1876.4, 2030: 276.9, 2035: 23.5, 2040: 0.7, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap_domestic:
+    gas: {2025: 359.0, 2030: 298.6, 2035: 209.4, 2040: 169.2, 2045: 134.9, 2050: 102.5}
+    oil: {2025: 326.2, 2030: 258.1, 2035: 171.5, 2040: 133.6, 2045: 104.8, 2050: 79.2}
+    coal: {2025: 127.8, 2030: 127.8, 2035: 127.8, 2040: 127.8, 2045: 127.8, 2050: 127.8}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+  energy_limit_per_carrier_values:
+    gas: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    oil: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    coal: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+imp_c1:
+  like_for_like: true
+  lulucf_deviation: true
+  fossil_limit: false
+  energy_limit_per_carrier: true
+  sector:
+    solid_biomass_import:
+      enable: true
+      max_amount: {2025: 21.5, 2030: 0.4, 2035: 0.0, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap: true
+  fossil_import_cap_values: {2025: 1876.4, 2030: 33.6, 2035: 0.2, 2040: 0.0, 2045: 0.0, 2050: 0.0}
+  fossil_import_cap_domestic:
+    gas: {2025: 359.0, 2030: 298.6, 2035: 209.4, 2040: 169.2, 2045: 134.9, 2050: 102.5}
+    oil: {2025: 326.2, 2030: 258.1, 2035: 171.5, 2040: 133.6, 2045: 104.8, 2050: 79.2}
+    coal: {2025: 127.8, 2030: 127.8, 2035: 127.8, 2040: 127.8, 2045: 127.8, 2050: 127.8}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}
+  energy_limit_per_carrier_values:
+    gas: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    oil: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    coal: {2025: 99999.0, 2030: 99999.0, 2035: 99999.0, 2040: 99999.0, 2045: 99999.0, 2050: 99999.0}
+    lignite: {2025: 303.8, 2030: 303.8, 2035: 303.8, 2040: 303.8, 2045: 303.8, 2050: 303.8}

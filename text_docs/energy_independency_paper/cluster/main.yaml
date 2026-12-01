@@ -1,0 +1,19 @@
+# Main cases (2026-12-01): same resolution as all preliminary runs (50 nodes, 336h, weather 2013)
+run:
+  name: "all"
+  scenarios:
+    enable: true
+    file: config/test_ei/scenarios_main.yaml
+  shared_resources:
+    policy: base
+snapshots:
+  start: "2013-01-01 00:00"
+  end: "2013-12-31 23:00"
+atlite:
+  default_cutout: europe-2013-sarah3-era5
+clustering:
+  temporal:
+    averaging: 336h
+    segmentation: false
+solving:
+  mem_mb: 32000

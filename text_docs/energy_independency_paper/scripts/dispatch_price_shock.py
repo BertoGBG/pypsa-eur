@@ -1,0 +1,202 @@
+"""
+Dispatch-only price-shock sensitivity (2026-12-01), Supplemental Note S16.
+
+For each solved network (one planning year), all capacities are fixed at their
+optimal values and operation is re-optimised with higher prices of fossil gas,
+crude oil, hard coal and lignite (coal and lignite at the same level). The
+higher prices apply to all fossil fuels, domestic and imported.
+All constraints of the capacity optimisation stay active: the native PyPSA
+global constraints stored in the network (per-fuel security limits,
+aggregate fossil limit, CO2 storage limit, ...) and the custom ones of
+solve_network.py, re-added from the stored GlobalConstraint rows
+(CO2 atmosphere limit, like-for-like, total import cap). The other custom
+constraints only act on extendable capacity and drop out.
+
+Run on the cluster from the pypsa-eur root (Gurobi, as the capacity runs):
+  pixi run python text_docs/energy_independency_paper/scripts/dispatch_price_shock.py \
+      --year 2035 --out text_docs/dispatch_price_shock_2035.csv results/main_a1 results/main_bf1 results/main_bt1
+
+Output: one row per run and case: prices, operating cost (total and by
+carrier), fossil supply (TWh), and the duals of the climate constraints.
+"""
+import argparse
+import os
+import sys
+
+import pandas as pd
+import pypsa
+import yaml
+
+sys.path.insert(0, os.getcwd())
+from scripts.solve_network import (  # noqa: E402
+    add_co2_atmosphere_constraint,
+    add_fossil_import_cap_constraint,
+    add_like_for_like_constraint,
+    add_load_balance_components,
+)
+
+# EUR/MWh of fuel; None = keep the model price
+CASES = {
+    "model": {},
+    "shock_60": {"gas": 60.0, "oil primary": 60.0, "coal": 17.0, "lignite": 17.0},
+    "shock_120": {"gas": 120.0, "oil primary": 120.0, "coal": 33.0, "lignite": 33.0},
+}
+FUELS = ["gas", "oil primary", "coal", "lignite"]
+
+
+CONFIGS = ("config/config.default.yaml", "config/config.ei_base.yaml",
+           "config/config.weekend_batch_50_1095seg.yaml")  # same chain as the capacity runs
+
+
+def solver_options():
+    opts = {}
+    for f in CONFIGS:
+        c = yaml.safe_load(open(f)) or {}
+        opts.update(((c.get("solving") or {}).get("solver_options") or {}).get("gurobi-default", {}) or {})
+    return opts
+
+
+def model_options():
+    """Operation-model options of the capacity runs, as solve_network.collect_kwargs passes them
+    (grid losses as secants, linearised unit commitment). Without them the dispatch moves power
+    without losses and is cheaper than the capacity run (tested 2026-12-01: tr_a1 2035, -1.8 %)."""
+    o = {}
+    for f in CONFIGS:
+        c = yaml.safe_load(open(f)) or {}
+        o.update(((c.get("solving") or {}).get("options") or {}))
+    return {"transmission_losses": o.get("transmission_losses", False),
+            "linearized_unit_commitment": o.get("linearized_unit_commitment", False)}
+
+
+# Slack instead of cleaning residual capacities (2026-12-01). Fixing the capacities of a barrier solution
+# (no crossover, tolerance ~1e-5) exactly can leave numerical hairlines: must-run links fixed at ~1e-6 MW
+# at buses without demand (GB industrial heat, tr_a1) or a demand short by ~4e-6 (ME0 steel, imp_b1).
+# No cleanup threshold fits every network (1e-2 removed needed capacities, 1e-4 still left hairlines).
+# Instead every bus gets load shedding and a load sink at PyPSA-Eur's default cost, with PyPSA-Eur's own
+# add_load_balance_components; their use is reported and must stay at numerical-dust level.
+SLACK = {"enable": True, "all_carriers": True, "carriers": {}, "default_cost": 1e5}
+CAP_TOL = 1e-4  # only used by the (no longer called) zero_residual_capacities
+
+
+def zero_residual_capacities(n):
+    """Set optimal capacities below CAP_TOL to zero before fixing them. Links with a must-run
+    minimum (p_min_pu > 0, e.g. industrial heat) built at ~1e-6 MW would otherwise have to run
+    at 80 % of that residue at buses without demand, which makes the dispatch infeasible."""
+    count = 0
+    for c, attr in [("Generator", "p_nom"), ("Link", "p_nom"), ("Line", "s_nom"),
+                    ("StorageUnit", "p_nom"), ("Store", "e_nom")]:
+        df = n.static(c)
+        ext = df[f"{attr}_extendable"]
+        small = ext & (df[f"{attr}_opt"].abs() < CAP_TOL)
+        df.loc[small, f"{attr}_opt"] = 0.0
+        count += int(small.sum())
+    return count
+
+
+def extra_functionality(n, sns):
+    add_co2_atmosphere_constraint(n, sns)
+    add_like_for_like_constraint(n, sns)
+    add_fossil_import_cap_constraint(n, sns)
+
+
+CUSTOM_TYPES = ("co2_atmosphere", "like_for_like", "fossil_import_cap")
+
+
+def check_custom_constraints(n, ref_mu):
+    """For every custom GlobalConstraint stored in the network, record whether it is in the linopy
+    model of the dispatch and its dual, next to the dual of the capacity run (ref_mu)."""
+    out = {}
+    cons = n.model.constraints
+    names = set(getattr(cons, "data", {}).keys()) or set(cons)
+    for name, t in n.global_constraints.type.items():
+        if t not in CUSTOM_TYPES:
+            continue
+        key = f"GlobalConstraint-{name}"
+        out[f"in_model_{name}"] = key in names
+        out[f"mu_capacity_run_{name}"] = float(ref_mu.get(name, float("nan")))
+        if key in names:
+            dual = n.model.constraints[key].dual
+            out[f"mu_dispatch_{name}"] = float(dual.values.sum()) if dual is not None else float("nan")
+    return out
+
+
+def summarise(n, run, year, case, prices):
+    w = n.snapshot_weightings.generators
+    row = {"run": run, "year": year, "case": case, **{f"price_{k}": v for k, v in prices.items()}}
+    opex = n.statistics.opex(groupby="carrier").groupby(level="carrier").sum() / 1e9
+    row["opex_bn"] = float(opex.drop("load", errors="ignore").sum())  # without the slack
+    sl = n.generators.index[n.generators.carrier == "load"]
+    if len(sl):
+        e = n.generators_t.p[sl].mul(w, axis=0).abs().sum()
+        row["slack_shedding_MWh"] = float(e[n.generators.loc[sl, "sign"] > 0].sum())
+        row["slack_sink_MWh"] = float(e[n.generators.loc[sl, "sign"] < 0].sum())
+        row["slack_cost_bn"] = float(opex.get("load", 0.0))
+        used = e[e > 1e-3].sort_values(ascending=False)
+        row["slack_top"] = "; ".join(f"{k}: {v:.3g}" for k, v in used.head(5).items())
+    row["capex_bn"] = float(n.statistics.capex().sum() / 1e9)
+    for f in FUELS:
+        g = n.generators.index[n.generators.carrier == f]
+        twh = float(n.generators_t.p[g].mul(w, axis=0).sum().sum() / 1e6) if len(g) else 0.0
+        row[f"{f}_TWh"] = twh
+        row[f"{f}_cost_bn"] = float((n.generators_t.p[g].mul(w, axis=0) * n.generators.loc[g, "marginal_cost"]).sum().sum() / 1e9) if len(g) else 0.0
+    gc = n.global_constraints
+    for name in gc.index:
+        if str(name).startswith(("CO2Limit", "like_for_like", "fossil_import_cap", "energy_limit_security", "co2_sequestration")):
+            row[f"mu_{name}"] = float(gc.at[name, "mu"])
+    return row
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--year", type=int, default=2035)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--cases", nargs="*", default=list(CASES))
+    ap.add_argument("runs", nargs="+")
+    a = ap.parse_args()
+    opts = solver_options()
+    mopts = model_options()
+    print("model options", mopts, flush=True)
+    rows = []
+    for r in a.runs:
+        run = r.rstrip("/").split("/")[-1]
+        for case in a.cases:
+            n = pypsa.Network(f"{r}/networks/solved_{a.year}.nc")
+            ref_opex = float(n.statistics.opex().sum() / 1e9)  # as solved in the capacity optimisation
+            ref_by_carrier = n.statistics.opex(groupby="carrier").groupby(level="carrier").sum() / 1e9
+            ref_mu = n.global_constraints.mu.copy()
+            n.optimize.fix_optimal_capacities()
+            add_load_balance_components(n, SLACK, sign=1)   # load shedding
+            add_load_balance_components(n, SLACK, sign=-1)  # load sinks
+            prices = {}
+            for f in FUELS:
+                g = n.generators.index[n.generators.carrier == f]
+                if f in CASES[case]:
+                    n.generators.loc[g, "marginal_cost"] = CASES[case][f]
+                prices[f] = float(n.generators.loc[g, "marginal_cost"].mean()) if len(g) else float("nan")
+            # include_objective_constant=False: with all capacities fixed, the investment cost is one large
+            # constant; as a variable it worsens the numerics (tr_b1 2035 stopped "suboptimal" with it)
+            status, cond = n.optimize(solver_name="gurobi", solver_options=opts, **mopts,
+                                      extra_functionality=extra_functionality, assign_all_duals=True,
+                                      include_objective_constant=False)
+            row = summarise(n, run, a.year, case, prices)
+            chk = check_custom_constraints(n, ref_mu)
+            row.update(chk)
+            print("custom constraints:", {k: (round(v, 2) if isinstance(v, float) else v) for k, v in chk.items()}, flush=True)
+            row.update({"status": status, "condition": cond, "opex_capacity_run_bn": ref_opex})
+            rows.append(row)
+            if case == "model" and status == "ok":  # where does the dispatch differ from the capacity run?
+                new_by_carrier = n.statistics.opex(groupby="carrier").groupby(level="carrier").sum() / 1e9
+                d = pd.concat({"capacity_run": ref_by_carrier, "dispatch": new_by_carrier}, axis=1).fillna(0)
+                d["diff"] = d.dispatch - d.capacity_run
+                d = d.reindex(d["diff"].abs().sort_values(ascending=False).index)
+                d.round(3).to_csv(a.out.replace(".csv", f"_opexdiff_{run}.csv"))
+                print(d.head(12).round(2).to_string(), flush=True)
+            print(run, a.year, case, status, cond, f"opex {row['opex_bn']:.1f} bn (capacity run {ref_opex:.1f})",
+                  f"| slack shedding {row.get('slack_shedding_MWh', 0):.3g} MWh, sink {row.get('slack_sink_MWh', 0):.3g} MWh,"
+                  f" top: {row.get('slack_top', '')}", flush=True)
+            pd.DataFrame(rows).to_csv(a.out, index=False)
+    print("wrote", a.out)
+
+
+if __name__ == "__main__":
+    main()
