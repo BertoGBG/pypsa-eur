@@ -1,0 +1,202 @@
+"""
+Fig. 3 of the restructured paper (2026-12-01): how each sector is supplied in the three
+scenarios, and how much of it is made from imported fuels. Reworked from plot_final_demand.py.
+
+Columns: unlimited imports, energy security, energy security per fuel (main runs: LULUCF
+correction, fast electrification of land transport, CO2 storage 250 Mt/yr).
+Rows: electricity generation and low-temperature heat (buildings, agriculture, industry below
+100 C) and industrial heat above 100 C by technology (supply); steel, other industrial processes,
+land transport, shipping and aviation by carrier (final energy). Hydrogen is an intermediate
+carrier, shown where it is used.
+Hatched: made from imported fuels: fossil gas, oil and hard coal times their import share
+D_c = max(0, use_c - P_c) / use_c (P_c: European secure production, build_energy_limit_per_carrier);
+lignite 0; solid biomass imports / use; electricity and hydrogen used by a sector: the imported
+share of their generation and production.
+Inputs: data/main/final_demand_main.csv (final_demand_by_sector.py), data/main/main_summary.csv.
+Writes data/main/system_import_shares.csv.
+Usage: python3 plot_system_differences.py data_dir out.png
+"""
+import os
+import sys
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.patches import Patch
+
+src, outfile = sys.argv[1], sys.argv[2]
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from paper_style import CARRIER_COLORS as CC
+
+fd = pd.read_csv(f"{src}/main/final_demand_main.csv")
+_g = {"__file__": os.path.join(HERE, "build_energy_limit_per_carrier.py"), "__name__": "lim"}
+_argv = sys.argv; sys.argv = [_g["__file__"], os.path.join(os.path.dirname(outfile) or ".", "_lim")]
+import contextlib, io  # noqa: E401
+try:
+    with contextlib.redirect_stdout(io.StringIO()):
+        exec(open(_g["__file__"]).read(), _g)
+finally:
+    sys.argv = _argv
+SECURE = _g["SECURE_TWH"]
+summ = pd.read_csv(f"{src}/main/main_summary.csv")
+dep = pd.DataFrame([{"run": r.run, "year": r.year,
+                     **{f"D_{c}": (max(0.0, getattr(r, f"{c}_TWh") - SECURE[c](r.year)) / getattr(r, f"{c}_TWh")
+                                   if getattr(r, f"{c}_TWh") > 0 else 0.0) for c in ("gas", "oil", "coal", "lignite")}}
+                    for r in summ.itertuples()]).set_index(["run", "year"])
+ei = pd.DataFrame(columns=["run", "year", "sector", "input", "TWh"])  # shipping LNG is in the main extraction
+Y = [2030, 2035, 2040, 2045, 2050]  # 2025 left out: the same starting point in all scenarios
+SCEN = [("main_a1", "Unlimited imports"), ("main_bt1", "Energy security"), ("main_bf1", "Energy security per fuel")]
+CAT = [  # category, colour
+    ("wind", "#235ebc"), ("solar", "#f9d002"), ("hydro", "#298c81"), ("nuclear", "#ff8c00"),
+    ("electricity", "#6baed6"), ("hydrogen", "#9467bd"),
+    ("fossil gas", CC["gas"]), ("biomethane and synthetic methane", "#fdae6b"),
+    ("fossil oil", CC["oil"]), ("synthetic and biogenic liquids", "#2ca02c"), ("methanol", "#c5b0d5"),
+    ("hard coal", CC["coal"]), ("lignite", "#c49c94"), ("solid biomass and biogas", CC["biomass"]),
+    ("other (geothermal, waste heat of fuel plants, by-product hydrogen)", "#bbbbbb")]
+COL = dict(CAT)
+# low-temperature heat: buildings, agriculture and industrial heat below 100 C share the same heat buses
+# (rural, urban decentral, urban central heat), so they are one panel; industrial heat above 100 C is the other
+PANELS = ["Electricity\ngeneration", "Low-temperature heat\n(buildings, agriculture,\nindustry <100 °C)",
+          "Industrial heat\nabove 100 °C", "Steel", "Other industrial\nprocesses (cement,\nammonia, chemicals)",
+          "Land transport", "Shipping", "Aviation"]
+
+
+def val(run, year, sector, inp, default=0.0):
+    m = fd[(fd.run == run) & (fd.year == year) & (fd.sector == sector) & (fd.input == inp)].TWh
+    return float(m.sum()) if len(m) else default
+
+
+def D(run, year, c):
+    v = dep.loc[(run, year), f"D_{c}"] if (run, year) in dep.index else 0.0
+    return 0.0 if pd.isna(v) else float(min(max(v, 0.0), 1.0))
+
+
+def tech_category(tech, fuel):
+    t, f = tech.lower(), str(fuel).lower()
+    if any(k in t for k in ("haber", "fischer", "methanolisation", "sabatier")):
+        return "other"  # waste heat of ammonia and synthetic-fuel plants delivered to district heating
+    if "heat pump" in t or "resistive" in t or "electric boiler" in t or "electrolysis" in t or f == "electricity":
+        return "electricity"
+    words = t.replace("-", " ").split()
+    if "wind" in t: return "wind"
+    if "solar" in t: return "solar"
+    # hydrogen before hydro ("hydrogen" contains "hydro"), biomass before oil ("boiler" contains "oil")
+    if f == "hydrogen" or "h2" in words or "hydrogen" in t: return "hydrogen"
+    if "hydro" in words or "hydroelectricity" in t or "reservoir" in t or "river" in t or t == "ror": return "hydro"
+    if "nuclear" in t or f == "uranium": return "nuclear"
+    if "biomass" in f or "biomass" in t or "biogas" in t or f == "biogas": return "solid biomass and biogas"
+    if f == "gas" or "gas" in words or "smr" in t: return "gas"
+    if f == "oil" or "oil" in words: return "fossil oil"
+    if f == "lignite" or "lignite" in t: return "lignite"
+    if f == "coal" or "coal" in t: return "hard coal"
+    if "methanol" in t or f == "methanol": return "methanol"
+    return "other"
+
+
+CAT = [(("other" if l.startswith("other") else l), c, l) for l, c in CAT]
+LABEL = {k: l for k, _, l in CAT}
+CAT = [(k, c) for k, c, _ in CAT]
+
+
+def supply(run, year, grp):
+    """{category: (TWh, imported TWh)} for a supply group; gas split into fossil and non-fossil."""
+    q = fd[(fd.run == run) & (fd.year == year) & fd.sector.str.startswith(f"_supply|{grp}|")]
+    fos = val(run, year, "_hydrogen", "fossil share of gas", 1.0)
+    bio_use = val(run, year, "_biomass", "use")
+    d_bio = val(run, year, "_biomass", "imports") / bio_use if bio_use > 0 else 0.0
+    out = {}
+
+    def add(c, v, imp):
+        t, i = out.get(c, (0.0, 0.0)); out[c] = (t + v, i + imp)
+
+    for sec, tech, v in zip(q.sector, q.input, q.TWh):
+        # "H2 for industry" is a negative load (industrial by-product hydrogen net of demand): a supply
+        c = "other" if tech == "H2 for industry" else tech_category(tech, sec.split("|")[2])
+        if c == "gas":
+            add("fossil gas", v * fos, v * fos * D(run, year, "gas"))
+            add("biomethane and synthetic methane", v * (1 - fos), 0.0)
+        elif c == "fossil oil":
+            add(c, v, v * D(run, year, "oil"))
+        elif c == "hard coal":
+            add(c, v, v * D(run, year, "coal"))
+        elif c == "solid biomass and biogas":
+            add(c, v, v * d_bio)
+        else:
+            add(c, v, 0.0)
+    return out
+
+
+def share(run, year, grp):
+    s = supply(run, year, grp)
+    tot = sum(v[0] for v in s.values())
+    return sum(v[1] for v in s.values()) / tot if tot > 0 else 0.0
+
+
+def final_energy(run, year, secs):
+    q = fd[(fd.run == run) & (fd.year == year) & fd.sector.isin(secs)].groupby("input").TWh.sum()
+    g = lambda k: float(q.get(k, 0.0))
+    bio_use = val(run, year, "_biomass", "use")
+    d_bio = val(run, year, "_biomass", "imports") / bio_use if bio_use > 0 else 0.0
+    gas_f, gas_n = g("fossil gas"), g("biomethane and synthetic methane")
+    if "Shipping" in secs and fd[(fd.run == run) & (fd.year == year) & (fd.sector == "Shipping") &
+                                 fd.input.isin(["fossil gas", "biomethane and synthetic methane"])].empty:
+        s = ei[(ei.run == run) & (ei.year == year) & (ei.sector == "Shipping")]
+        gas_f += s[s.input == "fossil gas"].TWh.sum()
+        gas_n += s[s.input == "biogas and synthetic methane"].TWh.sum()
+    return {"electricity": (g("electricity"), g("electricity") * share(run, year, "Electricity")),
+            "hydrogen": (g("hydrogen"), g("hydrogen") * share(run, year, "Hydrogen")),
+            "fossil gas": (gas_f, gas_f * D(run, year, "gas")),
+            "biomethane and synthetic methane": (gas_n, 0.0),
+            "fossil oil": (g("fossil oil"), g("fossil oil") * D(run, year, "oil")),
+            "synthetic and biogenic liquids": (g("non-fossil liquids"), 0.0),
+            "methanol": (g("methanol"), 0.0),
+            "hard coal": (g("coal"), g("coal") * D(run, year, "coal")),
+            "lignite": (g("lignite"), 0.0),
+            "solid biomass and biogas": (g("solid biomass") + g("biogas"), g("solid biomass") * d_bio)}
+
+
+def panel(run, year, j):
+    if j == 0: return supply(run, year, "Electricity")
+    if j == 1: return supply(run, year, "Heat for buildings")
+    if j == 2: return supply(run, year, "Industrial process heat")
+    return final_energy(run, year, [None, None, None, "Steel", "Other industrial processes", "Land transport",
+                                    "Shipping", "Aviation"][j:j + 1])
+
+
+share_rows = []
+fig, axes = plt.subplots(len(PANELS), len(SCEN), figsize=(10.5, 1.95 * len(PANELS) + 1.9), sharex=True, sharey="row")
+for i, (run, rlab) in enumerate(SCEN):
+    for j, plab in enumerate(PANELS):
+        ax = axes[j, i]
+        data = [panel(run, y, j) for y in Y]
+        bottom = np.zeros(len(Y)); imp_tot = np.zeros(len(Y)); tot = np.zeros(len(Y))
+        for cat, col in CAT:
+            v = np.array([d.get(cat, (0.0, 0.0))[0] for d in data]); im = np.array([d.get(cat, (0.0, 0.0))[1] for d in data])
+            if v.sum() <= 0: continue
+            ax.bar(Y, v - im, 3.6, bottom=bottom, color=col, edgecolor="white", lw=.3); bottom += v - im
+            ax.bar(Y, im, 3.6, bottom=bottom, color=col, edgecolor="black", lw=.3, hatch="////", alpha=.85)
+            bottom += im; imp_tot += im; tot += v
+        for x, t, im in zip(Y, tot, imp_tot):
+            share_rows.append({"run": run, "panel": plab.replace("\n", " "), "year": x, "TWh": t, "imported_TWh": im,
+                               "imported_share": im / t if t > 0 else 0.0})
+            if t > 0 and im / t >= .005:
+                ax.text(x, t * 1.01, f"{100 * im / t:.0f}%", ha="center", va="bottom", fontsize=6.5)
+        if j == 0: ax.set_title(rlab, fontsize=10.5, fontweight="bold")
+        if i == 0: ax.set_ylabel(f"{plab}\nTWh/yr", fontsize=8.5)
+        ax.set_xticks(Y); ax.set_xticklabels([str(y) for y in Y], fontsize=8); ax.grid(alpha=.3, axis="y")
+        ax.tick_params(axis="y", labelsize=8)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+for row in axes:
+    row[0].set_ylim(0, row[0].get_ylim()[1] * 1.12)
+handles = [Patch(color=c, label=LABEL[l]) for l, c in CAT]
+handles.append(Patch(facecolor="white", edgecolor="black", hatch="////", label="made from imported fuels (label: % of the bar)"))
+fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.5, frameon=False)
+fig.tight_layout(rect=(0, .085, 1, 1))
+fig.savefig(outfile, dpi=170); plt.close(fig)
+pd.DataFrame(share_rows).to_csv(f"{src}/main/system_import_shares.csv", index=False)
+print("written")

@@ -1,0 +1,149 @@
+"""
+Fig. 4 of the restructured paper (2026-12-01): binding constraints and shadow prices of the three
+scenarios (columns: unlimited imports, energy security, energy security per fuel).
+
+Top row: which constraint binds in which year (dual above 0.5 EUR per unit).
+Price rows: demand-weighted European mean (line) and the spread across nodes (band: 10th-90th
+percentile of the node prices, weighted by consumption; nodal_price_stats.py). Carriers on a
+single European bus (oil products, methanol) have no band. Methane: price at the gas bus, without
+the CO2 cost, which is paid where the gas is burned; oil products (aviation-fuel bus, the same price
+as land-transport fuel while that is used) and shipping fuel include the CO2 cost of combustion. Fossil CO2: price of the CO2 limit plus
+the like-for-like price. Industrial products: levelised cost including the capital cost of the
+plants in use (industry_energy_cost.py), no band.
+(Row with the levelised cost of the deployed CO2 removals: to be added.)
+
+Inputs: data/main/main_summary.csv, nodal_prices_main_carriers.csv, industry_energy_cost_main.csv.
+Usage: python3 plot_prices_v3.py data_dir out_dir
+"""
+import sys
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+
+src, out = sys.argv[1], sys.argv[2]
+Y = [2025, 2030, 2035, 2040, 2045, 2050]
+COLS = [("main_a1", "Unlimited imports"), ("main_bt1", "Energy security"), ("main_bf1", "Energy security per fuel")]
+INK, GRID = "#333333", "#e6e6e6"
+summ = pd.read_csv(f"{src}/main/main_summary.csv").set_index(["run", "year"])
+st = pd.read_csv(f"{src}/main/nodal_prices_main_carriers.csv").set_index(["run", "carrier", "year"])
+ic = pd.read_csv(f"{src}/main/industry_energy_cost_main.csv")
+ic = ic[(ic.category != "internal") & ~ic.category.str.startswith("memo")]
+IND = ic.groupby(["product", "run", "year"]).EUR_per_unit.sum()
+
+CONS = [("oil", "Oil limit", "^"), ("gas", "Gas limit", "s"), ("coal", "Coal/lignite limit", "X"),
+        ("imp", "Total import cap", "p"), ("co2", "CO$_2$ limit", "*"), ("lfl", "Like-for-like", "D"),
+        ("seq", "CO$_2$ storage limit", "P"), ("bio", "Biomass import limit", "v")]
+MSIZE = {"^": 7, "s": 6, "*": 10, "D": 6, "P": 7, "v": 7, "X": 7, "p": 8}
+
+
+def mu(run, year, col):
+    v = summ.loc[(run, year)].get(col, 0.0)
+    return 0.0 if v is None or pd.isna(v) else abs(float(v))
+
+
+def binds(run, year):
+    out = set()
+    for col, key in [("mu_oil", "oil"), ("mu_gas", "gas"), ("mu_coal", "coal"), ("mu_lignite", "coal"),
+                     ("mu_import_cap", "imp"), ("co2_price", "co2"), ("mu_like_for_like", "lfl"),
+                     ("mu_sequestration", "seq")]:
+        if mu(run, year, col) > 0.5:
+            out.add(key)
+    if run == "main_bt1" and out & {"gas", "oil"}:  # per-fuel duals equal to the cap: they belong to the cap
+        out -= {"gas", "oil"}; out.add("imp")
+    k = (run, "solid biomass import", year)
+    if k in st.index and st.loc[k, "mean"] > 54.5:  # import price above its cost: the import limit binds
+        out.add("bio")
+    return out
+
+
+def band(run, carrier):
+    try:
+        d = st.loc[(run, carrier)].reindex(Y)
+    except KeyError:
+        return None
+    return d
+
+
+def co2(run):
+    cp = pd.Series([summ.loc[(run, y)].get("co2_price", 0.0) for y in Y], index=Y).fillna(0).clip(lower=0)
+    lf = pd.Series([-summ.loc[(run, y)].get("mu_like_for_like", 0.0) for y in Y], index=Y).fillna(0).clip(lower=0)
+    return cp + lf
+
+
+ROWS = [
+    ("Fossil CO$_2$", "EUR/tCO$_2$", [("CO2", "CO$_2$ limit + like-for-like", "#000000")]),
+    ("Electricity and\nmethane", "EUR/MWh", [("AC", "electricity", "#1f77b4"), ("gas", "methane", "#e05b09")]),
+    ("Hydrogen", "EUR/MWh", [("H2", "hydrogen", "#9467bd")]),
+    ("Transport fuels", "EUR/MWh", [("kerosene for aviation", "oil products for land transport\nand aviation (incl. CO$_2$ cost)", "#555555"),
+                                    ("shipping", "shipping (LNG, methanol, oil)", "#17becf")]),
+    ("Low-temperature heat\n(buildings, agriculture,\nindustry <100 °C)", "EUR/MWh",
+     [("urban central heat", "district heating", "#d62728"), ("urban decentral heat", "individual, urban", "#ff9896"),
+      ("rural heat", "individual, rural", "#8c564b")]),
+    ("Industrial heat\nabove 100 °C", "EUR/MWh", [("heat100-200 industry", "100-200 °C", "#fdae6b"),
+                                                ("heat200-500 industry", "200-500 °C", "#e6550d"),
+                                                ("heat500+ industry", "above 500 °C", "#7f2704")]),
+    ("Industrial products\n(levelised)", "EUR/t", [("P:ammonia", "ammonia", "#2ca02c"), ("P:steel", "steel", "#7f7f7f"),
+                                                  ("P:cement", "cement", "#bcbd22")]),
+]
+
+plt.rcParams.update({"font.size": 8.5, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
+fig, axes = plt.subplots(len(ROWS) + 1, len(COLS), figsize=(11, 1.75 * (len(ROWS) + 1) + 1.0), sharex=True, sharey="row",
+                         gridspec_kw={"height_ratios": [1.3] + [1] * len(ROWS)})
+for j, (run, clab) in enumerate(COLS):
+    ax = axes[0, j]
+    for ci, (c, _, m) in enumerate(CONS):
+        ys = [y for y in Y if c in binds(run, y)]
+        ax.plot(ys, [ci] * len(ys), ls="", marker=m, ms=MSIZE[m] * .85, color=INK)
+    ax.set_yticks(range(len(CONS))); ax.set_yticklabels([c[1] for c in CONS], fontsize=7.5)
+    ax.set_ylim(-.6, len(CONS) - .4); ax.invert_yaxis()
+    ax.set_title(clab, fontsize=10.5, fontweight="bold")
+axes[0, 0].set_ylabel("Binding\nconstraints", fontsize=8.5)
+for i, (rlab, unit, lines) in enumerate(ROWS, start=1):
+    for j, (run, _) in enumerate(COLS):
+        ax = axes[i, j]
+        for key, llab, col in lines:
+            if key == "CO2":
+                ax.plot(Y, co2(run).values, color=col, lw=1.6, marker="o", ms=3)
+                continue
+            if key.startswith("P:"):
+                try:
+                    v = IND.loc[key[2:]].loc[run].reindex(Y)
+                except KeyError:
+                    continue
+                ax.plot(Y, v.values, color=col, lw=1.6, marker="o", ms=3)
+                continue
+            d = band(run, key)
+            if d is None:
+                continue
+            if (d.p90 - d.p10).abs().max() > 0.5:
+                ax.fill_between(Y, d.p10.values, d.p90.values, color=col, alpha=.16, lw=0)
+            ax.plot(Y, d["mean"].values, color=col, lw=1.6, marker="o", ms=3)
+        if j == 0:
+            ax.set_ylabel(f"{rlab}\n{unit}", fontsize=8.5)
+    if len(lines) > 1 or i == 1:
+        axes[i, -1].legend(handles=[Line2D([], [], color=c, lw=1.6, label=l) for _, l, c in lines],
+                           fontsize=7.5, loc="center left", bbox_to_anchor=(1.01, .5), frameon=False)
+for row in axes[1:]:  # shared y per row: scale over all three columns, from zero
+    vals = [np.asarray(l.get_ydata(), dtype=float) for a in row for l in a.get_lines()]
+    vals += [c.get_paths()[0].vertices[:, 1] for a in row for c in a.collections if c.get_paths()]
+    hi = max((np.nanmax(v) for v in vals if np.isfinite(v).any()), default=1.0)
+    row[0].set_ylim(0, hi * 1.08)
+for ax in axes.flat:
+    ax.grid(color=GRID, lw=.6); ax.set_axisbelow(True)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.set_xticks(Y)
+fig.legend(handles=[Line2D([], [], color="#777777", lw=1.6, marker="o", ms=3, label="European mean, weighted by demand"),
+                    Patch(color="#777777", alpha=.25, label="spread across nodes (10th-90th percentile)")],
+           loc="lower center", ncol=2, fontsize=8, frameon=False)
+fig.tight_layout(rect=(0, .025, 1, 1))
+fig.savefig(f"{out}/fig4_prices.png", dpi=200); fig.savefig(f"{out}/fig4_prices.pdf")
+print("wrote", f"{out}/fig4_prices.png")
+for run, lab in COLS:
+    print(lab, "binds:", {y: sorted(binds(run, y)) for y in Y})

@@ -7,9 +7,9 @@ Final energy of each end-use sector by carrier, without double counting
 Accounting
 - End-use sectors: buildings, services and agriculture (electricity and
   machinery); heat for buildings (incl. district heat); industrial process
-  heat (links whose output is an industrial heat bus); other industrial
-  processes (all other industry links and loads); land transport, shipping,
-  aviation.
+  heat (links whose output is an industrial heat bus); steel (BOF, DRI, EAF,
+  H2 DRI, gas DRI; own sector since 2026-12-01); other industrial processes
+  (all other industry links and loads); land transport, shipping, aviation.
 - Conversion sectors (power plants, CHP, electrolysis, SMR, synthetic and
   biogenic fuel plants, Haber-Bosch, methanolisation, CO2 removal) are not
   counted as consumers: their products (electricity, hydrogen, liquids,
@@ -47,6 +47,9 @@ CONVERSION = ("electrolysis", "smr", "sabatier", "fischer", "methanolisation", "
               "evaporation", "expansion", "compression", "liquefaction", "import")
 
 
+STEEL = {"BOF", "DRI", "EAF", "H2 DRI", "gas DRI"}  # endogenous steel routes (2026-12-01: own sector)
+
+
 def sector(link_carrier, out_bus_carrier):
     k = link_carrier.lower()
     if "bev charger" in k or "land transport" in k: return "Land transport"
@@ -55,6 +58,7 @@ def sector(link_carrier, out_bus_carrier):
     if "agriculture" in k: return "Buildings, services and agriculture"
     if "industry" in str(out_bus_carrier) and "heat" in str(out_bus_carrier): return "Industrial process heat"
     if k in ("dc", "ac") or any(s in k for s in CONVERSION): return None
+    if link_carrier in STEEL: return "Steel"
     if any(s in k for s in ["industry", "bof", "dri", "eaf", "cement", "clinker", "naphtha", "steel", "hvc",
                             "process emissions", "haber"]):  # ammonia is a product: Haber-Bosch is an industrial process
         return "Other industrial processes"
