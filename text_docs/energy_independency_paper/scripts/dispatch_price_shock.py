@@ -41,6 +41,15 @@ CASES = {
     "shock_60": {"gas": 60.0, "oil primary": 60.0, "coal": 17.0, "lignite": 17.0},
     "shock_120": {"gas": 120.0, "oil primary": 120.0, "coal": 33.0, "lignite": 33.0},
 }
+# gas x oil grid (2026-12-01): coal and lignite at model prices, so the grid isolates gas and oil;
+# run with --cases grid (all 8 points besides "model"); names grid_g<gas>_o<oil>, "m" = model price
+for _g in (None, 60.0, 120.0):
+    for _o in (None, 60.0, 120.0):
+        if _g is None and _o is None:
+            continue
+        CASES[f"grid_g{int(_g) if _g else 'm'}_o{int(_o) if _o else 'm'}"] = {
+            **({"gas": _g} if _g else {}), **({"oil primary": _o} if _o else {})}
+DEFAULT_CASES = ["model", "shock_60", "shock_120"]
 FUELS = ["gas", "oil primary", "coal", "lignite"]
 
 
@@ -164,9 +173,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--year", type=int, default=2035)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--cases", nargs="*", default=list(CASES))
+    ap.add_argument("--cases", nargs="*", default=DEFAULT_CASES,
+                    help='case names, or "grid" for the 8 gas x oil grid points')
     ap.add_argument("runs", nargs="+")
     a = ap.parse_args()
+    if a.cases == ["grid"]:
+        a.cases = [c for c in CASES if c.startswith("grid_")]
     opts = solver_options()
     mopts = model_options()
     print("model options", mopts, flush=True)
