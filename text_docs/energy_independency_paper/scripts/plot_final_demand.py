@@ -7,8 +7,10 @@ Columns:
   Electricity generation and hydrogen production, by technology (TWh of
     electricity or hydrogen). Electricity and hydrogen are intermediate
     carriers: they appear again as inputs of the sectors that use them.
-  Heat for buildings and industrial process heat: heat delivered, by
-    technology (TWh of heat; the demand is exogenous and constant).
+  Low-temperature heat (buildings, agriculture and industrial heat below
+    100 C, which share the same heat buses) and industrial process heat above
+    100 C (100-200, 200-500, above 500 C): heat delivered, by technology (TWh
+    of heat; the demand is exogenous and constant).
   Other industrial processes (steel, cement, ammonia, chemicals) and transport
     (land, shipping, aviation): final energy by carrier (TWh). Transport falls
     over time because electric vehicles need about a third of the energy per
@@ -51,8 +53,11 @@ CAT = [  # category, colour
     ("hard coal", CC["coal"]), ("lignite", "#c49c94"), ("solid biomass and biogas", CC["biomass"]),
     ("other (geothermal, waste heat of fuel plants, by-product hydrogen)", "#bbbbbb")]
 COL = dict(CAT)
-PANELS = ["Electricity generation", "Hydrogen production", "Heat for buildings\n(heat delivered)",
-          "Industrial process heat\n(heat delivered)",
+# low-temperature heat: buildings, agriculture and industrial heat below 100 C share the same heat buses
+# (rural, urban decentral, urban central heat), so they are one panel; industrial heat above 100 C is the other
+PANELS = ["Electricity generation", "Hydrogen production",
+          "Low-temperature heat (buildings,\nagriculture, industry <100 °C)",
+          "Industrial process heat\nabove 100 °C",
           "Other industrial processes\n(steel, cement, ammonia, chemicals)", "Transport\n(land, shipping, aviation)"]
 
 
