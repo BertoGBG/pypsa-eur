@@ -101,6 +101,11 @@ for f in files:
                     continue
                 if bus not in mp.columns:
                     continue
+                if car == "co2":  # 2026-12-01: split emissions (cost) from biogenic carbon uptake (credit)
+                    for cat, part in (("CO2 emitted (CO2 price)", flow.clip(upper=0)),
+                                      ("biogenic carbon taken up (credit at CO2 price)", flow.clip(lower=0))):
+                        acc[cat] = acc.get(cat, 0.0) + float((part * mp[bus] * w).sum())
+                    continue
                 eur = float((flow * mp[bus] * w).sum())
                 cat = "internal" if car in spec["chain"] else CATEGORY.get(car, f"other ({car})")
                 acc[cat] = acc.get(cat, 0.0) + eur

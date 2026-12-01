@@ -25,7 +25,8 @@ D = f"{src}/dispatch"
 YEARS = [2030, 2035, 2040, 2045, 2050]
 SC = [("main_a1", "Unlimited imports"), ("main_bt1", "Energy security"), ("main_bf1", "Energy security per fuel")]
 COLS = [("grid_g60_om", "gas\n60"), ("grid_g120_om", "gas\n120"), ("grid_gm_o60", "oil\n60"), ("grid_gm_o120", "oil\n120"),
-        ("grid_g60_o60", "gas + oil\n60"), ("grid_g120_o120", "gas + oil\n120"), ("shock_120", "all fossil\n120 (coal 33)")]
+        ("grid_g60_o60", "gas + oil\n60"), ("grid_g120_o60", "gas 120\noil 60"), ("grid_g60_o120", "gas 60\noil 120"),
+        ("grid_g120_o120", "gas + oil\n120"), ("shock_120", "all fossil\n120 (coal 33)")]
 MAIN = {2030: "dispatch_main_2030_v3.csv", 2035: "dispatch_main_2035_v4.csv"}
 
 rows = []
@@ -58,7 +59,7 @@ for i, (run, lab) in enumerate(SC):
 cmap = LinearSegmentedColormap.from_list("shock", ["#fff5eb", "#fdae6b", "#e6550d", "#7f2704"])
 vmax = np.nanmax(M)
 INK = "#333333"
-fig, ax = plt.subplots(figsize=(9.4, 0.33 * len(labels) + 1.9))
+fig, ax = plt.subplots(figsize=(10.6, 0.33 * len(labels) + 1.9))
 ax.imshow(np.ma.masked_invalid(M), cmap=cmap, vmin=0, vmax=vmax, aspect="auto")
 for r in range(M.shape[0]):
     for j in range(M.shape[1]):
@@ -83,5 +84,5 @@ ax.set_xlim(-0.5, len(COLS) + 0.6)
 fig.text(0.5, 0.01, "Extra operating cost against model prices, bn EUR/yr (fuel prices in EUR/MWh; capacities fixed)",
          ha="center", fontsize=8.5, color=INK)
 fig.tight_layout(rect=(0.2, 0.03, 1, 1))
-fig.savefig(f"{out}/main_fig5_shocks.png", dpi=200); fig.savefig(f"{out}/main_fig5_shocks.pdf")
-print("wrote", f"{out}/main_fig5_shocks.png", "| blank cells:", int(np.isnan(M).sum()))
+fig.savefig(f"{out}/si_shock_table.png", dpi=200); fig.savefig(f"{out}/si_shock_table.pdf")
+print("wrote", f"{out}/si_shock_table.png", "| blank cells:", int(np.isnan(M).sum()))
