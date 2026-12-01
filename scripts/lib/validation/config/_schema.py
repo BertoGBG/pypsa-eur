@@ -198,6 +198,18 @@ class ConfigSchema(BaseModel):
         None,
         description="Right-hand side E of the like-for-like constraint in MtCO2 per year. If null, the CO2 limit of the planning horizon without the LULUCF correction is used, so the constraint becomes the strict condition G <= D in the net-zero year.",
     )
+    fossil_import_cap: bool = Field(
+        False,
+        description="Cap on total fossil imports: sum over gas, oil, coal and lignite of max(0, supply - European-safe production) <= import allowance, in MtCO2-eq per year. Unlike fossil_limit, unused domestic production of one carrier does not create room for imports of another. Myopic/overnight only (add_fossil_import_cap in prepare_sector_network, enforced in solve_network).",
+    )
+    fossil_import_cap_values: dict[int, float] | None = Field(
+        None,
+        description="Import allowance M in MtCO2-eq per year for fossil_import_cap.",
+    )
+    fossil_import_cap_domestic: dict[str, dict[int, float]] | None = Field(
+        None,
+        description="European-safe production per carrier (gas, oil, coal, lignite) in MtCO2-eq per year for fossil_import_cap; supply up to this amount does not count as import.",
+    )
     electricity: ElectricityConfig = Field(
         default_factory=ElectricityConfig,
         description="Electricity sector configuration.",

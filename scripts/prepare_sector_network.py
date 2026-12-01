@@ -2258,6 +2258,77 @@ def add_like_for_like(n, costs, config, investment_year, nyears=1.0):
     )
 
 
+def add_fossil_import_cap(n, costs, config, investment_year, nyears=1.0):
+    """
+    Prepare the cap on total fossil imports (enforced in solve_network):
+
+        sum_c imports_c <= M,   imports_c >= supply_c - P_c,   imports_c >= 0
+
+    for c in gas, oil, coal, lignite, with supply_c the fossil supply at the
+    wellhead/mine times its CO2 content and P_c the European-safe production
+    of the carrier (`fossil_import_cap_domestic`), all in tCO2-eq over the
+    modelled period. Supply up to P_c counts as domestic, above it as import.
+    Unlike the aggregate fossil_limit (sum_c supply_c <= sum_c P_c + M), unused
+    domestic production of one carrier does not create room for imports of
+    another.
+
+    Here the CO2 content of the carriers of each group is stored in
+    n.carriers["import_co2_eq_<group>"], M as a GlobalConstraint of type
+    "fossil_import_cap" and each P_c as a GlobalConstraint of type
+    "fossil_import_domestic" (constant only, used by solve_network).
+    """
+    if not config.get("fossil_import_cap", False):
+        return
+    M_t = get(config.get("fossil_import_cap_values") or {}, investment_year)
+    domestic = config.get("fossil_import_cap_domestic") or {}
+    if M_t is None or not domestic:
+        logger.warning(
+            "fossil_import_cap | no import allowance or no domestic production "
+            f"for {investment_year}. Skipping constraint."
+        )
+        return
+
+    intensities = _resolve_fossil_co2_intensities(n, costs, label="fossil_import_cap | ")
+    CARRIER_GROUPS = {
+        "gas": ["gas"],
+        "oil": ["oil", "oil primary"],
+        "coal": ["coal"],
+        "lignite": ["lignite"],
+    }
+    groups = []
+    for group, members in CARRIER_GROUPS.items():
+        P_t = get(domestic.get(group, {}), investment_year)
+        present = [c for c in members if c in n.carriers.index and intensities.get(c) is not None]
+        if P_t is None or not present:
+            continue
+        attr = f"import_co2_eq_{group}"
+        n.carriers[attr] = 0.0
+        for c in present:
+            n.carriers.at[c, attr] = intensities[c]
+        n.add(
+            "GlobalConstraint",
+            f"fossil_import_domestic_{group}",
+            type="fossil_import_domestic",
+            carrier_attribute=attr,
+            sense="<=",
+            constant=P_t * 1e6 * nyears,
+        )
+        groups.append(f"{group} (P={P_t:.1f})")
+
+    logger.info(
+        f"Adding fossil import cap for {investment_year}: imports <= {M_t:.1f} "
+        f"MtCO2-eq/yr; European-safe production [MtCO2-eq/yr]: {', '.join(groups)}."
+    )
+    n.add(
+        "GlobalConstraint",
+        "fossil_import_cap",
+        type="fossil_import_cap",
+        carrier_attribute="",
+        sense="<=",
+        constant=M_t * 1e6 * nyears,
+    )
+
+
 def add_energy_limit_per_carrier(n, costs, config, investment_year):
     """
     Add independent per-carrier global constraints on fossil-fuel supply,

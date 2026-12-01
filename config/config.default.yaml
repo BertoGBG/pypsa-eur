@@ -166,6 +166,15 @@ like_for_like: false
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#like_for_like_values_cf
 like_for_like_values:
 
+# docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#fossil_import_cap_cf
+fossil_import_cap: false
+
+# docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#fossil_import_cap_values_cf
+fossil_import_cap_values:
+
+# docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#fossil_import_cap_domestic_cf
+fossil_import_cap_domestic:
+
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf
 electricity:
   voltages:

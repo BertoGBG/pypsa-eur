@@ -1217,6 +1217,64 @@ def add_import_limit_constraint(n: pypsa.Network, sns: pd.DatetimeIndex) -> None
     n.model.add_constraints(lhs, limit_sense, rhs, name="import_limit")
 
 
+def add_fossil_import_cap_constraint(n: pypsa.Network, sns: pd.DatetimeIndex) -> None:
+    """
+    Cap on total fossil imports (see add_fossil_import_cap in
+    prepare_sector_network). For each carrier group c with European-safe
+    production P_c, an import variable m_c >= 0 with
+
+        m_c >= sum_g w_t * p_g,t * eps_g - P_c    (fossil generators of group c)
+
+    and one constraint sum_c m_c <= M. All terms in tCO2-eq over the modelled
+    period. The dual of the last constraint is stored as the mu of the
+    "fossil_import_cap" GlobalConstraint.
+    """
+    caps = n.global_constraints.query('type == "fossil_import_cap"')
+    if caps.empty:
+        return
+    if n._multi_invest:
+        logger.warning("fossil_import_cap | not implemented for perfect foresight. Skipped.")
+        return
+    cap_name = caps.index[0]
+    doms = n.global_constraints.query('type == "fossil_import_domestic"')
+    w = n.snapshot_weightings.loc[sns, "generators"]
+    imports = []
+    for name, glc in doms.iterrows():
+        group = name.replace("fossil_import_domestic_", "")
+        eps = n.carriers.get(glc.carrier_attribute, pd.Series(dtype=float)).fillna(0.0)
+        gens = n.generators.index[n.generators.carrier.map(eps).fillna(0.0) > 0]
+        if gens.empty:
+            continue
+        p = n.model["Generator-p"].loc[sns, gens]
+        coef = xr.DataArray(
+            n.generators.loc[gens, "carrier"].map(eps).values.astype(float),
+            coords={p.dims[1] if p.dims[0] == "snapshot" else p.dims[0]: list(gens)},
+            dims=p.dims[1] if p.dims[0] == "snapshot" else p.dims[0],
+        )
+        supply = (p * coef * w).sum()
+        m = n.model.add_variables(lower=0, name=f"fossil_import-{group}")
+        n.model.add_constraints(
+            m - supply >= -glc.constant, name=f"fossil_import_lower-{group}"
+        )
+        imports.append(m)
+        logger.info(
+            f"fossil_import_cap | {group}: {len(gens)} generators, European-safe "
+            f"production {glc.constant / 1e6:.1f} MtCO2-eq."
+        )
+    if not imports:
+        logger.warning("fossil_import_cap | no fossil generators found. Skipped.")
+        return
+    lhs = imports[0]
+    for m in imports[1:]:
+        lhs = lhs + m
+    n.model.add_constraints(
+        lhs <= caps.at[cap_name, "constant"], name=f"GlobalConstraint-{cap_name}"
+    )
+    logger.info(
+        f"fossil_import_cap | imports <= {caps.at[cap_name, 'constant'] / 1e6:.1f} MtCO2-eq."
+    )
+
+
 def add_like_for_like_constraint(n: pypsa.Network, sns: pd.DatetimeIndex) -> None:
     """
     Like-for-like constraint G - D <= E (see add_like_for_like in
@@ -1391,6 +1449,7 @@ def extra_functionality(
     else:
         add_co2_atmosphere_constraint(n, snapshots)
     add_like_for_like_constraint(n, snapshots)
+    add_fossil_import_cap_constraint(n, snapshots)
 
     egs = config["sector"]["enhanced_geothermal"]
     if egs["enable"] and egs["flexible"]:
