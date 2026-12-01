@@ -201,8 +201,9 @@ R_SHAV = ("Shipping and\naviation fuel", "EUR/MWh", [("shipping", "shipping fuel
                                                    ("kerosene for aviation", "aviation fuel", "#9467bd")], ["oil", "imp"])
 # low-temperature heat: buildings, agriculture and industrial heat below 100 C share these heat buses (as in Fig. 4)
 R_LOWT = ("Low-temperature heat\n(buildings, agriculture,\nindustry <100 °C)", "EUR/MWh",
-          [("urban central heat", "district heating", "#d62728"), ("urban decentral heat", "urban decentral", "#ff9896"),
-           ("rural heat", "rural", "#8c564b")], ["gas", "imp"])
+          [("urban central heat", "district heating", "#d62728"),
+           ("urban decentral heat", "individual heating, urban", "#ff9896"),  # buildings not on district heating
+           ("rural heat", "individual heating, rural", "#8c564b")], ["gas", "imp"])
 R_HEAT = ("Industrial heat\nabove 100 °C", "EUR/MWh", [("heat100-200 industry", "100-200 °C", "#fdae6b"),
                                          ("heat200-500 industry", "200-500 °C", "#e6550d"),
                                          ("heat500+ industry", "above 500 °C", "#7f2704")], ["gas", "imp"])
