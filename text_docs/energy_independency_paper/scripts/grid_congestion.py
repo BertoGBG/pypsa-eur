@@ -14,7 +14,11 @@ limit, so hourly congestion is understated.
 
 Usage (cluster, pypsa-eur root):
   pixi run python text_docs/energy_independency_paper/scripts/grid_congestion.py out_dir results/main_a1 ...
-Writes out_dir/grid_congestion.csv (per run and year) and out_dir/grid_congestion_lines.csv (per branch).
+Writes out_dir/grid_congestion.csv (per run, year and network) and out_dir/grid_congestion_lines.csv
+(per branch). Networks: electricity (AC lines and DC links), gas pipelines (existing and new),
+H2 pipelines (new and retrofitted), CO2 pipelines. Pipelines are links with a capacity in each
+direction: limit p_max_pu * p_nom_opt forwards and -p_min_pu * p_nom_opt backwards; reversed
+duplicates of lossy links are separate branches, each with its own flow.
 """
 import os
 import sys
@@ -46,9 +50,20 @@ for r in runs:
             pmax = n.get_switchable_as_dense("Link", "p_max_pu")[D.index]
             lim = pmax.mul(D.p_nom_opt, axis=1)
             parts.append(("DC", D.index, n.links_t.p0[D.index], lim, D.bus0, D.bus1, D.length, D.p_nom_opt))
-        tot = {"run": run, "year": y}
-        acc = {"energy": 0.0, "energy_at": 0.0, "rent": 0.0, "wt": 0.0, "at": 0.0, "near": 0.0}
+        PIPES = {"gas pipelines": ["gas pipeline", "gas pipeline new"],
+                 "H2 pipelines": ["H2 pipeline", "H2 pipeline retrofitted"], "CO2 pipelines": ["CO2 pipeline"]}
+        for grp, cars in PIPES.items():
+            P = n.links[n.links.carrier.isin(cars)]
+            if len(P):
+                pmax = n.get_switchable_as_dense("Link", "p_max_pu")[P.index]
+                pmin = n.get_switchable_as_dense("Link", "p_min_pu")[P.index]
+                fl = n.links_t.p0[P.index]
+                lim = pmax.mul(P.p_nom_opt, axis=1).where(fl >= 0, (-pmin).mul(P.p_nom_opt, axis=1))
+                parts.append((grp, P.index, fl, lim, P.bus0, P.bus1, P.length, P.p_nom_opt))
+        accs = {}
         for kind, idx, flow, lim, b0, b1, length, cap in parts:
+            net = "electricity" if kind in ("AC", "DC") else kind
+            acc = accs.setdefault(net, {"energy": 0.0, "energy_at": 0.0, "rent": 0.0, "wt": 0.0, "at": 0.0, "near": 0.0})
             fl = flow.abs()
             load = (fl / lim.replace(0, np.nan)).fillna(0)
             at = load >= 0.99
@@ -69,13 +84,15 @@ for r in runs:
                                   "congestion_rent_bn": rent[i] / 1e9})
             acc["energy"] += energy.sum(); acc["energy_at"] += energy_at.sum(); acc["rent"] += rent.sum()
             acc["wt"] += weight.sum(); acc["at"] += (share_at * weight).sum(); acc["near"] += (share_near * weight).sum()
-        tot.update({"transmitted_TWh": acc["energy"] / 1e6, "energy_at_limit_TWh": acc["energy_at"] / 1e6,
-                    "share_energy_at_limit": acc["energy_at"] / acc["energy"] if acc["energy"] else np.nan,
-                    "share_time_at_limit_capkm": acc["at"] / acc["wt"] if acc["wt"] else np.nan,
-                    "share_time_near_limit_capkm": acc["near"] / acc["wt"] if acc["wt"] else np.nan,
-                    "congestion_rent_bn": acc["rent"] / 1e9})
-        rows.append(tot)
-        print(run, y, {k: round(v, 3) for k, v in tot.items() if isinstance(v, float)}, flush=True)
+        for net, acc in accs.items():
+            tot = {"run": run, "year": y, "network": net,
+                   "transmitted_TWh": acc["energy"] / 1e6, "energy_at_limit_TWh": acc["energy_at"] / 1e6,
+                   "share_energy_at_limit": acc["energy_at"] / acc["energy"] if acc["energy"] else np.nan,
+                   "share_time_at_limit_capkm": acc["at"] / acc["wt"] if acc["wt"] else np.nan,
+                   "share_time_near_limit_capkm": acc["near"] / acc["wt"] if acc["wt"] else np.nan,
+                   "congestion_rent_bn": acc["rent"] / 1e9}
+            rows.append(tot)
+            print(run, y, net, {k: round(v, 3) for k, v in tot.items() if isinstance(v, float)}, flush=True)
         pd.DataFrame(rows).to_csv(f"{out_dir}/grid_congestion.csv", index=False)
         pd.DataFrame(line_rows).to_csv(f"{out_dir}/grid_congestion_lines.csv", index=False)
 print("wrote", out_dir)
