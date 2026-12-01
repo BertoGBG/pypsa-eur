@@ -95,16 +95,25 @@ eu_fit = lambda y: E0 * (1 - X(y)) ** B_REF_EXP
 P = lambda y: sum(_pc["SECURE_TWH"][c](y) * INT[c] for c in FOSSIL)  # secure, MtCO2
 USE_2024 = 2993.2
 M0 = USE_2024 - P(2025)
-OLD = {2025: 2993.2, 2030: 2254.9, 2035: 1368.3, 2040: 942.3, 2045: 718.1, 2050: 613.2}
-curves = {
-    "A  old (share formulation)": lambda y: float(np.interp(y, list(OLD), list(OLD.values()))),
-    "B  tight: max(reference path, secure)": lambda y: max(eu(y), P(y)),
-    "C  gradual: max(1.9 C path, secure)": lambda y: max(e19(y), P(y)),
-}
 # non-fuel process CO2 of industry in our model (solved lever-test networks):
 # cement calcination 112.1 Mt clinker x 0.5071 = 56.8 Mt + remaining
 # "process emissions" load (ceramics, glass, electrodes, anodes) 13.1-15.2 Mt
 PROC = lambda y: float(np.interp(y, [2025, 2030, 2040, 2050], [69.9, 70.3, 71.3, 72.0]))
+# Shortfall of the EU-27 LULUCF sink against the -310 MtCO2e target (held to 2050).
+# Single source: EEA (2026), Trends and projections in Europe 2026, Figure 3.2
+# (interactive chart data, literature/06_LULUCF/EEA_TP2026_Fig3-2_LULUCF_EU27_MtCO2e.csv):
+# 2030-2050 Member State projections with additional measures (WAM, 2025 submissions),
+# 2025 approximated inventory (-255.6). Same values as lulucf_deviation_values.
+LULUCF_EEA = {2025: 54.4, 2030: 69.5, 2035: 96.1, 2040: 112.8, 2045: 116.7, 2050: 129.3}
+dlt = lambda y: float(np.interp(y, list(LULUCF_EEA), list(LULUCF_EEA.values())))
+OLD = {2025: 2993.2, 2030: 2254.9, 2035: 1368.3, 2040: 942.3, 2045: 718.1, 2050: 613.2}
+curves = {
+    "A  old (share formulation)": lambda y: float(np.interp(y, list(OLD), list(OLD.values()))),
+    # the CO2 limit minus the non-fuel process CO2 of industry is the room left
+    # for fossil carbon; never below the European-safe production
+    "B  tight: max(reference path - process CO2, secure)": lambda y: max(eu(y) - PROC(y), P(y)),
+    "C  gradual: max(1.9 C path - process CO2, secure)": lambda y: max(e19(y) - PROC(y), P(y)),
+}
 STOR_LOW = {2025: 0, 2030: 40, 2035: 100, 2040: 180, 2045: 250, 2050: 250}
 STOR_HIGH = {k: v * 1.6 for k, v in STOR_LOW.items()}
 stor = lambda d: (lambda y: float(np.interp(y, list(d), list(d.values()))))
@@ -226,8 +235,8 @@ def split_methods(agg):
 
 msty = {"s": ("black", "-"), "f": ("tab:green", "--")}
 for tag, agg, clim, clab, ccol in [
-    ("tight", curves["B  tight: max(reference path, secure)"], eu, "CO2 limit, reference path (right axis)", "k"),
-    ("gradual", curves["C  gradual: max(1.9 C path, secure)"], e19, "CO2 limit, 1.9 °C path (right axis)", "tab:red"),
+    ("tight", curves["B  tight: max(reference path - process CO2, secure)"], eu, "CO2 limit, reference path (right axis)", "k"),
+    ("gradual", curves["C  gradual: max(1.9 C path - process CO2, secure)"], e19, "CO2 limit, 1.9 °C path (right axis)", "tab:red"),
 ]:
     meth = split_methods(agg)
     fig, axes = plt.subplots(2, 2, figsize=(13, 9))
@@ -259,7 +268,7 @@ for k, fn in curves.items():
 for k, (fn, a, kap) in ratio_specs.items():
     print(f"  {k}: kappa={kap:.2f}, exponent a={a if a is None else round(a, 2)}" + ("" if fn else "  -> NOT reachable with fixed end points"))
 print("\nimport shares today (sigma):", {c: round(v, 3) for c, v in SIGMA0.items()})
-for tag, agg in [("tight", curves["B  tight: max(reference path, secure)"]), ("gradual", curves["C  gradual: max(1.9 C path, secure)"])]:
+for tag, agg in [("tight", curves["B  tight: max(reference path - process CO2, secure)"]), ("gradual", curves["C  gradual: max(1.9 C path - process CO2, secure)"])]:
     meth = split_methods(agg)
     print(f"\nsplit, {tag} (MtCO2/yr):")
     for k, d in meth.items():
@@ -287,8 +296,18 @@ def split_config(agg, case):
             int(y): float(round(BIO_IMP_2024 * m_tot(y) / m_tot(2025), 1)) for y in YEARS}}},
     }
     return out
-_T, _G = curves["B  tight: max(reference path, secure)"], curves["C  gradual: max(1.9 C path, secure)"]
+_T, _G = curves["B  tight: max(reference path - process CO2, secure)"], curves["C  gradual: max(1.9 C path - process CO2, secure)"]
 _S, _F = "same pace: P_c + sigma_c M", "free: P_c + M (aggregate decides)"
+# LULUCF-corrected reference path (EEA 2026 projections): B and D1 re-derived
+eu_w = lambda y: eu(y) - dlt(y)
+_TW = lambda y: max(eu_w(y) - PROC(y), P(y))
+_DW, _aW = ratio_curve(cum(eu_w) - C_PROC)
+# 1.9 C path with the same LULUCF correction: C and D2 re-derived
+e19_w = lambda y: e19(y) - dlt(y)
+_GW = lambda y: max(e19_w(y) - PROC(y), P(y))
+_D2W, _a2W = ratio_curve(cum(e19_w) - C_PROC)
+print(f"\n1.9 C with LULUCF: budget {cum(e19_w):.1f} Gt; C {[round(_GW(y)) for y in YEARS]}; D2 a = {_a2W:.1f} {[round(_D2W(y)) for y in YEARS]}")
+print(f"\nLULUCF EEA 2026: correction {cum(dlt):.2f} Gt; budget {cum(eu_w):.1f} Gt; B {[round(_TW(y)) for y in YEARS]}; D1 a = {_aW:.1f} {[round(_DW(y)) for y in YEARS]}")
 scen = {
     "limits_tight_pace": split_config(_T, _S),
     "limits_tight_free": split_config(_T, _F),
@@ -298,6 +317,11 @@ scen = {
     "limits_share_free": split_config(curves["A  old (share formulation)"], _F),
     "limits_limitcase_ref_pace": split_config(next(v for k, v in curves.items() if k.startswith("D  D1")), _S),
     "limits_limitcase_ref_free": split_config(next(v for k, v in curves.items() if k.startswith("D  D1")), _F),
+    "limits_tight_lulucf_pace": split_config(_TW, _S),
+    "limits_limitcase_ref_lulucf_pace": split_config(_DW, _S),
+    "limits_limitcase_19_pace": split_config(next(v for k, v in curves.items() if k.startswith("D  D2")), _S),
+    "limits_gradual_lulucf_pace": split_config(_GW, _S),
+    "limits_limitcase_19_lulucf_pace": split_config(_D2W, _S),
     "climate_19": {"co2_budget": {"upper": {int(y): round(float(e19(y)) / CO2_1990, 4) for y in YEARS}}},
 }
 with open(f"{out_dir}/scenarios.limits_split.yaml", "w") as f:

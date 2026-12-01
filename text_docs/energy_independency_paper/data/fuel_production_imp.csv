@@ -1,0 +1,193 @@
+run,year,group,product,TWh
+imp_b0,2025,liquids,e-fuels (Fischer-Tropsch),0.00040516487821995207
+imp_b0,2025,methane,synthetic methane (Sabatier),0.0008093627117214144
+imp_b0,2025,methane,biomethane,197.4069187188959
+imp_b0,2025,liquids,biomass to liquid,0.00012075780243205251
+imp_b0,2025,liquids,biomethanol,0.00016888939844470388
+imp_b0,2025,liquids,electrobiofuels,0.0001475325481069823
+imp_b0,2025,liquids,e-methanol,0.0020972875582223323
+imp_b0,2025,liquids,first-generation biofuels,0.0001808749220397519
+imp_b0,2030,liquids,e-fuels (Fischer-Tropsch),0.00039004189306560475
+imp_b0,2030,methane,synthetic methane (Sabatier),0.0004693394568313819
+imp_b0,2030,methane,biomethane,130.28877917430637
+imp_b0,2030,liquids,biomass to liquid,0.00013032235103689288
+imp_b0,2030,liquids,biomethanol,0.00022281508489778817
+imp_b0,2030,liquids,electrobiofuels,0.00017092781996739533
+imp_b0,2030,liquids,e-methanol,0.0007587435004720065
+imp_b0,2030,liquids,first-generation biofuels,0.00013899502769709315
+imp_b0,2035,liquids,e-fuels (Fischer-Tropsch),164.5391046700211
+imp_b0,2035,methane,synthetic methane (Sabatier),0.0004792609695389388
+imp_b0,2035,methane,biomethane,152.2183663528614
+imp_b0,2035,liquids,biomass to liquid,0.00015232419509078097
+imp_b0,2035,liquids,biomethanol,0.00026850918927126305
+imp_b0,2035,liquids,electrobiofuels,943.4529828451417
+imp_b0,2035,liquids,e-methanol,5.926985554438891
+imp_b0,2035,liquids,first-generation biofuels,376.32072253965583
+imp_b0,2040,liquids,e-fuels (Fischer-Tropsch),378.5597164036831
+imp_b0,2040,methane,synthetic methane (Sabatier),0.0005098971111474752
+imp_b0,2040,methane,biomethane,131.6476213879056
+imp_b0,2040,liquids,biomass to liquid,9.1674549318252e-05
+imp_b0,2040,liquids,biomethanol,0.000189456977922292
+imp_b0,2040,liquids,electrobiofuels,1137.1113740755623
+imp_b0,2040,liquids,e-methanol,5.926961608886682
+imp_b0,2040,liquids,first-generation biofuels,0.002402816186567246
+imp_b0,2045,liquids,e-fuels (Fischer-Tropsch),237.9359944823684
+imp_b0,2045,methane,synthetic methane (Sabatier),0.02262862898339176
+imp_b0,2045,methane,biomethane,2.9686829952921063
+imp_b0,2045,liquids,biomass to liquid,5.543644800759932e-05
+imp_b0,2045,liquids,biomethanol,0.00015103343100373464
+imp_b0,2045,liquids,electrobiofuels,892.3342334862931
+imp_b0,2045,liquids,e-methanol,33.852298488947724
+imp_b0,2045,liquids,first-generation biofuels,9.119219398669062e-05
+imp_b0,2050,liquids,e-fuels (Fischer-Tropsch),215.7435605613771
+imp_b0,2050,methane,synthetic methane (Sabatier),0.00036595513314927205
+imp_b0,2050,methane,biomethane,2.7766170345988637
+imp_b0,2050,liquids,biomass to liquid,2.054186313447393e-05
+imp_b0,2050,liquids,biomethanol,8.045405284650559e-05
+imp_b0,2050,liquids,electrobiofuels,782.3932147902976
+imp_b0,2050,liquids,e-methanol,28.055938722084328
+imp_b0,2050,liquids,first-generation biofuels,2.9174941805146395e-05
+imp_b1,2025,liquids,e-fuels (Fischer-Tropsch),0.00036738599495633896
+imp_b1,2025,methane,synthetic methane (Sabatier),0.0006557687757017098
+imp_b1,2025,methane,biomethane,197.4069175114958
+imp_b1,2025,liquids,biomass to liquid,0.00010447703706994998
+imp_b1,2025,liquids,biomethanol,0.00017024078570445164
+imp_b1,2025,liquids,electrobiofuels,0.00013194181644809804
+imp_b1,2025,liquids,e-methanol,0.002180740220773762
+imp_b1,2025,liquids,first-generation biofuels,0.0001641258710959
+imp_b1,2030,liquids,e-fuels (Fischer-Tropsch),0.0003669430790734273
+imp_b1,2030,methane,synthetic methane (Sabatier),0.00042874273912057434
+imp_b1,2030,methane,biomethane,130.28886950786813
+imp_b1,2030,liquids,biomass to liquid,0.00016116857459639894
+imp_b1,2030,liquids,biomethanol,0.00033621824856052817
+imp_b1,2030,liquids,electrobiofuels,0.00016184152168555863
+imp_b1,2030,liquids,e-methanol,0.000791377258175328
+imp_b1,2030,liquids,first-generation biofuels,0.00017413786005749543
+imp_b1,2035,liquids,e-fuels (Fischer-Tropsch),381.8529541244039
+imp_b1,2035,methane,synthetic methane (Sabatier),0.0001016878138404611
+imp_b1,2035,methane,biomethane,152.21819363717887
+imp_b1,2035,liquids,biomass to liquid,3.3924640970411644e-05
+imp_b1,2035,liquids,biomethanol,6.383803400784185e-05
+imp_b1,2035,liquids,electrobiofuels,1080.209870339548
+imp_b1,2035,liquids,e-methanol,5.92693828950572
+imp_b1,2035,liquids,first-generation biofuels,376.3211497596352
+imp_b1,2040,liquids,e-fuels (Fischer-Tropsch),365.3527250243062
+imp_b1,2040,methane,synthetic methane (Sabatier),0.00019008158233428386
+imp_b1,2040,methane,biomethane,131.71881686836093
+imp_b1,2040,liquids,biomass to liquid,3.495210013576951e-05
+imp_b1,2040,liquids,biomethanol,7.551357604750266e-05
+imp_b1,2040,liquids,electrobiofuels,1150.3188537409126
+imp_b1,2040,liquids,e-methanol,5.9269998444405925
+imp_b1,2040,liquids,first-generation biofuels,0.00143836631463108
+imp_b1,2045,liquids,e-fuels (Fischer-Tropsch),228.22174662011105
+imp_b1,2045,methane,synthetic methane (Sabatier),0.0012881756521339598
+imp_b1,2045,methane,biomethane,7.502196060558856
+imp_b1,2045,liquids,biomass to liquid,4.83241858352859e-05
+imp_b1,2045,liquids,biomethanol,0.00012758801623390751
+imp_b1,2045,liquids,electrobiofuels,888.3270395422181
+imp_b1,2045,liquids,e-methanol,41.375573532805625
+imp_b1,2045,liquids,first-generation biofuels,7.55010688087682e-05
+imp_b1,2050,liquids,e-fuels (Fischer-Tropsch),207.4238394742401
+imp_b1,2050,methane,synthetic methane (Sabatier),0.00046434662904294103
+imp_b1,2050,methane,biomethane,7.490729915088179
+imp_b1,2050,liquids,biomass to liquid,6.272900300580173e-05
+imp_b1,2050,liquids,biomethanol,0.024052015588888503
+imp_b1,2050,liquids,electrobiofuels,787.5893013620558
+imp_b1,2050,liquids,e-methanol,33.962555983309485
+imp_b1,2050,liquids,first-generation biofuels,7.127789026921124e-05
+imp_c0,2025,liquids,e-fuels (Fischer-Tropsch),0.0002281762066159571
+imp_c0,2025,methane,synthetic methane (Sabatier),0.00043513701617977154
+imp_c0,2025,methane,biomethane,197.4069111526424
+imp_c0,2025,liquids,biomass to liquid,7.230837090898327e-05
+imp_c0,2025,liquids,biomethanol,9.908710637113241e-05
+imp_c0,2025,liquids,electrobiofuels,9.151014031388029e-05
+imp_c0,2025,liquids,e-methanol,0.0013012305906426687
+imp_c0,2025,liquids,first-generation biofuels,0.0001126004976689659
+imp_c0,2030,liquids,e-fuels (Fischer-Tropsch),328.3308110737344
+imp_c0,2030,methane,synthetic methane (Sabatier),0.00020245883973582935
+imp_c0,2030,methane,biomethane,174.15197402689714
+imp_c0,2030,liquids,biomass to liquid,7.877609137405853e-05
+imp_c0,2030,liquids,biomethanol,0.0001159127174284137
+imp_c0,2030,liquids,electrobiofuels,1331.0308879363074
+imp_c0,2030,liquids,e-methanol,0.0008103525733984337
+imp_c0,2030,liquids,first-generation biofuels,376.32109243806804
+imp_c0,2035,liquids,e-fuels (Fischer-Tropsch),798.1737398216089
+imp_c0,2035,methane,synthetic methane (Sabatier),0.0003507695552461846
+imp_c0,2035,methane,biomethane,152.2187874338636
+imp_c0,2035,liquids,biomass to liquid,8.626162823015374e-05
+imp_c0,2035,liquids,biomethanol,0.0001760063294760488
+imp_c0,2035,liquids,electrobiofuels,1211.3532768509322
+imp_c0,2035,liquids,e-methanol,5.926767437868875
+imp_c0,2035,liquids,first-generation biofuels,376.3210198847899
+imp_c0,2040,liquids,e-fuels (Fischer-Tropsch),588.1318486583914
+imp_c0,2040,methane,synthetic methane (Sabatier),0.00040931969452314006
+imp_c0,2040,methane,biomethane,0.062231896258724925
+imp_c0,2040,liquids,biomass to liquid,6.292225814952258e-05
+imp_c0,2040,liquids,biomethanol,0.0001155548113320907
+imp_c0,2040,liquids,electrobiofuels,927.8580491092933
+imp_c0,2040,liquids,e-methanol,5.969477502289378
+imp_c0,2040,liquids,first-generation biofuels,8.547550502793445e-05
+imp_c0,2045,liquids,e-fuels (Fischer-Tropsch),444.82885310351037
+imp_c0,2045,methane,synthetic methane (Sabatier),0.929856370535785
+imp_c0,2045,methane,biomethane,2.0113878617977208
+imp_c0,2045,liquids,biomass to liquid,4.249705427621354e-05
+imp_c0,2045,liquids,biomethanol,0.00012423010739556019
+imp_c0,2045,liquids,electrobiofuels,837.1000850184562
+imp_c0,2045,liquids,e-methanol,30.847108026970528
+imp_c0,2045,liquids,first-generation biofuels,6.879459730292653e-05
+imp_c0,2050,liquids,e-fuels (Fischer-Tropsch),400.1699840373706
+imp_c0,2050,methane,synthetic methane (Sabatier),0.779262460662216
+imp_c0,2050,methane,biomethane,1.8199487263593304
+imp_c0,2050,liquids,biomass to liquid,0.00010599158931266274
+imp_c0,2050,liquids,biomethanol,1.2433684381163386
+imp_c0,2050,liquids,electrobiofuels,432.36904236026606
+imp_c0,2050,liquids,e-methanol,26.687638233478072
+imp_c0,2050,liquids,first-generation biofuels,0.00015755188261171825
+imp_c1,2025,liquids,e-fuels (Fischer-Tropsch),0.00037228546163722576
+imp_c1,2025,methane,synthetic methane (Sabatier),0.0007445055946896403
+imp_c1,2025,methane,biomethane,197.40692159969348
+imp_c1,2025,liquids,biomass to liquid,0.00011771958689924939
+imp_c1,2025,liquids,biomethanol,0.00018494001518169152
+imp_c1,2025,liquids,electrobiofuels,0.00014681859894601762
+imp_c1,2025,liquids,e-methanol,0.0025670732864466433
+imp_c1,2025,liquids,first-generation biofuels,0.00018469810558259766
+imp_c1,2030,liquids,e-fuels (Fischer-Tropsch),1183.7077769369516
+imp_c1,2030,methane,synthetic methane (Sabatier),0.0001372375348442701
+imp_c1,2030,methane,biomethane,174.15342148055328
+imp_c1,2030,liquids,biomass to liquid,4.398457223211685e-05
+imp_c1,2030,liquids,biomethanol,6.614514840667994e-05
+imp_c1,2030,liquids,electrobiofuels,1374.128287152175
+imp_c1,2030,liquids,e-methanol,0.0005583774199670192
+imp_c1,2030,liquids,first-generation biofuels,376.321155685828
+imp_c1,2035,liquids,e-fuels (Fischer-Tropsch),1105.3224035276942
+imp_c1,2035,methane,synthetic methane (Sabatier),0.00013374319624750124
+imp_c1,2035,methane,biomethane,152.21810326185818
+imp_c1,2035,liquids,biomass to liquid,3.383010352019078e-05
+imp_c1,2035,liquids,biomethanol,8.532268630592552e-05
+imp_c1,2035,liquids,electrobiofuels,1179.634018760985
+imp_c1,2035,liquids,e-methanol,5.911739656544361
+imp_c1,2035,liquids,first-generation biofuels,0.010832454672482434
+imp_c1,2040,liquids,e-fuels (Fischer-Tropsch),792.3945475649256
+imp_c1,2040,methane,synthetic methane (Sabatier),0.0010113222942990754
+imp_c1,2040,methane,biomethane,1.281202480483895
+imp_c1,2040,liquids,biomass to liquid,5.575538613987332e-05
+imp_c1,2040,liquids,biomethanol,0.00010813313351791657
+imp_c1,2040,liquids,electrobiofuels,923.3515639380244
+imp_c1,2040,liquids,e-methanol,27.15658536194234
+imp_c1,2040,liquids,first-generation biofuels,6.78413663046581e-05
+imp_c1,2045,liquids,e-fuels (Fischer-Tropsch),667.8958205702415
+imp_c1,2045,methane,synthetic methane (Sabatier),0.05065030899155604
+imp_c1,2045,methane,biomethane,3.338834140939871
+imp_c1,2045,liquids,biomass to liquid,6.275260854931226e-05
+imp_c1,2045,liquids,biomethanol,0.00016466923208005818
+imp_c1,2045,liquids,electrobiofuels,854.2894149865087
+imp_c1,2045,liquids,e-methanol,94.34885764096653
+imp_c1,2045,liquids,first-generation biofuels,8.633613773056868e-05
+imp_c1,2050,liquids,e-fuels (Fischer-Tropsch),595.1262375563782
+imp_c1,2050,methane,synthetic methane (Sabatier),0.00030839615257381486
+imp_c1,2050,methane,biomethane,3.338225216785616
+imp_c1,2050,liquids,biomass to liquid,0.00011310828429234629
+imp_c1,2050,liquids,biomethanol,0.08840620227113477
+imp_c1,2050,liquids,electrobiofuels,349.9904662078245
+imp_c1,2050,liquids,e-methanol,73.68238524371186
+imp_c1,2050,liquids,first-generation biofuels,0.00010074227240339882

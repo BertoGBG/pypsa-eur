@@ -1,0 +1,1161 @@
+run,year,sector,input,TWh
+imp_b0,2025,Power and CHP,fossil gas,66.7756571685427
+imp_b0,2025,Power and CHP,biogas and synthetic methane,5.770293641312753
+imp_b0,2025,Fuel and hydrogen production,electricity,0.0010562382701675337
+imp_b0,2025,Fuel and hydrogen production,hydrogen,0.004421031680113429
+imp_b0,2025,Power and CHP,hydrogen,0.00022717947956154815
+imp_b0,2025,Fuel and hydrogen production,fossil gas,85.04675294800448
+imp_b0,2025,Fuel and hydrogen production,biogas and synthetic methane,7.349156242843409
+imp_b0,2025,Land transport,electricity,56.225186382706006
+imp_b0,2025,Land transport,fossil oil,3097.0123255240715
+imp_b0,2025,Land transport,non-fossil liquids,0.0005301181931442033
+imp_b0,2025,Buildings and district heat,electricity,716.6608891810814
+imp_b0,2025,Buildings and district heat,fossil gas,1271.269975904398
+imp_b0,2025,Buildings and district heat,biogas and synthetic methane,109.85441955049303
+imp_b0,2025,Fuel and hydrogen production,non-fossil liquids,9.043764793622124e-05
+imp_b0,2025,Fuel and hydrogen production,biogas,197.40691871889592
+imp_b0,2025,Power and CHP,solid biomass,305.42079686327287
+imp_b0,2025,Fuel and hydrogen production,solid biomass,0.0007249243343265983
+imp_b0,2025,Industry,electricity,1088.455570674006
+imp_b0,2025,Industry,ammonia,59.83839325558136
+imp_b0,2025,Fuel and hydrogen production,methanol,0.00021605300529042832
+imp_b0,2025,Industry,solid biomass,128.87259257200594
+imp_b0,2025,Industry,fossil gas,468.9554959191617
+imp_b0,2025,Industry,biogas and synthetic methane,40.52391291831081
+imp_b0,2025,Industry,hydrogen,68.71977015181642
+imp_b0,2025,Industry,methanol,5.9269557599999985
+imp_b0,2025,Industry,fossil oil,538.5992684707751
+imp_b0,2025,Industry,non-fossil liquids,9.219248779780093e-05
+imp_b0,2025,Industry,coal,412.43491103079407
+imp_b0,2025,Shipping,fossil oil,62.20441875982862
+imp_b0,2025,Shipping,non-fossil liquids,1.0647582448018076e-05
+imp_b0,2025,Shipping,methanol,0.000585703328305766
+imp_b0,2025,Shipping,fossil gas,392.4165832323592
+imp_b0,2025,Shipping,biogas and synthetic methane,33.90994579440957
+imp_b0,2025,Aviation,fossil oil,699.0169343419152
+imp_b0,2025,Aviation,non-fossil liquids,0.00011965131399592691
+imp_b0,2025,Agriculture,fossil oil,50.43691195257058
+imp_b0,2025,Agriculture,non-fossil liquids,8.633328453914212e-06
+imp_b0,2025,Carbon dioxide removal,electricity,6.102085455409344e-05
+imp_b0,2025,Power and CHP,coal,449.51093871810514
+imp_b0,2025,Power and CHP,lignite,746.6207894686987
+imp_b0,2025,Power and CHP,uranium,2918.1382478175374
+imp_b0,2025,Power and CHP,fossil oil,0.0005570858843820137
+imp_b0,2025,Power and CHP,non-fossil liquids,9.535685732369823e-11
+imp_b0,2025,Buildings and district heat,solid biomass,772.4077347704273
+imp_b0,2025,Buildings and district heat,fossil oil,15.480887448927914
+imp_b0,2025,Buildings and district heat,non-fossil liquids,2.6498764680588476e-06
+imp_b0,2025,Shipping,electricity,15.347755044963677
+imp_b0,2025,Carbon dioxide removal,solid biomass,0.00018526694172282758
+imp_b0,2025,Buildings and other electricity,electricity,1764.1186047761341
+imp_b0,2025,Agriculture,electricity,55.17120092040186
+imp_b0,2030,Power and CHP,fossil gas,125.69436252311642
+imp_b0,2030,Power and CHP,biogas and synthetic methane,6.588428785883259
+imp_b0,2030,Fuel and hydrogen production,electricity,0.0005125759143702266
+imp_b0,2030,Fuel and hydrogen production,hydrogen,0.0024954108310668455
+imp_b0,2030,Power and CHP,hydrogen,0.0002453570603903133
+imp_b0,2030,Fuel and hydrogen production,fossil gas,87.79421461245906
+imp_b0,2030,Fuel and hydrogen production,biogas and synthetic methane,4.601844658549107
+imp_b0,2030,Land transport,electricity,224.89566061488333
+imp_b0,2030,Land transport,fossil oil,2608.0103126114936
+imp_b0,2030,Land transport,non-fossil liquids,0.0005131925181586086
+imp_b0,2030,Buildings and district heat,electricity,688.5186121471717
+imp_b0,2030,Buildings and district heat,fossil gas,1354.0044196814933
+imp_b0,2030,Buildings and district heat,biogas and synthetic methane,70.97185200491461
+imp_b0,2030,Fuel and hydrogen production,non-fossil liquids,6.949802081774684e-05
+imp_b0,2030,Fuel and hydrogen production,biogas,130.2887791743064
+imp_b0,2030,Power and CHP,solid biomass,291.4829341820714
+imp_b0,2030,Fuel and hydrogen production,solid biomass,0.0008345957655924742
+imp_b0,2030,Industry,electricity,1178.165501391756
+imp_b0,2030,Industry,ammonia,59.838356617782075
+imp_b0,2030,Fuel and hydrogen production,methanol,0.00017308814490353655
+imp_b0,2030,Industry,solid biomass,141.05154101811422
+imp_b0,2030,Industry,fossil gas,458.8593008420206
+imp_b0,2030,Industry,biogas and synthetic methane,24.051689874172737
+imp_b0,2030,Industry,hydrogen,68.71997913264941
+imp_b0,2030,Industry,methanol,5.926955759999999
+imp_b0,2030,Industry,fossil oil,465.7407811017536
+imp_b0,2030,Industry,non-fossil liquids,9.164637237321052e-05
+imp_b0,2030,Industry,coal,371.61303496907044
+imp_b0,2030,Shipping,fossil oil,0.0006635218004852562
+imp_b0,2030,Shipping,non-fossil liquids,1.305648302069761e-10
+imp_b0,2030,Shipping,methanol,0.0005387182926275856
+imp_b0,2030,Shipping,fossil gas,459.3122777950915
+imp_b0,2030,Shipping,biogas and synthetic methane,24.075433233358034
+imp_b0,2030,Aviation,fossil oil,699.0169164438299
+imp_b0,2030,Aviation,non-fossil liquids,0.0001375493991916256
+imp_b0,2030,Agriculture,fossil oil,50.43691066115102
+imp_b0,2030,Agriculture,non-fossil liquids,9.924748021574515e-06
+imp_b0,2030,Carbon dioxide removal,electricity,7.286931391161613e-05
+imp_b0,2030,Buildings and district heat,solid biomass,705.6488482257698
+imp_b0,2030,Power and CHP,coal,100.20524361274813
+imp_b0,2030,Power and CHP,lignite,687.422513930687
+imp_b0,2030,Power and CHP,uranium,2903.87354141994
+imp_b0,2030,Power and CHP,fossil oil,0.00019009202038257307
+imp_b0,2030,Power and CHP,non-fossil liquids,3.7405451255407835e-11
+imp_b0,2030,Buildings and district heat,fossil oil,43.07893610394082
+imp_b0,2030,Buildings and district heat,non-fossil liquids,8.476878941723914e-06
+imp_b0,2030,Shipping,electricity,17.40195759702418
+imp_b0,2030,Carbon dioxide removal,solid biomass,0.0001998751579620416
+imp_b0,2030,Buildings and other electricity,electricity,1764.1186047761341
+imp_b0,2030,Agriculture,electricity,55.17120092040186
+imp_b0,2035,Power and CHP,fossil gas,45.941689150640485
+imp_b0,2035,Power and CHP,biogas and synthetic methane,6.612471997511891
+imp_b0,2035,Fuel and hydrogen production,electricity,1453.8485803809863
+imp_b0,2035,Fuel and hydrogen production,hydrogen,1085.2415840665537
+imp_b0,2035,Power and CHP,hydrogen,0.0001612012945077739
+imp_b0,2035,Fuel and hydrogen production,fossil gas,3.491449224094333
+imp_b0,2035,Fuel and hydrogen production,biogas and synthetic methane,0.5025307221368578
+imp_b0,2035,Land transport,electricity,506.0607000275313
+imp_b0,2035,Land transport,fossil oil,996.5839208894965
+imp_b0,2035,Land transport,non-fossil liquids,796.4235218507622
+imp_b0,2035,Buildings and district heat,electricity,1287.3459834368548
+imp_b0,2035,Buildings and district heat,fossil gas,193.6004825960425
+imp_b0,2035,Buildings and district heat,biogas and synthetic methane,27.865274297457383
+imp_b0,2035,Fuel and hydrogen production,non-fossil liquids,188.16036127009784
+imp_b0,2035,Fuel and hydrogen production,biogas,152.21836635286138
+imp_b0,2035,Power and CHP,solid biomass,97.8139007259842
+imp_b0,2035,Fuel and hydrogen production,solid biomass,712.9555353023104
+imp_b0,2035,Industry,electricity,1331.2180398183723
+imp_b0,2035,Industry,ammonia,59.838433093533695
+imp_b0,2035,Fuel and hydrogen production,methanol,8.872889661544661e-05
+imp_b0,2035,Industry,solid biomass,124.18351467439385
+imp_b0,2035,Industry,fossil gas,391.97479166613033
+imp_b0,2035,Industry,biogas and synthetic methane,56.41765423826843
+imp_b0,2035,Industry,hydrogen,86.0050877805964
+imp_b0,2035,Industry,methanol,5.926955759999999
+imp_b0,2035,Industry,fossil oil,207.69800662520566
+imp_b0,2035,Industry,non-fossil liquids,165.9825875679274
+imp_b0,2035,Industry,coal,332.5537905403473
+imp_b0,2035,Shipping,fossil oil,8.792619710087726e-05
+imp_b0,2035,Shipping,non-fossil liquids,7.02665275750417e-05
+imp_b0,2035,Shipping,methanol,0.0003422378774231265
+imp_b0,2035,Shipping,fossil gas,422.5674676127876
+imp_b0,2035,Shipping,biogas and synthetic methane,60.82091447458492
+imp_b0,2035,Aviation,fossil oil,388.5255241174776
+imp_b0,2035,Aviation,non-fossil liquids,310.4915298757516
+imp_b0,2035,Agriculture,fossil oil,28.033695163176702
+imp_b0,2035,Agriculture,non-fossil liquids,22.403225422722336
+imp_b0,2035,Carbon dioxide removal,electricity,0.00014633577007571436
+imp_b0,2035,Buildings and district heat,solid biomass,155.38267358173619
+imp_b0,2035,Power and CHP,coal,47.690171869479855
+imp_b0,2035,Power and CHP,lignite,401.4546277297394
+imp_b0,2035,Power and CHP,uranium,1891.8167691799138
+imp_b0,2035,Power and CHP,fossil oil,2.7343375098984465e-05
+imp_b0,2035,Power and CHP,non-fossil liquids,2.185155373185508e-05
+imp_b0,2035,Buildings and district heat,fossil oil,1.0656824404135334
+imp_b0,2035,Buildings and district heat,non-fossil liquids,0.851643845117557
+imp_b0,2035,Shipping,electricity,17.401981755145407
+imp_b0,2035,Carbon dioxide removal,solid biomass,0.00011971991117881144
+imp_b0,2035,Buildings and other electricity,electricity,1764.1186047761341
+imp_b0,2035,Agriculture,electricity,55.17120092040186
+imp_b0,2040,Power and CHP,fossil gas,58.00205682328843
+imp_b0,2040,Power and CHP,biogas and synthetic methane,8.93558365415807
+imp_b0,2040,Fuel and hydrogen production,electricity,2212.207951523684
+imp_b0,2040,Fuel and hydrogen production,hydrogen,1541.8191100086854
+imp_b0,2040,Power and CHP,hydrogen,0.00014973841082639177
+imp_b0,2040,Fuel and hydrogen production,fossil gas,0.0005832695190976665
+imp_b0,2040,Fuel and hydrogen production,biogas and synthetic methane,8.985635796841479e-05
+imp_b0,2040,Land transport,electricity,787.1542298940806
+imp_b0,2040,Land transport,fossil oil,240.17195558764192
+imp_b0,2040,Land transport,non-fossil liquids,737.8321040888625
+imp_b0,2040,Buildings and district heat,electricity,1293.5703556774617
+imp_b0,2040,Buildings and district heat,fossil gas,133.46936265513412
+imp_b0,2040,Buildings and district heat,biogas and synthetic methane,20.561799366971044
+imp_b0,2040,Fuel and hydrogen production,non-fossil liquids,0.0012014085377662824
+imp_b0,2040,Fuel and hydrogen production,biogas,131.64762138790556
+imp_b0,2040,Power and CHP,solid biomass,52.6127814117434
+imp_b0,2040,Fuel and hydrogen production,solid biomass,859.0317227243389
+imp_b0,2040,Industry,electricity,1486.0280610814284
+imp_b0,2040,Industry,ammonia,59.8384170262327
+imp_b0,2040,Fuel and hydrogen production,methanol,7.249645299979352e-05
+imp_b0,2040,Industry,solid biomass,118.40989790289143
+imp_b0,2040,Industry,fossil gas,244.21294198995537
+imp_b0,2040,Industry,biogas and synthetic methane,37.62254809734828
+imp_b0,2040,Industry,hydrogen,233.08029370075917
+imp_b0,2040,Industry,methanol,5.926955759999999
+imp_b0,2040,Industry,fossil oil,69.14890406508147
+imp_b0,2040,Industry,non-fossil liquids,212.43230191861426
+imp_b0,2040,Industry,coal,292.56980685891523
+imp_b0,2040,Shipping,fossil oil,2.5985359372067724e-05
+imp_b0,2040,Shipping,non-fossil liquids,7.982960514305989e-05
+imp_b0,2040,Shipping,methanol,0.00016196347163033474
+imp_b0,2040,Shipping,fossil gas,418.86050950463846
+imp_b0,2040,Shipping,biogas and synthetic methane,64.52811033072201
+imp_b0,2040,Aviation,fossil oil,171.66011857067076
+imp_b0,2040,Aviation,non-fossil liquids,527.3569354225588
+imp_b0,2040,Agriculture,fossil oil,12.385975018284459
+imp_b0,2040,Agriculture,non-fossil liquids,38.0509455676146
+imp_b0,2040,Carbon dioxide removal,electricity,0.655396707828367
+imp_b0,2040,Buildings and district heat,solid biomass,0.0004153684675982823
+imp_b0,2040,Power and CHP,lignite,10.629794491279473
+imp_b0,2040,Power and CHP,coal,5.124424571144215
+imp_b0,2040,Power and CHP,uranium,1760.3727096775767
+imp_b0,2040,Power and CHP,fossil oil,4.833511348694068e-06
+imp_b0,2040,Power and CHP,non-fossil liquids,1.4849026980766474e-05
+imp_b0,2040,Shipping,electricity,17.40199031407298
+imp_b0,2040,Carbon dioxide removal,solid biomass,8.631224379126998e-05
+imp_b0,2040,Buildings and other electricity,electricity,1764.1186047761341
+imp_b0,2040,Agriculture,electricity,55.17120092040186
+imp_b0,2045,Power and CHP,fossil gas,110.79499354927476
+imp_b0,2045,Power and CHP,biogas and synthetic methane,0.4864464513760874
+imp_b0,2045,Fuel and hydrogen production,electricity,1871.146927055419
+imp_b0,2045,Fuel and hydrogen production,hydrogen,1162.1611575150778
+imp_b0,2045,Power and CHP,hydrogen,0.00014982205702543359
+imp_b0,2045,Fuel and hydrogen production,fossil gas,0.9379446363997929
+imp_b0,2045,Fuel and hydrogen production,biogas and synthetic methane,0.004118054664275036
+imp_b0,2045,Land transport,electricity,955.804844362582
+imp_b0,2045,Land transport,fossil oil,124.72945470563258
+imp_b0,2045,Land transport,non-fossil liquids,364.2725751326196
+imp_b0,2045,Buildings and district heat,electricity,1209.7498114308596
+imp_b0,2045,Buildings and district heat,fossil gas,134.30521794282524
+imp_b0,2045,Buildings and district heat,biogas and synthetic methane,0.5896683106039761
+imp_b0,2045,Fuel and hydrogen production,non-fossil liquids,4.559623835766948e-05
+imp_b0,2045,Fuel and hydrogen production,biogas,2.9686829952921068
+imp_b0,2045,Power and CHP,solid biomass,81.49602700244132
+imp_b0,2045,Fuel and hydrogen production,solid biomass,674.1230062200581
+imp_b0,2045,Industry,electricity,1581.6655267768929
+imp_b0,2045,Industry,ammonia,59.838378735913885
+imp_b0,2045,Fuel and hydrogen production,methanol,8.627427620011456e-05
+imp_b0,2045,Industry,solid biomass,268.6905657330575
+imp_b0,2045,Industry,fossil gas,41.46742900843286
+imp_b0,2045,Industry,biogas and synthetic methane,0.18206313338400829
+imp_b0,2045,Industry,hydrogen,334.5506967410624
+imp_b0,2045,Industry,methanol,5.926955759999999
+imp_b0,2045,Industry,fossil oil,54.81764696184789
+imp_b0,2045,Industry,non-fossil liquids,160.09502702172406
+imp_b0,2045,Industry,coal,242.0064768594037
+imp_b0,2045,Shipping,fossil oil,16.236645101450545
+imp_b0,2045,Shipping,non-fossil liquids,47.41914840066029
+imp_b0,2045,Shipping,methanol,27.92541574045071
+imp_b0,2045,Shipping,fossil gas,393.8075408919607
+imp_b0,2045,Shipping,biogas and synthetic methane,1.7290156771103622
+imp_b0,2045,Aviation,fossil oil,178.29786106072507
+imp_b0,2045,Aviation,non-fossil liquids,520.7191929325041
+imp_b0,2045,Agriculture,fossil oil,12.864915108412442
+imp_b0,2045,Agriculture,non-fossil liquids,37.57200547748659
+imp_b0,2045,Carbon dioxide removal,electricity,0.9631174083490901
+imp_b0,2045,Buildings and district heat,solid biomass,1.3035105844551482
+imp_b0,2045,Power and CHP,uranium,981.9047425357037
+imp_b0,2045,Power and CHP,lignite,2.7236427782027244
+imp_b0,2045,Power and CHP,coal,0.5813769095353736
+imp_b0,2045,Power and CHP,fossil oil,0.06587171500220732
+imp_b0,2045,Power and CHP,non-fossil liquids,0.19237845069463363
+imp_b0,2045,Shipping,electricity,14.239316036486553
+imp_b0,2045,Carbon dioxide removal,solid biomass,6.978510693803209e-05
+imp_b0,2045,Buildings and other electricity,electricity,1764.1186047761341
+imp_b0,2045,Agriculture,electricity,55.17120092040186
+imp_b0,2050,Power and CHP,fossil gas,128.29729668613774
+imp_b0,2050,Power and CHP,biogas and synthetic methane,0.688227545664505
+imp_b0,2050,Fuel and hydrogen production,electricity,1649.1838293888043
+imp_b0,2050,Fuel and hydrogen production,hydrogen,1026.9436785679895
+imp_b0,2050,Power and CHP,hydrogen,5.0568245559969156e-05
+imp_b0,2050,Fuel and hydrogen production,fossil gas,0.9813497330473636
+imp_b0,2050,Fuel and hydrogen production,biogas and synthetic methane,0.005264272402137678
+imp_b0,2050,Land transport,electricity,1124.4674588993862
+imp_b0,2050,Buildings and district heat,electricity,1117.5329089754205
+imp_b0,2050,Buildings and district heat,fossil gas,100.22006103207835
+imp_b0,2050,Buildings and district heat,biogas and synthetic methane,0.537612314616343
+imp_b0,2050,Fuel and hydrogen production,non-fossil liquids,1.4587500037629187e-05
+imp_b0,2050,Fuel and hydrogen production,biogas,2.7766170345988637
+imp_b0,2050,Power and CHP,solid biomass,126.77366194809139
+imp_b0,2050,Fuel and hydrogen production,solid biomass,591.0705363336839
+imp_b0,2050,Industry,electricity,1661.4682458990374
+imp_b0,2050,Industry,ammonia,59.838232010713924
+imp_b0,2050,Fuel and hydrogen production,methanol,3.470647460682003e-05
+imp_b0,2050,Industry,solid biomass,306.554794399736
+imp_b0,2050,Industry,fossil gas,30.571416536929924
+imp_b0,2050,Industry,biogas and synthetic methane,0.16399481138071312
+imp_b0,2050,Industry,hydrogen,293.4882181531881
+imp_b0,2050,Industry,methanol,5.926955759999999
+imp_b0,2050,Industry,fossil oil,17.329050924596814
+imp_b0,2050,Industry,non-fossil liquids,137.7468981427725
+imp_b0,2050,Industry,coal,210.070085007355
+imp_b0,2050,Shipping,fossil oil,24.491954160209474
+imp_b0,2050,Shipping,non-fossil liquids,194.68410184167774
+imp_b0,2050,Shipping,methanol,22.129030801271366
+imp_b0,2050,Shipping,fossil gas,257.6066427133578
+imp_b0,2050,Shipping,biogas and synthetic methane,1.381884046202537
+imp_b0,2050,Aviation,fossil oil,78.11206185523945
+imp_b0,2050,Aviation,non-fossil liquids,620.90499213799
+imp_b0,2050,Agriculture,fossil oil,5.636102635961875
+imp_b0,2050,Agriculture,non-fossil liquids,44.800817949937155
+imp_b0,2050,Carbon dioxide removal,electricity,53.173715205898404
+imp_b0,2050,Buildings and district heat,solid biomass,1.1480071659417976
+imp_b0,2050,Power and CHP,uranium,468.2919839241559
+imp_b0,2050,Power and CHP,lignite,0.3054550087402516
+imp_b0,2050,Power and CHP,coal,0.09438268896182356
+imp_b0,2050,Shipping,electricity,9.32358696334417
+imp_b0,2050,Carbon dioxide removal,solid biomass,1.8717886554377993e-05
+imp_b0,2050,Buildings and other electricity,electricity,1764.1186047761341
+imp_b0,2050,Agriculture,electricity,55.17120092040186
+imp_b1,2025,Power and CHP,fossil gas,66.7763613662217
+imp_b1,2025,Power and CHP,biogas and synthetic methane,5.770476160195936
+imp_b1,2025,Fuel and hydrogen production,electricity,0.0009026076335391935
+imp_b1,2025,Fuel and hydrogen production,hydrogen,0.0042176663204727
+imp_b1,2025,Power and CHP,hydrogen,0.00020382303403764898
+imp_b1,2025,Fuel and hydrogen production,fossil gas,85.04601594875957
+imp_b1,2025,Fuel and hydrogen production,biogas and synthetic methane,7.349247510814601
+imp_b1,2025,Land transport,electricity,56.22542568950351
+imp_b1,2025,Land transport,fossil oil,3097.0123796779167
+imp_b1,2025,Land transport,non-fossil liquids,0.00047596434594680484
+imp_b1,2025,Buildings and district heat,electricity,716.6600381561842
+imp_b1,2025,Buildings and district heat,fossil gas,1271.2744195943326
+imp_b1,2025,Buildings and district heat,biogas and synthetic methane,109.85711981376116
+imp_b1,2025,Fuel and hydrogen production,non-fossil liquids,8.206307523963504e-05
+imp_b1,2025,Fuel and hydrogen production,biogas,197.40691751149583
+imp_b1,2025,Power and CHP,solid biomass,305.40632546435666
+imp_b1,2025,Fuel and hydrogen production,solid biomass,0.0006709863619062526
+imp_b1,2025,Industry,electricity,1088.4557029716163
+imp_b1,2025,Industry,ammonia,59.838359140051644
+imp_b1,2025,Fuel and hydrogen production,methanol,0.00018250274654530853
+imp_b1,2025,Industry,solid biomass,128.8719996681728
+imp_b1,2025,Industry,fossil gas,468.9546993480484
+imp_b1,2025,Industry,biogas and synthetic methane,40.52469852256169
+imp_b1,2025,Industry,hydrogen,68.71958623711002
+imp_b1,2025,Industry,methanol,5.9269557599999985
+imp_b1,2025,Industry,fossil oil,538.5992778886331
+imp_b1,2025,Industry,non-fossil liquids,8.277462973988657e-05
+imp_b1,2025,Industry,coal,412.4349778251847
+imp_b1,2025,Shipping,fossil oil,62.26716382989511
+imp_b1,2025,Shipping,non-fossil liquids,9.569529040546083e-06
+imp_b1,2025,Shipping,methanol,0.0005191538857337747
+imp_b1,2025,Shipping,fossil gas,392.3630108550886
+imp_b1,2025,Shipping,biogas and synthetic methane,33.906031325439656
+imp_b1,2025,Aviation,fossil oil,699.0169465648099
+imp_b1,2025,Aviation,non-fossil liquids,0.00010742841906626581
+imp_b1,2025,Agriculture,fossil oil,50.43691283450212
+imp_b1,2025,Agriculture,non-fossil liquids,7.751396922522598e-06
+imp_b1,2025,Carbon dioxide removal,electricity,5.311099465445768e-05
+imp_b1,2025,Power and CHP,coal,449.5108716855727
+imp_b1,2025,Power and CHP,lignite,746.6207829697614
+imp_b1,2025,Power and CHP,uranium,2918.1395069759255
+imp_b1,2025,Power and CHP,fossil oil,0.00045929361180077724
+imp_b1,2025,Power and CHP,non-fossil liquids,7.058653848876032e-11
+imp_b1,2025,Buildings and district heat,solid biomass,772.4073219237775
+imp_b1,2025,Buildings and district heat,fossil oil,15.48318660151655
+imp_b1,2025,Buildings and district heat,non-fossil liquids,2.379533524735074e-06
+imp_b1,2025,Shipping,electricity,15.34568551849902
+imp_b1,2025,Carbon dioxide removal,solid biomass,0.00018230529311318697
+imp_b1,2025,Buildings and other electricity,electricity,1764.1186047761341
+imp_b1,2025,Agriculture,electricity,55.17120092040186
+imp_b1,2030,Power and CHP,fossil gas,125.20323999353434
+imp_b1,2030,Power and CHP,biogas and synthetic methane,7.082374580247167
+imp_b1,2030,Fuel and hydrogen production,electricity,0.0006613171031898052
+imp_b1,2030,Fuel and hydrogen production,hydrogen,0.0023926256125533984
+imp_b1,2030,Power and CHP,hydrogen,0.0002163108294702834
+imp_b1,2030,Fuel and hydrogen production,fossil gas,87.44865668509046
+imp_b1,2030,Fuel and hydrogen production,biogas and synthetic methane,4.946710190688594
+imp_b1,2030,Land transport,electricity,224.89846859458464
+imp_b1,2030,Land transport,fossil oil,2608.010300352809
+imp_b1,2030,Land transport,non-fossil liquids,0.0005254512040277366
+imp_b1,2030,Buildings and district heat,electricity,754.4171373801796
+imp_b1,2030,Buildings and district heat,fossil gas,1180.1216707340398
+imp_b1,2030,Buildings and district heat,biogas and synthetic methane,66.75596991609157
+imp_b1,2030,Fuel and hydrogen production,non-fossil liquids,8.706931967886769e-05
+imp_b1,2030,Fuel and hydrogen production,biogas,130.2888695078681
+imp_b1,2030,Power and CHP,solid biomass,276.54352895208217
+imp_b1,2030,Fuel and hydrogen production,solid biomass,0.0010941032928992428
+imp_b1,2030,Industry,electricity,1177.9670967292727
+imp_b1,2030,Industry,ammonia,59.838365488084285
+imp_b1,2030,Fuel and hydrogen production,methanol,0.00015911497993552676
+imp_b1,2030,Industry,solid biomass,146.2330311952637
+imp_b1,2030,Industry,fossil gas,452.9915748221646
+imp_b1,2030,Industry,biogas and synthetic methane,25.624384918092442
+imp_b1,2030,Industry,hydrogen,68.7199702472855
+imp_b1,2030,Industry,methanol,5.926955759999999
+imp_b1,2030,Industry,fossil oil,465.7407789125867
+imp_b1,2030,Industry,non-fossil liquids,9.383553930416937e-05
+imp_b1,2030,Industry,coal,371.6123873513969
+imp_b1,2030,Shipping,fossil oil,0.0006866440237267907
+imp_b1,2030,Shipping,non-fossil liquids,1.3834221780369633e-10
+imp_b1,2030,Shipping,methanol,0.0004948053784348418
+imp_b1,2030,Shipping,fossil gas,457.5078768982834
+imp_b1,2030,Shipping,biogas and synthetic methane,25.879858682367818
+imp_b1,2030,Aviation,fossil oil,699.0169131581723
+imp_b1,2030,Aviation,non-fossil liquids,0.00014083505674997745
+imp_b1,2030,Agriculture,fossil oil,50.43691042407746
+imp_b1,2030,Agriculture,non-fossil liquids,1.0161821564196057e-05
+imp_b1,2030,Carbon dioxide removal,electricity,7.73885575941703e-05
+imp_b1,2030,Buildings and district heat,solid biomass,719.215835127836
+imp_b1,2030,Power and CHP,coal,8.631588437807721
+imp_b1,2030,Power and CHP,lignite,687.395647245404
+imp_b1,2030,Power and CHP,uranium,2862.9335310129163
+imp_b1,2030,Power and CHP,fossil oil,0.0002153928443468283
+imp_b1,2030,Power and CHP,non-fossil liquids,4.3396465644974296e-11
+imp_b1,2030,Buildings and district heat,fossil oil,33.44664679706301
+imp_b1,2030,Buildings and district heat,non-fossil liquids,6.738693028869454e-06
+imp_b1,2030,Shipping,electricity,17.401958480903442
+imp_b1,2030,Carbon dioxide removal,solid biomass,0.00023789473804368346
+imp_b1,2030,Buildings and other electricity,electricity,1764.1186047761341
+imp_b1,2030,Agriculture,electricity,55.17120092040186
+imp_b1,2035,Power and CHP,fossil gas,28.061501458637473
+imp_b1,2035,Power and CHP,biogas and synthetic methane,4.03892947811467
+imp_b1,2035,Fuel and hydrogen production,electricity,2007.605408660306
+imp_b1,2035,Fuel and hydrogen production,hydrogen,1510.6454668599706
+imp_b1,2035,Power and CHP,hydrogen,3.741985346697644e-05
+imp_b1,2035,Fuel and hydrogen production,fossil gas,3.706215591603892
+imp_b1,2035,Fuel and hydrogen production,biogas and synthetic methane,0.5334405725667107
+imp_b1,2035,Land transport,electricity,506.0248249443621
+imp_b1,2035,Land transport,fossil oil,778.7416186538455
+imp_b1,2035,Land transport,non-fossil liquids,1014.2658240864129
+imp_b1,2035,Buildings and district heat,electricity,1309.8520445596882
+imp_b1,2035,Buildings and district heat,fossil gas,199.7207396561441
+imp_b1,2035,Buildings and district heat,biogas and synthetic methane,28.746073476398827
+imp_b1,2035,Fuel and hydrogen production,non-fossil liquids,188.16057487984938
+imp_b1,2035,Fuel and hydrogen production,biogas,152.2181936371788
+imp_b1,2035,Power and CHP,solid biomass,81.00973927078545
+imp_b1,2035,Fuel and hydrogen production,solid biomass,816.3002484876888
+imp_b1,2035,Industry,electricity,1340.771670944319
+imp_b1,2035,Industry,ammonia,59.83825659670686
+imp_b1,2035,Fuel and hydrogen production,methanol,1.7905937632674426e-05
+imp_b1,2035,Industry,solid biomass,91.38189164989582
+imp_b1,2035,Industry,fossil gas,403.51930708486793
+imp_b1,2035,Industry,biogas and synthetic methane,58.079074164145396
+imp_b1,2035,Industry,hydrogen,103.79353730729909
+imp_b1,2035,Industry,methanol,5.926955759999999
+imp_b1,2035,Industry,fossil oil,162.2975029801071
+imp_b1,2035,Industry,non-fossil liquids,211.38309121302592
+imp_b1,2035,Industry,coal,332.5539397404005
+imp_b1,2035,Shipping,fossil oil,1.550321832688926e-05
+imp_b1,2035,Shipping,non-fossil liquids,2.0192043337166845e-05
+imp_b1,2035,Shipping,methanol,7.416113894529537e-05
+imp_b1,2035,Shipping,fossil gas,422.5679972614908
+imp_b1,2035,Shipping,biogas and synthetic methane,60.82077764666353
+imp_b1,2035,Aviation,fossil oil,303.598110703541
+imp_b1,2035,Aviation,non-fossil liquids,395.41894328968823
+imp_b1,2035,Agriculture,fossil oil,21.905837221149977
+imp_b1,2035,Agriculture,non-fossil liquids,28.53108336474906
+imp_b1,2035,Carbon dioxide removal,electricity,4.8130603066391463e-05
+imp_b1,2035,Buildings and district heat,solid biomass,100.54305591055679
+imp_b1,2035,Power and CHP,coal,47.690034292425196
+imp_b1,2035,Power and CHP,lignite,415.4495921187664
+imp_b1,2035,Power and CHP,uranium,1890.34625911531
+imp_b1,2035,Power and CHP,fossil oil,5.070897455811234e-06
+imp_b1,2035,Power and CHP,non-fossil liquids,6.6045500377478456e-06
+imp_b1,2035,Buildings and district heat,fossil oil,0.4794566160462556
+imp_b1,2035,Buildings and district heat,non-fossil liquids,0.624464454113116
+imp_b1,2035,Shipping,electricity,17.401995896693553
+imp_b1,2035,Carbon dioxide removal,solid biomass,2.8212660180455022e-05
+imp_b1,2035,Buildings and other electricity,electricity,1764.1186047761341
+imp_b1,2035,Agriculture,electricity,55.17120092040186
+imp_b1,2040,Power and CHP,fossil gas,59.085093117623856
+imp_b1,2040,Power and CHP,biogas and synthetic methane,9.107332834515349
+imp_b1,2040,Fuel and hydrogen production,electricity,2233.8903655791532
+imp_b1,2040,Fuel and hydrogen production,hydrogen,1545.8292211327673
+imp_b1,2040,Power and CHP,hydrogen,7.009624314546412e-05
+imp_b1,2040,Fuel and hydrogen production,fossil gas,0.648476588028696
+imp_b1,2040,Fuel and hydrogen production,biogas and synthetic methane,0.09995570474622176
+imp_b1,2040,Land transport,electricity,787.1411132997599
+imp_b1,2040,Land transport,fossil oil,240.17196139110607
+imp_b1,2040,Land transport,non-fossil liquids,737.8320982853985
+imp_b1,2040,Buildings and district heat,electricity,1298.9237258693279
+imp_b1,2040,Buildings and district heat,fossil gas,130.40772146921591
+imp_b1,2040,Buildings and district heat,biogas and synthetic methane,20.100950357251214
+imp_b1,2040,Fuel and hydrogen production,non-fossil liquids,0.0007191833950346943
+imp_b1,2040,Fuel and hydrogen production,biogas,131.71881686836096
+imp_b1,2040,Power and CHP,solid biomass,50.99404123225219
+imp_b1,2040,Fuel and hydrogen production,solid biomass,869.1457787508834
+imp_b1,2040,Industry,electricity,1499.180825948
+imp_b1,2040,Industry,ammonia,59.8382813610561
+imp_b1,2040,Fuel and hydrogen production,methanol,3.3378364715145655e-05
+imp_b1,2040,Industry,solid biomass,110.75417697593437
+imp_b1,2040,Industry,fossil gas,245.5736690265114
+imp_b1,2040,Industry,biogas and synthetic methane,37.852544884124775
+imp_b1,2040,Industry,hydrogen,246.98441430532023
+imp_b1,2040,Industry,methanol,5.926955759999999
+imp_b1,2040,Industry,fossil oil,69.14890573598092
+imp_b1,2040,Industry,non-fossil liquids,212.43230024771492
+imp_b1,2040,Industry,coal,287.9007465432444
+imp_b1,2040,Shipping,fossil oil,1.607010366163846e-05
+imp_b1,2040,Shipping,non-fossil liquids,4.936895312697254e-05
+imp_b1,2040,Shipping,methanol,0.00011239092762361296
+imp_b1,2040,Shipping,fossil gas,418.83048497394833
+imp_b1,2040,Shipping,biogas and synthetic methane,64.55822317662498
+imp_b1,2040,Aviation,fossil oil,171.66012271862945
+imp_b1,2040,Aviation,non-fossil liquids,527.3569312745998
+imp_b1,2040,Agriculture,fossil oil,12.385975317576525
+imp_b1,2040,Agriculture,non-fossil liquids,38.0509452683225
+imp_b1,2040,Carbon dioxide removal,electricity,1.4738922129145673
+imp_b1,2040,Buildings and district heat,solid biomass,0.44166386093047855
+imp_b1,2040,Power and CHP,lignite,6.257762544399062
+imp_b1,2040,Power and CHP,coal,1.8593456738235394
+imp_b1,2040,Power and CHP,uranium,1771.5243082417314
+imp_b1,2040,Power and CHP,fossil oil,2.415848515304174e-06
+imp_b1,2040,Power and CHP,non-fossil liquids,7.421726369981469e-06
+imp_b1,2040,Shipping,electricity,17.40199349342064
+imp_b1,2040,Carbon dioxide removal,solid biomass,4.065850860288248e-05
+imp_b1,2040,Buildings and other electricity,electricity,1764.1186047761341
+imp_b1,2040,Agriculture,electricity,55.17120092040186
+imp_b1,2045,Power and CHP,fossil gas,117.24143849241058
+imp_b1,2045,Power and CHP,biogas and synthetic methane,1.2912114210433585
+imp_b1,2045,Fuel and hydrogen production,electricity,1856.4834418691776
+imp_b1,2045,Fuel and hydrogen production,hydrogen,1161.095813580995
+imp_b1,2045,Power and CHP,hydrogen,0.00015048428059335234
+imp_b1,2045,Fuel and hydrogen production,fossil gas,1.1981642945751028
+imp_b1,2045,Fuel and hydrogen production,biogas and synthetic methane,0.013195704874790331
+imp_b1,2045,Land transport,electricity,955.8098641228931
+imp_b1,2045,Land transport,fossil oil,125.86773161034347
+imp_b1,2045,Land transport,non-fossil liquids,363.1342982279088
+imp_b1,2045,Buildings and district heat,electricity,1245.1237049171914
+imp_b1,2045,Buildings and district heat,fossil gas,125.54875291058126
+imp_b1,2045,Buildings and district heat,biogas and synthetic methane,1.382702103799137
+imp_b1,2045,Fuel and hydrogen production,non-fossil liquids,3.775061630692801e-05
+imp_b1,2045,Fuel and hydrogen production,biogas,7.502196060558855
+imp_b1,2045,Power and CHP,solid biomass,68.45500293074427
+imp_b1,2045,Fuel and hydrogen production,solid biomass,671.1984408886026
+imp_b1,2045,Industry,electricity,1581.138170111084
+imp_b1,2045,Industry,ammonia,59.83837434300755
+imp_b1,2045,Fuel and hydrogen production,methanol,7.07748551674575e-05
+imp_b1,2045,Industry,solid biomass,283.23197809545195
+imp_b1,2045,Industry,fossil gas,41.49700369386428
+imp_b1,2045,Industry,biogas and synthetic methane,0.4570176364056178
+imp_b1,2045,Industry,hydrogen,322.4588670583867
+imp_b1,2045,Industry,methanol,5.926955759999999
+imp_b1,2045,Industry,fossil oil,55.31791100657195
+imp_b1,2045,Industry,non-fossil liquids,159.59476297700002
+imp_b1,2045,Industry,coal,249.75281264496513
+imp_b1,2045,Shipping,fossil oil,12.852956611872774
+imp_b1,2045,Shipping,non-fossil liquids,37.08138153991034
+imp_b1,2045,Shipping,methanol,35.448683332710736
+imp_b1,2045,Shipping,fossil gas,395.82776368171056
+imp_b1,2045,Shipping,biogas and synthetic methane,4.359357372307928
+imp_b1,2045,Aviation,fossil oil,179.92500148143606
+imp_b1,2045,Aviation,non-fossil liquids,519.0920525117932
+imp_b1,2045,Agriculture,fossil oil,12.982319900917402
+imp_b1,2045,Agriculture,non-fossil liquids,37.454600684981635
+imp_b1,2045,Carbon dioxide removal,electricity,43.90582033071139
+imp_b1,2045,Buildings and district heat,solid biomass,2.302891702396627
+imp_b1,2045,Power and CHP,uranium,1014.5220116996911
+imp_b1,2045,Power and CHP,lignite,2.723641487431638
+imp_b1,2045,Power and CHP,coal,0.290702705924832
+imp_b1,2045,Power and CHP,fossil oil,0.06647236130131735
+imp_b1,2045,Power and CHP,non-fossil liquids,0.191775874275963
+imp_b1,2045,Shipping,electricity,14.40673635794466
+imp_b1,2045,Carbon dioxide removal,solid biomass,6.457556929369243e-05
+imp_b1,2045,Buildings and other electricity,electricity,1764.1186047761341
+imp_b1,2045,Agriculture,electricity,55.17120092040186
+imp_b1,2050,Power and CHP,fossil gas,148.67873165332452
+imp_b1,2050,Power and CHP,biogas and synthetic methane,2.151499432088717
+imp_b1,2050,Fuel and hydrogen production,electricity,1633.128028484925
+imp_b1,2050,Fuel and hydrogen production,hydrogen,1033.3859821870367
+imp_b1,2050,Power and CHP,hydrogen,0.00013758396076735764
+imp_b1,2050,Fuel and hydrogen production,fossil gas,2.239746067139587
+imp_b1,2050,Fuel and hydrogen production,biogas and synthetic methane,0.03241090597080035
+imp_b1,2050,Land transport,electricity,1124.4683624917952
+imp_b1,2050,Buildings and district heat,electricity,1144.991600074216
+imp_b1,2050,Buildings and district heat,fossil gas,128.68190338981088
+imp_b1,2050,Buildings and district heat,biogas and synthetic methane,1.8621294315909818
+imp_b1,2050,Fuel and hydrogen production,non-fossil liquids,3.5639178296252635e-05
+imp_b1,2050,Fuel and hydrogen production,biogas,7.49072991508818
+imp_b1,2050,Power and CHP,solid biomass,99.16509411214231
+imp_b1,2050,Fuel and hydrogen production,solid biomass,595.1219106962678
+imp_b1,2050,Industry,electricity,1662.3258860575997
+imp_b1,2050,Industry,ammonia,59.83829034525935
+imp_b1,2050,Fuel and hydrogen production,methanol,8.14805779387793e-05
+imp_b1,2050,Industry,solid biomass,330.84888395231013
+imp_b1,2050,Industry,fossil gas,31.19777533229901
+imp_b1,2050,Industry,biogas and synthetic methane,0.4514566082415986
+imp_b1,2050,Industry,hydrogen,273.8976713871716
+imp_b1,2050,Industry,methanol,5.926955759999999
+imp_b1,2050,Industry,fossil oil,23.241668054217715
+imp_b1,2050,Industry,non-fossil liquids,131.8342810131516
+imp_b1,2050,Industry,coal,212.01934899482316
+imp_b1,2050,Shipping,fossil oil,39.850991952473784
+imp_b1,2050,Shipping,non-fossil liquids,226.04775438060113
+imp_b1,2050,Shipping,methanol,28.059579953144482
+imp_b1,2050,Shipping,fossil gas,206.87860732788744
+imp_b1,2050,Shipping,biogas and synthetic methane,2.9936978963144254
+imp_b1,2050,Aviation,fossil oil,104.76364923673604
+imp_b1,2050,Aviation,non-fossil liquids,594.2534047564933
+imp_b1,2050,Agriculture,fossil oil,7.559122952232603
+imp_b1,2050,Agriculture,non-fossil liquids,42.87779763366644
+imp_b1,2050,Carbon dioxide removal,electricity,102.52824286700215
+imp_b1,2050,Buildings and district heat,solid biomass,0.41133810700085816
+imp_b1,2050,Power and CHP,uranium,480.06850496939455
+imp_b1,2050,Power and CHP,lignite,0.30545550174002634
+imp_b1,2050,Power and CHP,coal,0.09438406949341012
+imp_b1,2050,Shipping,electricity,7.555402988071266
+imp_b1,2050,Carbon dioxide removal,solid biomass,8.877182131117584e-05
+imp_b1,2050,Buildings and other electricity,electricity,1764.1186047761341
+imp_b1,2050,Agriculture,electricity,55.17120092040186
+imp_c0,2025,Power and CHP,fossil gas,66.77457517393368
+imp_c0,2025,Power and CHP,biogas and synthetic methane,5.770203465994737
+imp_c0,2025,Fuel and hydrogen production,electricity,0.0005597148398489726
+imp_c0,2025,Fuel and hydrogen production,hydrogen,0.002613088426031518
+imp_c0,2025,Power and CHP,hydrogen,0.0001311187711898977
+imp_c0,2025,Fuel and hydrogen production,fossil gas,85.04498007313266
+imp_c0,2025,Fuel and hydrogen production,biogas and synthetic methane,7.349007275676464
+imp_c0,2025,Land transport,electricity,56.224937097638914
+imp_c0,2025,Land transport,fossil oil,3097.0125445391636
+imp_c0,2025,Land transport,non-fossil liquids,0.0003111031005653912
+imp_c0,2025,Buildings and district heat,electricity,716.6608328727979
+imp_c0,2025,Buildings and district heat,fossil gas,1271.2687041599597
+imp_c0,2025,Buildings and district heat,biogas and synthetic methane,109.85437292333283
+imp_c0,2025,Fuel and hydrogen production,non-fossil liquids,5.6300347291681436e-05
+imp_c0,2025,Fuel and hydrogen production,biogas,197.40691115264246
+imp_c0,2025,Power and CHP,solid biomass,305.4069148430711
+imp_c0,2025,Fuel and hydrogen production,solid biomass,0.0004330455376263741
+imp_c0,2025,Industry,electricity,1088.4556725698083
+imp_c0,2025,Industry,ammonia,59.83829940535255
+imp_c0,2025,Fuel and hydrogen production,methanol,0.0001235143295535125
+imp_c0,2025,Industry,solid biomass,128.8719583699667
+imp_c0,2025,Industry,fossil gas,468.95501578121997
+imp_c0,2025,Industry,biogas and synthetic methane,40.523894766952004
+imp_c0,2025,Industry,hydrogen,68.71918129119432
+imp_c0,2025,Industry,methanol,5.9269557599999985
+imp_c0,2025,Industry,fossil oil,538.5993065595381
+imp_c0,2025,Industry,non-fossil liquids,5.4103724742249944e-05
+imp_c0,2025,Industry,coal,412.43517530454085
+imp_c0,2025,Shipping,fossil oil,62.205977517542394
+imp_c0,2025,Shipping,non-fossil liquids,6.2487549537155994e-06
+imp_c0,2025,Shipping,methanol,0.0003760859556747555
+imp_c0,2025,Shipping,fossil gas,392.4154557425232
+imp_c0,2025,Shipping,biogas and synthetic methane,33.90986789414002
+imp_c0,2025,Aviation,fossil oil,699.0169837751245
+imp_c0,2025,Aviation,non-fossil liquids,7.021810466469008e-05
+imp_c0,2025,Agriculture,fossil oil,50.43691551937748
+imp_c0,2025,Agriculture,non-fossil liquids,5.066521551131748e-06
+imp_c0,2025,Carbon dioxide removal,electricity,3.3720313223573633e-05
+imp_c0,2025,Power and CHP,coal,449.5106741617921
+imp_c0,2025,Power and CHP,lignite,746.620720866054
+imp_c0,2025,Power and CHP,uranium,2918.139019381788
+imp_c0,2025,Power and CHP,fossil oil,0.0003166172817462159
+imp_c0,2025,Power and CHP,non-fossil liquids,3.180504328841546e-11
+imp_c0,2025,Buildings and district heat,solid biomass,772.4090051853407
+imp_c0,2025,Buildings and district heat,fossil oil,15.478196103707543
+imp_c0,2025,Buildings and district heat,non-fossil liquids,1.5548257327898858e-06
+imp_c0,2025,Shipping,electricity,15.347711650919873
+imp_c0,2025,Carbon dioxide removal,solid biomass,0.00012126394073560592
+imp_c0,2025,Buildings and other electricity,electricity,1764.1186047761341
+imp_c0,2025,Agriculture,electricity,55.17120092040186
+imp_c0,2030,Power and CHP,fossil gas,34.4690079380239
+imp_c0,2030,Power and CHP,biogas and synthetic methane,3.9804582746074297
+imp_c0,2030,Fuel and hydrogen production,electricity,2147.950793068963
+imp_c0,2030,Fuel and hydrogen production,hydrogen,1710.566936284957
+imp_c0,2030,Power and CHP,hydrogen,8.736328854507466e-05
+imp_c0,2030,Fuel and hydrogen production,fossil gas,74.22109486864251
+imp_c0,2030,Fuel and hydrogen production,biogas and synthetic methane,8.57100302252703
+imp_c0,2030,Land transport,electricity,224.93109521167742
+imp_c0,2030,Land transport,fossil oil,1347.7182214060488
+imp_c0,2030,Land transport,non-fossil liquids,1260.292604397964
+imp_c0,2030,Buildings and district heat,electricity,1257.7397019511832
+imp_c0,2030,Buildings and district heat,fossil gas,495.26975313327637
+imp_c0,2030,Buildings and district heat,biogas and synthetic methane,57.19342403375097
+imp_c0,2030,Fuel and hydrogen production,non-fossil liquids,188.1605462192189
+imp_c0,2030,Fuel and hydrogen production,biogas,174.1519740268971
+imp_c0,2030,Power and CHP,solid biomass,40.34990029066662
+imp_c0,2030,Fuel and hydrogen production,solid biomass,1007.060157920554
+imp_c0,2030,Industry,electricity,1194.063069451003
+imp_c0,2030,Industry,ammonia,59.83834169374781
+imp_c0,2030,Fuel and hydrogen production,methanol,5.730517718252433e-05
+imp_c0,2030,Industry,solid biomass,86.9643319160421
+imp_c0,2030,Industry,fossil gas,470.77485545367057
+imp_c0,2030,Industry,biogas and synthetic methane,54.36476942524701
+imp_c0,2030,Industry,hydrogen,69.21738613842415
+imp_c0,2030,Industry,methanol,5.926955759999999
+imp_c0,2030,Industry,fossil oil,240.67670825817913
+imp_c0,2030,Industry,non-fossil liquids,225.06416448994693
+imp_c0,2030,Industry,coal,371.6115877463614
+imp_c0,2030,Shipping,fossil oil,4.1510587488704176e-05
+imp_c0,2030,Shipping,non-fossil liquids,3.881782229051469e-05
+imp_c0,2030,Shipping,methanol,0.00017864126694586
+imp_c0,2030,Shipping,fossil gas,433.34610256075854
+imp_c0,2030,Shipping,biogas and synthetic methane,50.042521757756745
+imp_c0,2030,Aviation,fossil oil,361.22473550309024
+imp_c0,2030,Aviation,non-fossil liquids,337.7923184901389
+imp_c0,2030,Agriculture,fossil oil,26.063832340216724
+imp_c0,2030,Agriculture,non-fossil liquids,24.37308824568231
+imp_c0,2030,Carbon dioxide removal,electricity,8.980095338110812e-05
+imp_c0,2030,Buildings and district heat,solid biomass,21.55288705957639
+imp_c0,2030,Power and CHP,coal,8.63238744465787
+imp_c0,2030,Power and CHP,lignite,746.6207874966711
+imp_c0,2030,Power and CHP,uranium,2187.7797614778015
+imp_c0,2030,Power and CHP,fossil oil,2.2877351408071056e-05
+imp_c0,2030,Power and CHP,non-fossil liquids,2.1393312288770025e-05
+imp_c0,2030,Buildings and district heat,fossil oil,9.42751268216026e-05
+imp_c0,2030,Buildings and district heat,non-fossil liquids,8.81595597839356e-05
+imp_c0,2030,Shipping,electricity,17.40199047546655
+imp_c0,2030,Carbon dioxide removal,solid biomass,6.501221703243854e-05
+imp_c0,2030,Buildings and other electricity,electricity,1764.1186047761341
+imp_c0,2030,Agriculture,electricity,55.17120092040186
+imp_c0,2035,Power and CHP,fossil gas,20.79887895541515
+imp_c0,2035,Power and CHP,biogas and synthetic methane,2.993627080737549
+imp_c0,2035,Fuel and hydrogen production,electricity,2950.9695740685315
+imp_c0,2035,Fuel and hydrogen production,hydrogen,2254.8633549592455
+imp_c0,2035,Power and CHP,hydrogen,0.0001454051602148155
+imp_c0,2035,Fuel and hydrogen production,fossil gas,8.56781392933372
+imp_c0,2035,Fuel and hydrogen production,biogas and synthetic methane,1.2331837622861859
+imp_c0,2035,Land transport,electricity,506.03421824570256
+imp_c0,2035,Land transport,fossil oil,442.51226680167485
+imp_c0,2035,Land transport,non-fossil liquids,1350.4951759385833
+imp_c0,2035,Buildings and district heat,electricity,1328.425797701776
+imp_c0,2035,Buildings and district heat,fossil gas,214.16950869931395
+imp_c0,2035,Buildings and district heat,biogas and synthetic methane,30.82587491782081
+imp_c0,2035,Fuel and hydrogen production,non-fossil liquids,188.1605099428537
+imp_c0,2035,Fuel and hydrogen production,biogas,152.2187874338637
+imp_c0,2035,Power and CHP,solid biomass,46.38357765535971
+imp_c0,2035,Fuel and hydrogen production,solid biomass,916.4044939202677
+imp_c0,2035,Industry,electricity,1358.823947004001
+imp_c0,2035,Industry,ammonia,59.838424681064176
+imp_c0,2035,Fuel and hydrogen production,methanol,7.783399657662125e-05
+imp_c0,2035,Industry,solid biomass,96.4832760778298
+imp_c0,2035,Industry,fossil gas,391.47203642567996
+imp_c0,2035,Industry,biogas and synthetic methane,56.345406505203705
+imp_c0,2035,Industry,hydrogen,118.4932932350007
+imp_c0,2035,Industry,methanol,5.926955759999999
+imp_c0,2035,Industry,fossil oil,92.22396006537632
+imp_c0,2035,Industry,non-fossil liquids,281.4566341277567
+imp_c0,2035,Industry,coal,332.5536360519536
+imp_c0,2035,Shipping,fossil oil,3.0316545404222632e-05
+imp_c0,2035,Shipping,non-fossil liquids,9.252251607722152e-05
+imp_c0,2035,Shipping,methanol,0.00019843505097325568
+imp_c0,2035,Shipping,fossil gas,422.5675219223133
+imp_c0,2035,Shipping,biogas and synthetic methane,60.821046162078886
+imp_c0,2035,Aviation,fossil oil,172.51664088066056
+imp_c0,2035,Aviation,non-fossil liquids,526.5004131125689
+imp_c0,2035,Agriculture,fossil oil,12.44777658304202
+imp_c0,2035,Agriculture,non-fossil liquids,37.98914400285703
+imp_c0,2035,Carbon dioxide removal,electricity,0.0035039898785844915
+imp_c0,2035,Buildings and district heat,solid biomass,33.15263594121787
+imp_c0,2035,Power and CHP,coal,47.69032387824529
+imp_c0,2035,Power and CHP,lignite,426.29406829490785
+imp_c0,2035,Power and CHP,uranium,2046.1115650124614
+imp_c0,2035,Power and CHP,fossil oil,9.83547037427641e-06
+imp_c0,2035,Power and CHP,non-fossil liquids,3.001669397675751e-05
+imp_c0,2035,Buildings and district heat,fossil oil,0.40831207161206445
+imp_c0,2035,Buildings and district heat,non-fossil liquids,1.2461202193898042
+imp_c0,2035,Shipping,electricity,17.401988451038115
+imp_c0,2035,Carbon dioxide removal,solid biomass,9.609205478000971e-05
+imp_c0,2035,Buildings and other electricity,electricity,1764.1186047761341
+imp_c0,2035,Agriculture,electricity,55.17120092040186
+imp_c0,2040,Power and CHP,fossil gas,128.30824093952344
+imp_c0,2040,Power and CHP,biogas and synthetic methane,0.0093666985227092
+imp_c0,2040,Fuel and hydrogen production,electricity,2546.7957534817383
+imp_c0,2040,Fuel and hydrogen production,hydrogen,1695.8611198686463
+imp_c0,2040,Power and CHP,hydrogen,0.00016987800942204603
+imp_c0,2040,Fuel and hydrogen production,fossil gas,5.627549116755517
+imp_c0,2040,Fuel and hydrogen production,biogas and synthetic methane,0.00041081972297658055
+imp_c0,2040,Land transport,electricity,787.1357971776521
+imp_c0,2040,Land transport,fossil oil,240.13399137589056
+imp_c0,2040,Land transport,non-fossil liquids,737.8700683006135
+imp_c0,2040,Buildings and district heat,electricity,1267.239833758555
+imp_c0,2040,Buildings and district heat,fossil gas,193.82341239626788
+imp_c0,2040,Buildings and district heat,biogas and synthetic methane,0.014149406595124982
+imp_c0,2040,Fuel and hydrogen production,non-fossil liquids,4.273785222886195e-05
+imp_c0,2040,Fuel and hydrogen production,biogas,0.062231896258724925
+imp_c0,2040,Power and CHP,solid biomass,72.71287009499999
+imp_c0,2040,Fuel and hydrogen production,solid biomass,701.934037765369
+imp_c0,2040,Industry,electricity,1498.5732299230472
+imp_c0,2040,Industry,ammonia,59.838316867440156
+imp_c0,2040,Fuel and hydrogen production,methanol,7.499463333330154e-05
+imp_c0,2040,Industry,solid biomass,250.27280601649173
+imp_c0,2040,Industry,fossil gas,47.013137081265434
+imp_c0,2040,Industry,biogas and synthetic methane,0.0034320311651265764
+imp_c0,2040,Industry,hydrogen,350.97599838574354
+imp_c0,2040,Industry,methanol,5.926955759999999
+imp_c0,2040,Industry,fossil oil,69.13797363138502
+imp_c0,2040,Industry,non-fossil liquids,212.44323235231067
+imp_c0,2040,Industry,coal,288.9381332017229
+imp_c0,2040,Shipping,fossil oil,5.879401442073768e-05
+imp_c0,2040,Shipping,non-fossil liquids,0.00018065890292219815
+imp_c0,2040,Shipping,methanol,0.04257789756284685
+imp_c0,2040,Shipping,fossil gas,483.3084676636642
+imp_c0,2040,Shipping,biogas and synthetic methane,0.03528225994627921
+imp_c0,2040,Aviation,fossil oil,171.63298409081565
+imp_c0,2040,Aviation,non-fossil liquids,527.3840699024138
+imp_c0,2040,Agriculture,fossil oil,12.384017155314194
+imp_c0,2040,Agriculture,non-fossil liquids,38.05290343058484
+imp_c0,2040,Carbon dioxide removal,electricity,0.023208932612422854
+imp_c0,2040,Buildings and district heat,solid biomass,0.04441940898330267
+imp_c0,2040,Power and CHP,lignite,7.976884294580637
+imp_c0,2040,Power and CHP,coal,9.614372461707143
+imp_c0,2040,Power and CHP,uranium,2150.1055558608073
+imp_c0,2040,Power and CHP,fossil oil,0.07795908010366273
+imp_c0,2040,Power and CHP,non-fossil liquids,0.23954822651783075
+imp_c0,2040,Shipping,electricity,17.400374997249976
+imp_c0,2040,Carbon dioxide removal,solid biomass,7.990160129867577e-05
+imp_c0,2040,Buildings and other electricity,electricity,1764.1186047761341
+imp_c0,2040,Agriculture,electricity,55.17120092040186
+imp_c0,2045,Power and CHP,fossil gas,126.46639650762786
+imp_c0,2045,Power and CHP,biogas and synthetic methane,0.5459583005333727
+imp_c0,2045,Fuel and hydrogen production,electricity,2236.259436407416
+imp_c0,2045,Fuel and hydrogen production,hydrogen,1462.3383374751293
+imp_c0,2045,Power and CHP,hydrogen,0.03188634280111483
+imp_c0,2045,Fuel and hydrogen production,fossil gas,6.634049162469913
+imp_c0,2045,Fuel and hydrogen production,biogas and synthetic methane,0.02863934061866357
+imp_c0,2045,Land transport,electricity,955.8010457517976
+imp_c0,2045,Land transport,fossil oil,92.61101118591932
+imp_c0,2045,Land transport,non-fossil liquids,396.39101865233283
+imp_c0,2045,Buildings and district heat,electricity,1182.7959602724798
+imp_c0,2045,Buildings and district heat,fossil gas,177.82270821513063
+imp_c0,2045,Buildings and district heat,biogas and synthetic methane,0.767664662347827
+imp_c0,2045,Fuel and hydrogen production,non-fossil liquids,3.439744617088195e-05
+imp_c0,2045,Fuel and hydrogen production,biogas,2.0113878617977208
+imp_c0,2045,Power and CHP,solid biomass,107.08324453365204
+imp_c0,2045,Fuel and hydrogen production,solid biomass,633.2751381477891
+imp_c0,2045,Industry,electricity,1581.143534220167
+imp_c0,2045,Industry,ammonia,59.838425531178856
+imp_c0,2045,Fuel and hydrogen production,methanol,8.920734954536123e-05
+imp_c0,2045,Industry,solid biomass,283.77338771076694
+imp_c0,2045,Industry,fossil gas,31.99085051906601
+imp_c0,2045,Industry,biogas and synthetic methane,0.13810522687703058
+imp_c0,2045,Industry,hydrogen,331.4310219618412
+imp_c0,2045,Industry,methanol,5.926955759999999
+imp_c0,2045,Industry,fossil oil,40.70183524774294
+imp_c0,2045,Industry,non-fossil liquids,174.21083873582907
+imp_c0,2045,Industry,coal,250.98437498994008
+imp_c0,2045,Shipping,fossil oil,24.2049329574313
+imp_c0,2045,Shipping,non-fossil liquids,103.60126629160911
+imp_c0,2045,Shipping,methanol,24.920195088319122
+imp_c0,2045,Shipping,fossil gas,338.3991272374667
+imp_c0,2045,Shipping,biogas and synthetic methane,1.4608767033019754
+imp_c0,2045,Aviation,fossil oil,132.38529138197717
+imp_c0,2045,Aviation,non-fossil liquids,566.6317626112522
+imp_c0,2045,Agriculture,fossil oil,9.55213666108719
+imp_c0,2045,Agriculture,non-fossil liquids,40.884783924811856
+imp_c0,2045,Carbon dioxide removal,electricity,10.228785245698724
+imp_c0,2045,Buildings and district heat,solid biomass,2.025562768349551
+imp_c0,2045,Power and CHP,uranium,1038.0019665972623
+imp_c0,2045,Power and CHP,lignite,2.723637621567613
+imp_c0,2045,Power and CHP,coal,0.29070092572979944
+imp_c0,2045,Power and CHP,fossil oil,0.04890997057188904
+imp_c0,2045,Power and CHP,non-fossil liquids,0.20934306632637661
+imp_c0,2045,Shipping,electricity,12.234960141867669
+imp_c0,2045,Carbon dioxide removal,solid biomass,6.145845548662263e-05
+imp_c0,2045,Buildings and other electricity,electricity,1764.1186047761341
+imp_c0,2045,Agriculture,electricity,55.17120092040186
+imp_c0,2050,Power and CHP,fossil gas,99.50335419008455
+imp_c0,2050,Power and CHP,biogas and synthetic methane,0.49959801596020875
+imp_c0,2050,Fuel and hydrogen production,electricity,1560.081823905589
+imp_c0,2050,Fuel and hydrogen production,hydrogen,1008.2107774104817
+imp_c0,2050,Power and CHP,hydrogen,0.13314398166392885
+imp_c0,2050,Fuel and hydrogen production,fossil gas,11.129768522780433
+imp_c0,2050,Fuel and hydrogen production,biogas and synthetic methane,0.055881636527098884
+imp_c0,2050,Land transport,electricity,1124.489224135926
+imp_c0,2050,Buildings and district heat,electricity,1069.0945728031134
+imp_c0,2050,Buildings and district heat,fossil gas,132.4605948202267
+imp_c0,2050,Buildings and district heat,biogas and synthetic methane,0.6650735636376052
+imp_c0,2050,Fuel and hydrogen production,non-fossil liquids,7.877611758610904e-05
+imp_c0,2050,Fuel and hydrogen production,biogas,1.8199487263593304
+imp_c0,2050,Power and CHP,solid biomass,304.5257677437818
+imp_c0,2050,Fuel and hydrogen production,solid biomass,328.98780059799407
+imp_c0,2050,Industry,electricity,1663.740054993075
+imp_c0,2050,Industry,ammonia,59.838328880670886
+imp_c0,2050,Fuel and hydrogen production,methanol,0.00012022104925561822
+imp_c0,2050,Industry,solid biomass,379.9260746923989
+imp_c0,2050,Industry,fossil gas,17.95099143691103
+imp_c0,2050,Industry,biogas and synthetic methane,0.09013042604842304
+imp_c0,2050,Industry,hydrogen,248.85438235030955
+imp_c0,2050,Industry,methanol,5.926955759999999
+imp_c0,2050,Industry,fossil oil,40.31578463019687
+imp_c0,2050,Industry,non-fossil liquids,114.76016443717245
+imp_c0,2050,Industry,coal,213.39003871574891
+imp_c0,2050,Shipping,fossil oil,57.320263646411256
+imp_c0,2050,Shipping,non-fossil liquids,163.16395530888894
+imp_c0,2050,Shipping,methanol,22.003939864611198
+imp_c0,2050,Shipping,fossil gas,256.6319501294325
+imp_c0,2050,Shipping,biogas and synthetic methane,1.2885275492495916
+imp_c0,2050,Aviation,fossil oil,181.72657443729676
+imp_c0,2050,Aviation,non-fossil liquids,517.2904795559325
+imp_c0,2050,Agriculture,fossil oil,13.112310709561298
+imp_c0,2050,Agriculture,non-fossil liquids,37.32460987633775
+imp_c0,2050,Carbon dioxide removal,electricity,76.73835457821336
+imp_c0,2050,Buildings and district heat,solid biomass,12.206000504801494
+imp_c0,2050,Power and CHP,uranium,417.3637737169951
+imp_c0,2050,Power and CHP,lignite,0.30545726918640925
+imp_c0,2050,Power and CHP,coal,0.0943935876005562
+imp_c0,2050,Shipping,electricity,9.28513719643255
+imp_c0,2050,Carbon dioxide removal,solid biomass,8.458421285311335e-05
+imp_c0,2050,Buildings and other electricity,electricity,1764.1186047761341
+imp_c0,2050,Agriculture,electricity,55.17120092040186
+imp_c1,2025,Power and CHP,fossil gas,66.77378375126666
+imp_c1,2025,Power and CHP,biogas and synthetic methane,5.77002166720286
+imp_c1,2025,Fuel and hydrogen production,electricity,0.000993399315877566
+imp_c1,2025,Fuel and hydrogen production,hydrogen,0.004803458555773825
+imp_c1,2025,Power and CHP,hydrogen,0.00020717133396853815
+imp_c1,2025,Fuel and hydrogen production,fossil gas,85.04702365682766
+imp_c1,2025,Fuel and hydrogen production,biogas and synthetic methane,7.349039423300628
+imp_c1,2025,Land transport,electricity,56.22515151125098
+imp_c1,2025,Land transport,fossil oil,3097.0123496134465
+imp_c1,2025,Land transport,non-fossil liquids,0.0005060288173481032
+imp_c1,2025,Buildings and district heat,electricity,716.6587818020989
+imp_c1,2025,Buildings and district heat,fossil gas,1271.2760608473245
+imp_c1,2025,Buildings and district heat,biogas and synthetic methane,109.85284948670031
+imp_c1,2025,Fuel and hydrogen production,non-fossil liquids,9.234932568938814e-05
+imp_c1,2025,Fuel and hydrogen production,biogas,197.40692159969356
+imp_c1,2025,Power and CHP,solid biomass,305.40705889229736
+imp_c1,2025,Fuel and hydrogen production,solid biomass,0.000743074001044743
+imp_c1,2025,Industry,electricity,1088.4554166580103
+imp_c1,2025,Industry,ammonia,59.83834692357299
+imp_c1,2025,Fuel and hydrogen production,methanol,0.0001769480679598628
+imp_c1,2025,Industry,solid biomass,128.87267810196687
+imp_c1,2025,Industry,fossil gas,468.95666581906534
+imp_c1,2025,Industry,biogas and synthetic methane,40.523240870020224
+imp_c1,2025,Industry,hydrogen,68.71997562083948
+imp_c1,2025,Industry,methanol,5.9269557599999985
+imp_c1,2025,Industry,fossil oil,538.5992726601418
+imp_c1,2025,Industry,non-fossil liquids,8.800312113795025e-05
+imp_c1,2025,Industry,coal,412.43489537943015
+imp_c1,2025,Shipping,fossil oil,62.160989434301754
+imp_c1,2025,Shipping,non-fossil liquids,1.0156644022602538e-05
+imp_c1,2025,Shipping,methanol,0.0006374939568326981
+imp_c1,2025,Shipping,fossil gas,392.4537995806765
+imp_c1,2025,Shipping,biogas and synthetic methane,33.912514758662844
+imp_c1,2025,Aviation,fossil oil,699.0169397790526
+imp_c1,2025,Aviation,non-fossil liquids,0.00011421417657144123
+imp_c1,2025,Agriculture,fossil oil,50.43691234488215
+imp_c1,2025,Agriculture,non-fossil liquids,8.24101689738378e-06
+imp_c1,2025,Carbon dioxide removal,electricity,5.6967591098736125e-05
+imp_c1,2025,Power and CHP,coal,449.5109546824625
+imp_c1,2025,Power and CHP,lignite,746.6207832469528
+imp_c1,2025,Power and CHP,uranium,2918.1384787131115
+imp_c1,2025,Power and CHP,fossil oil,0.0005006727257729633
+imp_c1,2025,Power and CHP,non-fossil liquids,8.180620504563576e-11
+imp_c1,2025,Buildings and district heat,solid biomass,772.4075813236718
+imp_c1,2025,Buildings and district heat,fossil oil,15.478775226803284
+imp_c1,2025,Buildings and district heat,non-fossil liquids,2.529116915854089e-06
+imp_c1,2025,Shipping,electricity,15.349187316216216
+imp_c1,2025,Carbon dioxide removal,solid biomass,0.00020259560664439265
+imp_c1,2025,Buildings and other electricity,electricity,1764.1186047761341
+imp_c1,2025,Agriculture,electricity,55.17120092040186
+imp_c1,2030,Power and CHP,fossil gas,33.31888606975638
+imp_c1,2030,Power and CHP,biogas and synthetic methane,3.847673458509776
+imp_c1,2030,Fuel and hydrogen production,electricity,3632.256858462087
+imp_c1,2030,Fuel and hydrogen production,hydrogen,2965.876114619968
+imp_c1,2030,Power and CHP,hydrogen,6.584862137790349e-05
+imp_c1,2030,Fuel and hydrogen production,fossil gas,165.71298216297077
+imp_c1,2030,Fuel and hydrogen production,biogas and synthetic methane,19.136577431312336
+imp_c1,2030,Land transport,electricity,224.94506294755746
+imp_c1,2030,Land transport,fossil oil,734.8213294513444
+imp_c1,2030,Land transport,non-fossil liquids,1873.1894963526672
+imp_c1,2030,Buildings and district heat,electricity,1301.324402162574
+imp_c1,2030,Buildings and district heat,fossil gas,396.4983883143475
+imp_c1,2030,Buildings and district heat,biogas and synthetic methane,45.78773497604427
+imp_c1,2030,Fuel and hydrogen production,non-fossil liquids,188.1605778431078
+imp_c1,2030,Fuel and hydrogen production,biogas,174.15342148055328
+imp_c1,2030,Power and CHP,solid biomass,3.9517819567527783
+imp_c1,2030,Fuel and hydrogen production,solid biomass,1039.6675358541625
+imp_c1,2030,Industry,electricity,1220.7658992824863
+imp_c1,2030,Industry,ammonia,59.83831192361998
+imp_c1,2030,Fuel and hydrogen production,methanol,3.74810665524816e-05
+imp_c1,2030,Industry,solid biomass,95.3370569363407
+imp_c1,2030,Industry,fossil gas,479.20476859690007
+imp_c1,2030,Industry,biogas and synthetic methane,55.33868885836663
+imp_c1,2030,Industry,hydrogen,69.17869727124656
+imp_c1,2030,Industry,methanol,5.926955759999999
+imp_c1,2030,Industry,fossil oil,131.22504090338694
+imp_c1,2030,Industry,non-fossil liquids,334.515831844739
+imp_c1,2030,Industry,coal,371.61332786792605
+imp_c1,2030,Shipping,fossil oil,1.6291316964690775e-05
+imp_c1,2030,Shipping,non-fossil liquids,4.152944749548322e-05
+imp_c1,2030,Shipping,methanol,0.0001370965404815542
+imp_c1,2030,Shipping,fossil gas,433.3458048072454
+imp_c1,2030,Shipping,biogas and synthetic methane,50.04288402747275
+imp_c1,2030,Aviation,fossil oil,196.95188219401473
+imp_c1,2030,Aviation,non-fossil liquids,502.06517179921445
+imp_c1,2030,Agriculture,fossil oil,14.210878525374408
+imp_c1,2030,Agriculture,non-fossil liquids,36.22604206052464
+imp_c1,2030,Carbon dioxide removal,electricity,16.802125037858925
+imp_c1,2030,Buildings and district heat,solid biomass,14.170745415113652
+imp_c1,2030,Power and CHP,coal,8.63064733348595
+imp_c1,2030,Power and CHP,lignite,746.6207878411342
+imp_c1,2030,Power and CHP,uranium,2204.187839645041
+imp_c1,2030,Power and CHP,fossil oil,7.771171182363136e-06
+imp_c1,2030,Power and CHP,non-fossil liquids,1.9810089405039573e-05
+imp_c1,2030,Buildings and district heat,fossil oil,3.236745349520716e-05
+imp_c1,2030,Buildings and district heat,non-fossil liquids,8.251036201708416e-05
+imp_c1,2030,Shipping,electricity,17.40199279804985
+imp_c1,2030,Carbon dioxide removal,solid biomass,4.787060958584034e-05
+imp_c1,2030,Buildings and other electricity,electricity,1764.1186047761341
+imp_c1,2030,Agriculture,electricity,55.17120092040186
+imp_c1,2035,Power and CHP,fossil gas,39.74487125012924
+imp_c1,2035,Power and CHP,biogas and synthetic methane,5.720530369590227
+imp_c1,2035,Fuel and hydrogen production,electricity,3512.3518127775505
+imp_c1,2035,Fuel and hydrogen production,hydrogen,2679.4558724531403
+imp_c1,2035,Power and CHP,hydrogen,7.090603194639604e-05
+imp_c1,2035,Fuel and hydrogen production,fossil gas,0.02380974914497083
+imp_c1,2035,Fuel and hydrogen production,biogas and synthetic methane,0.0034269677770232495
+imp_c1,2035,Land transport,electricity,506.02527727162914
+imp_c1,2035,Land transport,fossil oil,389.4734788449589
+imp_c1,2035,Land transport,non-fossil liquids,1403.5339638953
+imp_c1,2035,Buildings and district heat,electricity,1328.0028065383108
+imp_c1,2035,Buildings and district heat,fossil gas,220.8068560408617
+imp_c1,2035,Buildings and district heat,biogas and synthetic methane,31.78101440676777
+imp_c1,2035,Fuel and hydrogen production,non-fossil liquids,0.00541622741906723
+imp_c1,2035,Fuel and hydrogen production,biogas,152.21810326185815
+imp_c1,2035,Power and CHP,solid biomass,42.482451684154356
+imp_c1,2035,Fuel and hydrogen production,solid biomass,892.5129092030328
+imp_c1,2035,Industry,electricity,1363.750287402966
+imp_c1,2035,Industry,ammonia,59.838261311848825
+imp_c1,2035,Fuel and hydrogen production,methanol,2.9118661076409917e-05
+imp_c1,2035,Industry,solid biomass,113.35875774979058
+imp_c1,2035,Industry,fossil gas,374.43226765364113
+imp_c1,2035,Industry,biogas and synthetic methane,53.89251722535711
+imp_c1,2035,Industry,hydrogen,135.56174234815785
+imp_c1,2035,Industry,methanol,5.926955759999999
+imp_c1,2035,Industry,fossil oil,81.1701488393287
+imp_c1,2035,Industry,non-fossil liquids,292.51044535380436
+imp_c1,2035,Industry,coal,334.22942683117515
+imp_c1,2035,Shipping,fossil oil,1.765021014152472e-05
+imp_c1,2035,Shipping,non-fossil liquids,6.360553606111055e-05
+imp_c1,2035,Shipping,methanol,0.00010606019908354022
+imp_c1,2035,Shipping,fossil gas,422.5679518826544
+imp_c1,2035,Shipping,biogas and synthetic methane,60.8207480846326
+imp_c1,2035,Aviation,fossil oil,151.83908181363662
+imp_c1,2035,Aviation,non-fossil liquids,547.1779721795925
+imp_c1,2035,Agriculture,fossil oil,10.95580668242809
+imp_c1,2035,Agriculture,non-fossil liquids,39.48111390347095
+imp_c1,2035,Carbon dioxide removal,electricity,22.0317755118834
+imp_c1,2035,Buildings and district heat,solid biomass,38.9882536951658
+imp_c1,2035,Power and CHP,coal,46.014544726525635
+imp_c1,2035,Power and CHP,lignite,435.2027753879846
+imp_c1,2035,Power and CHP,uranium,2191.943894371911
+imp_c1,2035,Power and CHP,fossil oil,4.634861290801952e-06
+imp_c1,2035,Power and CHP,non-fossil liquids,1.6702511449242282e-05
+imp_c1,2035,Buildings and district heat,fossil oil,0.6266655837068806
+imp_c1,2035,Buildings and district heat,non-fossil liquids,2.2582960805066996
+imp_c1,2035,Shipping,electricity,17.401993198822325
+imp_c1,2035,Carbon dioxide removal,solid biomass,3.374262106844817e-05
+imp_c1,2035,Buildings and other electricity,electricity,1764.1186047761341
+imp_c1,2035,Agriculture,electricity,55.17120092040186
+imp_c1,2040,Power and CHP,fossil gas,150.550872077883
+imp_c1,2040,Power and CHP,biogas and synthetic methane,0.22589601812857754
+imp_c1,2040,Fuel and hydrogen production,electricity,3038.7616433918683
+imp_c1,2040,Fuel and hydrogen production,hydrogen,2054.2237994156912
+imp_c1,2040,Power and CHP,hydrogen,0.9504851283037178
+imp_c1,2040,Fuel and hydrogen production,fossil gas,1.4111838009782929
+imp_c1,2040,Fuel and hydrogen production,biogas and synthetic methane,0.0021174291260407704
+imp_c1,2040,Land transport,electricity,787.1357072272128
+imp_c1,2040,Land transport,fossil oil,143.20553251563945
+imp_c1,2040,Land transport,non-fossil liquids,834.798527160865
+imp_c1,2040,Buildings and district heat,electricity,1255.4810380506003
+imp_c1,2040,Buildings and district heat,fossil gas,194.27184742601548
+imp_c1,2040,Buildings and district heat,biogas and synthetic methane,0.2914977254021934
+imp_c1,2040,Fuel and hydrogen production,non-fossil liquids,3.392082108540774e-05
+imp_c1,2040,Fuel and hydrogen production,biogas,1.2812024804838955
+imp_c1,2040,Power and CHP,solid biomass,95.5418630560986
+imp_c1,2040,Fuel and hydrogen production,solid biomass,698.6093418451272
+imp_c1,2040,Industry,electricity,1505.2725624268692
+imp_c1,2040,Industry,ammonia,59.83835732632464
+imp_c1,2040,Fuel and hydrogen production,methanol,0.00010089851156467069
+imp_c1,2040,Industry,solid biomass,229.27224282454588
+imp_c1,2040,Industry,fossil gas,48.01010183360064
+imp_c1,2040,Industry,biogas and synthetic methane,0.07203738300863127
+imp_c1,2040,Industry,hydrogen,377.4392420837439
+imp_c1,2040,Industry,methanol,5.926955759999999
+imp_c1,2040,Industry,fossil oil,41.23089894190126
+imp_c1,2040,Industry,non-fossil liquids,240.35030704179448
+imp_c1,2040,Industry,coal,289.59494999006347
+imp_c1,2040,Shipping,fossil oil,0.00017984804769663882
+imp_c1,2040,Shipping,non-fossil liquids,0.0010484014317918532
+imp_c1,2040,Shipping,methanol,21.229649436067206
+imp_c1,2040,Shipping,fossil gas,460.3014086199001
+imp_c1,2040,Shipping,biogas and synthetic methane,0.6906652476408088
+imp_c1,2040,Aviation,fossil oil,102.35449276941151
+imp_c1,2040,Aviation,non-fossil liquids,596.6625612238178
+imp_c1,2040,Agriculture,fossil oil,7.385292524595243
+imp_c1,2040,Agriculture,non-fossil liquids,43.05162806130378
+imp_c1,2040,Carbon dioxide removal,electricity,22.279159742261026
+imp_c1,2040,Buildings and district heat,solid biomass,1.525329455740799
+imp_c1,2040,Power and CHP,lignite,6.257767220584526
+imp_c1,2040,Power and CHP,coal,1.7213682114258524
+imp_c1,2040,Power and CHP,uranium,2016.1696086573465
+imp_c1,2040,Power and CHP,fossil oil,0.15132476983375892
+imp_c1,2040,Power and CHP,non-fossil liquids,0.8821285935051629
+imp_c1,2040,Shipping,electricity,16.595714659231472
+imp_c1,2040,Carbon dioxide removal,solid biomass,8.874064667653415e-05
+imp_c1,2040,Buildings and other electricity,electricity,1764.1186047761341
+imp_c1,2040,Agriculture,electricity,55.17120092040186
+imp_c1,2045,Power and CHP,fossil gas,143.53150865392115
+imp_c1,2045,Power and CHP,biogas and synthetic methane,0.7140590700824847
+imp_c1,2045,Fuel and hydrogen production,electricity,2805.267324260058
+imp_c1,2045,Fuel and hydrogen production,hydrogen,1895.1110889631914
+imp_c1,2045,Power and CHP,hydrogen,0.9502710460610881
+imp_c1,2045,Fuel and hydrogen production,fossil gas,10.937304961208914
+imp_c1,2045,Fuel and hydrogen production,biogas and synthetic methane,0.05441231603466482
+imp_c1,2045,Land transport,electricity,955.8026421726071
+imp_c1,2045,Land transport,fossil oil,7.247071104340546
+imp_c1,2045,Land transport,non-fossil liquids,481.75495873391174
+imp_c1,2045,Buildings and district heat,electricity,1208.4636980734247
+imp_c1,2045,Buildings and district heat,fossil gas,189.13467203905012
+imp_c1,2045,Buildings and district heat,biogas and synthetic methane,0.9409315717721356
+imp_c1,2045,Fuel and hydrogen production,non-fossil liquids,4.316812104996189e-05
+imp_c1,2045,Fuel and hydrogen production,biogas,3.338834140939871
+imp_c1,2045,Power and CHP,solid biomass,107.30734962906251
+imp_c1,2045,Fuel and hydrogen production,solid biomass,646.3569231218454
+imp_c1,2045,Industry,electricity,1580.9806572082189
+imp_c1,2045,Industry,ammonia,59.838405988508875
+imp_c1,2045,Fuel and hydrogen production,methanol,6.89230160188647e-05
+imp_c1,2045,Industry,solid biomass,269.2473942828531
+imp_c1,2045,Industry,fossil gas,33.07306807894182
+imp_c1,2045,Industry,biogas and synthetic methane,0.1645361667183924
+imp_c1,2045,Industry,hydrogen,341.69965048912456
+imp_c1,2045,Industry,methanol,5.926955759999999
+imp_c1,2045,Industry,fossil oil,3.185032647202052
+imp_c1,2045,Industry,non-fossil liquids,211.72764133637
+imp_c1,2045,Industry,coal,251.81051640238553
+imp_c1,2045,Shipping,fossil oil,1.3564107287500753
+imp_c1,2045,Shipping,non-fossil liquids,90.16850880127932
+imp_c1,2045,Shipping,methanol,88.4220114214712
+imp_c1,2045,Shipping,fossil gas,304.6365718661963
+imp_c1,2045,Shipping,biogas and synthetic methane,1.515545327015202
+imp_c1,2045,Aviation,fossil oil,10.359519969909366
+imp_c1,2045,Aviation,non-fossil liquids,688.65753402332
+imp_c1,2045,Agriculture,fossil oil,0.7474814570624405
+imp_c1,2045,Agriculture,non-fossil liquids,49.6894391288366
+imp_c1,2045,Carbon dioxide removal,electricity,59.33495303672837
+imp_c1,2045,Buildings and district heat,solid biomass,2.252185793718975
+imp_c1,2045,Power and CHP,uranium,1070.5023344454105
+imp_c1,2045,Power and CHP,lignite,2.7527621591834848
+imp_c1,2045,Power and CHP,coal,0.29070367566956523
+imp_c1,2045,Power and CHP,fossil oil,0.0028169470486084456
+imp_c1,2045,Power and CHP,non-fossil liquids,0.18725885114403945
+imp_c1,2045,Shipping,electricity,11.021476218955616
+imp_c1,2045,Carbon dioxide removal,solid biomass,9.886732602387765e-05
+imp_c1,2045,Buildings and other electricity,electricity,1764.1186047761341
+imp_c1,2045,Agriculture,electricity,55.17120092040186
+imp_c1,2050,Power and CHP,fossil gas,144.77875414737196
+imp_c1,2050,Power and CHP,biogas and synthetic methane,0.9336882923704125
+imp_c1,2050,Fuel and hydrogen production,electricity,1891.1549646317571
+imp_c1,2050,Fuel and hydrogen production,hydrogen,1262.5897013737056
+imp_c1,2050,Power and CHP,hydrogen,0.7427983260367974
+imp_c1,2050,Fuel and hydrogen production,fossil gas,12.70241188225058
+imp_c1,2050,Fuel and hydrogen production,biogas and synthetic methane,0.08191874097253009
+imp_c1,2050,Land transport,electricity,1124.4916391468616
+imp_c1,2050,Buildings and district heat,electricity,1082.4125011251072
+imp_c1,2050,Buildings and district heat,fossil gas,173.2081480751781
+imp_c1,2050,Buildings and district heat,biogas and synthetic methane,1.1170314384411362
+imp_c1,2050,Fuel and hydrogen production,non-fossil liquids,5.0371278465235126e-05
+imp_c1,2050,Fuel and hydrogen production,biogas,3.338225216785616
+imp_c1,2050,Power and CHP,solid biomass,359.4183504210816
+imp_c1,2050,Fuel and hydrogen production,solid biomass,264.93951791661857
+imp_c1,2050,Industry,electricity,1664.5548480346638
+imp_c1,2050,Industry,ammonia,59.838277609167655
+imp_c1,2050,Fuel and hydrogen production,methanol,9.410506573044621e-05
+imp_c1,2050,Industry,solid biomass,381.07866120852367
+imp_c1,2050,Industry,fossil gas,18.326702090163305
+imp_c1,2050,Industry,biogas and synthetic methane,0.11819018114997679
+imp_c1,2050,Industry,hydrogen,248.90610470232602
+imp_c1,2050,Industry,methanol,5.926955759999999
+imp_c1,2050,Industry,fossil oil,29.63707768107482
+imp_c1,2050,Industry,non-fossil liquids,125.43887138629448
+imp_c1,2050,Industry,coal,210.87846127841084
+imp_c1,2050,Shipping,fossil oil,50.4323095999411
+imp_c1,2050,Shipping,non-fossil liquids,213.45464845410405
+imp_c1,2050,Shipping,methanol,67.84375229944315
+imp_c1,2050,Shipping,fossil gas,168.66075233353453
+imp_c1,2050,Shipping,biogas and synthetic methane,1.0877049658536897
+imp_c1,2050,Aviation,fossil oil,133.59146182360908
+imp_c1,2050,Aviation,non-fossil liquids,565.4255921696201
+imp_c1,2050,Agriculture,fossil oil,9.639166759180092
+imp_c1,2050,Agriculture,non-fossil liquids,40.79775382671895
+imp_c1,2050,Carbon dioxide removal,electricity,140.4727963236587
+imp_c1,2050,Buildings and district heat,solid biomass,20.293812087268442
+imp_c1,2050,Power and CHP,uranium,402.7770910636644
+imp_c1,2050,Power and CHP,lignite,0.3054557529320233
+imp_c1,2050,Power and CHP,coal,0.09438441935248407
+imp_c1,2050,Shipping,electricity,6.110944462777974
+imp_c1,2050,Carbon dioxide removal,solid biomass,0.0001272177553888994
+imp_c1,2050,Buildings and other electricity,electricity,1764.1186047761341
+imp_c1,2050,Agriculture,electricity,55.17120092040186

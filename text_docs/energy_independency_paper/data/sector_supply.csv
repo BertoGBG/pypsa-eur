@@ -1,0 +1,860 @@
+run,year,group,carrier,value,unit
+core_a1,2030,Electricity,Combined-Cycle Gas,144.20814139827002,TWh
+core_a1,2030,Electricity,Offshore Wind (AC),165.96238901366002,TWh
+core_a1,2030,Electricity,Onshore Wind,854.25023759223,TWh
+core_a1,2030,Electricity,Reservoir & Dam,392.33494697439,TWh
+core_a1,2030,Electricity,Run of River,160.55716389576,TWh
+core_a1,2030,Electricity,Solar,237.79792344781,TWh
+core_a1,2030,Electricity,coal,176.78542943663,TWh
+core_a1,2030,Electricity,geothermal,8.14396572156,TWh
+core_a1,2030,Electricity,lignite,55.96504769156,TWh
+core_a1,2030,Electricity,nuclear,945.6007547853101,TWh
+core_a1,2030,Electricity,solar-hsat,97.88518677046,TWh
+core_a1,2030,Electricity,urban central gas CHP,1.50059392942,TWh
+core_a1,2030,Electricity,urban central solid biomass CHP,70.08757797227,TWh
+core_a1,2030,Heat (buildings and district heating),rural air heat pump,205.13023610185002,TWh
+core_a1,2030,Heat (buildings and district heating),rural biomass boiler,181.14813635330998,TWh
+core_a1,2030,Heat (buildings and district heating),rural gas boiler,192.75210261427,TWh
+core_a1,2030,Heat (buildings and district heating),rural ground heat pump,314.01942961606,TWh
+core_a1,2030,Heat (buildings and district heating),rural oil boiler,13.65833512891,TWh
+core_a1,2030,Heat (buildings and district heating),rural resistive heater,11.39606058951,TWh
+core_a1,2030,Heat (buildings and district heating),urban central air heat pump,400.09581386817996,TWh
+core_a1,2030,Heat (buildings and district heating),urban central gas CHP,1.53119927379,TWh
+core_a1,2030,Heat (buildings and district heating),urban central gas boiler,387.14322146202,TWh
+core_a1,2030,Heat (buildings and district heating),urban central resistive heater,0.6322483613800001,TWh
+core_a1,2030,Heat (buildings and district heating),urban central solid biomass CHP,214.61779596470998,TWh
+core_a1,2030,Heat (buildings and district heating),urban central water pits discharger,0.27529800131000004,TWh
+core_a1,2030,Heat (buildings and district heating),urban decentral air heat pump,952.65093703842,TWh
+core_a1,2030,Heat (buildings and district heating),urban decentral biomass boiler,342.26048752346,TWh
+core_a1,2030,Heat (buildings and district heating),urban decentral gas boiler,556.4656360107,TWh
+core_a1,2030,Heat (buildings and district heating),urban decentral oil boiler,12.919460190239999,TWh
+core_a1,2030,Heat (buildings and district heating),urban decentral resistive heater,10.09240461727,TWh
+core_a1,2030,Industrial process heat,heat100-200 industry heat pump,508.92925265605004,TWh
+core_a1,2030,Industrial process heat,heat200-500 industry gas,116.72068990404,TWh
+core_a1,2030,Industrial process heat,heat200-500 industry solid biomass,11.71876188824,TWh
+core_a1,2030,Industrial process heat,heat500+ industry gas,204.85461462712,TWh
+core_a1,2030,Hydrogen,H2 for industry,6.417561348,TWh
+core_a1,2030,Hydrogen,SMR,62.30358179416,TWh
+core_a1,2030,Liquid fuels,oil refining,3862.59077948036,TWh
+core_a1,2030,Methane,biogas to gas,130.28875048703,TWh
+core_a1,2030,Methane,gas,2531.03098159949,TWh
+core_a1,2030,Land transport,EV,1076.5831784961094,billion vkm
+core_a1,2030,Land transport,oil,4191.073397067048,billion vkm
+core_a1,2040,Electricity,Combined-Cycle Gas,9.51029542562,TWh
+core_a1,2040,Electricity,Offshore Wind (AC),154.58728804481,TWh
+core_a1,2040,Electricity,Offshore Wind (DC),179.32352483608003,TWh
+core_a1,2040,Electricity,Onshore Wind,2029.9682899914899,TWh
+core_a1,2040,Electricity,Open-Cycle Gas,0.91680110277,TWh
+core_a1,2040,Electricity,Reservoir & Dam,391.82161336475997,TWh
+core_a1,2040,Electricity,Run of River,160.16400163812,TWh
+core_a1,2040,Electricity,Solar,1413.26098823643,TWh
+core_a1,2040,Electricity,coal,0.058571441030000004,TWh
+core_a1,2040,Electricity,geothermal,8.13700715135,TWh
+core_a1,2040,Electricity,nuclear,521.8268625982801,TWh
+core_a1,2040,Electricity,solar-hsat,66.01884364559,TWh
+core_a1,2040,Electricity,urban central gas CHP,42.61411255558,TWh
+core_a1,2040,Electricity,urban central solid biomass CHP,88.63806474248999,TWh
+core_a1,2040,Electricity,urban central solid biomass CHP CC,34.63371518969,TWh
+core_a1,2040,Heat (buildings and district heating),H2 Electrolysis,4.98506310381,TWh
+core_a1,2040,Heat (buildings and district heating),rural air heat pump,112.28489962412999,TWh
+core_a1,2040,Heat (buildings and district heating),rural biomass boiler,6.80052650822,TWh
+core_a1,2040,Heat (buildings and district heating),rural gas boiler,21.27060492359,TWh
+core_a1,2040,Heat (buildings and district heating),rural ground heat pump,735.69951720873,TWh
+core_a1,2040,Heat (buildings and district heating),rural resistive heater,4.484598360500001,TWh
+core_a1,2040,Heat (buildings and district heating),urban central air heat pump,771.51033286994,TWh
+core_a1,2040,Heat (buildings and district heating),urban central gas CHP,42.62148572174,TWh
+core_a1,2040,Heat (buildings and district heating),urban central gas boiler,57.41679291699,TWh
+core_a1,2040,Heat (buildings and district heating),urban central resistive heater,61.54413831065,TWh
+core_a1,2040,Heat (buildings and district heating),urban central solid biomass CHP,272.72498045312,TWh
+core_a1,2040,Heat (buildings and district heating),urban central solid biomass CHP CC,123.81407145138,TWh
+core_a1,2040,Heat (buildings and district heating),urban central water pits discharger,94.5649113662,TWh
+core_a1,2040,Heat (buildings and district heating),urban decentral air heat pump,1298.81440309684,TWh
+core_a1,2040,Heat (buildings and district heating),urban decentral biomass boiler,58.84278892745,TWh
+core_a1,2040,Heat (buildings and district heating),urban decentral gas boiler,72.46885263418,TWh
+core_a1,2040,Heat (buildings and district heating),urban decentral resistive heater,12.49622812937,TWh
+core_a1,2040,Industrial process heat,heat100-200 industry heat pump,498.35788940586,TWh
+core_a1,2040,Industrial process heat,heat200-500 industry solid biomass,1.04110856995,TWh
+core_a1,2040,Industrial process heat,heat200-500 industry solid biomass CC,125.08907159127,TWh
+core_a1,2040,Industrial process heat,heat500+ industry gas,82.31687026771,TWh
+core_a1,2040,Industrial process heat,heat500+ industry hydrogen,107.80524762063,TWh
+core_a1,2040,Hydrogen,H2 Electrolysis,404.40948675862,TWh
+core_a1,2040,Hydrogen,H2 for industry,6.417561348,TWh
+core_a1,2040,Hydrogen,SMR,4.78051992914,TWh
+core_a1,2040,Liquid fuels,electrobiofuels,195.52457173425,TWh
+core_a1,2040,Liquid fuels,oil refining,1813.51431206787,TWh
+core_a1,2040,Methane,biogas to gas,137.22174351874,TWh
+core_a1,2040,Methane,gas,767.77784285665,TWh
+core_a1,2040,Land transport,EV,3768.0411247363827,billion vkm
+core_a1,2040,Land transport,oil,1571.6525239001426,billion vkm
+core_a1,2050,Electricity,Offshore Wind (AC),148.20173009516998,TWh
+core_a1,2050,Electricity,Offshore Wind (DC),313.52749849029,TWh
+core_a1,2050,Electricity,Onshore Wind,2306.2615436596698,TWh
+core_a1,2050,Electricity,Reservoir & Dam,391.54411438784996,TWh
+core_a1,2050,Electricity,Run of River,160.02802435565002,TWh
+core_a1,2050,Electricity,Solar,2012.4198089363101,TWh
+core_a1,2050,Electricity,geothermal,8.14001718533,TWh
+core_a1,2050,Electricity,nuclear,135.28808674859,TWh
+core_a1,2050,Electricity,solar-hsat,58.395561641949996,TWh
+core_a1,2050,Electricity,urban central gas CHP,52.89761444853001,TWh
+core_a1,2050,Electricity,urban central gas CHP CC,11.05296194184,TWh
+core_a1,2050,Electricity,urban central solid biomass CHP,78.3014245846,TWh
+core_a1,2050,Electricity,urban central solid biomass CHP CC,34.01118216856,TWh
+core_a1,2050,Heat (buildings and district heating),H2 Electrolysis,7.4183593640200005,TWh
+core_a1,2050,Heat (buildings and district heating),Haber-Bosch,13.86131780841,TWh
+core_a1,2050,Heat (buildings and district heating),rural air heat pump,9.29757359637,TWh
+core_a1,2050,Heat (buildings and district heating),rural biomass boiler,3.80784756611,TWh
+core_a1,2050,Heat (buildings and district heating),rural gas boiler,13.32939092114,TWh
+core_a1,2050,Heat (buildings and district heating),rural ground heat pump,772.83446620576,TWh
+core_a1,2050,Heat (buildings and district heating),rural resistive heater,4.41106721572,TWh
+core_a1,2050,Heat (buildings and district heating),urban central air heat pump,1200.91218832797,TWh
+core_a1,2050,Heat (buildings and district heating),urban central gas CHP,52.89761444853001,TWh
+core_a1,2050,Heat (buildings and district heating),urban central gas CHP CC,12.27364121578,TWh
+core_a1,2050,Heat (buildings and district heating),urban central gas boiler,73.33526351549999,TWh
+core_a1,2050,Heat (buildings and district heating),urban central resistive heater,65.59640115642,TWh
+core_a1,2050,Heat (buildings and district heating),urban central solid biomass CHP,241.35033755964,TWh
+core_a1,2050,Heat (buildings and district heating),urban central solid biomass CHP CC,121.69139794681001,TWh
+core_a1,2050,Heat (buildings and district heating),urban central water pits discharger,133.41798392887,TWh
+core_a1,2050,Heat (buildings and district heating),urban decentral air heat pump,783.95278750185,TWh
+core_a1,2050,Heat (buildings and district heating),urban decentral biomass boiler,40.54637230756,TWh
+core_a1,2050,Heat (buildings and district heating),urban decentral gas boiler,40.89261733219,TWh
+core_a1,2050,Heat (buildings and district heating),urban decentral resistive heater,0.38310838712,TWh
+core_a1,2050,Industrial process heat,heat100-200 industry heat pump,486.57073487817,TWh
+core_a1,2050,Industrial process heat,heat200-500 industry solid biomass,0.46030353954000003,TWh
+core_a1,2050,Industrial process heat,heat200-500 industry solid biomass CC,123.14206870144001,TWh
+core_a1,2050,Industrial process heat,heat500+ industry gas,53.48805330433,TWh
+core_a1,2050,Industrial process heat,heat500+ industry gas CC,15.617052549790001,TWh
+core_a1,2050,Industrial process heat,heat500+ industry hydrogen,104.34225600201,TWh
+core_a1,2050,Hydrogen,H2 Electrolysis,601.38043949286,TWh
+core_a1,2050,Hydrogen,H2 for industry,6.417561348,TWh
+core_a1,2050,Hydrogen,SMR,0.30662962050000003,TWh
+core_a1,2050,Liquid fuels,electrobiofuels,435.74539236342,TWh
+core_a1,2050,Liquid fuels,oil refining,468.78417659611,TWh
+core_a1,2050,Methane,biogas to gas,29.87864376723,TWh
+core_a1,2050,Methane,gas,823.59807025658,TWh
+core_a1,2050,Land transport,EV,5382.915892480547,billion vkm
+core_b1,2030,Electricity,Combined-Cycle Gas,43.459337671949996,TWh
+core_b1,2030,Electricity,Offshore Wind (AC),163.22623146013999,TWh
+core_b1,2030,Electricity,Onshore Wind,1095.48992287289,TWh
+core_b1,2030,Electricity,Reservoir & Dam,392.33484035758,TWh
+core_b1,2030,Electricity,Run of River,160.55414467137,TWh
+core_b1,2030,Electricity,Solar,357.68457905694004,TWh
+core_b1,2030,Electricity,coal,88.33889103226,TWh
+core_b1,2030,Electricity,geothermal,8.14300507361,TWh
+core_b1,2030,Electricity,lignite,226.45330773695002,TWh
+core_b1,2030,Electricity,nuclear,901.62023806798,TWh
+core_b1,2030,Electricity,solar-hsat,66.02286508118,TWh
+core_b1,2030,Electricity,urban central gas CHP,0.09478901451999999,TWh
+core_b1,2030,Electricity,urban central solid biomass CHP,50.83487852797,TWh
+core_b1,2030,Heat (buildings and district heating),rural air heat pump,136.6468811323,TWh
+core_b1,2030,Heat (buildings and district heating),rural biomass boiler,118.77353659920999,TWh
+core_b1,2030,Heat (buildings and district heating),rural gas boiler,126.96229362964,TWh
+core_b1,2030,Heat (buildings and district heating),rural ground heat pump,528.1254644863,TWh
+core_b1,2030,Heat (buildings and district heating),rural oil boiler,2.11964205342,TWh
+core_b1,2030,Heat (buildings and district heating),rural resistive heater,5.49768463523,TWh
+core_b1,2030,Heat (buildings and district heating),urban central air heat pump,589.57024610083,TWh
+core_b1,2030,Heat (buildings and district heating),urban central gas CHP,0.09671319981000001,TWh
+core_b1,2030,Heat (buildings and district heating),urban central gas boiler,254.34285702026,TWh
+core_b1,2030,Heat (buildings and district heating),urban central resistive heater,4.4030241213300005,TWh
+core_b1,2030,Heat (buildings and district heating),urban central solid biomass CHP,155.67473776352998,TWh
+core_b1,2030,Heat (buildings and district heating),urban central water pits discharger,1.8613313983100002,TWh
+core_b1,2030,Heat (buildings and district heating),urban decentral air heat pump,1146.25099300997,TWh
+core_b1,2030,Heat (buildings and district heating),urban decentral biomass boiler,301.2420690706,TWh
+core_b1,2030,Heat (buildings and district heating),urban decentral gas boiler,408.33722826459,TWh
+core_b1,2030,Heat (buildings and district heating),urban decentral oil boiler,1.4317845071,TWh
+core_b1,2030,Heat (buildings and district heating),urban decentral resistive heater,17.1436912817,TWh
+core_b1,2030,Industrial process heat,heat100-200 industry heat pump,508.88009298471997,TWh
+core_b1,2030,Industrial process heat,heat100-200 industry solid biomass,0.05030949489,TWh
+core_b1,2030,Industrial process heat,heat200-500 industry gas,128.43079433307,TWh
+core_b1,2030,Industrial process heat,heat500+ industry gas,204.85428513431998,TWh
+core_b1,2030,Hydrogen,H2 for industry,6.417561348,TWh
+core_b1,2030,Hydrogen,SMR,471.80617989491,TWh
+core_b1,2030,Liquid fuels,electrobiofuels,438.08078548452,TWh
+core_b1,2030,Liquid fuels,oil refining,3390.4208752916998,TWh
+core_b1,2030,Methane,biogas to gas,130.28899112062,TWh
+core_b1,2030,Methane,gas,2534.84848473818,TWh
+core_b1,2030,Land transport,EV,1076.5831784961094,billion vkm
+core_b1,2030,Land transport,oil,4191.073397067048,billion vkm
+core_b1,2040,Electricity,Combined-Cycle Gas,6.9821422192,TWh
+core_b1,2040,Electricity,Offshore Wind (AC),176.72162746459,TWh
+core_b1,2040,Electricity,Offshore Wind (DC),257.30945963014,TWh
+core_b1,2040,Electricity,Onshore Wind,2536.97154865594,TWh
+core_b1,2040,Electricity,Open-Cycle Gas,0.84326069226,TWh
+core_b1,2040,Electricity,Reservoir & Dam,392.07374640542,TWh
+core_b1,2040,Electricity,Run of River,160.13201982784,TWh
+core_b1,2040,Electricity,Solar,2619.27567506993,TWh
+core_b1,2040,Electricity,coal,0.6619275399400001,TWh
+core_b1,2040,Electricity,geothermal,8.14099958964,TWh
+core_b1,2040,Electricity,lignite,2.0650682224,TWh
+core_b1,2040,Electricity,nuclear,591.6250938452099,TWh
+core_b1,2040,Electricity,solar-hsat,40.901735598020004,TWh
+core_b1,2040,Electricity,urban central gas CHP,28.38493683926,TWh
+core_b1,2040,Electricity,urban central solid biomass CHP,11.697186272,TWh
+core_b1,2040,Heat (buildings and district heating),Fischer-Tropsch,36.1114645586,TWh
+core_b1,2040,Heat (buildings and district heating),H2 Electrolysis,22.285944723390003,TWh
+core_b1,2040,Heat (buildings and district heating),methanolisation,0.14816945876999998,TWh
+core_b1,2040,Heat (buildings and district heating),rural air heat pump,101.01166119772,TWh
+core_b1,2040,Heat (buildings and district heating),rural gas boiler,16.53316463922,TWh
+core_b1,2040,Heat (buildings and district heating),rural ground heat pump,762.5898241721,TWh
+core_b1,2040,Heat (buildings and district heating),rural resistive heater,6.61124873064,TWh
+core_b1,2040,Heat (buildings and district heating),urban central air heat pump,1104.3056347096401,TWh
+core_b1,2040,Heat (buildings and district heating),urban central gas CHP,28.385898916450003,TWh
+core_b1,2040,Heat (buildings and district heating),urban central gas boiler,84.55690768047,TWh
+core_b1,2040,Heat (buildings and district heating),urban central resistive heater,36.48389054507,TWh
+core_b1,2040,Heat (buildings and district heating),urban central solid biomass CHP,35.82100684312,TWh
+core_b1,2040,Heat (buildings and district heating),urban central water pits discharger,149.89415872661002,TWh
+core_b1,2040,Heat (buildings and district heating),urban decentral air heat pump,1376.410293951,TWh
+core_b1,2040,Heat (buildings and district heating),urban decentral gas boiler,54.56928982616,TWh
+core_b1,2040,Heat (buildings and district heating),urban decentral resistive heater,11.452217286909999,TWh
+core_b1,2040,Industrial process heat,heat100-200 industry heat pump,498.22086913818003,TWh
+core_b1,2040,Industrial process heat,heat100-200 industry solid biomass,0.13788403458999998,TWh
+core_b1,2040,Industrial process heat,heat200-500 industry gas,72.52963567808001,TWh
+core_b1,2040,Industrial process heat,heat200-500 industry hydrogen,51.582765484949995,TWh
+core_b1,2040,Industrial process heat,heat200-500 industry solid biomass,2.0169204457400003,TWh
+core_b1,2040,Industrial process heat,heat500+ industry gas,104.57061619884001,TWh
+core_b1,2040,Industrial process heat,heat500+ industry hydrogen,85.55458450632,TWh
+core_b1,2040,Hydrogen,H2 Electrolysis,1798.85819902087,TWh
+core_b1,2040,Hydrogen,H2 for industry,6.417561348,TWh
+core_b1,2040,Hydrogen,SMR,3.16820876691,TWh
+core_b1,2040,Liquid fuels,Fischer-Tropsch,449.59582421451,TWh
+core_b1,2040,Liquid fuels,electrobiofuels,1066.07600853969,TWh
+core_b1,2040,Liquid fuels,oil refining,493.36697961424,TWh
+core_b1,2040,Methane,biogas to gas,131.71874436157,TWh
+core_b1,2040,Methane,gas,854.5454546630599,TWh
+core_b1,2040,Land transport,EV,3768.0411247363827,billion vkm
+core_b1,2040,Land transport,oil,1571.6525239001426,billion vkm
+core_b1,2050,Electricity,Offshore Wind (AC),115.48382687574001,TWh
+core_b1,2050,Electricity,Offshore Wind (DC),339.03867690358,TWh
+core_b1,2050,Electricity,Onshore Wind,2622.04046306428,TWh
+core_b1,2050,Electricity,Reservoir & Dam,392.33519956589004,TWh
+core_b1,2050,Electricity,Run of River,160.55779307666998,TWh
+core_b1,2050,Electricity,Solar,2767.81837401978,TWh
+core_b1,2050,Electricity,geothermal,8.143953107029999,TWh
+core_b1,2050,Electricity,lignite,0.10080020376,TWh
+core_b1,2050,Electricity,nuclear,155.88075248118002,TWh
+core_b1,2050,Electricity,solar-hsat,51.99203434905,TWh
+core_b1,2050,Electricity,urban central gas CHP,65.80618972754,TWh
+core_b1,2050,Electricity,urban central solid biomass CHP,20.87717712065,TWh
+core_b1,2050,Electricity,urban central solid biomass CHP CC,12.304904503009999,TWh
+core_b1,2050,Heat (buildings and district heating),Fischer-Tropsch,21.672227325119998,TWh
+core_b1,2050,Heat (buildings and district heating),H2 Electrolysis,16.54922406983,TWh
+core_b1,2050,Heat (buildings and district heating),Haber-Bosch,13.86144894731,TWh
+core_b1,2050,Heat (buildings and district heating),methanolisation,0.84675061436,TWh
+core_b1,2050,Heat (buildings and district heating),rural air heat pump,36.40604642668,TWh
+core_b1,2050,Heat (buildings and district heating),rural biomass boiler,0.48076638484999995,TWh
+core_b1,2050,Heat (buildings and district heating),rural gas boiler,19.35588453142,TWh
+core_b1,2050,Heat (buildings and district heating),rural ground heat pump,732.5842280435601,TWh
+core_b1,2050,Heat (buildings and district heating),rural resistive heater,9.76310500362,TWh
+core_b1,2050,Heat (buildings and district heating),urban central air heat pump,1545.47882247296,TWh
+core_b1,2050,Heat (buildings and district heating),urban central gas CHP,65.80618972754,TWh
+core_b1,2050,Heat (buildings and district heating),urban central gas boiler,82.96811754582,TWh
+core_b1,2050,Heat (buildings and district heating),urban central resistive heater,51.151085336790004,TWh
+core_b1,2050,Heat (buildings and district heating),urban central solid biomass CHP,65.05564857598,TWh
+core_b1,2050,Heat (buildings and district heating),urban central solid biomass CHP CC,44.27794954737,TWh
+core_b1,2050,Heat (buildings and district heating),urban central water pits discharger,159.76492399965,TWh
+core_b1,2050,Heat (buildings and district heating),urban decentral air heat pump,813.1136686545301,TWh
+core_b1,2050,Heat (buildings and district heating),urban decentral biomass boiler,2.24568314617,TWh
+core_b1,2050,Heat (buildings and district heating),urban decentral gas boiler,38.85552833583,TWh
+core_b1,2050,Heat (buildings and district heating),urban decentral resistive heater,5.76931501472,TWh
+core_b1,2050,Industrial process heat,heat100-200 industry heat pump,486.57096318506,TWh
+core_b1,2050,Industrial process heat,heat200-500 industry gas,2.9604927861,TWh
+core_b1,2050,Industrial process heat,heat200-500 industry hydrogen,36.16202631582,TWh
+core_b1,2050,Industrial process heat,heat200-500 industry solid biomass CC,84.48011442076,TWh
+core_b1,2050,Industrial process heat,heat500+ industry gas,14.73032849012,TWh
+core_b1,2050,Industrial process heat,heat500+ industry hydrogen,158.71691684707,TWh
+core_b1,2050,Hydrogen,H2 Electrolysis,1336.93641888952,TWh
+core_b1,2050,Hydrogen,H2 for industry,6.417561348,TWh
+core_b1,2050,Hydrogen,SMR,2.33548500768,TWh
+core_b1,2050,Liquid fuels,Fischer-Tropsch,269.82394489227005,TWh
+core_b1,2050,Liquid fuels,electrobiofuels,733.51451758954,TWh
+core_b1,2050,Liquid fuels,oil refining,184.8430986511,TWh
+core_b1,2050,Methane,biogas to gas,9.42240614933,TWh
+core_b1,2050,Methane,gas,517.67676303853,TWh
+core_b1,2050,Land transport,EV,5382.915892480547,billion vkm
+core_c1,2030,Electricity,Combined-Cycle Gas,18.34178165184,TWh
+core_c1,2030,Electricity,Offshore Wind (AC),147.60403859720998,TWh
+core_c1,2030,Electricity,Offshore Wind (DC),18.70623917444,TWh
+core_c1,2030,Electricity,Onshore Wind,2879.77040620455,TWh
+core_c1,2030,Electricity,Reservoir & Dam,392.24641175515995,TWh
+core_c1,2030,Electricity,Run of River,160.45366233974002,TWh
+core_c1,2030,Electricity,Solar,2760.94781366294,TWh
+core_c1,2030,Electricity,coal,6.14451462268,TWh
+core_c1,2030,Electricity,geothermal,8.13129397196,TWh
+core_c1,2030,Electricity,lignite,246.38485801117,TWh
+core_c1,2030,Electricity,nuclear,717.5191755268801,TWh
+core_c1,2030,Electricity,solar-hsat,49.55071560431,TWh
+core_c1,2030,Electricity,urban central gas CHP,0.07866834363,TWh
+core_c1,2030,Electricity,urban central solid biomass CHP,0.9035431575599999,TWh
+core_c1,2030,Heat (buildings and district heating),Fischer-Tropsch,106.59540407603001,TWh
+core_c1,2030,Heat (buildings and district heating),H2 Electrolysis,36.43600840886,TWh
+core_c1,2030,Heat (buildings and district heating),rural air heat pump,93.76270839950999,TWh
+core_c1,2030,Heat (buildings and district heating),rural biomass boiler,4.35661085168,TWh
+core_c1,2030,Heat (buildings and district heating),rural gas boiler,48.716166762780006,TWh
+core_c1,2030,Heat (buildings and district heating),rural ground heat pump,768.5053767888,TWh
+core_c1,2030,Heat (buildings and district heating),rural resistive heater,3.9166814632899998,TWh
+core_c1,2030,Heat (buildings and district heating),rural water tanks discharger,0.05831605601,TWh
+core_c1,2030,Heat (buildings and district heating),urban central air heat pump,767.58896418788,TWh
+core_c1,2030,Heat (buildings and district heating),urban central gas CHP,0.08026644743,TWh
+core_c1,2030,Heat (buildings and district heating),urban central gas boiler,127.52355965435,TWh
+core_c1,2030,Heat (buildings and district heating),urban central resistive heater,15.86186947847,TWh
+core_c1,2030,Heat (buildings and district heating),urban central solid biomass CHP,2.76697463484,TWh
+core_c1,2030,Heat (buildings and district heating),urban central water pits discharger,59.63564724446,TWh
+core_c1,2030,Heat (buildings and district heating),urban decentral air heat pump,1663.22422280504,TWh
+core_c1,2030,Heat (buildings and district heating),urban decentral biomass boiler,5.87453401131,TWh
+core_c1,2030,Heat (buildings and district heating),urban decentral gas boiler,195.67569195748,TWh
+core_c1,2030,Heat (buildings and district heating),urban decentral resistive heater,11.99174336972,TWh
+core_c1,2030,Heat (buildings and district heating),urban decentral water tanks discharger,0.05826536907,TWh
+core_c1,2030,Industrial process heat,heat100-200 industry heat pump,508.9304814307,TWh
+core_c1,2030,Industrial process heat,heat200-500 industry gas,113.85552020826,TWh
+core_c1,2030,Industrial process heat,heat200-500 industry gas CC,14.58284685224,TWh
+core_c1,2030,Industrial process heat,heat500+ industry gas,171.93219409994,TWh
+core_c1,2030,Industrial process heat,heat500+ industry gas CC,32.922197216200004,TWh
+core_c1,2030,Hydrogen,H2 Electrolysis,2928.15648732441,TWh
+core_c1,2030,Hydrogen,H2 for industry,6.417561348,TWh
+core_c1,2030,Hydrogen,SMR,27.58770184719,TWh
+core_c1,2030,Hydrogen,SMR CC,125.4922786136,TWh
+core_c1,2030,Liquid fuels,Fischer-Tropsch,1220.21465760039,TWh
+core_c1,2030,Liquid fuels,electrobiofuels,1374.91968201568,TWh
+core_c1,2030,Liquid fuels,oil refining,1039.9112501454001,TWh
+core_c1,2030,Liquid fuels,unsustainable bioliquids,188.16050819348,TWh
+core_c1,2030,Methane,biogas to gas,174.15337285550999,TWh
+core_c1,2030,Methane,gas,1544.44444451166,TWh
+core_c1,2030,Land transport,EV,1076.5831784961094,billion vkm
+core_c1,2030,Land transport,oil,4191.073397067048,billion vkm
+core_c1,2040,Electricity,Combined-Cycle Gas,8.28198359798,TWh
+core_c1,2040,Electricity,H2 Fuel Cell,16.79936706945,TWh
+core_c1,2040,Electricity,H2 turbine,0.39849812628000003,TWh
+core_c1,2040,Electricity,Offshore Wind (AC),151.43935320444,TWh
+core_c1,2040,Electricity,Offshore Wind (DC),136.83331962591,TWh
+core_c1,2040,Electricity,Onshore Wind,2859.6889790447103,TWh
+core_c1,2040,Electricity,Open-Cycle Gas,0.91671141475,TWh
+core_c1,2040,Electricity,Reservoir & Dam,392.33413306557,TWh
+core_c1,2040,Electricity,Run of River,160.55200829958,TWh
+core_c1,2040,Electricity,Solar,3035.8998357732303,TWh
+core_c1,2040,Electricity,coal,0.61754483056,TWh
+core_c1,2040,Electricity,geothermal,8.143004307230001,TWh
+core_c1,2040,Electricity,lignite,2.0650593285,TWh
+core_c1,2040,Electricity,nuclear,650.68076367382,TWh
+core_c1,2040,Electricity,oil,0.36170460321,TWh
+core_c1,2040,Electricity,solar-hsat,62.40980202191,TWh
+core_c1,2040,Electricity,urban central gas CHP,56.35014228736,TWh
+core_c1,2040,Electricity,urban central solid biomass CHP,26.04623172467,TWh
+core_c1,2040,Heat (buildings and district heating),Fischer-Tropsch,69.26883770728,TWh
+core_c1,2040,Heat (buildings and district heating),H2 Electrolysis,30.17261974856,TWh
+core_c1,2040,Heat (buildings and district heating),H2 Fuel Cell,15.11942924934,TWh
+core_c1,2040,Heat (buildings and district heating),methanolisation,0.6819681375900001,TWh
+core_c1,2040,Heat (buildings and district heating),rural air heat pump,85.75854405532,TWh
+core_c1,2040,Heat (buildings and district heating),rural biomass boiler,0.34113549654,TWh
+core_c1,2040,Heat (buildings and district heating),rural gas boiler,26.39272410665,TWh
+core_c1,2040,Heat (buildings and district heating),rural ground heat pump,763.00603799667,TWh
+core_c1,2040,Heat (buildings and district heating),rural resistive heater,8.92282478655,TWh
+core_c1,2040,Heat (buildings and district heating),urban central air heat pump,962.5088102184201,TWh
+core_c1,2040,Heat (buildings and district heating),urban central gas CHP,56.351420743709994,TWh
+core_c1,2040,Heat (buildings and district heating),urban central gas boiler,104.27224717123,TWh
+core_c1,2040,Heat (buildings and district heating),urban central resistive heater,57.96774518785,TWh
+core_c1,2040,Heat (buildings and district heating),urban central solid biomass CHP,80.04359758597,TWh
+core_c1,2040,Heat (buildings and district heating),urban central water pits discharger,85.58385707965,TWh
+core_c1,2040,Heat (buildings and district heating),urban decentral air heat pump,1361.62184355378,TWh
+core_c1,2040,Heat (buildings and district heating),urban decentral biomass boiler,0.9852718865,TWh
+core_c1,2040,Heat (buildings and district heating),urban decentral gas boiler,66.91708148087,TWh
+core_c1,2040,Heat (buildings and district heating),urban decentral resistive heater,11.81112008426,TWh
+core_c1,2040,Industrial process heat,heat100-200 industry heat pump,497.88434414428,TWh
+core_c1,2040,Industrial process heat,heat100-200 industry solid biomass,0.47478802451999996,TWh
+core_c1,2040,Industrial process heat,heat200-500 industry gas,0.33584378419,TWh
+core_c1,2040,Industrial process heat,heat200-500 industry hydrogen,117.72169015851,TWh
+core_c1,2040,Industrial process heat,heat200-500 industry solid biomass,7.63298081425,TWh
+core_c1,2040,Industrial process heat,heat200-500 industry solid biomass CC,0.42945528984,TWh
+core_c1,2040,Industrial process heat,heat500+ industry hydrogen,190.08215139263,TWh
+core_c1,2040,Hydrogen,H2 Electrolysis,2424.79341695705,TWh
+core_c1,2040,Hydrogen,H2 for industry,6.417561348,TWh
+core_c1,2040,Hydrogen,SMR,1.07391377355,TWh
+core_c1,2040,Liquid fuels,Fischer-Tropsch,792.93111647413,TWh
+core_c1,2040,Liquid fuels,electrobiofuels,922.2789933915301,TWh
+core_c1,2040,Liquid fuels,oil refining,294.86348153705,TWh
+core_c1,2040,Methane,biogas to gas,1.7408451793,TWh
+core_c1,2040,Methane,gas,854.54544307778,TWh
+core_c1,2040,Land transport,EV,3768.0411247363827,billion vkm
+core_c1,2040,Land transport,oil,1571.6525239001426,billion vkm
+core_c1,2050,Electricity,H2 Fuel Cell,3.9227562286200004,TWh
+core_c1,2050,Electricity,H2 turbine,0.32173835301000003,TWh
+core_c1,2050,Electricity,Offshore Wind (AC),65.55448715839,TWh
+core_c1,2050,Electricity,Offshore Wind (DC),250.08942016604001,TWh
+core_c1,2050,Electricity,Onshore Wind,2730.0870558316997,TWh
+core_c1,2050,Electricity,Reservoir & Dam,391.46475999087,TWh
+core_c1,2050,Electricity,Run of River,160.02885803619,TWh
+core_c1,2050,Electricity,Solar,2978.56617687791,TWh
+core_c1,2050,Electricity,geothermal,8.14093734858,TWh
+core_c1,2050,Electricity,lignite,0.10080047831000001,TWh
+core_c1,2050,Electricity,nuclear,131.45617401445,TWh
+core_c1,2050,Electricity,solar-hsat,29.19869605635,TWh
+core_c1,2050,Electricity,urban central gas CHP,62.085953144950004,TWh
+core_c1,2050,Electricity,urban central solid biomass CHP,56.28278116213,TWh
+core_c1,2050,Electricity,urban central solid biomass CHP CC,35.17154413464,TWh
+core_c1,2050,Heat (buildings and district heating),Fischer-Tropsch,53.58741535566,TWh
+core_c1,2050,Heat (buildings and district heating),H2 Electrolysis,18.79032465448,TWh
+core_c1,2050,Heat (buildings and district heating),H2 Fuel Cell,3.53047837549,TWh
+core_c1,2050,Heat (buildings and district heating),Haber-Bosch,13.86145561951,TWh
+core_c1,2050,Heat (buildings and district heating),methanolisation,1.7608943370699999,TWh
+core_c1,2050,Heat (buildings and district heating),rural air heat pump,68.00416635974,TWh
+core_c1,2050,Heat (buildings and district heating),rural biomass boiler,1.3927166039199999,TWh
+core_c1,2050,Heat (buildings and district heating),rural gas boiler,28.80282177794,TWh
+core_c1,2050,Heat (buildings and district heating),rural ground heat pump,673.7516175849499,TWh
+core_c1,2050,Heat (buildings and district heating),rural resistive heater,10.3787929617,TWh
+core_c1,2050,Heat (buildings and district heating),urban central air heat pump,1434.27529880813,TWh
+core_c1,2050,Heat (buildings and district heating),urban central gas CHP,62.085953144950004,TWh
+core_c1,2050,Heat (buildings and district heating),urban central gas boiler,72.47388030715001,TWh
+core_c1,2050,Heat (buildings and district heating),urban central resistive heater,61.13281251792,TWh
+core_c1,2050,Heat (buildings and district heating),urban central solid biomass CHP,175.48608625066,TWh
+core_c1,2050,Heat (buildings and district heating),urban central solid biomass CHP CC,126.62467767608,TWh
+core_c1,2050,Heat (buildings and district heating),urban central water pits discharger,130.02921133664,TWh
+core_c1,2050,Heat (buildings and district heating),urban decentral air heat pump,749.90185715565,TWh
+core_c1,2050,Heat (buildings and district heating),urban decentral biomass boiler,17.88965058111,TWh
+core_c1,2050,Heat (buildings and district heating),urban decentral gas boiler,72.61181744846,TWh
+core_c1,2050,Heat (buildings and district heating),urban decentral resistive heater,16.931320138289998,TWh
+core_c1,2050,Industrial process heat,heat100-200 industry heat pump,486.56974283869,TWh
+core_c1,2050,Industrial process heat,heat200-500 industry hydrogen,4.36928613064,TWh
+core_c1,2050,Industrial process heat,heat200-500 industry solid biomass,0.33268924705,TWh
+core_c1,2050,Industrial process heat,heat200-500 industry solid biomass CC,118.90021960016,TWh
+core_c1,2050,Industrial process heat,heat500+ industry hydrogen,173.44493057826998,TWh
+core_c1,2050,Hydrogen,H2 Electrolysis,1508.21804392897,TWh
+core_c1,2050,Hydrogen,H2 for industry,6.417561348,TWh
+core_c1,2050,Hydrogen,SMR,0.8780235948299999,TWh
+core_c1,2050,Hydrogen,SMR CC,12.236509167680001,TWh
+core_c1,2050,Liquid fuels,Fischer-Tropsch,613.42350052811,TWh
+core_c1,2050,Liquid fuels,electrobiofuels,340.98504714176,TWh
+core_c1,2050,Liquid fuels,oil refining,224.41744925391998,TWh
+core_c1,2050,Methane,biogas to gas,2.9115121826499997,TWh
+core_c1,2050,Methane,gas,517.6767622174,TWh
+core_c1,2050,Land transport,EV,5382.915892480547,billion vkm
+tr_a1,2030,Electricity,Combined-Cycle Gas,120.15650812706,TWh
+tr_a1,2030,Electricity,Offshore Wind (AC),165.79882074162,TWh
+tr_a1,2030,Electricity,Onshore Wind,859.69591131482,TWh
+tr_a1,2030,Electricity,Reservoir & Dam,392.33515049498,TWh
+tr_a1,2030,Electricity,Run of River,160.55747485637,TWh
+tr_a1,2030,Electricity,Solar,241.88044220104,TWh
+tr_a1,2030,Electricity,coal,186.7855226513,TWh
+tr_a1,2030,Electricity,geothermal,8.14401909636,TWh
+tr_a1,2030,Electricity,lignite,109.47090503102,TWh
+tr_a1,2030,Electricity,nuclear,947.87605024739,TWh
+tr_a1,2030,Electricity,solar-hsat,113.84473175949,TWh
+tr_a1,2030,Electricity,urban central gas CHP,1.49709563419,TWh
+tr_a1,2030,Electricity,urban central solid biomass CHP,70.02387399461999,TWh
+tr_a1,2030,Heat (buildings and district heating),rural air heat pump,207.10438206226002,TWh
+tr_a1,2030,Heat (buildings and district heating),rural biomass boiler,181.52905646334003,TWh
+tr_a1,2030,Heat (buildings and district heating),rural gas boiler,194.79939256915,TWh
+tr_a1,2030,Heat (buildings and district heating),rural ground heat pump,310.72749694227997,TWh
+tr_a1,2030,Heat (buildings and district heating),rural oil boiler,14.05955047593,TWh
+tr_a1,2030,Heat (buildings and district heating),rural resistive heater,9.88399500714,TWh
+tr_a1,2030,Heat (buildings and district heating),urban central air heat pump,392.71302318257,TWh
+tr_a1,2030,Heat (buildings and district heating),urban central gas CHP,1.52763787759,TWh
+tr_a1,2030,Heat (buildings and district heating),urban central gas boiler,394.78123070147,TWh
+tr_a1,2030,Heat (buildings and district heating),urban central resistive heater,0.5736092464,TWh
+tr_a1,2030,Heat (buildings and district heating),urban central solid biomass CHP,214.42364721949,TWh
+tr_a1,2030,Heat (buildings and district heating),urban central water pits discharger,0.21929283374,TWh
+tr_a1,2030,Heat (buildings and district heating),urban decentral air heat pump,949.4651666592,TWh
+tr_a1,2030,Heat (buildings and district heating),urban decentral biomass boiler,341.48386258475,TWh
+tr_a1,2030,Heat (buildings and district heating),urban decentral gas boiler,560.6186495606299,TWh
+tr_a1,2030,Heat (buildings and district heating),urban decentral oil boiler,13.912167792440002,TWh
+tr_a1,2030,Heat (buildings and district heating),urban decentral resistive heater,8.90861598619,TWh
+tr_a1,2030,Industrial process heat,heat100-200 industry heat pump,508.93043144392004,TWh
+tr_a1,2030,Industrial process heat,heat200-500 industry gas,117.11599552795,TWh
+tr_a1,2030,Industrial process heat,heat200-500 industry solid biomass,11.32394155583,TWh
+tr_a1,2030,Industrial process heat,heat500+ industry gas,204.85504675898,TWh
+tr_a1,2030,Hydrogen,H2 for industry,6.417561348,TWh
+tr_a1,2030,Hydrogen,SMR,62.30215152692,TWh
+tr_a1,2030,Liquid fuels,oil refining,3603.8413209414,TWh
+tr_a1,2030,Methane,biogas to gas,130.28865536413,TWh
+tr_a1,2030,Methane,gas,2504.0175698067096,TWh
+tr_a1,2030,Land transport,EV,1507.2164498945535,billion vkm
+tr_a1,2030,Land transport,oil,3771.9660573603423,billion vkm
+tr_a1,2040,Electricity,Combined-Cycle Gas,15.571169706560001,TWh
+tr_a1,2040,Electricity,Offshore Wind (AC),152.39684917218,TWh
+tr_a1,2040,Electricity,Offshore Wind (DC),143.96151470332,TWh
+tr_a1,2040,Electricity,Onshore Wind,1879.5572450115499,TWh
+tr_a1,2040,Electricity,Open-Cycle Gas,0.9168084907299999,TWh
+tr_a1,2040,Electricity,Reservoir & Dam,392.12280591698004,TWh
+tr_a1,2040,Electricity,Run of River,160.52502129167,TWh
+tr_a1,2040,Electricity,Solar,1217.25188554648,TWh
+tr_a1,2040,Electricity,coal,0.11424706458999999,TWh
+tr_a1,2040,Electricity,geothermal,8.14000117105,TWh
+tr_a1,2040,Electricity,nuclear,550.3287799606201,TWh
+tr_a1,2040,Electricity,solar-hsat,79.98702198916,TWh
+tr_a1,2040,Electricity,urban central gas CHP,111.71351936064,TWh
+tr_a1,2040,Electricity,urban central gas CHP CC,0.70632110609,TWh
+tr_a1,2040,Electricity,urban central solid biomass CHP,92.62022968483,TWh
+tr_a1,2040,Electricity,urban central solid biomass CHP CC,35.89263767419,TWh
+tr_a1,2040,Heat (buildings and district heating),H2 Electrolysis,1.50748906613,TWh
+tr_a1,2040,Heat (buildings and district heating),rural air heat pump,124.25131362973,TWh
+tr_a1,2040,Heat (buildings and district heating),rural biomass boiler,27.9704128806,TWh
+tr_a1,2040,Heat (buildings and district heating),rural gas boiler,31.812257588479998,TWh
+tr_a1,2040,Heat (buildings and district heating),rural ground heat pump,689.33906656061,TWh
+tr_a1,2040,Heat (buildings and district heating),rural resistive heater,3.7276327571100003,TWh
+tr_a1,2040,Heat (buildings and district heating),urban central air heat pump,639.72196972903,TWh
+tr_a1,2040,Heat (buildings and district heating),urban central gas CHP,111.72483160757001,TWh
+tr_a1,2040,Heat (buildings and district heating),urban central gas CHP CC,0.7910648408000001,TWh
+tr_a1,2040,Heat (buildings and district heating),urban central gas boiler,106.32048667394,TWh
+tr_a1,2040,Heat (buildings and district heating),urban central resistive heater,58.81976377939,TWh
+tr_a1,2040,Heat (buildings and district heating),urban central solid biomass CHP,285.28195139277,TWh
+tr_a1,2040,Heat (buildings and district heating),urban central solid biomass CHP CC,128.30930319075,TWh
+tr_a1,2040,Heat (buildings and district heating),urban central water pits discharger,51.66046695976,TWh
+tr_a1,2040,Heat (buildings and district heating),urban decentral air heat pump,1215.79666334477,TWh
+tr_a1,2040,Heat (buildings and district heating),urban decentral biomass boiler,91.20335759595001,TWh
+tr_a1,2040,Heat (buildings and district heating),urban decentral gas boiler,118.49111976107,TWh
+tr_a1,2040,Heat (buildings and district heating),urban decentral resistive heater,11.42434493826,TWh
+tr_a1,2040,Industrial process heat,heat100-200 industry heat pump,498.30994182753005,TWh
+tr_a1,2040,Industrial process heat,heat200-500 industry solid biomass,26.81500233808,TWh
+tr_a1,2040,Industrial process heat,heat200-500 industry solid biomass CC,99.31496829553001,TWh
+tr_a1,2040,Industrial process heat,heat500+ industry gas,185.38047018567,TWh
+tr_a1,2040,Industrial process heat,heat500+ industry hydrogen,4.74409144402,TWh
+tr_a1,2040,Hydrogen,H2 Electrolysis,123.14517545878,TWh
+tr_a1,2040,Hydrogen,H2 for industry,6.417561348,TWh
+tr_a1,2040,Hydrogen,SMR CC,12.72812746323,TWh
+tr_a1,2040,Liquid fuels,biomass to liquid,2.8364515081799997,TWh
+tr_a1,2040,Liquid fuels,electrobiofuels,13.40740664081,TWh
+tr_a1,2040,Liquid fuels,oil refining,1373.39262928986,TWh
+tr_a1,2040,Methane,biogas to gas,12.16743786701,TWh
+tr_a1,2040,Methane,gas,1279.48384055154,TWh
+tr_a1,2040,Land transport,EV,4790.795144307687,billion vkm
+tr_a1,2040,Land transport,oil,576.2725920967191,billion vkm
+tr_a1,2050,Electricity,Offshore Wind (AC),134.95961796123,TWh
+tr_a1,2050,Electricity,Offshore Wind (DC),265.66612702171,TWh
+tr_a1,2050,Electricity,Onshore Wind,2292.84611661294,TWh
+tr_a1,2050,Electricity,Reservoir & Dam,391.54506816746004,TWh
+tr_a1,2050,Electricity,Run of River,160.08839279005,TWh
+tr_a1,2050,Electricity,Solar,2033.61315198866,TWh
+tr_a1,2050,Electricity,geothermal,8.14120755779,TWh
+tr_a1,2050,Electricity,nuclear,135.79179224049,TWh
+tr_a1,2050,Electricity,solar-hsat,72.51460174039,TWh
+tr_a1,2050,Electricity,urban central gas CHP,66.59230459659,TWh
+tr_a1,2050,Electricity,urban central gas CHP CC,20.929279181200002,TWh
+tr_a1,2050,Electricity,urban central solid biomass CHP,72.60820722584,TWh
+tr_a1,2050,Electricity,urban central solid biomass CHP CC,36.43298629211,TWh
+tr_a1,2050,Heat (buildings and district heating),H2 Electrolysis,8.08532545455,TWh
+tr_a1,2050,Heat (buildings and district heating),Haber-Bosch,13.86106838019,TWh
+tr_a1,2050,Heat (buildings and district heating),rural air heat pump,8.53570879953,TWh
+tr_a1,2050,Heat (buildings and district heating),rural biomass boiler,18.92229752137,TWh
+tr_a1,2050,Heat (buildings and district heating),rural gas boiler,18.07665945608,TWh
+tr_a1,2050,Heat (buildings and district heating),rural ground heat pump,752.2221807293901,TWh
+tr_a1,2050,Heat (buildings and district heating),rural resistive heater,3.643856718,TWh
+tr_a1,2050,Heat (buildings and district heating),urban central air heat pump,1181.4539056626302,TWh
+tr_a1,2050,Heat (buildings and district heating),urban central gas CHP,66.59230459659,TWh
+tr_a1,2050,Heat (buildings and district heating),urban central gas CHP CC,23.24697304655,TWh
+tr_a1,2050,Heat (buildings and district heating),urban central gas boiler,48.63043944537,TWh
+tr_a1,2050,Heat (buildings and district heating),urban central resistive heater,54.059536427110004,TWh
+tr_a1,2050,Heat (buildings and district heating),urban central solid biomass CHP,224.09374077403,TWh
+tr_a1,2050,Heat (buildings and district heating),urban central solid biomass CHP CC,130.39643714416,TWh
+tr_a1,2050,Heat (buildings and district heating),urban central water pits discharger,123.48837268588001,TWh
+tr_a1,2050,Heat (buildings and district heating),urban decentral air heat pump,764.77956317855,TWh
+tr_a1,2050,Heat (buildings and district heating),urban decentral biomass boiler,58.15653862498,TWh
+tr_a1,2050,Heat (buildings and district heating),urban decentral gas boiler,42.764060401660004,TWh
+tr_a1,2050,Heat (buildings and district heating),urban decentral resistive heater,0.7451050045900001,TWh
+tr_a1,2050,Industrial process heat,heat100-200 industry heat pump,486.57058505775,TWh
+tr_a1,2050,Industrial process heat,heat200-500 industry solid biomass,1.8972300733399998,TWh
+tr_a1,2050,Industrial process heat,heat200-500 industry solid biomass CC,121.70502325688,TWh
+tr_a1,2050,Industrial process heat,heat500+ industry gas,27.376565696929998,TWh
+tr_a1,2050,Industrial process heat,heat500+ industry gas CC,37.697399624700004,TWh
+tr_a1,2050,Industrial process heat,heat500+ industry hydrogen,108.37339608627,TWh
+tr_a1,2050,Hydrogen,H2 Electrolysis,652.43261569412,TWh
+tr_a1,2050,Hydrogen,H2 for industry,6.417561348,TWh
+tr_a1,2050,Hydrogen,SMR,0.06451753215,TWh
+tr_a1,2050,Hydrogen,SMR CC,25.262742802,TWh
+tr_a1,2050,Liquid fuels,electrobiofuels,552.49240499306,TWh
+tr_a1,2050,Liquid fuels,oil refining,352.03701214644,TWh
+tr_a1,2050,Methane,biogas to gas,29.66685168737,TWh
+tr_a1,2050,Methane,gas,899.5684785774,TWh
+tr_a1,2050,Land transport,EV,5382.915892480547,billion vkm
+tr_b1,2030,Electricity,Combined-Cycle Gas,60.82201741444,TWh
+tr_b1,2030,Electricity,Offshore Wind (AC),164.84309997602,TWh
+tr_b1,2030,Electricity,Onshore Wind,940.26276304151,TWh
+tr_b1,2030,Electricity,Reservoir & Dam,392.33487911926,TWh
+tr_b1,2030,Electricity,Run of River,160.55512360101,TWh
+tr_b1,2030,Electricity,Solar,282.5983860346,TWh
+tr_b1,2030,Electricity,coal,88.33883623792,TWh
+tr_b1,2030,Electricity,geothermal,8.14352578651,TWh
+tr_b1,2030,Electricity,lignite,226.7781410245,TWh
+tr_b1,2030,Electricity,nuclear,930.63017151516,TWh
+tr_b1,2030,Electricity,solar-hsat,120.55872670641,TWh
+tr_b1,2030,Electricity,urban central gas CHP,0.12613889544999998,TWh
+tr_b1,2030,Electricity,urban central solid biomass CHP,64.25556715884,TWh
+tr_b1,2030,Heat (buildings and district heating),rural air heat pump,143.98625330414998,TWh
+tr_b1,2030,Heat (buildings and district heating),rural biomass boiler,148.87483801124,TWh
+tr_b1,2030,Heat (buildings and district heating),rural gas boiler,183.20712007616999,TWh
+tr_b1,2030,Heat (buildings and district heating),rural ground heat pump,429.58504136760996,TWh
+tr_b1,2030,Heat (buildings and district heating),rural oil boiler,4.19186510056,TWh
+tr_b1,2030,Heat (buildings and district heating),rural resistive heater,8.26596546286,TWh
+tr_b1,2030,Heat (buildings and district heating),urban central air heat pump,445.5800119147,TWh
+tr_b1,2030,Heat (buildings and district heating),urban central gas CHP,0.12870225253,TWh
+tr_b1,2030,Heat (buildings and district heating),urban central gas boiler,359.73563070137,TWh
+tr_b1,2030,Heat (buildings and district heating),urban central resistive heater,1.79727507754,TWh
+tr_b1,2030,Heat (buildings and district heating),urban central solid biomass CHP,196.77372865498,TWh
+tr_b1,2030,Heat (buildings and district heating),urban central water pits discharger,0.15764937151,TWh
+tr_b1,2030,Heat (buildings and district heating),urban decentral air heat pump,1001.65359371656,TWh
+tr_b1,2030,Heat (buildings and district heating),urban decentral biomass boiler,352.73052123479005,TWh
+tr_b1,2030,Heat (buildings and district heating),urban decentral gas boiler,505.03450598661,TWh
+tr_b1,2030,Heat (buildings and district heating),urban decentral oil boiler,4.63116182418,TWh
+tr_b1,2030,Heat (buildings and district heating),urban decentral resistive heater,10.345114215019999,TWh
+tr_b1,2030,Industrial process heat,heat100-200 industry heat pump,508.8346461243,TWh
+tr_b1,2030,Industrial process heat,heat100-200 industry solid biomass,0.0958212472,TWh
+tr_b1,2030,Industrial process heat,heat200-500 industry gas,128.42900346335,TWh
+tr_b1,2030,Industrial process heat,heat500+ industry gas,204.85463974748998,TWh
+tr_b1,2030,Hydrogen,H2 for industry,6.417561348,TWh
+tr_b1,2030,Hydrogen,SMR,235.27837630821,TWh
+tr_b1,2030,Liquid fuels,electrobiofuels,185.04625552011998,TWh
+tr_b1,2030,Liquid fuels,oil refining,3390.42087476402,TWh
+tr_b1,2030,Methane,biogas to gas,130.28877508394,TWh
+tr_b1,2030,Methane,gas,2534.8484841269,TWh
+tr_b1,2030,Land transport,EV,1507.2164498945535,billion vkm
+tr_b1,2030,Land transport,oil,3771.9660573603423,billion vkm
+tr_b1,2040,Electricity,Combined-Cycle Gas,8.29197774239,TWh
+tr_b1,2040,Electricity,Offshore Wind (AC),179.38557884257,TWh
+tr_b1,2040,Electricity,Offshore Wind (DC),215.73867248178,TWh
+tr_b1,2040,Electricity,Onshore Wind,2381.65275650528,TWh
+tr_b1,2040,Electricity,Open-Cycle Gas,0.9167805075600001,TWh
+tr_b1,2040,Electricity,Reservoir & Dam,392.18564061108,TWh
+tr_b1,2040,Electricity,Run of River,160.33188139335002,TWh
+tr_b1,2040,Electricity,Solar,1952.07018569631,TWh
+tr_b1,2040,Electricity,coal,1.2230156501,TWh
+tr_b1,2040,Electricity,geothermal,8.1398533592,TWh
+tr_b1,2040,Electricity,lignite,2.71302620457,TWh
+tr_b1,2040,Electricity,nuclear,594.44042429808,TWh
+tr_b1,2040,Electricity,solar-hsat,103.53852477052,TWh
+tr_b1,2040,Electricity,urban central gas CHP,50.871920836390004,TWh
+tr_b1,2040,Electricity,urban central solid biomass CHP,30.75800448477,TWh
+tr_b1,2040,Heat (buildings and district heating),Fischer-Tropsch,7.74070675849,TWh
+tr_b1,2040,Heat (buildings and district heating),H2 Electrolysis,12.88383889937,TWh
+tr_b1,2040,Heat (buildings and district heating),methanolisation,0.14463924981,TWh
+tr_b1,2040,Heat (buildings and district heating),rural air heat pump,88.13190999546,TWh
+tr_b1,2040,Heat (buildings and district heating),rural biomass boiler,2.07927178969,TWh
+tr_b1,2040,Heat (buildings and district heating),rural gas boiler,25.64179853166,TWh
+tr_b1,2040,Heat (buildings and district heating),rural ground heat pump,759.29054091896,TWh
+tr_b1,2040,Heat (buildings and district heating),rural resistive heater,5.5581851245900005,TWh
+tr_b1,2040,Heat (buildings and district heating),urban central air heat pump,1029.59023892721,TWh
+tr_b1,2040,Heat (buildings and district heating),urban central gas CHP,50.87288172687,TWh
+tr_b1,2040,Heat (buildings and district heating),urban central gas boiler,98.0325289612,TWh
+tr_b1,2040,Heat (buildings and district heating),urban central resistive heater,37.77337433396,TWh
+tr_b1,2040,Heat (buildings and district heating),urban central solid biomass CHP,94.58886513993,TWh
+tr_b1,2040,Heat (buildings and district heating),urban central water pits discharger,114.44003423438001,TWh
+tr_b1,2040,Heat (buildings and district heating),urban decentral air heat pump,1345.4876848599501,TWh
+tr_b1,2040,Heat (buildings and district heating),urban decentral biomass boiler,6.51853346494,TWh
+tr_b1,2040,Heat (buildings and district heating),urban decentral gas boiler,69.39122054884,TWh
+tr_b1,2040,Heat (buildings and district heating),urban decentral resistive heater,9.452479532229999,TWh
+tr_b1,2040,Industrial process heat,heat100-200 industry heat pump,498.02582388965,TWh
+tr_b1,2040,Industrial process heat,heat100-200 industry solid biomass,0.33262805441,TWh
+tr_b1,2040,Industrial process heat,heat200-500 industry gas,9.83379983189,TWh
+tr_b1,2040,Industrial process heat,heat200-500 industry hydrogen,30.322967231630003,TWh
+tr_b1,2040,Industrial process heat,heat200-500 industry solid biomass,84.11648862061,TWh
+tr_b1,2040,Industrial process heat,heat200-500 industry solid biomass CC,1.8574997254,TWh
+tr_b1,2040,Industrial process heat,heat500+ industry gas,105.29464198534,TWh
+tr_b1,2040,Industrial process heat,heat500+ industry hydrogen,84.83047995535,TWh
+tr_b1,2040,Hydrogen,H2 Electrolysis,1039.78869591789,TWh
+tr_b1,2040,Hydrogen,H2 for industry,6.417561348,TWh
+tr_b1,2040,Hydrogen,SMR,3.9795558535000004,TWh
+tr_b1,2040,Liquid fuels,Fischer-Tropsch,96.37355056048,TWh
+tr_b1,2040,Liquid fuels,electrobiofuels,799.89617835639,TWh
+tr_b1,2040,Liquid fuels,oil refining,493.36698424015,TWh
+tr_b1,2040,Methane,biogas to gas,131.6466945952,TWh
+tr_b1,2040,Methane,gas,854.5454047927999,TWh
+tr_b1,2040,Land transport,EV,4790.795144307687,billion vkm
+tr_b1,2040,Land transport,oil,576.2725920967191,billion vkm
+tr_b1,2050,Electricity,H2 Fuel Cell,0.30419586437,TWh
+tr_b1,2050,Electricity,Offshore Wind (AC),115.86737295112,TWh
+tr_b1,2050,Electricity,Offshore Wind (DC),388.23318265398996,TWh
+tr_b1,2050,Electricity,Onshore Wind,2584.54209004215,TWh
+tr_b1,2050,Electricity,Reservoir & Dam,390.19673586235,TWh
+tr_b1,2050,Electricity,Run of River,159.79202659133,TWh
+tr_b1,2050,Electricity,Solar,2287.95135142021,TWh
+tr_b1,2050,Electricity,geothermal,8.14215327231,TWh
+tr_b1,2050,Electricity,lignite,0.10080074787000001,TWh
+tr_b1,2050,Electricity,nuclear,138.97248640277002,TWh
+tr_b1,2050,Electricity,solar-hsat,95.65290385022,TWh
+tr_b1,2050,Electricity,urban central gas CHP,43.93202670403,TWh
+tr_b1,2050,Electricity,urban central solid biomass CHP,42.81357095063,TWh
+tr_b1,2050,Electricity,urban central solid biomass CHP CC,4.3580206093600005,TWh
+tr_b1,2050,Heat (buildings and district heating),Fischer-Tropsch,5.29508745651,TWh
+tr_b1,2050,Heat (buildings and district heating),H2 Electrolysis,11.78241644238,TWh
+tr_b1,2050,Heat (buildings and district heating),H2 Fuel Cell,0.27377420311,TWh
+tr_b1,2050,Heat (buildings and district heating),Haber-Bosch,13.86144166426,TWh
+tr_b1,2050,Heat (buildings and district heating),methanolisation,0.18071635231,TWh
+tr_b1,2050,Heat (buildings and district heating),rural air heat pump,12.174435263289999,TWh
+tr_b1,2050,Heat (buildings and district heating),rural biomass boiler,2.12775470499,TWh
+tr_b1,2050,Heat (buildings and district heating),rural gas boiler,16.43834158662,TWh
+tr_b1,2050,Heat (buildings and district heating),rural ground heat pump,770.94137467413,TWh
+tr_b1,2050,Heat (buildings and district heating),rural resistive heater,7.41854168637,TWh
+tr_b1,2050,Heat (buildings and district heating),urban central air heat pump,1540.51152679913,TWh
+tr_b1,2050,Heat (buildings and district heating),urban central gas CHP,43.93202670403,TWh
+tr_b1,2050,Heat (buildings and district heating),urban central gas boiler,22.544285845970002,TWh
+tr_b1,2050,Heat (buildings and district heating),urban central resistive heater,57.12029742371001,TWh
+tr_b1,2050,Heat (buildings and district heating),urban central solid biomass CHP,132.91142167956,TWh
+tr_b1,2050,Heat (buildings and district heating),urban central solid biomass CHP CC,15.65377662921,TWh
+tr_b1,2050,Heat (buildings and district heating),urban central water pits discharger,200.66625600973998,TWh
+tr_b1,2050,Heat (buildings and district heating),urban decentral air heat pump,861.11378957275,TWh
+tr_b1,2050,Heat (buildings and district heating),urban decentral biomass boiler,5.05832455727,TWh
+tr_b1,2050,Heat (buildings and district heating),urban decentral gas boiler,32.0576688319,TWh
+tr_b1,2050,Heat (buildings and district heating),urban decentral resistive heater,3.77345450037,TWh
+tr_b1,2050,Industrial process heat,heat100-200 industry heat pump,486.57029753894,TWh
+tr_b1,2050,Industrial process heat,heat200-500 industry gas,0.6585717131600001,TWh
+tr_b1,2050,Industrial process heat,heat200-500 industry hydrogen,32.01323776989,TWh
+tr_b1,2050,Industrial process heat,heat200-500 industry solid biomass,6.11430973948,TWh
+tr_b1,2050,Industrial process heat,heat200-500 industry solid biomass CC,84.81658501473001,TWh
+tr_b1,2050,Industrial process heat,heat500+ industry gas,9.6072000519,TWh
+tr_b1,2050,Industrial process heat,heat500+ industry hydrogen,163.83986943971,TWh
+tr_b1,2050,Hydrogen,H2 Electrolysis,950.46383138136,TWh
+tr_b1,2050,Hydrogen,H2 for industry,6.417561348,TWh
+tr_b1,2050,Liquid fuels,Fischer-Tropsch,65.92509491591,TWh
+tr_b1,2050,Liquid fuels,electrobiofuels,640.0875247585501,TWh
+tr_b1,2050,Liquid fuels,oil refining,292.47500438059996,TWh
+tr_b1,2050,Methane,biogas to gas,74.27568710495,TWh
+tr_b1,2050,Methane,gas,517.67671662384,TWh
+tr_b1,2050,Land transport,EV,5382.915892480547,billion vkm
+tr_c1,2030,Electricity,Combined-Cycle Gas,22.694387970410002,TWh
+tr_c1,2030,Electricity,Offshore Wind (AC),148.75073413462002,TWh
+tr_c1,2030,Electricity,Offshore Wind (DC),18.57335594907,TWh
+tr_c1,2030,Electricity,Onshore Wind,2796.52665969643,TWh
+tr_c1,2030,Electricity,Reservoir & Dam,392.25598836828,TWh
+tr_c1,2030,Electricity,Run of River,160.4220469919,TWh
+tr_c1,2030,Electricity,Solar,2494.7467053585,TWh
+tr_c1,2030,Electricity,coal,6.144528891819999,TWh
+tr_c1,2030,Electricity,geothermal,8.12799121198,TWh
+tr_c1,2030,Electricity,lignite,246.38485855207,TWh
+tr_c1,2030,Electricity,nuclear,719.05974957726,TWh
+tr_c1,2030,Electricity,solar-hsat,50.37414993382,TWh
+tr_c1,2030,Electricity,urban central gas CHP,0.07870940683000001,TWh
+tr_c1,2030,Electricity,urban central solid biomass CHP,1.75192896629,TWh
+tr_c1,2030,Heat (buildings and district heating),Fischer-Tropsch,83.9059614103,TWh
+tr_c1,2030,Heat (buildings and district heating),H2 Electrolysis,32.48004173775,TWh
+tr_c1,2030,Heat (buildings and district heating),rural air heat pump,93.05680816121,TWh
+tr_c1,2030,Heat (buildings and district heating),rural biomass boiler,4.47655812651,TWh
+tr_c1,2030,Heat (buildings and district heating),rural gas boiler,55.34866513334,TWh
+tr_c1,2030,Heat (buildings and district heating),rural ground heat pump,763.7588446420899,TWh
+tr_c1,2030,Heat (buildings and district heating),rural resistive heater,2.61438201102,TWh
+tr_c1,2030,Heat (buildings and district heating),urban central air heat pump,722.08153164184,TWh
+tr_c1,2030,Heat (buildings and district heating),urban central gas CHP,0.08030756361,TWh
+tr_c1,2030,Heat (buildings and district heating),urban central gas boiler,154.79285148181,TWh
+tr_c1,2030,Heat (buildings and district heating),urban central resistive heater,15.270006332900001,TWh
+tr_c1,2030,Heat (buildings and district heating),urban central solid biomass CHP,5.36503819127,TWh
+tr_c1,2030,Heat (buildings and district heating),urban central water pits discharger,52.31839299549,TWh
+tr_c1,2030,Heat (buildings and district heating),urban decentral air heat pump,1634.06153541577,TWh
+tr_c1,2030,Heat (buildings and district heating),urban decentral biomass boiler,6.0460613934000005,TWh
+tr_c1,2030,Heat (buildings and district heating),urban decentral gas boiler,226.94509174949,TWh
+tr_c1,2030,Heat (buildings and district heating),urban decentral resistive heater,9.23013220127,TWh
+tr_c1,2030,Industrial process heat,heat100-200 industry heat pump,508.93096099005004,TWh
+tr_c1,2030,Industrial process heat,heat200-500 industry gas,117.77292336063,TWh
+tr_c1,2030,Industrial process heat,heat200-500 industry gas CC,10.66580872063,TWh
+tr_c1,2030,Industrial process heat,heat500+ industry gas,195.40190592105,TWh
+tr_c1,2030,Industrial process heat,heat500+ industry gas CC,9.45281992817,TWh
+tr_c1,2030,Hydrogen,H2 Electrolysis,2612.7322893502796,TWh
+tr_c1,2030,Hydrogen,H2 for industry,6.417561348,TWh
+tr_c1,2030,Hydrogen,SMR,31.85551829951,TWh
+tr_c1,2030,Hydrogen,SMR CC,66.71139157675,TWh
+tr_c1,2030,Liquid fuels,Fischer-Tropsch,960.48491099775,TWh
+tr_c1,2030,Liquid fuels,electrobiofuels,1373.84818811537,TWh
+tr_c1,2030,Liquid fuels,oil refining,1039.91125010779,TWh
+tr_c1,2030,Liquid fuels,unsustainable bioliquids,188.1605350099,TWh
+tr_c1,2030,Methane,biogas to gas,174.15256743473,TWh
+tr_c1,2030,Methane,gas,1544.44444444617,TWh
+tr_c1,2030,Land transport,EV,1507.2164498945535,billion vkm
+tr_c1,2030,Land transport,oil,3771.9660573603423,billion vkm
+tr_c1,2040,Electricity,Combined-Cycle Gas,9.000768814750002,TWh
+tr_c1,2040,Electricity,H2 Fuel Cell,18.99890575936,TWh
+tr_c1,2040,Electricity,H2 turbine,0.6091562002199999,TWh
+tr_c1,2040,Electricity,Offshore Wind (AC),143.61532792244,TWh
+tr_c1,2040,Electricity,Offshore Wind (DC),33.764623489550004,TWh
+tr_c1,2040,Electricity,Onshore Wind,2772.93582324898,TWh
+tr_c1,2040,Electricity,Open-Cycle Gas,0.91680769448,TWh
+tr_c1,2040,Electricity,Reservoir & Dam,392.3330042524,TWh
+tr_c1,2040,Electricity,Run of River,160.55243622295998,TWh
+tr_c1,2040,Electricity,Solar,2727.12074332598,TWh
+tr_c1,2040,Electricity,coal,1.26213298443,TWh
+tr_c1,2040,Electricity,geothermal,8.14319403216,TWh
+tr_c1,2040,Electricity,lignite,2.36213539315,TWh
+tr_c1,2040,Electricity,nuclear,639.4294609911799,TWh
+tr_c1,2040,Electricity,oil,0.37847956228,TWh
+tr_c1,2040,Electricity,solar-hsat,62.147742536909995,TWh
+tr_c1,2040,Electricity,urban central gas CHP,90.48595661215,TWh
+tr_c1,2040,Electricity,urban central solid biomass CHP,51.65858786417,TWh
+tr_c1,2040,Heat (buildings and district heating),Fischer-Tropsch,48.0792622269,TWh
+tr_c1,2040,Heat (buildings and district heating),H2 Electrolysis,24.12938496491,TWh
+tr_c1,2040,Heat (buildings and district heating),H2 Fuel Cell,17.09901219345,TWh
+tr_c1,2040,Heat (buildings and district heating),methanolisation,0.9891659587899999,TWh
+tr_c1,2040,Heat (buildings and district heating),rural air heat pump,89.02906434687,TWh
+tr_c1,2040,Heat (buildings and district heating),rural biomass boiler,0.6878383704000001,TWh
+tr_c1,2040,Heat (buildings and district heating),rural gas boiler,35.21721006465,TWh
+tr_c1,2040,Heat (buildings and district heating),rural ground heat pump,747.17454080066,TWh
+tr_c1,2040,Heat (buildings and district heating),rural resistive heater,7.59233468824,TWh
+tr_c1,2040,Heat (buildings and district heating),urban central air heat pump,837.5765704324699,TWh
+tr_c1,2040,Heat (buildings and district heating),urban central gas CHP,90.48661906264,TWh
+tr_c1,2040,Heat (buildings and district heating),urban central gas boiler,105.93777789294,TWh
+tr_c1,2040,Heat (buildings and district heating),urban central resistive heater,53.5062533715,TWh
+tr_c1,2040,Heat (buildings and district heating),urban central solid biomass CHP,159.15884970584,TWh
+tr_c1,2040,Heat (buildings and district heating),urban central water pits discharger,56.386608673210006,TWh
+tr_c1,2040,Heat (buildings and district heating),urban decentral air heat pump,1320.7353247172698,TWh
+tr_c1,2040,Heat (buildings and district heating),urban decentral biomass boiler,11.7335236268,TWh
+tr_c1,2040,Heat (buildings and district heating),urban decentral gas boiler,86.29671218636,TWh
+tr_c1,2040,Heat (buildings and district heating),urban decentral resistive heater,10.31660637163,TWh
+tr_c1,2040,Industrial process heat,heat100-200 industry heat pump,497.0955086751,TWh
+tr_c1,2040,Industrial process heat,heat100-200 industry solid biomass,1.2630853947999998,TWh
+tr_c1,2040,Industrial process heat,heat200-500 industry gas,1.47036462667,TWh
+tr_c1,2040,Industrial process heat,heat200-500 industry gas CC,0.19892655243000001,TWh
+tr_c1,2040,Industrial process heat,heat200-500 industry hydrogen,105.78193713031,TWh
+tr_c1,2040,Industrial process heat,heat200-500 industry solid biomass,18.679566530219997,TWh
+tr_c1,2040,Industrial process heat,heat500+ industry gas CC,0.7252221995399999,TWh
+tr_c1,2040,Industrial process heat,heat500+ industry hydrogen,189.40046533664,TWh
+tr_c1,2040,Hydrogen,H2 Electrolysis,1942.2507131392802,TWh
+tr_c1,2040,Hydrogen,H2 for industry,6.417561348,TWh
+tr_c1,2040,Hydrogen,SMR,1.65502746557,TWh
+tr_c1,2040,Liquid fuels,Fischer-Tropsch,550.3708217237499,TWh
+tr_c1,2040,Liquid fuels,electrobiofuels,768.24990073817,TWh
+tr_c1,2040,Liquid fuels,oil refining,183.58030492263,TWh
+tr_c1,2040,Methane,biogas to gas,0.40972468556,TWh
+tr_c1,2040,Methane,gas,854.54540787725,TWh
+tr_c1,2040,Land transport,EV,4790.795144307687,billion vkm
+tr_c1,2040,Land transport,oil,576.2725920967191,billion vkm
+tr_c1,2050,Electricity,H2 Fuel Cell,3.57791844236,TWh
+tr_c1,2050,Electricity,H2 turbine,0.15936726356,TWh
+tr_c1,2050,Electricity,Offshore Wind (AC),74.41369054749,TWh
+tr_c1,2050,Electricity,Offshore Wind (DC),257.98823005361,TWh
+tr_c1,2050,Electricity,Onshore Wind,2724.38317516883,TWh
+tr_c1,2050,Electricity,Reservoir & Dam,390.41975252350005,TWh
+tr_c1,2050,Electricity,Run of River,159.85781592348002,TWh
+tr_c1,2050,Electricity,Solar,2861.84789778164,TWh
+tr_c1,2050,Electricity,geothermal,8.14073097651,TWh
+tr_c1,2050,Electricity,nuclear,134.68673472452,TWh
+tr_c1,2050,Electricity,solar-hsat,32.06812905427,TWh
+tr_c1,2050,Electricity,urban central gas CHP,60.34958092586,TWh
+tr_c1,2050,Electricity,urban central solid biomass CHP,63.70406242514,TWh
+tr_c1,2050,Electricity,urban central solid biomass CHP CC,11.23369184898,TWh
+tr_c1,2050,Heat (buildings and district heating),Fischer-Tropsch,41.95572389804,TWh
+tr_c1,2050,Heat (buildings and district heating),H2 Electrolysis,17.3513362073,TWh
+tr_c1,2050,Heat (buildings and district heating),H2 Fuel Cell,3.22012504039,TWh
+tr_c1,2050,Heat (buildings and district heating),Haber-Bosch,13.86145361982,TWh
+tr_c1,2050,Heat (buildings and district heating),methanolisation,0.7895419384,TWh
+tr_c1,2050,Heat (buildings and district heating),rural air heat pump,57.54814276147,TWh
+tr_c1,2050,Heat (buildings and district heating),rural biomass boiler,1.43382369438,TWh
+tr_c1,2050,Heat (buildings and district heating),rural gas boiler,35.93988612505,TWh
+tr_c1,2050,Heat (buildings and district heating),rural ground heat pump,679.55716216783,TWh
+tr_c1,2050,Heat (buildings and district heating),rural resistive heater,7.86920868325,TWh
+tr_c1,2050,Heat (buildings and district heating),urban central air heat pump,1515.76531570899,TWh
+tr_c1,2050,Heat (buildings and district heating),urban central gas CHP,60.34958092586,TWh
+tr_c1,2050,Heat (buildings and district heating),urban central gas boiler,46.830694719920004,TWh
+tr_c1,2050,Heat (buildings and district heating),urban central resistive heater,61.32835998986,TWh
+tr_c1,2050,Heat (buildings and district heating),urban central solid biomass CHP,197.98689512213,TWh
+tr_c1,2050,Heat (buildings and district heating),urban central solid biomass CHP CC,40.43004816298,TWh
+tr_c1,2050,Heat (buildings and district heating),urban central water pits discharger,138.01349054271998,TWh
+tr_c1,2050,Heat (buildings and district heating),urban decentral air heat pump,723.6282647337,TWh
+tr_c1,2050,Heat (buildings and district heating),urban decentral biomass boiler,12.202946910569999,TWh
+tr_c1,2050,Heat (buildings and district heating),urban decentral gas boiler,92.41214184622,TWh
+tr_c1,2050,Heat (buildings and district heating),urban decentral resistive heater,17.31840010905,TWh
+tr_c1,2050,Industrial process heat,heat100-200 industry heat pump,486.57003392825004,TWh
+tr_c1,2050,Industrial process heat,heat200-500 industry hydrogen,9.21842641864,TWh
+tr_c1,2050,Industrial process heat,heat200-500 industry solid biomass,0.4986490781,TWh
+tr_c1,2050,Industrial process heat,heat200-500 industry solid biomass CC,113.88509362008,TWh
+tr_c1,2050,Industrial process heat,heat500+ industry hydrogen,173.44557136627,TWh
+tr_c1,2050,Hydrogen,H2 Electrolysis,1393.55378933866,TWh
+tr_c1,2050,Hydrogen,H2 for industry,6.417561348,TWh
+tr_c1,2050,Hydrogen,SMR,0.95217398033,TWh
+tr_c1,2050,Hydrogen,SMR CC,1.8796493166400001,TWh
+tr_c1,2050,Liquid fuels,Fischer-Tropsch,480.27376985117,TWh
+tr_c1,2050,Liquid fuels,electrobiofuels,453.01168913685,TWh
+tr_c1,2050,Liquid fuels,oil refining,261.84146243041,TWh
+tr_c1,2050,Methane,biogas to gas,10.68723960224,TWh
+tr_c1,2050,Methane,gas,517.67676762816,TWh
+tr_c1,2050,Land transport,EV,5382.915892480547,billion vkm
