@@ -11,6 +11,13 @@ mkdir -p "$F"
 run() { echo ">> $(basename "$1") ${*:2}" | sed "s|$D/||g"; $PY "$@" 2>&1 | grep -vi "warn\|^\s*$" | tail -2 || true; }
 
 # limits (Figure 1, Note S1) and LULUCF correction (Note S4)
+# main text v9 (2026-12-01): three scenarios, main runs (data/main, data/networks, data/dispatch)
+run "$S/build_limits_figure_v3.py" "$F"
+run "$S/plot_cost_security.py" "$X" "$F"
+run "$S/plot_system_differences.py" "$X" "$F/main_fig3_system.png"
+run "$S/plot_prices_v3.py" "$X" "$F"
+run "$S/plot_shock_table.py" "$X" "$F"
+# earlier main-text figures (v8), now Supplemental or archive
 run "$S/build_intro_limits_figure.py" "$F" ref
 run "$S/build_intro_limits_figure.py" "$F" 19
 run "$S/plot_limit_design.py" "$F"

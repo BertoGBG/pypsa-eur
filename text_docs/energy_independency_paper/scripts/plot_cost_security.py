@@ -64,7 +64,7 @@ for a in axes:
     for s in ("top", "right"):
         a.spines[s].set_visible(False)
 fig.tight_layout()
-fig.savefig(f"{out}/fig2_cost.png", dpi=200); fig.savefig(f"{out}/fig2_cost.pdf")
-print("wrote", f"{out}/fig2_cost.png")
+fig.savefig(f"{out}/main_fig2_cost.png", dpi=200); fig.savefig(f"{out}/main_fig2_cost.pdf")
+print("wrote", f"{out}/main_fig2_cost.png")
 for r, lab, _ in SC:
     print(lab.replace("\n", " "), f"{cum[r]:.2f} trillion EUR;", "annual bn:", tot[r].round(0).astype(int).tolist())

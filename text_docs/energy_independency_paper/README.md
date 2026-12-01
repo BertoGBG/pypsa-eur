@@ -31,6 +31,10 @@ energy_independency_paper/
    | `plot_balance_map_co2_cdr.py` | `data/maps/<set>/` | 2050 balance maps (AC, H2, CO2 stored incl. land removals) |
    | `cdr_myopic/plot_CDR_merit_order.py` | `cdr_merit_order_2050.png` | supply curve of CO2 removal (Note S11) |
 
+   Main runs of v9: `main_a1` (unlimited imports), `main_bt1` (energy security), `main_bf1` (energy security
+   per fuel); all extractions in one job: `cluster/run_extract_main.sh` (-> `text_docs/main_extract/`, copy to
+   `data/main/`); price shocks: `cluster/run_dispatch_main_years.sh`, gas x oil grid `cluster/run_dispatch_grid_year.sh <year>`.
+
    Run sets: `core` (a, b-fuel, c-fuel), `imp` (b-total, c-total), `tr` (fast land transport),
    `gr` (grid x1.5), `s250` (CO2 storage 250 Mt), `c19` (1.9 C path), `agg` (old fossil-use cap, side result).
    Suffix 0/1 = without/with LULUCF correction.
@@ -47,7 +51,13 @@ The total-import-cap values (`config/test_ei/imp_values.yaml`) use the same P_c 
 
 | Paper | File | Script |
 |---|---|---|
-| Fig. 1 | `intro_limits_ref.png` | `build_intro_limits_figure.py` |
+| **v9 (1 Dec 2026)** Fig. 1 | `main_fig1_limits.png` | `build_limits_figure_v3.py` |
+| Fig. 2 | `main_fig2_cost.png` | `plot_cost_security.py` (data/main/costs_*.csv) |
+| Fig. 3 | `main_fig3_system.png` | `plot_system_differences.py` (data/main/final_demand_main.csv, main_summary.csv) |
+| Table 2 | network volumes and congestion rents | `network_volumes.py`, `grid_congestion.py` (data/networks/) |
+| Fig. 4 | `main_fig4_prices.png` | `plot_prices_v3.py` (data/main/nodal_prices_main_carriers.csv from `nodal_price_stats.py`) |
+| Fig. 5 | `main_fig5_shocks.png` | `plot_shock_table.py` (data/dispatch/, from `dispatch_price_shock.py`) |
+| v8 Fig. 1 | `intro_limits_ref.png` | `build_intro_limits_figure.py` |
 | Fig. 2 (only cost figure) | `lever_comparison.png` | `plot_lever_comparison.py` |
 | Fig. 3 | `liquid_gap.png` | `plot_liquid_gap.py` |
 | Fig. 4 | `final_demand.png` | `plot_final_demand.py` (writes `data/final_demand_import_shares.csv`) |

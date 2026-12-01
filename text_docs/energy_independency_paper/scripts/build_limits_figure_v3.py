@@ -77,9 +77,9 @@ for ax in axes:
 axes[0].text(y0 + .3, 2350, f"imports end\n(about {round(y0)})", fontsize=8, color="#555555", va="top")
 axes[0].set_ylabel("MtCO$_2$/yr")
 fig.tight_layout()
-fig.savefig(f"{out_dir}/fig1_limits.png", dpi=200)
-fig.savefig(f"{out_dir}/fig1_limits.pdf")
-print("wrote", f"{out_dir}/fig1_limits.png")
+fig.savefig(f"{out_dir}/main_fig1_limits.png", dpi=200)
+fig.savefig(f"{out_dir}/main_fig1_limits.pdf")
+print("wrote", f"{out_dir}/main_fig1_limits.png")
 for y in (2025, 2030, 2035, 2040, 2050):
     print(y, f"net CO2 limit {net(y):7.0f} | total limit {L(y):7.0f} | European {P(y):6.0f} | imports {M(y):6.0f} |",
           " ".join(f"{c} {cap[c](y):5.0f}" for c in FOSSIL))

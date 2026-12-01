@@ -83,5 +83,5 @@ ax.set_xlim(-0.5, len(COLS) + 0.6)
 fig.text(0.5, 0.01, "Extra operating cost against model prices, bn EUR/yr (fuel prices in EUR/MWh; capacities fixed)",
          ha="center", fontsize=8.5, color=INK)
 fig.tight_layout(rect=(0.2, 0.03, 1, 1))
-fig.savefig(f"{out}/fig5_shocks.png", dpi=200); fig.savefig(f"{out}/fig5_shocks.pdf")
-print("wrote", f"{out}/fig5_shocks.png", "| blank cells:", int(np.isnan(M).sum()))
+fig.savefig(f"{out}/main_fig5_shocks.png", dpi=200); fig.savefig(f"{out}/main_fig5_shocks.pdf")
+print("wrote", f"{out}/main_fig5_shocks.png", "| blank cells:", int(np.isnan(M).sum()))

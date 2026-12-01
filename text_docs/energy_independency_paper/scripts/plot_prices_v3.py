@@ -143,7 +143,7 @@ fig.legend(handles=[Line2D([], [], color="#777777", lw=1.6, marker="o", ms=3, la
                     Patch(color="#777777", alpha=.25, label="spread across nodes (10th-90th percentile)")],
            loc="lower center", ncol=2, fontsize=8, frameon=False)
 fig.tight_layout(rect=(0, .025, 1, 1))
-fig.savefig(f"{out}/fig4_prices.png", dpi=200); fig.savefig(f"{out}/fig4_prices.pdf")
-print("wrote", f"{out}/fig4_prices.png")
+fig.savefig(f"{out}/main_fig4_prices.png", dpi=200); fig.savefig(f"{out}/main_fig4_prices.pdf")
+print("wrote", f"{out}/main_fig4_prices.png")
 for run, lab in COLS:
     print(lab, "binds:", {y: sorted(binds(run, y)) for y in Y})
