@@ -18,6 +18,9 @@ Run on the cluster from the pypsa-eur root (Gurobi, as the capacity runs):
 
 Output: one row per run and case: prices, operating cost (total and by
 carrier), fossil supply (TWh), and the duals of the climate constraints.
+Also <out>_congestion.csv (per run, case and network) and <out>_congestion_lines.csv
+(per branch): congestion of the power grid and the gas, H2 and CO2 pipelines in the
+re-optimised dispatch, as in grid_congestion.py.
 """
 import argparse
 import os
@@ -28,6 +31,8 @@ import pypsa
 import yaml
 
 sys.path.insert(0, os.getcwd())
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from grid_congestion import congestion  # noqa: E402
 from scripts.solve_network import (  # noqa: E402
     add_co2_atmosphere_constraint,
     add_fossil_import_cap_constraint,
@@ -182,7 +187,8 @@ def main():
     opts = solver_options()
     mopts = model_options()
     print("model options", mopts, flush=True)
-    rows = []
+    rows, cong_rows, cong_lines = [], [], []
+    cong_out = a.out.replace(".csv", "_congestion.csv")
     for r in a.runs:
         run = r.rstrip("/").split("/")[-1]
         for case in a.cases:
@@ -213,6 +219,15 @@ def main():
             print("custom constraints:", {k: (round(v, 2) if isinstance(v, float) else v) for k, v in chk.items()}, flush=True)
             row.update({"status": status, "condition": cond, "opex_capacity_run_bn": ref_opex})
             rows.append(row)
+            if status == "ok":
+                tot, lines = congestion(n)
+                key = {"run": run, "year": a.year, "case": case}
+                cong_rows += [{**key, **t} for t in tot]
+                cong_lines += [{**key, **x} for x in lines]
+                pd.DataFrame(cong_rows).to_csv(cong_out, index=False)
+                pd.DataFrame(cong_lines).to_csv(cong_out.replace(".csv", "_lines.csv"), index=False)
+                print("congestion:", {t["network"]: (round(100 * t["share_energy_at_limit"], 1), round(t["congestion_rent_bn"], 2))
+                                      for t in tot}, flush=True)
             if case == "model" and status == "ok":  # where does the dispatch differ from the capacity run?
                 new_by_carrier = n.statistics.opex(groupby="carrier").groupby(level="carrier").sum() / 1e9
                 d = pd.concat({"capacity_run": ref_by_carrier, "dispatch": new_by_carrier}, axis=1).fillna(0)
