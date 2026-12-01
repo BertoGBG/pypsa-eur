@@ -1,8 +1,9 @@
 """
 Slow land-transport sensitivity of the three main runs (2026-12-01): the main scenarios without the
 fast-electrification override, so the PyPSA-Eur default electric shares of config.ei_base apply
-(all new cars zero-emission from 2035). Writes config/test_ei/scenarios_sens_tr.yaml with slowtr_a,
-slowtr_bt, slowtr_bf. Usage (cluster, pypsa-eur root): pixi run python make_scenarios_sens_tr.py
+(all new cars zero-emission from 2035). Writes config/test_ei/scenarios_sens_tr.yaml with slowtr_bt only:
+unlimited imports and per fuel with slow transport already exist as s250_a1 and s250_b1 (same config as
+main_a1 / main_bf1 except the land-transport shares; checked 2026-12-01 on the network meta). Usage (cluster, pypsa-eur root): pixi run python make_scenarios_sens_tr.py
 """
 import copy
 
@@ -11,7 +12,7 @@ import yaml
 T = "config/test_ei"
 main = yaml.safe_load(open(f"{T}/scenarios_main.yaml"))
 out = {}
-for run, short in {"main_a1": "a", "main_bt1": "bt", "main_bf1": "bf"}.items():
+for run, short in {"main_bt1": "bt"}.items():
     x = copy.deepcopy(main[run])
     for k in ("land_transport_electric_share", "land_transport_ice_share"):
         x["sector"].pop(k)
