@@ -99,6 +99,15 @@ def zero_residual_capacities(n):
 
 
 def extra_functionality(n, sns):
+    # Grid losses: PyPSA bounds the loss of a branch from above by r * (s_max_pu * s_nom_max)^2, with
+    # s_nom instead of s_nom_max for non-extendable branches. The secant approximation overestimates
+    # the losses, so with fixed lines the upper bound derates every line near full loading. In the
+    # capacity run the lines are extendable and the bound (with s_nom_max) never binds; removing it
+    # here reproduces the loss model of the capacity run (found 2026-12-01: b-fuel/b-total 2035 had
+    # 0.4-0.7 TWh of shedding in importing regions SK, HU, IT, PL with it).
+    for name in ("Line-loss_upper", "Transformer-loss_upper"):
+        if name in getattr(n.model.constraints, "data", {}):
+            n.model.remove_constraints(name)
     add_co2_atmosphere_constraint(n, sns)
     add_like_for_like_constraint(n, sns)
     add_fossil_import_cap_constraint(n, sns)
