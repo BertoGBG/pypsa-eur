@@ -199,15 +199,19 @@ R_METH_EL = ("Methane and\nelectricity", "EUR/MWh", [("gas", "methane", "#e05b09
 R_LT = ("Land transport\nfuel", "EUR/MWh", [("land transport oil", "land transport fuel", "#555555")], ["oil", "imp"])
 R_SHAV = ("Shipping and\naviation fuel", "EUR/MWh", [("shipping", "shipping fuel", "#17becf"),
                                                    ("kerosene for aviation", "aviation fuel", "#9467bd")], ["oil", "imp"])
-R_HEAT = ("Industrial heat", "EUR/MWh", [("heat100-200 industry", "100-200 °C", "#fdae6b"),
+# low-temperature heat: buildings, agriculture and industrial heat below 100 C share these heat buses (as in Fig. 4)
+R_LOWT = ("Low-temperature heat\n(buildings, agriculture,\nindustry <100 °C)", "EUR/MWh",
+          [("urban central heat", "district heating", "#d62728"), ("urban decentral heat", "urban decentral", "#ff9896"),
+           ("rural heat", "rural", "#8c564b")], ["gas", "imp"])
+R_HEAT = ("Industrial heat\nabove 100 °C", "EUR/MWh", [("heat100-200 industry", "100-200 °C", "#fdae6b"),
                                          ("heat200-500 industry", "200-500 °C", "#e6550d"),
                                          ("heat500+ industry", "above 500 °C", "#7f2704")], ["gas", "imp"])
 R_PROD = ("Industrial products\n(levelised)", "EUR/t", [("P:ammonia", "ammonia", "#2ca02c"), ("P:steel", "steel", "#7f7f7f"),
                                                        ("P:cement", "cement", "#bcbd22")], [])
 R_H2 = ("Hydrogen", "EUR/MWh", [("H2", "hydrogen", "#d62728")], [])
 R_BIO = ("Solid biomass", "EUR/MWh", [("solid biomass", "solid biomass", "#6b8e23")], ["bio", "dom"])
-ROWS_MAIN = [R_CO2, R_METH_EL, R_LT, R_SHAV, R_HEAT, R_PROD]
-ROWS_FULL = [R_CO2, R_METH_EL, R_H2, R_LT, R_SHAV, R_HEAT, R_BIO, R_PROD]
+ROWS_MAIN = [R_CO2, R_METH_EL, R_LT, R_SHAV, R_LOWT, R_HEAT, R_PROD]
+ROWS_FULL = [R_CO2, R_METH_EL, R_H2, R_LT, R_SHAV, R_LOWT, R_HEAT, R_BIO, R_PROD]
 
 
 def draw_prices(ROWS, fname, title, rowh, legb):
