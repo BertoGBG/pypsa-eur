@@ -56,7 +56,8 @@ ax.set_ylabel("bn EUR/yr, against unlimited imports")
 ax.set_title("(b) Annual extra cost of energy security", fontsize=10, loc="left", fontweight="bold")
 handles = [Patch(color=col, label=lab.replace("\n", " ")) for _, lab, col in SC[1:]]
 handles += [Patch(facecolor="#999999", label="capital cost"),
-            Patch(facecolor="#999999", alpha=0.45, hatch="///", edgecolor="white", label="operating cost"),
+            Patch(facecolor="#999999", alpha=0.45, hatch="///", edgecolor="white",
+                  label="operating cost (below zero: savings,\nmainly on oil and gas)"),
             Line2D([], [], ls="", marker="o", ms=5, mfc="white", mec=INK, label="net extra cost")]
 ax.legend(handles=handles, fontsize=8, frameon=False, loc="upper right", ncol=2)
 for a in axes:
