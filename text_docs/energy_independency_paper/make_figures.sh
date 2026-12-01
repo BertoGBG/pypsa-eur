@@ -21,6 +21,7 @@ run "$S/import_dependency.py" "$X" "$X"
 run "$S/plot_lever_comparison.py" "$X" "$F"
 run "$S/plot_import_structure.py" "$X" "$F/import_structure.png"
 run "$S/plot_liquid_gap.py" "$X" "$F/liquid_gap.png"
+run "$S/plot_final_demand.py" "$X" "$F/final_demand.png"
 run "$S/plot_paper_figures.py" "$X" "$F"
 # Supplemental
 run "$S/plot_core_results.py" "$X/core_summary.csv" "$F"

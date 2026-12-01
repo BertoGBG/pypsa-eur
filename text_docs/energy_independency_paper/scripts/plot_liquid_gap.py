@@ -42,15 +42,16 @@ def read(name):
     return pd.read_csv(p) if os.path.exists(p) else None
 
 
-summ = pd.concat([d for d in (read("core_summary.csv"), read("tr_summary.csv")) if d is not None])
+summ = pd.concat([d for d in (read("core_summary.csv"), read("tr_summary.csv"), read("imp_summary.csv")) if d is not None])
 summ = summ.set_index(["run", "year"])
-fp = pd.concat([d for d in (read("fuel_production.csv"), read("fuel_production_tr.csv")) if d is not None])
+fp = pd.concat([d for d in (read("fuel_production.csv"), read("fuel_production_tr.csv"), read("fuel_production_imp.csv"))
+                if d is not None])
 fp = fp[fp.group == "liquids"]
 gt = pd.concat([d for d in (read("grid_transport.csv"), read("grid_transport_tr.csv")) if d is not None])
 gt = gt.set_index(["run", "year"])
 
-panels = [("core_a1", "a: climate target only"), ("core_b1", "b-fuel"),
-          ("tr_b1", "b-fuel, fast electrification\nof land transport"), ("core_c1", "c-fuel")]
+panels = [("core_a1", "a: climate target only"), ("core_b1", "b-fuel"), ("imp_b1", "b-total"),
+          ("tr_b1", "b-fuel, fast electrification\nof land transport")]
 panels = [(r, t) for r, t in panels if (fp.run == r).any()]
 # drop routes that are never used in the panels shown
 ROUTES = [x for x in ROUTES if fp[fp.run.isin([r for r, _ in panels]) & fp["product"].isin(x[1])].TWh.sum() > 1]

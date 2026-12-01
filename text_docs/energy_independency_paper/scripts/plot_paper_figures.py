@@ -40,18 +40,20 @@ SC = [("a", "a: climate target only"), ("b", "b-fuel: imports end with the clima
 VAR = [("core", "0", "without LULUCF correction", "black", "-"), ("core", "1", "with LULUCF correction", "#d62728", "--")]
 
 # ------------------------------------------------------------------ figure 2
+SC_COST = [("core_a", "a: climate target only"), ("core_b", "b-fuel"), ("imp_b", "b-total"),
+           ("core_c", "c-fuel"), ("imp_c", "c-total")]
 costs = {}
-for s, _ in SC:
+for s, _ in SC_COST:
     for lu in "01":
-        df = pd.read_csv(f"{OFF}/core_{s}{lu}/costs.csv", index_col=[0, 1, 2])
+        df = pd.read_csv(f"{OFF}/{s}{lu}/costs.csv", index_col=[0, 1, 2])
         df.columns = df.columns.astype(int)
         d = df.groupby(level="carrier").sum() / 1e9
         costs[(s, lu)] = d.groupby(d.index.map(rename_techs)).sum()
 allidx = pd.concat(costs.values(), axis=1).fillna(0)
 keep = allidx.index[allidx.max(axis=1) >= 1.0]
 order = preferred_order.intersection(keep).append(keep.difference(preferred_order))
-fig, axes = plt.subplots(3, 2, figsize=(13, 12.5), sharex=True, sharey=True)
-for i, (s, slab) in enumerate(SC):
+fig, axes = plt.subplots(len(SC_COST), 2, figsize=(13, 3.9 * len(SC_COST) + 0.8), sharex=True, sharey=True)
+for i, (s, slab) in enumerate(SC_COST):
     for j, lu in enumerate("01"):
         ax = axes[i, j]
         d = costs[(s, lu)].reindex(order).fillna(0)
@@ -121,136 +123,138 @@ if fp is not None:
     fig.tight_layout(rect=(0, .03, 1, .975))
     fig.savefig(f"{out}/fig3_fuels.png", dpi=170); plt.close(fig)
 
-# ------------------------------------------------------------------ figure 4
-summ = pd.read_csv(f"{src}/core_summary.csv")
-EI_ALL = pd.read_csv(f"{src}/energy_inputs.csv")
-_ic = pd.read_csv(f"{src}/industry_energy_cost.csv")
+# ------------------------------------------------------------------ prices (Fig. 5 and Fig. S9)
+def _read(name):
+    return pd.read_csv(f"{src}/{name}") if os.path.exists(f"{src}/{name}") else None
+
+
+# the total-cap summary with the dual of the import cap (imp_summary_v2) replaces the first extraction
+summ = pd.concat([d for d in (_read("core_summary.csv"),
+                              _read("imp_summary_v2.csv") if _read("imp_summary_v2.csv") is not None
+                              else _read("imp_summary.csv")) if d is not None]).set_index(["run", "year"])
+EI_ALL = pd.concat([d for d in (_read("energy_inputs.csv"), _read("energy_inputs_imp.csv")) if d is not None])
+_ic = pd.concat([d for d in (_read("industry_energy_cost.csv"), _read("industry_energy_cost_imp.csv")) if d is not None])
 _ic = _ic[(_ic.category != "internal") & ~_ic.category.str.startswith("memo")]
 IND_COST = _ic.groupby(["product", "run", "year"]).EUR_per_unit.sum()
 SOLID_POT = lambda y: float(np.interp(y, [2025, 2030, 2035, 2040, 2045, 2050], [1224, 1153, 1087, 1025, 1025, 1026]))
-summ = summ.set_index(["run", "year"])
+COLS = [("core_a", "a: climate target only"), ("core_b", "b-fuel"), ("imp_b", "b-total"), ("core_c", "c-fuel")]
+LU = [("0", "-", "without LULUCF correction"), ("1", "--", "with LULUCF correction")]
 wp = {}
-for pre in ("core",):
-    for s, _ in SC:
-        for lu in "01":
-            r = f"{pre}_{s}{lu}"
-            w = pd.read_csv(f"{OFF}/{r}/weighted_prices.csv", index_col=0)
-            w.columns = w.columns.astype(int)
-            wp[r] = w
+for pre, _ in COLS:
+    for lu, _, _ in LU:
+        w = pd.read_csv(f"{OFF}/{pre}{lu}/weighted_prices.csv", index_col=0)
+        w.columns = w.columns.astype(int)
+        wp[f"{pre}{lu}"] = w
 
-CONS = [("oil", "Oil limit", "^"), ("gas", "Gas limit", "s"), ("coal", "Coal/lignite limit", "X"), ("co2", "CO$_2$ limit", "*"),
-        ("lfl", "Like-for-like", "D"), ("seq", "CO$_2$ storage limit", "P"), ("bio", "Biomass import limit", "v"),
-        ("dom", "Solid biomass potential", "h")]
-MSIZE = {"^": 7, "s": 6, "*": 10, "D": 6, "P": 7, "v": 7, "h": 7, "X": 7}
+CONS = [("oil", "Oil limit", "^"), ("gas", "Gas limit", "s"), ("coal", "Coal/lignite limit", "X"),
+        ("imp", "Total import cap", "p"), ("co2", "CO$_2$ limit", "*"), ("lfl", "Like-for-like", "D"),
+        ("seq", "CO$_2$ storage limit", "P"), ("bio", "Biomass import limit", "v"), ("dom", "Solid biomass potential", "h")]
+MSIZE = {"^": 7, "s": 6, "*": 10, "D": 6, "P": 7, "v": 7, "h": 7, "X": 7, "p": 8}
+MK = {k: m for k, _, m in CONS}
+
+
+def _mu(m, col):
+    v = m.get(col, 0)
+    return 0.0 if v is None or pd.isna(v) else abs(v)
 
 
 def binds(run, year):
     m = summ.loc[(run, year)]
     out = set()
-    if abs(m.get("mu_oil", 0) or 0) > 0.5: out.add("oil")
-    if abs(m.get("mu_gas", 0) or 0) > 0.5: out.add("gas")
-    if any(abs(v) > 0.5 for v in [m.get("mu_coal", 0), m.get("mu_lignite", 0)] if not pd.isna(v)): out.add("coal")
-    if abs(m.get("co2_price", 0) or 0) > 0.5: out.add("co2")
-    if abs(m.get("mu_like_for_like", 0) or 0) > 0.5: out.add("lfl")
-    if abs(m.get("mu_sequestration", 0) or 0) > 0.5: out.add("seq")
-    # biomass import cap binds when the import price rises above its cost (54 EUR/MWh)
-    w = wp[run]
+    for col, key in [("mu_oil", "oil"), ("mu_gas", "gas"), ("mu_coal", "coal"), ("mu_lignite", "coal"),
+                     ("mu_import_cap", "imp"), ("co2_price", "co2"), ("mu_like_for_like", "lfl"),
+                     ("mu_sequestration", "seq")]:
+        if _mu(m, col) > 0.5: out.add(key)
+    w = wp[run]  # biomass import cap binds when the import price rises above its cost (54 EUR/MWh)
     if "solid biomass import" in w.index:
         v = w.loc["solid biomass import"].get(year)
         if v is not None and not pd.isna(v) and v > 54.5: out.add("bio")
-    # European solid biomass potential binds when solid biomass use reaches the domestic potential
     use = EI_ALL[(EI_ALL.run == run) & (EI_ALL.year == year) & (EI_ALL.input == "solid biomass")].TWh.sum()
     if use >= 0.98 * SOLID_POT(year): out.add("dom")
     return out
 
 
-ROWS_FULL = [("Electricity", "AC", []), ("Hydrogen", "H2", []), ("Methane", "gas", ["gas"]),
-        ("Price of fossil CO$_2$", "CO2", ["co2"]), ("Shipping fuel", "shipping", ["oil", "gas"]),
-        ("Aviation fuel", "kerosene for aviation", ["oil"]), ("Land transport fuel (oil)", "land transport oil", ["oil"]),
-        ("Industrial heat\nabove 500 °C", "IH", ["gas"]), ("Solid biomass", "solid biomass", ["bio", "dom"]),
-        ("Ammonia\n(levelised)", "P:ammonia", []), ("Steel\n(levelised)", "P:steel", []),
-        ("Cement\n(levelised)", "P:cement", [])]
-ROWS_MAIN = [("Price of fossil CO$_2$", "CO2", ["co2"]), ("Methane", "gas", ["gas"]),
-             ("Land transport fuel (oil)", "land transport oil", ["oil"]), ("Aviation fuel", "kerosene for aviation", ["oil"]),
-             ("Industrial heat\nabove 500 °C", "IH", ["gas"])]
-MK = {k: m for k, _, m in CONS}
+def series(run, key):
+    if key == "CO2":  # price of fossil CO2 = CO2-limit price + like-for-like price
+        cp = summ.loc[run]["co2_price"].reindex(Y).fillna(0).clip(lower=0)
+        lf = (-summ.loc[run]["mu_like_for_like"]).reindex(Y).fillna(0).clip(lower=0)
+        return cp + lf
+    if key.startswith("P:"):
+        prod = key[2:]
+        try:
+            return IND_COST.loc[prod].loc[run].reindex(Y)
+        except KeyError:
+            return pd.Series(index=Y, dtype=float)
+    return wp[run].loc[key].reindex(Y) if key in wp[run].index else pd.Series(index=Y, dtype=float)
 
 
-def draw_points(ax, r, series, col, relevant, hollow):
-    for y in Y:
-        v = series.get(y)
-        if v is None or pd.isna(v): continue
-        b = [c for c in relevant if c in binds(r, y)]
-        if not b:
-            ax.plot(y, v, marker="o", ms=3, color=col, mfc="white" if hollow else col)
-            continue
-        for k, c in enumerate(b):
-            dx = (k - (len(b) - 1) / 2) * 0.7
-            ax.plot(y + dx, v, marker=MK[c], ms=MSIZE[MK[c]], color=col, mfc="white" if hollow else col, mew=1.2)
+# row: (label, unit, [(key, line label, colour)], constraints marked in this row)
+R_CO2 = ("Price of fossil CO$_2$", "EUR/tCO$_2$", [("CO2", "fossil CO$_2$", "black")], ["co2", "lfl"])
+R_METH_EL = ("Methane and\nelectricity", "EUR/MWh", [("gas", "methane", "#e05b09"), ("AC", "electricity", "#1f77b4")],
+             ["gas", "imp"])
+R_LT = ("Land transport\nfuel", "EUR/MWh", [("land transport oil", "land transport fuel", "#555555")], ["oil", "imp"])
+R_SHAV = ("Shipping and\naviation fuel", "EUR/MWh", [("shipping", "shipping fuel", "#17becf"),
+                                                   ("kerosene for aviation", "aviation fuel", "#9467bd")], ["oil", "imp"])
+R_HEAT = ("Industrial heat", "EUR/MWh", [("heat100-200 industry", "100-200 °C", "#fdae6b"),
+                                         ("heat200-500 industry", "200-500 °C", "#e6550d"),
+                                         ("heat500+ industry", "above 500 °C", "#7f2704")], ["gas", "imp"])
+R_PROD = ("Industrial products\n(levelised)", "EUR/t", [("P:ammonia", "ammonia", "#2ca02c"), ("P:steel", "steel", "#7f7f7f"),
+                                                       ("P:cement", "cement", "#bcbd22")], [])
+R_H2 = ("Hydrogen", "EUR/MWh", [("H2", "hydrogen", "#d62728")], [])
+R_BIO = ("Solid biomass", "EUR/MWh", [("solid biomass", "solid biomass", "#6b8e23")], ["bio", "dom"])
+ROWS_MAIN = [R_CO2, R_METH_EL, R_LT, R_SHAV, R_HEAT, R_PROD]
+ROWS_FULL = [R_CO2, R_METH_EL, R_H2, R_LT, R_SHAV, R_HEAT, R_BIO, R_PROD]
 
 
 def draw_prices(ROWS, fname, title, rowh, legb):
-    fig, axes = plt.subplots(len(ROWS) + 1, 3, figsize=(13, rowh * (len(ROWS) + 1) + 1.6), sharex=True, sharey="row",
-                             gridspec_kw={"height_ratios": [1.3] + [1] * len(ROWS)})
-    # top row: which constraints bind
-    for j, (s, slab) in enumerate(SC):
+    fig, axes = plt.subplots(len(ROWS) + 1, len(COLS), figsize=(15, rowh * (len(ROWS) + 1) + 2.2), sharex=True,
+                             sharey="row", gridspec_kw={"height_ratios": [1.4] + [1] * len(ROWS)})
+    for j, (pre, clab) in enumerate(COLS):
         ax = axes[0, j]
-        for v, (pre, lu, vlab, col, ls) in enumerate(VAR):
-            r = f"{pre}_{s}{lu}"
-            for ci, (c, clab, m) in enumerate(CONS):
+        for v, (lu, _, _) in enumerate(LU):
+            r = f"{pre}{lu}"
+            for ci, (c, _, m) in enumerate(CONS):
                 ys = [y for y in Y if c in binds(r, y)]
-                ax.plot([y + (v - (len(VAR) - 1) / 2) * 0.8 for y in ys], [ci] * len(ys), ls="", marker=m, ms=MSIZE[m] * 0.85,
-                        color=col, mfc="white" if lu == "1" else col, mew=1.1)
+                ax.plot([y + (v - .5) * .9 for y in ys], [ci] * len(ys), ls="", marker=m, ms=MSIZE[m] * .85,
+                        color="black" if lu == "0" else "#d62728", mfc="black" if lu == "0" else "white", mew=1.1)
         ax.set_yticks(range(len(CONS))); ax.set_yticklabels([c[1] for c in CONS], fontsize=8)
-        ax.set_ylim(-0.6, len(CONS) - 0.4); ax.invert_yaxis(); ax.grid(alpha=.3)
-        ax.set_title(slab, fontsize=10)
-    axes[0, 0].set_ylabel("Binding\nconstraints", fontsize=8.5)
-    for i, (rlab, key, relevant) in enumerate(ROWS, start=1):
-        for j, (s, slab) in enumerate(SC):
+        ax.set_ylim(-.6, len(CONS) - .4); ax.invert_yaxis(); ax.grid(alpha=.3)
+        ax.set_title(clab, fontsize=10.5)
+    axes[0, 0].set_ylabel("Binding\nconstraints\n(black: without,\nred: with LULUCF corr.)", fontsize=8)
+    for i, (rlab, unit, lines, relevant) in enumerate(ROWS, start=1):
+        for j, (pre, _) in enumerate(COLS):
             ax = axes[i, j]
-            if key == "CO2":
-                # price of fossil CO2 = CO2-limit price + like-for-like price; markers show which binds
-                for pre, lu, vlab, col, ls in VAR:
-                    r = f"{pre}_{s}{lu}"
-                    cp = summ.loc[r]["co2_price"].reindex(Y).fillna(0).clip(lower=0)
-                    lf = (-summ.loc[r]["mu_like_for_like"]).reindex(Y).fillna(0).clip(lower=0)
-                    v = cp + lf
+            for key, llab, col in lines:
+                for lu, ls, _ in LU:
+                    r = f"{pre}{lu}"
+                    v = series(r, key)
                     ax.plot(Y, v.values, color=col, ls=ls, lw=1.3)
-                    draw_points(ax, r, v, col, ["co2", "lfl"], lu == "1")
-            elif key == "IH":
-                for pre, lu, vlab, col, ls in VAR:
-                    r = f"{pre}_{s}{lu}"
-                    band = "heat500+ industry"
-                    v = wp[r].loc[band].reindex(Y) if band in wp[r].index else pd.Series(index=Y, dtype=float)
-                    ax.plot(Y, v.values, color=col, ls=ls, lw=1.3)
-                    draw_points(ax, r, v, col, relevant, lu == "1")
-            elif key.startswith("P:"):
-                prod = key[2:]
-                for pre, lu, vlab, col, ls in VAR:
-                    r = f"{pre}_{s}{lu}"
-                    v = IND_COST.loc[prod].loc[r].reindex(Y) if (prod in IND_COST.index.get_level_values(0) and r in IND_COST.loc[prod].index.get_level_values(0)) else pd.Series(index=Y, dtype=float)
-                    ax.plot(Y, v.values, color=col, ls=ls, lw=1.3, marker="o", ms=3, mfc="white" if lu == "1" else col)
-            else:
-                for pre, lu, vlab, col, ls in VAR:
-                    r = f"{pre}_{s}{lu}"
-                    v = summ.loc[r]["co2_price"].reindex(Y) if key == "CO2" else (
-                        wp[r].loc[key].reindex(Y) if key in wp[r].index else pd.Series(index=Y, dtype=float))
-                    ax.plot(Y, v.values, color=col, ls=ls, lw=1.3)
-                    draw_points(ax, r, v, col, relevant, lu == "1")
-            unit = "EUR/tCO$_2$" if key == "CO2" else ("EUR/t" if key.startswith("P:") else "EUR/MWh")
+                    for y in Y:
+                        val = v.get(y)
+                        if val is None or pd.isna(val): continue
+                        b = [c for c in relevant if c in binds(r, y)]
+                        if not b:
+                            ax.plot(y, val, marker="o", ms=2.5, color=col, mfc=col if lu == "0" else "white")
+                        for k, c in enumerate(b):
+                            dx = (k - (len(b) - 1) / 2) * .7
+                            ax.plot(y + dx, val, marker=MK[c], ms=MSIZE[MK[c]] * .85, color=col,
+                                    mfc=col if lu == "0" else "white", mew=1.1)
             if j == 0: ax.set_ylabel(f"{rlab}\n{unit}", fontsize=8.5)
             ax.set_xticks(Y); ax.grid(alpha=.3)
-    handles = [Line2D([], [], color=c, ls=ls, marker="o", ms=4, mfc="white" if lu == "1" else c, label=l) for _, lu, l, c, ls in VAR]
+        if len(lines) > 1:
+            axes[i, -1].legend(handles=[Line2D([], [], color=c, lw=1.5, label=l) for _, l, c in lines],
+                               fontsize=7.5, loc="center left", bbox_to_anchor=(1.01, .5), frameon=False)
+    handles = [Line2D([], [], color="gray", ls=ls, marker="o", ms=4, mfc="gray" if lu == "0" else "white", label=l)
+               for lu, ls, l in LU]
     handles += [Line2D([], [], color="gray", ls="", marker=m, ms=MSIZE[m], label=f"{lab} binds") for _, lab, m in CONS]
-    from matplotlib.patches import Patch
-    handles += [Line2D([], [], color="gray", ls="", marker="o", ms=3, label="no relevant limit binds"),
-    ]
     fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8, frameon=False)
     fig.suptitle(title, fontsize=12)
-    fig.tight_layout(rect=(0, legb, 1, .98))
+    fig.tight_layout(rect=(0, legb, .93, .98))
     fig.savefig(f"{out}/{fname}", dpi=170); plt.close(fig)
 
 
-draw_prices(ROWS_FULL, "fig4_prices.png", "Binding constraints, price of fossil CO$_2$ and demand-weighted prices of energy carriers", 2.3, .05)
-draw_prices(ROWS_MAIN, "fig5_prices_main.png", "Which limit sets the prices: binding constraints, price of fossil CO$_2$ and fuel prices", 2.4, .065)
+draw_prices(ROWS_FULL, "fig4_prices.png",
+            "Binding constraints, price of fossil CO$_2$, prices of energy carriers and cost of industrial products", 2.0, .06)
+draw_prices(ROWS_MAIN, "fig5_prices_main.png",
+            "Binding constraints, price of fossil CO$_2$, energy prices and cost of industrial products", 2.1, .07)
 print("written")

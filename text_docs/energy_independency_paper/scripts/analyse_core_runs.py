@@ -42,7 +42,8 @@ for f in sorted(glob.glob(f"{pattern}/networks/solved_*.nc")):
     co2 = [i for i in gc.index if str(i).startswith("CO2Limit")]
     r["co2_price"] = -gc.at[co2[0], "mu"] if co2 else float("nan")
     for name, col in [("fossil_fuel_limit", "mu_aggregate"), ("like_for_like", "mu_like_for_like"),
-                      ("co2_sequestration_limit", "mu_sequestration")]:
+                      ("co2_sequestration_limit", "mu_sequestration"),
+                      ("fossil_import_cap", "mu_import_cap")]:
         r[col] = gc.at[name, "mu"] if name in gc.index else float("nan")
     for c in FOSSIL:
         name = f"energy_limit_security_{c}"

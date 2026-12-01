@@ -20,13 +20,14 @@ energy_independency_paper/
 
    | Script | Output | Content |
    |---|---|---|
-   | `analyse_core_runs.py "results/<set>_*" <set>_summary.csv` | `<set>_summary.csv` | system cost, fuel use, constraint duals, prices, removals per run and year |
+   | `analyse_core_runs.py "results/<set>_*" <set>_summary.csv` | `<set>_summary.csv` (total-cap runs: `imp_summary_v2.csv`, with the import-cap dual) | system cost, fuel use, constraint duals, prices, removals per run and year |
    | `energy_inputs_by_sector.py` | `energy_inputs*.csv` | energy input per sector and carrier |
    | `fossil_use_by_sector.py` | `fossil_by_sector.csv` | fossil use per sector |
    | `fuel_production.py` | `fuel_production*.csv` | synthetic and biogenic liquids and methane |
    | `grid_and_transport.py` | `grid_transport*.csv` | grid and pipeline volumes, land-transport energy |
    | `industry_energy_cost.py` | `industry_energy_cost*.csv` | levelised cost of ammonia, steel, cement |
    | `sector_supply.py` | `sector_supply.csv` | supply of each final demand |
+   | `final_demand_by_sector.py` | `final_demand.csv` | final energy of each end-use sector by carrier, no double counting, with what the imported share needs |
    | `plot_balance_map_co2_cdr.py` | `data/maps/<set>/` | 2050 balance maps (AC, H2, CO2 stored incl. land removals) |
    | `cdr_myopic/plot_CDR_merit_order.py` | `cdr_merit_order_2050.png` | supply curve of CO2 removal (Note S11) |
 
@@ -49,11 +50,11 @@ The total-import-cap values (`config/test_ei/imp_values.yaml`) use the same P_c 
 | Fig. 1 | `intro_limits_ref.png` | `build_intro_limits_figure.py` |
 | Fig. 2 (only cost figure) | `lever_comparison.png` | `plot_lever_comparison.py` |
 | Fig. 3 | `liquid_gap.png` | `plot_liquid_gap.py` |
-| Fig. 4 | `import_structure.png` | `import_dependency.py` (data) + `plot_import_structure.py` |
+| Fig. 4 | `final_demand.png` | `plot_final_demand.py` (writes `data/final_demand_import_shares.csv`) |
 | Fig. 5 | `fig5_prices_main.png` | `plot_paper_figures.py` |
 | S1 | `limits_aggregate.png`, `limits_split.png` | `plot_limit_design.py` |
 | S4 | `lulucf_correction_eea2026.png` | `build_lulucf_figure.py` (EEA 2026 data in `data/inputs/`) |
-| S10 | `fig2_costs.png`, `fig3_fuels.png`, `fig4_prices.png`, `fuels_by_sector.png`, `sector_supply.png` | `plot_paper_figures.py`, `plot_energy_inputs.py`, `plot_sector_supply.py` |
+| S10 | `fig2_costs.png` (S7), `fig3_fuels.png`, `fig4_prices.png` (S9), `import_structure.png` (S10), `fuels_by_sector.png`, `sector_supply.png` | `plot_paper_figures.py`, `plot_import_structure.py`, `plot_energy_inputs.py`, `plot_sector_supply.py` |
 | S11 | `fuel_markups.png`, `fuel_limit_duals.png`, Table S9 rows (`co2_lfl_rows.tex`) | `plot_fuel_markups.py`, `plot_fuel_limit_duals.py`, `table_co2_lfl.py` |
 | S12 | `grid_transport.png` | `plot_grid_transport.py` |
 | S13 | `maps_2050_lulucf.png`, `maps_2050_lulucf_tr.png` | `compose_2050_maps.py` (tiles from the cluster) |
