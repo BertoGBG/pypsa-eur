@@ -41,7 +41,7 @@ fd = pd.read_csv(f"{src}/final_demand_v2.csv")
 dep = pd.read_csv(f"{src}/import_dependency.csv").set_index(["run", "year"])
 ei = pd.concat([pd.read_csv(f"{src}/{f}") for f in ("energy_inputs.csv", "energy_inputs_imp.csv")
                 if os.path.exists(f"{src}/{f}")])
-Y = [2025, 2030, 2035, 2040, 2045, 2050]
+Y = [2030, 2035, 2040, 2045, 2050]  # 2025 left out: the same starting point in all scenarios
 SCEN = [("core_a1", "a: climate target only"), ("core_b1", "b-fuel"), ("imp_b1", "b-total"), ("core_c1", "c-fuel")]
 CAT = [  # category, colour
     ("wind", "#235ebc"), ("solar", "#f9d002"), ("hydro", "#298c81"), ("nuclear", "#ff8c00"),
