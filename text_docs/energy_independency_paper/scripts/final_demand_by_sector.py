@@ -41,7 +41,7 @@ INPUT = {"AC": "electricity", "low voltage": "electricity", "H2": "hydrogen", "g
          "lignite": "lignite", "NH3": "ammonia", "unsustainable bioliquids": "non-fossil liquids"}
 CONVERSION = ("electrolysis", "smr", "sabatier", "fischer", "methanolisation", "biomass to liquid",
               "electrobiofuels", "biogas to gas", "biomass to methanol", "biomass-to-methanol", "h2 fuel cell",
-              "haber", "bioliquids", "dac", "biochar", "afforestation", "perennials", "rock weathering",
+              "bioliquids", "dac", "biochar", "afforestation", "perennials", "rock weathering",
               "co2", "ccgt", "ocgt", "chp", "nuclear", "allam", "geothermal", "h2 turbine", "pipeline",
               "distribution", "battery", "storage", "refining", "water", "discharger", "charger", "v2g",
               "evaporation", "expansion", "compression", "liquefaction", "import")
@@ -56,7 +56,7 @@ def sector(link_carrier, out_bus_carrier):
     if "industry" in str(out_bus_carrier) and "heat" in str(out_bus_carrier): return "Industrial process heat"
     if k in ("dc", "ac") or any(s in k for s in CONVERSION): return None
     if any(s in k for s in ["industry", "bof", "dri", "eaf", "cement", "clinker", "naphtha", "steel", "hvc",
-                            "process emissions"]):
+                            "process emissions", "haber"]):  # ammonia is a product: Haber-Bosch is an industrial process
         return "Other industrial processes"
     if any(s in k for s in ["boiler", "heat pump", "resistive heater", "solar thermal"]):
         return "Heat for buildings"
@@ -140,7 +140,7 @@ for r in runs:
         pset = n.get_switchable_as_dense("Load", "p_set")
         for l in n.loads.index:
             inp = INPUT.get(bc.get(n.loads.at[l, "bus"]))
-            if inp is None: continue
+            if inp is None or inp == "ammonia": continue  # ammonia demand is met by Haber-Bosch, counted above
             twh = float((pset[l] * w).sum() / 1e6)
             c = n.loads.at[l, "carrier"].lower()
             sec = ("Land transport" if "land transport" in c else "Aviation" if "kerosene" in c or "aviation" in c
@@ -198,6 +198,28 @@ for r in runs:
         LB = n.loads.index[n.loads.bus.isin(sb)]
         use += float(pset[LB].mul(w, axis=0).sum().sum() / 1e6) if len(LB) else 0.0
         rows.append({"run": run, "year": y, "sector": "_biomass", "input": "use", "TWh": use})
+        SUPPLY = {"Electricity": ["AC", "low voltage"], "Hydrogen": ["H2"],
+                  "Heat for buildings": ["rural heat", "urban central heat", "urban decentral heat"],
+                  "Industrial process heat": ["heat100-200 industry", "heat200-500 industry", "heat500+ industry"]}
+        SKIP_EXACT = ("AC", "DC")
+        SKIP_SUB = ("pipeline", "distribution", "battery", "H2 Store", "water tank", "water pit", "V2G", "BEV charger",
+                    "Pumped Hydro", "PHS", "ptes", "Transmission", "transmission")
+        inv = {nice: c for c, nice in n.carriers.nice_name.items() if isinstance(nice, str) and nice}
+        for grp, bcs in SUPPLY.items():
+            bcs = [b for b in bcs if b in bc.unique()]
+            if not bcs: continue
+            eb = n.statistics.energy_balance(bus_carrier=bcs, groupby="carrier")
+            eb = eb.groupby(level=["component", "carrier"]).sum() / 1e6
+            for (comp, car), v in eb.items():
+                if v <= 0.05 or car in SKIP_EXACT or any(k in car for k in SKIP_SUB): continue
+                c0 = inv.get(car, car)
+                L = n.links.index[n.links.carrier == c0] if comp == "Link" else []
+                if len(L):
+                    b0 = bc.get(n.links.loc[L, "bus0"].iloc[0])
+                    fuel = INPUT.get(b0, str(b0))
+                else:
+                    fuel = c0
+                rows.append({"run": run, "year": y, "sector": f"_supply|{grp}|{fuel}", "input": car, "TWh": v})
         rows.append({"run": run, "year": y, "sector": "_hydrogen", "input": "SMR share", "TWh": f_smr})
         rows.append({"run": run, "year": y, "sector": "_hydrogen", "input": "gas per H2 of SMR", "TWh": gas_per_h2})
         rows.append({"run": run, "year": y, "sector": "_hydrogen", "input": "fossil share of gas", "TWh": share["gas"]})

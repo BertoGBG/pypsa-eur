@@ -27,7 +27,7 @@ energy_independency_paper/
    | `grid_and_transport.py` | `grid_transport*.csv` | grid and pipeline volumes, land-transport energy |
    | `industry_energy_cost.py` | `industry_energy_cost*.csv` | levelised cost of ammonia, steel, cement |
    | `sector_supply.py` | `sector_supply.csv` | supply of each final demand |
-   | `final_demand_by_sector.py` | `final_demand.csv` | final energy of each end-use sector by carrier, no double counting, with what the imported share needs |
+   | `final_demand_by_sector.py` | `final_demand_v2.csv` (runs a1, b1, b-total 1, c1) | final energy of industry and transport by carrier; supply of electricity, hydrogen and heat by technology and input fuel; what the imported share needs |
    | `plot_balance_map_co2_cdr.py` | `data/maps/<set>/` | 2050 balance maps (AC, H2, CO2 stored incl. land removals) |
    | `cdr_myopic/plot_CDR_merit_order.py` | `cdr_merit_order_2050.png` | supply curve of CO2 removal (Note S11) |
 

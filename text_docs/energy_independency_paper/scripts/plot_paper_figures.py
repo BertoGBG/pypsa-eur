@@ -165,6 +165,10 @@ def binds(run, year):
                      ("mu_import_cap", "imp"), ("co2_price", "co2"), ("mu_like_for_like", "lfl"),
                      ("mu_sequestration", "seq")]:
         if _mu(m, col) > 0.5: out.add(key)
+    # total-cap runs: the per-fuel gas and oil limits left in by the config merge equal the cap once the
+    # allowance is zero (2050), so their dual belongs to the total import cap
+    if run.startswith("imp_") and out & {"gas", "oil"}:
+        out -= {"gas", "oil"}; out.add("imp")
     w = wp[run]  # biomass import cap binds when the import price rises above its cost (54 EUR/MWh)
     if "solid biomass import" in w.index:
         v = w.loc["solid biomass import"].get(year)
