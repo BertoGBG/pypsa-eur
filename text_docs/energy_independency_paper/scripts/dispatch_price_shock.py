@@ -20,7 +20,9 @@ Output: one row per run and case: prices, operating cost (total and by
 carrier), fossil supply (TWh), and the duals of the climate constraints.
 Also <out>_congestion.csv (per run, case and network) and <out>_congestion_lines.csv
 (per branch): congestion of the power grid and the gas, H2 and CO2 pipelines in the
-re-optimised dispatch, as in grid_congestion.py.
+re-optimised dispatch, as in grid_congestion.py; <out>_nodal_prices.csv (per run, case and
+bus: mean and maximum shadow price, load and its cost). With --save-dir, every solved dispatch
+network is exported as <save-dir>/<run>_<year>_<case>.nc (about 18 MB each).
 """
 import argparse
 import os
@@ -32,7 +34,7 @@ import yaml
 
 sys.path.insert(0, os.getcwd())
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from grid_congestion import congestion  # noqa: E402
+from grid_congestion import congestion, nodal_prices  # noqa: E402
 from scripts.solve_network import (  # noqa: E402
     add_co2_atmosphere_constraint,
     add_fossil_import_cap_constraint,
@@ -180,6 +182,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cases", nargs="*", default=DEFAULT_CASES,
                     help='case names, or "grid" for the 8 gas x oil grid points')
+    ap.add_argument("--save-dir", default=None, help="export each solved dispatch network here")
     ap.add_argument("runs", nargs="+")
     a = ap.parse_args()
     if a.cases == ["grid"]:
@@ -187,7 +190,9 @@ def main():
     opts = solver_options()
     mopts = model_options()
     print("model options", mopts, flush=True)
-    rows, cong_rows, cong_lines = [], [], []
+    rows, cong_rows, cong_lines, nodal = [], [], [], []
+    if a.save_dir:
+        os.makedirs(a.save_dir, exist_ok=True)
     cong_out = a.out.replace(".csv", "_congestion.csv")
     for r in a.runs:
         run = r.rstrip("/").split("/")[-1]
@@ -226,6 +231,10 @@ def main():
                 cong_lines += [{**key, **x} for x in lines]
                 pd.DataFrame(cong_rows).to_csv(cong_out, index=False)
                 pd.DataFrame(cong_lines).to_csv(cong_out.replace(".csv", "_lines.csv"), index=False)
+                nodal.append(nodal_prices(n).assign(run=run, year=a.year, case=case))
+                pd.concat(nodal).to_csv(a.out.replace(".csv", "_nodal_prices.csv"), index=False)
+                if a.save_dir:
+                    n.export_to_netcdf(f"{a.save_dir}/{run}_{a.year}_{case}.nc")
                 print("congestion:", {t["network"]: (round(100 * t["share_energy_at_limit"], 1), round(t["congestion_rent_bn"], 2))
                                       for t in tot}, flush=True)
             if case == "model" and status == "ok":  # where does the dispatch differ from the capacity run?

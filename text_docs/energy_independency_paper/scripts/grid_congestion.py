@@ -94,6 +94,22 @@ def congestion(n):
     return rows, line_rows
 
 
+def nodal_prices(n):
+    """Per bus: time-weighted mean and maximum shadow price (EUR/MWh, EUR/t for CO2 buses), the
+    load attached (TWh) and its cost at the shadow price (bn EUR). Oil, methanol, coal, lignite and
+    NH3 are single European buses in these runs, so only electricity, gas, H2 and heat vary by node."""
+    w = n.snapshot_weightings.generators
+    mp = n.buses_t.marginal_price
+    pset = n.get_switchable_as_dense("Load", "p_set")
+    load = pset.T.groupby(n.loads.bus).sum().T.reindex(columns=mp.columns, fill_value=0.0)
+    b = n.buses.loc[mp.columns]
+    return pd.DataFrame({"bus": mp.columns, "carrier": b.carrier.values, "location": b.location.values,
+                         "price_mean": ((mp.mul(w, axis=0)).sum() / w.sum()).values,
+                         "price_max": mp.max().values,
+                         "load_TWh": (load.mul(w, axis=0).sum() / 1e6).values,
+                         "load_cost_bn": ((mp * load).mul(w, axis=0).sum() / 1e9).values})
+
+
 def main():
     import pypsa
 
