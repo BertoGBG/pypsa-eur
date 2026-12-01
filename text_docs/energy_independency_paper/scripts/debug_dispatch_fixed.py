@@ -38,7 +38,8 @@ def load(scale=1.0, tol=None):
 
 # F: as dispatch_price_shock.py (zeroing at 1e-4, model options), IIS if infeasible
 # G: as F without the custom constraints (isolates the import cap / like-for-like / CO2 atmosphere)
-for label, scale, extra, tol in [("F", 1.0, True, 1e-4), ("G", 1.0, False, 1e-4)]:
+# H: as the capacity run in operation: no cleanup, no slack, all constraints, model options; IIS if infeasible
+for label, scale, extra, tol in [("H", 1.0, True, None)]:
     n = load(scale, tol)
     opts = dict(base, DualReductions=0)
     status, cond = n.optimize(solver_name="gurobi", solver_options=opts, **model_options(),

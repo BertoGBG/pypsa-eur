@@ -75,6 +75,11 @@ def model_options():
 # Instead every bus gets load shedding and a load sink at PyPSA-Eur's default cost, with PyPSA-Eur's own
 # add_load_balance_components; their use is reported and must stay at numerical-dust level.
 SLACK = {"enable": True, "all_carriers": True, "carriers": {}, "default_cost": 1e5}
+# No slack on land buses (unit "ha"): their outgoing links convert land into fuel with factors up to
+# 638 092 MWh/ha (NO0 "1G land", a data artefact of a near-zero land area), so slack land at 1e5 EUR/ha
+# would create fuel at ~0.2 EUR/MWh (93 TWh of bioliquids in Norway at 120/120 in a first test).
+# All other bus types convert with factors <= 7.7 (checked 2026-12-01).
+NO_SLACK_UNITS = ("ha",)
 CAP_TOL = 1e-4  # only used by the (no longer called) zero_residual_capacities
 
 
@@ -167,6 +172,9 @@ def main():
             n.optimize.fix_optimal_capacities()
             add_load_balance_components(n, SLACK, sign=1)   # load shedding
             add_load_balance_components(n, SLACK, sign=-1)  # load sinks
+            sl = n.generators.index[(n.generators.carrier == "load")
+                                    & n.generators.bus.map(n.buses.unit).isin(NO_SLACK_UNITS)]
+            n.remove("Generator", sl)
             prices = {}
             for f in FUELS:
                 g = n.generators.index[n.generators.carrier == f]

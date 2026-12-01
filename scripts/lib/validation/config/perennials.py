@@ -20,6 +20,11 @@ class PerennialsConfig(ConfigModel):
         2,
         description="CO2 removal credited as carbon dioxide removal (tCO2/ha/yr) when 1st-generation biofuel cropland is converted to grass-clover. It includes the credited share of the soil carbon gain, e.g. 2.2 tCO2/ha/yr for grass-clover (0.6 tC/ha/yr, DCA report 193, Table 3.4, at any N level) minus the uncertainty deduction and the reversals at ploughing when the sward is re-sown every 4-8 years (carbon farming certification methodologies under Regulation (EU) 2024/3012). Grass-clover is fertilised like the 1st-generation crops it replaces, so the field N2O and the ammonia demand do not change.",
     )
+    hectares_per_mwh: float = Field(
+        0.06,
+        gt=0,
+        description="Land of 1st-generation biofuel crops per MWh of unsustainable bioliquids (ha/MWh), as in upstream PyPSA-Eur (0.06 ha/MWh, about 16.7 MWh of fuel per ha). With free use of the unsustainable bioliquids and perennials, the 1G cropland shared by both uses is the bioliquid potential times this factor, so the land-to-fuel yield is the same in every node. Before, the yield was the bioliquid potential divided by the cropland from the crop data, which exploded where the two data sets disagree (e.g. 638 092 MWh/ha in Norway).",
+    )
     land_multiplier: float = Field(
         1.0,
         ge=0,

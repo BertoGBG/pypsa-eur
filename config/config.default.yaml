@@ -508,6 +508,7 @@ renewable:
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#perennials_cf
 perennials:
   sequestration_co2_credited: 2
+  hectares_per_mwh: 0.06
   land_multiplier: 1.0
 
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#conventional_cf

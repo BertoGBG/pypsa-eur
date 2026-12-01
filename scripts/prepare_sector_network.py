@@ -1401,6 +1401,7 @@ def free_unsustainable_bioliquids(
     biomass_potentials_file=None,
     perennials_yields_file=None,
     sequestration_co2_credited=None,
+    hectares_per_mwh=0.06,
 ):
     """
     Let the optimisation choose how much of the unsustainable bioliquids to
@@ -1416,6 +1417,11 @@ def free_unsustainable_bioliquids(
     tCO2. In each location, the share of the land used for bioliquids plus the
     share converted to perennials is therefore at most one.
 
+    The shared land of a location is its bioliquid potential times
+    ``hectares_per_mwh`` (as in upstream PyPSA-Eur), so the land-to-fuel yield
+    is 1/``hectares_per_mwh`` everywhere. The perennials keep their own
+    potential from the crop data (``add_perennials``) and are limited by both.
+
     Parameters
     ----------
     n : pypsa.Network
@@ -1427,6 +1433,8 @@ def free_unsustainable_bioliquids(
         1G crop yields per node (MWh of crop/ha/y).
     sequestration_co2_credited : float, optional
         Credited CO2 sequestration of perennials (tCO2/ha/y).
+    hectares_per_mwh : float, optional
+        1G cropland per MWh of unsustainable bioliquids (ha/MWh).
     """
     gens = n.generators.index[n.generators.carrier == "unsustainable bioliquids"]
     if gens.empty:
@@ -1460,8 +1468,11 @@ def free_unsustainable_bioliquids(
             links = per_node.index
             land = area.reindex(per_node.values).sum()
         fuel = n.generators.at[gen, "e_sum_max"]
-        if not (land > 0 and fuel > 0 and np.isfinite(fuel)):
+        if not (fuel > 0 and np.isfinite(fuel)):
             continue
+        # shared cropland from the bioliquid potential with a uniform yield (upstream
+        # convention); the crop-data area is kept for the perennials' own potential
+        land = fuel * hectares_per_mwh
 
         land_bus = f"{location} 1G land"
         n.add("Bus", land_bus, location=location, carrier="1G land", unit="ha")
@@ -1474,7 +1485,7 @@ def free_unsustainable_bioliquids(
             e_initial=land,
             e_cyclic=False,
         )
-        yield_fuel = fuel / land  # MWh of fuel per ha
+        yield_fuel = 1.0 / hectares_per_mwh  # MWh of fuel per ha, uniform
         n.add(
             "Link",
             gen + " land",
@@ -8887,6 +8898,7 @@ def main(
             sequestration_co2_credited=(
                 params.perennials["sequestration_co2_credited"] if couple else None
             ),
+            hectares_per_mwh=params.perennials.get("hectares_per_mwh", 0.06),
         )
 
     if options.get("afforestation"):
