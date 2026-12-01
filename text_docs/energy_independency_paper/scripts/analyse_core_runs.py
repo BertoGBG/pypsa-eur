@@ -59,7 +59,14 @@ for f in sorted(glob.glob(f"{pattern}/networks/solved_*.nc")):
         L = n.links.index[n.links.carrier == carrier]
         r[f"cdr_{k}_Mt"] = (n.links_t.p0[L].mul(w, axis=0)).sum().sum() / 1e6 if len(L) else 0.0
     dac = n.links.index[n.links.carrier == "DAC"]
-    r["dac_Mt"] = (n.links_t.p0[dac].mul(w, axis=0)).sum().sum() / 1e6 if len(dac) else 0.0
+    # 2026-12-01 fix: port 0 of a DAC link is its electricity input (TWh), not CO2; the CO2 captured is the
+    # injection into the "co2 stored" bus (the port whose bus carrier is "co2 stored")
+    r["dac_Mt"] = 0.0
+    for k in range(1, 6):
+        col, pk = f"bus{k}", f"p{k}"
+        if len(dac) and col in n.links.columns and pk in n.links_t:
+            ids = dac[(n.links.loc[dac, col].map(n.buses.carrier) == "co2 stored").values].intersection(n.links_t[pk].columns)
+            r["dac_Mt"] += float(-(n.links_t[pk][ids].mul(w, axis=0)).sum().sum()) / 1e6
     # solid biomass imports: store "solid biomass import" -> links from the EU import bus
     bio = n.links.index[n.links.bus0 == "EU solid biomass import"]
     r["biomass_import_TWh"] = (n.links_t.p0[bio].mul(w, axis=0)).sum().sum() / 1e6 if len(bio) else 0.0

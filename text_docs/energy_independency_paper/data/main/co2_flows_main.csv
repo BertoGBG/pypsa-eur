@@ -1,0 +1,575 @@
+run,year,kind,group,carrier,MtCO2
+main_a1,2025,use,geological storage,co2 sequestered,0.0
+main_a1,2025,capture,fossil,steel emission CC,3.533181244605912e-05
+main_a1,2025,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_a1,2025,capture,process,cement emission CC,4.625127003152026e-05
+main_a1,2025,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_a1,2025,use,synthetic fuels and chemicals,Sabatier,8.879048864606513e-05
+main_a1,2025,use,synthetic fuels and chemicals,Fischer-Tropsch,6.456180389966688e-05
+main_a1,2025,capture,process,process emissions CC,4.6028236464527775e-05
+main_a1,2025,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_a1,2025,capture,fossil,SMR CC,6.180600184993244e-05
+main_a1,2025,capture,biomass,heat100-200 industry solid biomass CC,4.7015565301453715e-05
+main_a1,2025,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,3.4641320385233173e-09
+main_a1,2025,capture,fossil,heat100-200 industry gas CC,3.601710836334927e-05
+main_a1,2025,use,synthetic fuels and chemicals,heat100-200 industry gas CC,1.766758289834457e-08
+main_a1,2025,capture,biomass,heat200-500 industry solid biomass CC,4.84119948501665e-05
+main_a1,2025,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,5.449660644703759e-09
+main_a1,2025,capture,fossil,heat200-500 industry gas CC,3.998113666226257e-05
+main_a1,2025,use,synthetic fuels and chemicals,heat200-500 industry gas CC,1.837711069224557e-08
+main_a1,2025,capture,fossil,heat500+ industry gas CC,4.589839149012699e-05
+main_a1,2025,use,synthetic fuels and chemicals,heat500+ industry gas CC,1.8937684701781497e-08
+main_a1,2025,capture,biomass,solid biomass for industry CC,3.5488317739852546e-05
+main_a1,2025,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_a1,2025,capture,fossil,gas for industry CC,2.9328070169014077e-05
+main_a1,2025,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_a1,2025,use,synthetic fuels and chemicals,methanolisation,0.00043990497120234627
+main_a1,2025,capture,air (DAC),DAC,5.415961722452612e-05
+main_a1,2025,capture,fossil,urban central gas CHP CC,3.13729548511117e-05
+main_a1,2025,capture,biomass,urban central solid biomass CHP CC,3.6312372846355204e-05
+main_a1,2025,removal,afforestation,co2 afforestation,0.00011516567115414533
+main_a1,2025,removal,perennials,co2 perennials,2.0871581172820783e-05
+main_a1,2025,removal,biochar,co2 biochar,1.8277852746500608e-05
+main_a1,2025,removal,rock weathering,co2 rock weathering,2.2030632519012255e-05
+main_a1,2030,use,geological storage,co2 sequestered,0.0010692418700730241
+main_a1,2030,capture,fossil,steel emission CC,6.375435652319045e-05
+main_a1,2030,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_a1,2030,capture,process,cement emission CC,9.527636878282629e-05
+main_a1,2030,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_a1,2030,use,synthetic fuels and chemicals,Sabatier,4.741285073722974e-05
+main_a1,2030,use,synthetic fuels and chemicals,Fischer-Tropsch,4.857521911728221e-05
+main_a1,2030,capture,process,process emissions CC,0.0001520314684516813
+main_a1,2030,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_a1,2030,capture,fossil,SMR CC,0.00014486707130954038
+main_a1,2030,capture,biomass,heat100-200 industry solid biomass CC,8.367850528766186e-05
+main_a1,2030,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,7.941234800886025e-09
+main_a1,2030,capture,fossil,heat100-200 industry gas CC,6.017438298805911e-05
+main_a1,2030,use,synthetic fuels and chemicals,heat100-200 industry gas CC,1.9020592099031844e-08
+main_a1,2030,capture,biomass,heat200-500 industry solid biomass CC,0.00011085829267945674
+main_a1,2030,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,1.3196105174726999e-08
+main_a1,2030,capture,fossil,heat200-500 industry gas CC,8.942670782270456e-05
+main_a1,2030,use,synthetic fuels and chemicals,heat200-500 industry gas CC,1.8880697362805097e-08
+main_a1,2030,capture,fossil,heat500+ industry gas CC,9.289151165890717e-05
+main_a1,2030,use,synthetic fuels and chemicals,heat500+ industry gas CC,2.0655784058041947e-08
+main_a1,2030,capture,biomass,solid biomass for industry CC,0.00011486861384798501
+main_a1,2030,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_a1,2030,capture,fossil,gas for industry CC,6.185755069536202e-05
+main_a1,2030,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_a1,2030,use,synthetic fuels and chemicals,methanolisation,9.264899029755132e-05
+main_a1,2030,capture,air (DAC),DAC,5.185015513213922e-05
+main_a1,2030,capture,fossil,urban central gas CHP CC,7.250329728271355e-05
+main_a1,2030,capture,biomass,urban central solid biomass CHP CC,6.390992349931877e-05
+main_a1,2030,removal,afforestation,co2 afforestation,0.00015528987211165145
+main_a1,2030,removal,perennials,co2 perennials,2.8643285029063973e-05
+main_a1,2030,removal,biochar,co2 biochar,1.9326915274390676e-05
+main_a1,2030,removal,rock weathering,co2 rock weathering,2.2959078838929324e-05
+main_a1,2035,use,geological storage,co2 sequestered,99.9999999298794
+main_a1,2035,capture,fossil,steel emission CC,2.979093803441449
+main_a1,2035,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_a1,2035,capture,process,cement emission CC,26.30043864462994
+main_a1,2035,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_a1,2035,use,synthetic fuels and chemicals,Sabatier,3.644264795265908e-05
+main_a1,2035,use,synthetic fuels and chemicals,Fischer-Tropsch,5.7941719960554315e-05
+main_a1,2035,capture,process,process emissions CC,24.047486973647477
+main_a1,2035,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_a1,2035,capture,fossil,SMR CC,5.724911329987587
+main_a1,2035,capture,biomass,heat100-200 industry solid biomass CC,0.0001547951747024078
+main_a1,2035,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,4.0939240429894804e-09
+main_a1,2035,capture,fossil,heat100-200 industry gas CC,3.711692148692105e-05
+main_a1,2035,use,synthetic fuels and chemicals,heat100-200 industry gas CC,2.1278176564260342e-08
+main_a1,2035,capture,biomass,heat200-500 industry solid biomass CC,1.3333155632869382
+main_a1,2035,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,1.5403521381243282e-08
+main_a1,2035,capture,fossil,heat200-500 industry gas CC,7.982776743077731e-05
+main_a1,2035,use,synthetic fuels and chemicals,heat200-500 industry gas CC,2.3152550754923032e-08
+main_a1,2035,capture,fossil,heat500+ industry gas CC,0.000138243331571782
+main_a1,2035,use,synthetic fuels and chemicals,heat500+ industry gas CC,2.141273366144727e-08
+main_a1,2035,capture,biomass,solid biomass for industry CC,26.40855762624769
+main_a1,2035,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_a1,2035,capture,fossil,gas for industry CC,0.00012796600064069724
+main_a1,2035,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_a1,2035,use,synthetic fuels and chemicals,methanolisation,7.00470331293798e-05
+main_a1,2035,capture,air (DAC),DAC,9.184063861786072e-05
+main_a1,2035,capture,fossil,urban central gas CHP CC,9.727042734449033e-05
+main_a1,2035,capture,biomass,urban central solid biomass CHP CC,13.205633450216833
+main_a1,2035,removal,afforestation,co2 afforestation,38.536770962737315
+main_a1,2035,removal,perennials,co2 perennials,9.543059488022678
+main_a1,2035,removal,biochar,co2 biochar,2.6157334039132008e-05
+main_a1,2035,removal,rock weathering,co2 rock weathering,7.590569604105248e-05
+main_a1,2040,use,geological storage,co2 sequestered,179.99999998962392
+main_a1,2040,capture,fossil,steel emission CC,2.777320642112221
+main_a1,2040,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_a1,2040,capture,process,cement emission CC,76.61114745918663
+main_a1,2040,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_a1,2040,use,synthetic fuels and chemicals,Sabatier,4.5799081797527607e-05
+main_a1,2040,use,synthetic fuels and chemicals,Fischer-Tropsch,0.00010650177931933076
+main_a1,2040,capture,process,process emissions CC,23.526056537378135
+main_a1,2040,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_a1,2040,capture,fossil,SMR CC,1.7177239943730644
+main_a1,2040,capture,biomass,heat100-200 industry solid biomass CC,0.00015121422906925734
+main_a1,2040,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,4.685230199719487e-09
+main_a1,2040,capture,fossil,heat100-200 industry gas CC,3.0868461543157375e-05
+main_a1,2040,use,synthetic fuels and chemicals,heat100-200 industry gas CC,5.136504449348485e-08
+main_a1,2040,capture,biomass,heat200-500 industry solid biomass CC,15.157535180298808
+main_a1,2040,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,7.702220701427968e-10
+main_a1,2040,capture,fossil,heat200-500 industry gas CC,6.7017027321894e-05
+main_a1,2040,use,synthetic fuels and chemicals,heat200-500 industry gas CC,4.79340904447542e-08
+main_a1,2040,capture,fossil,heat500+ industry gas CC,0.00021551936961900577
+main_a1,2040,use,synthetic fuels and chemicals,heat500+ industry gas CC,5.05044138565448e-08
+main_a1,2040,capture,biomass,solid biomass for industry CC,35.43175706411315
+main_a1,2040,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_a1,2040,capture,fossil,gas for industry CC,0.0002836723827223943
+main_a1,2040,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_a1,2040,use,synthetic fuels and chemicals,methanolisation,8.284945665572446e-05
+main_a1,2040,capture,air (DAC),DAC,0.0001500959345070158
+main_a1,2040,capture,fossil,urban central gas CHP CC,7.99072492763266e-05
+main_a1,2040,capture,biomass,urban central solid biomass CHP CC,24.77771634480726
+main_a1,2040,removal,afforestation,co2 afforestation,72.67934302711905
+main_a1,2040,removal,perennials,co2 perennials,21.330255256347353
+main_a1,2040,removal,biochar,co2 biochar,2.9208555822584636e-05
+main_a1,2040,removal,rock weathering,co2 rock weathering,36.491374730686346
+main_a1,2045,use,geological storage,co2 sequestered,249.99999998587157
+main_a1,2045,capture,fossil,steel emission CC,2.6008584683075746
+main_a1,2045,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_a1,2045,capture,process,cement emission CC,89.95645961657168
+main_a1,2045,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_a1,2045,use,synthetic fuels and chemicals,Sabatier,3.5998767470453633e-05
+main_a1,2045,use,synthetic fuels and chemicals,Fischer-Tropsch,0.0001125622831987637
+main_a1,2045,capture,process,process emissions CC,22.187863626361203
+main_a1,2045,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_a1,2045,capture,fossil,SMR CC,1.7080098562313477
+main_a1,2045,capture,biomass,heat100-200 industry solid biomass CC,0.00014287111857503177
+main_a1,2045,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,2.6921815634862714e-09
+main_a1,2045,capture,fossil,heat100-200 industry gas CC,2.669262584766286e-05
+main_a1,2045,use,synthetic fuels and chemicals,heat100-200 industry gas CC,3.2329081320716234e-08
+main_a1,2045,capture,biomass,heat200-500 industry solid biomass CC,50.058815130542094
+main_a1,2045,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,6.730299163227004e-10
+main_a1,2045,capture,fossil,heat200-500 industry gas CC,4.677208428025269e-05
+main_a1,2045,use,synthetic fuels and chemicals,heat200-500 industry gas CC,3.067344272415724e-08
+main_a1,2045,capture,fossil,heat500+ industry gas CC,0.000248044021713727
+main_a1,2045,use,synthetic fuels and chemicals,heat500+ industry gas CC,3.226952892338846e-08
+main_a1,2045,capture,biomass,solid biomass for industry CC,36.31133480458663
+main_a1,2045,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_a1,2045,capture,fossil,gas for industry CC,2.688806402962597
+main_a1,2045,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_a1,2045,use,synthetic fuels and chemicals,methanolisation,8.512081985151583e-05
+main_a1,2045,capture,air (DAC),DAC,21.754763148250827
+main_a1,2045,capture,fossil,urban central gas CHP CC,0.00016166378542730538
+main_a1,2045,capture,biomass,urban central solid biomass CHP CC,22.73269686631898
+main_a1,2045,removal,afforestation,co2 afforestation,71.19648331608413
+main_a1,2045,removal,perennials,co2 perennials,21.60370640791155
+main_a1,2045,removal,biochar,co2 biochar,1.900523111007841e-05
+main_a1,2045,removal,rock weathering,co2 rock weathering,36.491376955190475
+main_a1,2050,use,geological storage,co2 sequestered,250.00000001051916
+main_a1,2050,capture,fossil,steel emission CC,0.05991079672217356
+main_a1,2050,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_a1,2050,capture,process,cement emission CC,89.95646814529765
+main_a1,2050,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_a1,2050,use,synthetic fuels and chemicals,Sabatier,6.500709013051225e-05
+main_a1,2050,use,synthetic fuels and chemicals,Fischer-Tropsch,0.0001587662592221994
+main_a1,2050,capture,process,process emissions CC,20.84947193690196
+main_a1,2050,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_a1,2050,capture,fossil,SMR CC,4.227480674067136e-05
+main_a1,2050,capture,biomass,heat100-200 industry solid biomass CC,0.00010880919408276114
+main_a1,2050,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,2.5265136014526517e-09
+main_a1,2050,capture,fossil,heat100-200 industry gas CC,2.1606696943717564e-05
+main_a1,2050,use,synthetic fuels and chemicals,heat100-200 industry gas CC,5.7046868092739055e-08
+main_a1,2050,capture,biomass,heat200-500 industry solid biomass CC,49.88105077013798
+main_a1,2050,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,9.099161910436947e-11
+main_a1,2050,capture,fossil,heat200-500 industry gas CC,3.7782563106123286e-05
+main_a1,2050,use,synthetic fuels and chemicals,heat200-500 industry gas CC,5.375212264044742e-08
+main_a1,2050,capture,fossil,heat500+ industry gas CC,0.00010064599376417547
+main_a1,2050,use,synthetic fuels and chemicals,heat500+ industry gas CC,4.9039955817215975e-08
+main_a1,2050,capture,biomass,solid biomass for industry CC,37.18250037667158
+main_a1,2050,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_a1,2050,capture,fossil,gas for industry CC,1.7487325510910205
+main_a1,2050,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_a1,2050,use,synthetic fuels and chemicals,methanolisation,0.11360720330090358
+main_a1,2050,capture,air (DAC),DAC,29.224972191467874
+main_a1,2050,capture,fossil,urban central gas CHP CC,5.679132782244827e-05
+main_a1,2050,capture,biomass,urban central solid biomass CHP CC,21.210356850765027
+main_a1,2050,removal,afforestation,co2 afforestation,71.25627579762809
+main_a1,2050,removal,perennials,co2 perennials,21.949292498003214
+main_a1,2050,removal,biochar,co2 biochar,2.2572433677601903e-05
+main_a1,2050,removal,rock weathering,co2 rock weathering,36.491376155689906
+main_bt1,2025,use,geological storage,co2 sequestered,0.0
+main_bt1,2025,capture,fossil,steel emission CC,3.054867515745414e-05
+main_bt1,2025,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bt1,2025,capture,process,cement emission CC,4.117269680792322e-05
+main_bt1,2025,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bt1,2025,use,synthetic fuels and chemicals,Sabatier,8.659813076251476e-05
+main_bt1,2025,use,synthetic fuels and chemicals,Fischer-Tropsch,6.009774788538492e-05
+main_bt1,2025,capture,process,process emissions CC,4.371278400257096e-05
+main_bt1,2025,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bt1,2025,capture,fossil,SMR CC,4.9126046569353615e-05
+main_bt1,2025,capture,biomass,heat100-200 industry solid biomass CC,4.705472728545526e-05
+main_bt1,2025,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,2.042920515268343e-09
+main_bt1,2025,capture,fossil,heat100-200 industry gas CC,3.695916154804332e-05
+main_bt1,2025,use,synthetic fuels and chemicals,heat100-200 industry gas CC,1.2949493291526048e-08
+main_bt1,2025,capture,biomass,heat200-500 industry solid biomass CC,4.839897497574865e-05
+main_bt1,2025,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,4.6018532529678405e-09
+main_bt1,2025,capture,fossil,heat200-500 industry gas CC,4.127675046810653e-05
+main_bt1,2025,use,synthetic fuels and chemicals,heat200-500 industry gas CC,1.465433464699878e-08
+main_bt1,2025,capture,fossil,heat500+ industry gas CC,4.558364996911755e-05
+main_bt1,2025,use,synthetic fuels and chemicals,heat500+ industry gas CC,1.3802037236279932e-08
+main_bt1,2025,capture,biomass,solid biomass for industry CC,3.535959976641491e-05
+main_bt1,2025,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bt1,2025,capture,fossil,gas for industry CC,2.8064612214131056e-05
+main_bt1,2025,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bt1,2025,use,synthetic fuels and chemicals,methanolisation,0.00040329043893758766
+main_bt1,2025,capture,air (DAC),DAC,4.2610694837196244e-05
+main_bt1,2025,capture,fossil,urban central gas CHP CC,2.831140534259927e-05
+main_bt1,2025,capture,biomass,urban central solid biomass CHP CC,3.191627263649579e-05
+main_bt1,2025,removal,afforestation,co2 afforestation,0.0001093550756726271
+main_bt1,2025,removal,perennials,co2 perennials,2.125164935234545e-05
+main_bt1,2025,removal,biochar,co2 biochar,1.5642163232129338e-05
+main_bt1,2025,removal,rock weathering,co2 rock weathering,2.141618346686432e-05
+main_bt1,2030,use,geological storage,co2 sequestered,0.0012386963676916394
+main_bt1,2030,capture,fossil,steel emission CC,8.632204255747278e-05
+main_bt1,2030,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bt1,2030,capture,process,cement emission CC,0.00013313014638299358
+main_bt1,2030,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bt1,2030,use,synthetic fuels and chemicals,Sabatier,5.671130025062274e-05
+main_bt1,2030,use,synthetic fuels and chemicals,Fischer-Tropsch,6.533684417354018e-05
+main_bt1,2030,capture,process,process emissions CC,0.0001801377895959646
+main_bt1,2030,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bt1,2030,capture,fossil,SMR CC,0.00021116157265427021
+main_bt1,2030,capture,biomass,heat100-200 industry solid biomass CC,9.196767736647406e-05
+main_bt1,2030,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,6.487838712007721e-09
+main_bt1,2030,capture,fossil,heat100-200 industry gas CC,5.821237720056401e-05
+main_bt1,2030,use,synthetic fuels and chemicals,heat100-200 industry gas CC,1.53405636592309e-08
+main_bt1,2030,capture,biomass,heat200-500 industry solid biomass CC,0.0001126990431315609
+main_bt1,2030,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,1.1160998327437661e-08
+main_bt1,2030,capture,fossil,heat200-500 industry gas CC,8.443265627805843e-05
+main_bt1,2030,use,synthetic fuels and chemicals,heat200-500 industry gas CC,1.6166115591556985e-08
+main_bt1,2030,capture,fossil,heat500+ industry gas CC,9.274936068058273e-05
+main_bt1,2030,use,synthetic fuels and chemicals,heat500+ industry gas CC,1.7274320327370957e-08
+main_bt1,2030,capture,biomass,solid biomass for industry CC,0.00010932044557479683
+main_bt1,2030,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bt1,2030,capture,fossil,gas for industry CC,6.391951400584942e-05
+main_bt1,2030,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bt1,2030,use,synthetic fuels and chemicals,methanolisation,0.0001159374740184425
+main_bt1,2030,capture,air (DAC),DAC,7.610261240053608e-05
+main_bt1,2030,capture,fossil,urban central gas CHP CC,9.181526449293632e-05
+main_bt1,2030,capture,biomass,urban central solid biomass CHP CC,8.476944816520785e-05
+main_bt1,2030,removal,afforestation,co2 afforestation,0.00020465074325326667
+main_bt1,2030,removal,perennials,co2 perennials,3.531929514744059e-05
+main_bt1,2030,removal,biochar,co2 biochar,2.193478180050483e-05
+main_bt1,2030,removal,rock weathering,co2 rock weathering,2.9539459508883146e-05
+main_bt1,2035,use,geological storage,co2 sequestered,3.585665694650889e-05
+main_bt1,2035,capture,fossil,steel emission CC,0.0002752285271380952
+main_bt1,2035,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bt1,2035,capture,process,cement emission CC,7.561040530812286
+main_bt1,2035,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bt1,2035,use,synthetic fuels and chemicals,Sabatier,9.097831032257301e-05
+main_bt1,2035,use,synthetic fuels and chemicals,Fischer-Tropsch,22.99689567042879
+main_bt1,2035,capture,process,process emissions CC,16.8733805558048
+main_bt1,2035,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bt1,2035,capture,fossil,SMR CC,5.613675962194121e-05
+main_bt1,2035,capture,biomass,heat100-200 industry solid biomass CC,8.866242993640747e-05
+main_bt1,2035,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,2.6427418231646967e-08
+main_bt1,2035,capture,fossil,heat100-200 industry gas CC,3.5667852641571756e-05
+main_bt1,2035,use,synthetic fuels and chemicals,heat100-200 industry gas CC,4.700980206758603e-08
+main_bt1,2035,capture,biomass,heat200-500 industry solid biomass CC,0.0002584387201837056
+main_bt1,2035,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,3.4912011704953906e-08
+main_bt1,2035,capture,fossil,heat200-500 industry gas CC,0.00016260417871676413
+main_bt1,2035,use,synthetic fuels and chemicals,heat200-500 industry gas CC,4.671014820494599e-08
+main_bt1,2035,capture,fossil,heat500+ industry gas CC,0.00017646056390488503
+main_bt1,2035,use,synthetic fuels and chemicals,heat500+ industry gas CC,5.4459872341101854e-08
+main_bt1,2035,capture,biomass,solid biomass for industry CC,0.031012817587663076
+main_bt1,2035,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bt1,2035,capture,fossil,gas for industry CC,0.00016060443273864283
+main_bt1,2035,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bt1,2035,use,synthetic fuels and chemicals,methanolisation,1.4698891314026636
+main_bt1,2035,capture,air (DAC),DAC,0.00013792215495114738
+main_bt1,2035,capture,fossil,urban central gas CHP CC,4.762876587985413e-05
+main_bt1,2035,capture,biomass,urban central solid biomass CHP CC,7.860012695572806e-05
+main_bt1,2035,removal,afforestation,co2 afforestation,0.00018688912860202208
+main_bt1,2035,removal,perennials,co2 perennials,2.8591032036698833e-05
+main_bt1,2035,removal,biochar,co2 biochar,1.2874092081983852e-05
+main_bt1,2035,removal,rock weathering,co2 rock weathering,3.692470969466223e-05
+main_bt1,2040,use,geological storage,co2 sequestered,120.05723751556363
+main_bt1,2040,capture,fossil,steel emission CC,21.521468646680695
+main_bt1,2040,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bt1,2040,capture,process,cement emission CC,63.73036225847798
+main_bt1,2040,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bt1,2040,use,synthetic fuels and chemicals,Sabatier,5.789062152014228e-05
+main_bt1,2040,use,synthetic fuels and chemicals,Fischer-Tropsch,19.287887717744645
+main_bt1,2040,capture,process,process emissions CC,23.674068715177235
+main_bt1,2040,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bt1,2040,capture,fossil,SMR CC,5.3243721878866963e-05
+main_bt1,2040,capture,biomass,heat100-200 industry solid biomass CC,7.536409258728252e-05
+main_bt1,2040,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,1.2327111372553842e-08
+main_bt1,2040,capture,fossil,heat100-200 industry gas CC,2.481134848476849e-05
+main_bt1,2040,use,synthetic fuels and chemicals,heat100-200 industry gas CC,1.2267556864566926e-07
+main_bt1,2040,capture,biomass,heat200-500 industry solid biomass CC,0.0005726157087647726
+main_bt1,2040,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,3.4841889321749864e-09
+main_bt1,2040,capture,fossil,heat200-500 industry gas CC,0.00011294818329329287
+main_bt1,2040,use,synthetic fuels and chemicals,heat200-500 industry gas CC,1.0472004220392005e-07
+main_bt1,2040,capture,fossil,heat500+ industry gas CC,0.0001612938745748509
+main_bt1,2040,use,synthetic fuels and chemicals,heat500+ industry gas CC,1.107273640356724e-07
+main_bt1,2040,capture,biomass,solid biomass for industry CC,31.887660838929566
+main_bt1,2040,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bt1,2040,capture,fossil,gas for industry CC,0.00012439156502690532
+main_bt1,2040,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bt1,2040,use,synthetic fuels and chemicals,methanolisation,1.4698049263428488
+main_bt1,2040,capture,air (DAC),DAC,0.00017874879040065205
+main_bt1,2040,capture,fossil,urban central gas CHP CC,5.07402513824581e-05
+main_bt1,2040,capture,biomass,urban central solid biomass CHP CC,7.390297510687296e-05
+main_bt1,2040,removal,afforestation,co2 afforestation,28.965123772959124
+main_bt1,2040,removal,perennials,co2 perennials,4.233200222886286
+main_bt1,2040,removal,biochar,co2 biochar,1.1816139272061865e-05
+main_bt1,2040,removal,rock weathering,co2 rock weathering,4.292228592723689e-05
+main_bt1,2045,use,geological storage,co2 sequestered,248.65340842425985
+main_bt1,2045,capture,fossil,steel emission CC,70.25411683495616
+main_bt1,2045,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bt1,2045,capture,process,cement emission CC,89.88902999751497
+main_bt1,2045,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bt1,2045,use,synthetic fuels and chemicals,Sabatier,9.376766046769032e-05
+main_bt1,2045,use,synthetic fuels and chemicals,Fischer-Tropsch,11.713932429299977
+main_bt1,2045,capture,process,process emissions CC,22.333008131448693
+main_bt1,2045,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bt1,2045,capture,fossil,SMR CC,1.7805003249129644e-05
+main_bt1,2045,capture,biomass,heat100-200 industry solid biomass CC,0.00011878467886310701
+main_bt1,2045,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,3.067210888343154e-09
+main_bt1,2045,capture,fossil,heat100-200 industry gas CC,1.8709977225314534e-05
+main_bt1,2045,use,synthetic fuels and chemicals,heat100-200 industry gas CC,4.3282844049503624e-08
+main_bt1,2045,capture,biomass,heat200-500 industry solid biomass CC,32.29322968198859
+main_bt1,2045,capture,fossil,heat200-500 industry gas CC,3.703663553897729e-05
+main_bt1,2045,use,synthetic fuels and chemicals,heat200-500 industry gas CC,4.060379937051022e-08
+main_bt1,2045,capture,fossil,heat500+ industry gas CC,5.1420423840839676e-05
+main_bt1,2045,use,synthetic fuels and chemicals,heat500+ industry gas CC,4.189553954329101e-08
+main_bt1,2045,capture,biomass,solid biomass for industry CC,37.01002784973235
+main_bt1,2045,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bt1,2045,capture,fossil,gas for industry CC,0.582175385124091
+main_bt1,2045,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bt1,2045,use,synthetic fuels and chemicals,methanolisation,1.834292496966924
+main_bt1,2045,capture,air (DAC),DAC,6.54950783160262
+main_bt1,2045,capture,fossil,urban central gas CHP CC,3.9436431427461776e-05
+main_bt1,2045,capture,biomass,urban central solid biomass CHP CC,3.290348547275301
+main_bt1,2045,removal,afforestation,co2 afforestation,37.0062264339987
+main_bt1,2045,removal,perennials,co2 perennials,9.543152647763147
+main_bt1,2045,removal,biochar,co2 biochar,9.740820575225084e-06
+main_bt1,2045,removal,rock weathering,co2 rock weathering,4.450268162437361e-05
+main_bt1,2050,use,geological storage,co2 sequestered,249.99999950520242
+main_bt1,2050,capture,fossil,steel emission CC,20.032714509430786
+main_bt1,2050,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bt1,2050,capture,process,cement emission CC,89.91856889715964
+main_bt1,2050,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bt1,2050,use,synthetic fuels and chemicals,Sabatier,7.410038474495014e-05
+main_bt1,2050,use,synthetic fuels and chemicals,Fischer-Tropsch,17.049945825742594
+main_bt1,2050,capture,process,process emissions CC,20.98527961085498
+main_bt1,2050,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bt1,2050,capture,fossil,SMR CC,1.93972117993014e-05
+main_bt1,2050,capture,biomass,heat100-200 industry solid biomass CC,5.3881717930564236e-05
+main_bt1,2050,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,2.5662436878082796e-09
+main_bt1,2050,capture,fossil,heat100-200 industry gas CC,1.4945843574635958e-05
+main_bt1,2050,use,synthetic fuels and chemicals,heat100-200 industry gas CC,3.697067968975345e-08
+main_bt1,2050,capture,biomass,heat200-500 industry solid biomass CC,35.16765021241518
+main_bt1,2050,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,3.8042942793264796e-10
+main_bt1,2050,capture,fossil,heat200-500 industry gas CC,4.02364509345044e-05
+main_bt1,2050,use,synthetic fuels and chemicals,heat200-500 industry gas CC,3.4979069126972804e-08
+main_bt1,2050,capture,fossil,heat500+ industry gas CC,5.2786175110280164e-05
+main_bt1,2050,use,synthetic fuels and chemicals,heat500+ industry gas CC,3.154482865459495e-08
+main_bt1,2050,capture,biomass,solid biomass for industry CC,37.88617969515034
+main_bt1,2050,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bt1,2050,capture,fossil,gas for industry CC,2.7971018793681313
+main_bt1,2050,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bt1,2050,use,synthetic fuels and chemicals,methanolisation,5.20163946977
+main_bt1,2050,capture,air (DAC),DAC,63.316090832378244
+main_bt1,2050,capture,fossil,urban central gas CHP CC,4.157513760900678e-05
+main_bt1,2050,capture,biomass,urban central solid biomass CHP CC,2.1478507951532926
+main_bt1,2050,removal,afforestation,co2 afforestation,72.69011052765819
+main_bt1,2050,removal,perennials,co2 perennials,22.35823279789464
+main_bt1,2050,removal,biochar,co2 biochar,1.1099446396402791e-05
+main_bt1,2050,removal,rock weathering,co2 rock weathering,36.4913786754281
+main_bf1,2025,use,geological storage,co2 sequestered,0.0
+main_bf1,2025,capture,fossil,steel emission CC,2.5452347924330506e-05
+main_bf1,2025,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bf1,2025,capture,process,cement emission CC,3.35484405576119e-05
+main_bf1,2025,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bf1,2025,use,synthetic fuels and chemicals,Sabatier,6.36747200164206e-05
+main_bf1,2025,use,synthetic fuels and chemicals,Fischer-Tropsch,4.839455812293128e-05
+main_bf1,2025,capture,process,process emissions CC,3.779339983842916e-05
+main_bf1,2025,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bf1,2025,capture,fossil,SMR CC,3.122173679737346e-05
+main_bf1,2025,capture,biomass,heat100-200 industry solid biomass CC,3.832236638460308e-05
+main_bf1,2025,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,2.6871151730396744e-09
+main_bf1,2025,capture,fossil,heat100-200 industry gas CC,3.089320585171676e-05
+main_bf1,2025,use,synthetic fuels and chemicals,heat100-200 industry gas CC,1.3116634054156818e-08
+main_bf1,2025,capture,biomass,heat200-500 industry solid biomass CC,4.036244015437877e-05
+main_bf1,2025,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,3.8819382825189686e-09
+main_bf1,2025,capture,fossil,heat200-500 industry gas CC,3.522423362351764e-05
+main_bf1,2025,use,synthetic fuels and chemicals,heat200-500 industry gas CC,1.3219116275229077e-08
+main_bf1,2025,capture,fossil,heat500+ industry gas CC,3.795100816449923e-05
+main_bf1,2025,use,synthetic fuels and chemicals,heat500+ industry gas CC,1.3212685110595396e-08
+main_bf1,2025,capture,biomass,solid biomass for industry CC,3.0277236541351473e-05
+main_bf1,2025,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bf1,2025,capture,fossil,gas for industry CC,2.429413549515571e-05
+main_bf1,2025,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bf1,2025,use,synthetic fuels and chemicals,methanolisation,0.0003257942467806609
+main_bf1,2025,capture,air (DAC),DAC,2.8256605693878376e-05
+main_bf1,2025,capture,fossil,urban central gas CHP CC,1.956053372410037e-05
+main_bf1,2025,capture,biomass,urban central solid biomass CHP CC,2.4807771501087857e-05
+main_bf1,2025,removal,afforestation,co2 afforestation,9.276670027613042e-05
+main_bf1,2025,removal,perennials,co2 perennials,1.8821928939798634e-05
+main_bf1,2025,removal,biochar,co2 biochar,1.473463788862242e-05
+main_bf1,2025,removal,rock weathering,co2 rock weathering,1.880456634177044e-05
+main_bf1,2030,use,geological storage,co2 sequestered,0.0005681643935236644
+main_bf1,2030,capture,fossil,steel emission CC,9.029527160646388e-05
+main_bf1,2030,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bf1,2030,capture,process,cement emission CC,0.00013848007929741986
+main_bf1,2030,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bf1,2030,use,synthetic fuels and chemicals,Sabatier,6.340752535352962e-05
+main_bf1,2030,use,synthetic fuels and chemicals,Fischer-Tropsch,0.0006854935359777149
+main_bf1,2030,capture,process,process emissions CC,0.00017961734005345116
+main_bf1,2030,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bf1,2030,capture,fossil,SMR CC,0.00021476610660446272
+main_bf1,2030,capture,biomass,heat100-200 industry solid biomass CC,8.38379813711108e-05
+main_bf1,2030,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,1.3025241153082077e-08
+main_bf1,2030,capture,fossil,heat100-200 industry gas CC,5.947553737654413e-05
+main_bf1,2030,use,synthetic fuels and chemicals,heat100-200 industry gas CC,3.379580612831615e-08
+main_bf1,2030,capture,biomass,heat200-500 industry solid biomass CC,0.00010271896556192066
+main_bf1,2030,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,2.8214610669001524e-08
+main_bf1,2030,capture,fossil,heat200-500 industry gas CC,9.03920619753987e-05
+main_bf1,2030,use,synthetic fuels and chemicals,heat200-500 industry gas CC,3.913239854791521e-08
+main_bf1,2030,capture,fossil,heat500+ industry gas CC,9.149010870423953e-05
+main_bf1,2030,use,synthetic fuels and chemicals,heat500+ industry gas CC,4.716141544303523e-08
+main_bf1,2030,capture,biomass,solid biomass for industry CC,0.00011056118711419121
+main_bf1,2030,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bf1,2030,capture,fossil,gas for industry CC,7.376546526942026e-05
+main_bf1,2030,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bf1,2030,use,synthetic fuels and chemicals,methanolisation,0.0001605345685011202
+main_bf1,2030,capture,air (DAC),DAC,6.92337974057162e-05
+main_bf1,2030,capture,fossil,urban central gas CHP CC,8.50282288777447e-05
+main_bf1,2030,capture,biomass,urban central solid biomass CHP CC,8.807756829269154e-05
+main_bf1,2030,removal,afforestation,co2 afforestation,0.00019539657160288744
+main_bf1,2030,removal,perennials,co2 perennials,3.730377230115557e-05
+main_bf1,2030,removal,biochar,co2 biochar,2.5603845683265805e-05
+main_bf1,2030,removal,rock weathering,co2 rock weathering,3.595398187559549e-05
+main_bf1,2035,use,geological storage,co2 sequestered,3.567674229845734e-05
+main_bf1,2035,capture,fossil,steel emission CC,4.170882349604333
+main_bf1,2035,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bf1,2035,capture,process,cement emission CC,10.491571096876251
+main_bf1,2035,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bf1,2035,use,synthetic fuels and chemicals,Sabatier,6.885884111550217e-05
+main_bf1,2035,use,synthetic fuels and chemicals,Fischer-Tropsch,33.90785092786318
+main_bf1,2035,capture,process,process emissions CC,19.652826309081068
+main_bf1,2035,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bf1,2035,capture,fossil,SMR CC,9.460886572435203e-05
+main_bf1,2035,capture,biomass,heat100-200 industry solid biomass CC,8.762342513926686e-05
+main_bf1,2035,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,3.500210245102057e-08
+main_bf1,2035,capture,fossil,heat100-200 industry gas CC,4.1003871635259955e-05
+main_bf1,2035,use,synthetic fuels and chemicals,heat100-200 industry gas CC,5.199593617180838e-08
+main_bf1,2035,capture,biomass,heat200-500 industry solid biomass CC,0.00021974281499705708
+main_bf1,2035,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,3.4615204170189435e-08
+main_bf1,2035,capture,fossil,heat200-500 industry gas CC,0.00017375904053755186
+main_bf1,2035,use,synthetic fuels and chemicals,heat200-500 industry gas CC,5.001624418312839e-08
+main_bf1,2035,capture,fossil,heat500+ industry gas CC,0.00018790504003241563
+main_bf1,2035,use,synthetic fuels and chemicals,heat500+ industry gas CC,6.550232806012826e-08
+main_bf1,2035,capture,biomass,solid biomass for industry CC,1.061255446080265
+main_bf1,2035,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bf1,2035,capture,fossil,gas for industry CC,0.00015936978468108874
+main_bf1,2035,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bf1,2035,use,synthetic fuels and chemicals,methanolisation,1.4698540696080007
+main_bf1,2035,capture,air (DAC),DAC,0.0001663080990305055
+main_bf1,2035,capture,fossil,urban central gas CHP CC,6.116157181183556e-05
+main_bf1,2035,capture,biomass,urban central solid biomass CHP CC,8.309933416100087e-05
+main_bf1,2035,removal,afforestation,co2 afforestation,0.0001924160486608343
+main_bf1,2035,removal,perennials,co2 perennials,2.7028452786236174e-05
+main_bf1,2035,removal,biochar,co2 biochar,1.4503224842207376e-05
+main_bf1,2035,removal,rock weathering,co2 rock weathering,3.8587028062096424e-05
+main_bf1,2040,use,geological storage,co2 sequestered,117.84641986149808
+main_bf1,2040,capture,fossil,steel emission CC,21.491325331488806
+main_bf1,2040,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bf1,2040,capture,process,cement emission CC,66.02268181916999
+main_bf1,2040,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bf1,2040,use,synthetic fuels and chemicals,Sabatier,1.10428052875568e-05
+main_bf1,2040,use,synthetic fuels and chemicals,Fischer-Tropsch,24.766823171219343
+main_bf1,2040,capture,process,process emissions CC,23.622106038358513
+main_bf1,2040,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bf1,2040,capture,fossil,SMR CC,8.656217547019173e-06
+main_bf1,2040,capture,biomass,heat100-200 industry solid biomass CC,1.7741022498010303e-05
+main_bf1,2040,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,1.0306944485397337e-09
+main_bf1,2040,capture,fossil,heat100-200 industry gas CC,5.966967844581909e-06
+main_bf1,2040,use,synthetic fuels and chemicals,heat100-200 industry gas CC,2.037664488057299e-08
+main_bf1,2040,capture,biomass,heat200-500 industry solid biomass CC,0.8393463331338221
+main_bf1,2040,capture,fossil,heat200-500 industry gas CC,2.2551937663254416e-05
+main_bf1,2040,use,synthetic fuels and chemicals,heat200-500 industry gas CC,1.9892149311811888e-08
+main_bf1,2040,capture,fossil,heat500+ industry gas CC,3.242632733969496e-05
+main_bf1,2040,use,synthetic fuels and chemicals,heat500+ industry gas CC,1.8206692691491046e-08
+main_bf1,2040,capture,biomass,solid biomass for industry CC,32.075577286062746
+main_bf1,2040,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bf1,2040,capture,fossil,gas for industry CC,2.7561904777642127e-05
+main_bf1,2040,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bf1,2040,use,synthetic fuels and chemicals,methanolisation,1.4379590392817747
+main_bf1,2040,capture,air (DAC),DAC,3.136547722341148e-05
+main_bf1,2040,capture,fossil,urban central gas CHP CC,1.0811447758594427e-05
+main_bf1,2040,capture,biomass,urban central solid biomass CHP CC,1.9344758332516465e-05
+main_bf1,2040,removal,afforestation,co2 afforestation,28.945543638412094
+main_bf1,2040,removal,perennials,co2 perennials,4.233130873096688
+main_bf1,2040,removal,biochar,co2 biochar,2.787919706592297e-06
+main_bf1,2040,removal,rock weathering,co2 rock weathering,8.886437512183054e-06
+main_bf1,2045,use,geological storage,co2 sequestered,241.7302765195284
+main_bf1,2045,capture,fossil,steel emission CC,64.61844074691277
+main_bf1,2045,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bf1,2045,capture,process,cement emission CC,89.87686817577911
+main_bf1,2045,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bf1,2045,use,synthetic fuels and chemicals,Sabatier,0.00015388644162383025
+main_bf1,2045,use,synthetic fuels and chemicals,Fischer-Tropsch,16.949241103289218
+main_bf1,2045,capture,process,process emissions CC,22.275787385723614
+main_bf1,2045,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bf1,2045,capture,fossil,SMR CC,2.7280560135762246e-05
+main_bf1,2045,capture,biomass,heat100-200 industry solid biomass CC,0.0001615912942716865
+main_bf1,2045,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,4.368905398860887e-09
+main_bf1,2045,capture,fossil,heat100-200 industry gas CC,2.5320174126268032e-05
+main_bf1,2045,use,synthetic fuels and chemicals,heat100-200 industry gas CC,6.660917385008208e-08
+main_bf1,2045,capture,biomass,heat200-500 industry solid biomass CC,34.68413043436224
+main_bf1,2045,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,1.9741560514377303e-10
+main_bf1,2045,capture,fossil,heat200-500 industry gas CC,4.4547037714915655e-05
+main_bf1,2045,use,synthetic fuels and chemicals,heat200-500 industry gas CC,6.210124335747112e-08
+main_bf1,2045,capture,fossil,heat500+ industry gas CC,6.287563576798747e-05
+main_bf1,2045,use,synthetic fuels and chemicals,heat500+ industry gas CC,6.444689288738312e-08
+main_bf1,2045,capture,biomass,solid biomass for industry CC,36.98832163771399
+main_bf1,2045,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bf1,2045,capture,fossil,gas for industry CC,1.7562176969969445
+main_bf1,2045,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bf1,2045,use,synthetic fuels and chemicals,methanolisation,1.5121445118675987
+main_bf1,2045,capture,air (DAC),DAC,6.127801063334487
+main_bf1,2045,capture,fossil,urban central gas CHP CC,5.7185127945741176e-05
+main_bf1,2045,capture,biomass,urban central solid biomass CHP CC,3.8638706317866696
+main_bf1,2045,removal,afforestation,co2 afforestation,37.27644222659741
+main_bf1,2045,removal,perennials,co2 perennials,9.360403513463583
+main_bf1,2045,removal,biochar,co2 biochar,1.5577982777706028e-05
+main_bf1,2045,removal,rock weathering,co2 rock weathering,6.483901676946656e-05
+main_bf1,2050,use,geological storage,co2 sequestered,249.99999988444816
+main_bf1,2050,capture,fossil,steel emission CC,32.23221692354852
+main_bf1,2050,use,synthetic fuels and chemicals,steel emission CC,0.0
+main_bf1,2050,capture,process,cement emission CC,89.9555432693688
+main_bf1,2050,use,synthetic fuels and chemicals,cement emission CC,0.0
+main_bf1,2050,use,synthetic fuels and chemicals,Sabatier,7.57182685495132e-05
+main_bf1,2050,use,synthetic fuels and chemicals,Fischer-Tropsch,24.746248238897827
+main_bf1,2050,capture,process,process emissions CC,20.92965906264351
+main_bf1,2050,use,synthetic fuels and chemicals,process emissions CC,0.0
+main_bf1,2050,capture,fossil,SMR CC,2.1380741502600574e-05
+main_bf1,2050,capture,biomass,heat100-200 industry solid biomass CC,6.523170328042936e-05
+main_bf1,2050,use,synthetic fuels and chemicals,heat100-200 industry solid biomass CC,4.199715849941966e-09
+main_bf1,2050,capture,fossil,heat100-200 industry gas CC,1.7532935778457572e-05
+main_bf1,2050,use,synthetic fuels and chemicals,heat100-200 industry gas CC,5.457367480371695e-08
+main_bf1,2050,capture,biomass,heat200-500 industry solid biomass CC,34.5732637600561
+main_bf1,2050,use,synthetic fuels and chemicals,heat200-500 industry solid biomass CC,4.311584055439513e-10
+main_bf1,2050,capture,fossil,heat200-500 industry gas CC,4.928064004525248e-05
+main_bf1,2050,use,synthetic fuels and chemicals,heat200-500 industry gas CC,5.286746699729874e-08
+main_bf1,2050,capture,fossil,heat500+ industry gas CC,6.584910959369119e-05
+main_bf1,2050,use,synthetic fuels and chemicals,heat500+ industry gas CC,4.177142712347751e-08
+main_bf1,2050,capture,biomass,solid biomass for industry CC,37.85826750778159
+main_bf1,2050,use,synthetic fuels and chemicals,solid biomass for industry CC,0.0
+main_bf1,2050,capture,fossil,gas for industry CC,3.3440570339990723
+main_bf1,2050,use,synthetic fuels and chemicals,gas for industry CC,0.0
+main_bf1,2050,use,synthetic fuels and chemicals,methanolisation,2.509869687689144
+main_bf1,2050,capture,air (DAC),DAC,56.434960507005854
+main_bf1,2050,capture,fossil,urban central gas CHP CC,6.417387831196524e-05
+main_bf1,2050,capture,biomass,urban central solid biomass CHP CC,1.9279425376106052
+main_bf1,2050,removal,afforestation,co2 afforestation,72.68711992831449
+main_bf1,2050,removal,perennials,co2 perennials,22.358218650803277
+main_bf1,2050,removal,biochar,co2 biochar,1.2686291826021768e-05
+main_bf1,2050,removal,rock weathering,co2 rock weathering,36.49137717370904
