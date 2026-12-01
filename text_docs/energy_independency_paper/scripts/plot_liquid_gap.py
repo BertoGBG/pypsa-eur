@@ -52,8 +52,10 @@ gt = gt.set_index(["run", "year"])
 panels = [("core_a1", "a: climate target only"), ("core_b1", "b-fuel"),
           ("tr_b1", "b-fuel, fast electrification\nof land transport"), ("core_c1", "c-fuel")]
 panels = [(r, t) for r, t in panels if (fp.run == r).any()]
+# drop routes that are never used in the panels shown
+ROUTES = [x for x in ROUTES if fp[fp.run.isin([r for r, _ in panels]) & fp["product"].isin(x[1])].TWh.sum() > 1]
 
-fig, axes = plt.subplots(1, len(panels), figsize=(3.3 * len(panels), 4.8), sharey=True)
+fig, axes = plt.subplots(1, len(panels), figsize=(3.3 * len(panels), 5.6), sharey=True)
 for ax, (r, title) in zip(np.atleast_1d(axes), panels):
     bottom = np.array([summ.loc[(r, y), "oil_TWh"] for y in Y], dtype=float)
     ax.bar(Y, bottom, 3.6, color=CC["oil"], edgecolor="white", lw=.4)
@@ -74,9 +76,9 @@ handles = [Patch(color=CC["oil"], label="fossil oil")] + [Patch(color=c, label=l
 handles += [Line2D([], [], color="black", lw=1.8, marker="o", ms=3.5, label="land-transport liquid demand, default fleet"),
             Line2D([], [], color="black", ls="--", lw=1.6, marker="o", ms=3.5, mfc="white",
                    label="land-transport liquid demand, fast electrification")]
-fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8.5, frameon=False)
+fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8.5, frameon=False, bbox_to_anchor=(.5, .01))
 fig.suptitle("Supply of liquid fuels and the demand of land transport, reference path with LULUCF correction "
              "(shaded: 2035-2045)", fontsize=11)
-fig.subplots_adjust(bottom=.25, top=.86, left=.07, right=.99, wspace=.08)
+fig.subplots_adjust(bottom=.2, top=.85, left=.07, right=.99, wspace=.08)
 fig.savefig(outfile, dpi=170); plt.close(fig)
 print("written", [r for r, _ in panels])
