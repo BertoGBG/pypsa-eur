@@ -1,7 +1,6 @@
 """
 Analysis of the price-shock dispatch runs of paper v10 (2026-12-03).
-Input: <dir>/<scenario>_<year>.csv written by dispatch_price_shock.py --cases v10 (cases model, v10_gas,
-v10_oil, v10_bio, v10_all). For every scenario and year:
+Input: <dir>/<scenario>_<year>.csv written by dispatch_price_shock.py --cases v10 (cases model, v10_{gas,oil,bio,all}_{lo,hi}). For every scenario and year:
   shock cost    = operating cost of the shocked dispatch minus the model case (bn EUR/yr), capacities fixed
   gradient      = shock cost / price rise of the shocked fuel (bn EUR/yr per EUR/MWh), a finite difference
   additivity    = joint shock minus the sum of the three single shocks
@@ -27,7 +26,8 @@ os.makedirs(out, exist_ok=True)
 d = pd.concat([pd.read_csv(f).assign(scenario=os.path.basename(f).rsplit("_", 1)[0]) for f in sorted(glob.glob(f"{src}/*_20??.csv"))
                if not os.path.basename(f).endswith(("_congestion.csv", "_nodal_prices.csv", "_lines.csv"))])
 d = d[d.condition == "optimal"].drop_duplicates(["scenario", "year", "case"], keep="last").set_index(["scenario", "year", "case"])
-SHOCK = {"gas": ("v10_gas", "price_gas"), "oil": ("v10_oil", "price_oil primary"), "bio": ("v10_bio", "price_solid biomass import")}  # bio: European supply price to 120 (+102.67), import +102.67 (offset kept)
+LV = "hi"  # gradient from the high level; the low level is used for the linearity check
+SHOCK = {"gas": (f"v10_gas_{LV}", "price_gas"), "oil": (f"v10_oil_{LV}", "price_oil primary"), "bio": (f"v10_bio_{LV}", "price_solid biomass import")}
 rows = []
 for (sc, y) in sorted({(s, y) for s, y, _ in d.index}):
     if (sc, y, "model") not in d.index:
@@ -42,8 +42,8 @@ for (sc, y) in sorted({(s, y) for s, y, _ in d.index}):
         r[f"{k}_gradient"] = (c.opex_bn - m.opex_bn) / (c[pcol] - m[pcol])  # bn EUR/yr per EUR/MWh
         r[f"{k}_dprice_bio_bus"] = c.get("price_biomass_bus", np.nan) - m.get("price_biomass_bus", np.nan)
         r[f"{k}_dbio_import_TWh"] = c.get("solid biomass import_TWh", np.nan) - m.get("solid biomass import_TWh", np.nan)
-    if (sc, y, "v10_all") in d.index:
-        a = d.loc[(sc, y, "v10_all")]
+    if (sc, y, f"v10_all_{LV}") in d.index:
+        a = d.loc[(sc, y, f"v10_all_{LV}")]
         r["joint_shock_bn"] = a.opex_bn - m.opex_bn
         r["sum_single_bn"] = sum(r.get(f"{k}_shock_bn", 0.0) for k in SHOCK)
         r["additivity_gap_bn"] = r["joint_shock_bn"] - r["sum_single_bn"]

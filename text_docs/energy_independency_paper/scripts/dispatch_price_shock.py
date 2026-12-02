@@ -58,24 +58,29 @@ for _g in (None, 60.0, 120.0):
             **({"gas": _g} if _g else {}), **({"oil primary": _o} if _o else {})}
 DEFAULT_CASES = ["model", "shock_60", "shock_120"]
 FUELS = ["gas", "oil primary", "coal", "lignite"]
-# Paper v10 (2026-12-03): one fuel at a time raised to 120 EUR/MWh, plus the three together. Hard coal is
-# linked to gas (33 EUR/MWh when gas is 120, as in shock_120); lignite is never shocked (not traded);
-# the biomass shock raises the European supply price of solid biomass to 120 EUR/MWh (from 17.33; the
-# unsustainable solid biomass, 15.24, by the same +102.67; keys starting with "+" are increments) and raises
-# the imported biomass (price of the "solid biomass import" store) by the same amount, 54 -> 156.67, so the model-case
-# offset between import and European biomass (36.67 EUR/MWh) stays. The bus price of the European biomass is not
-# set, it follows from the balance. Run with --cases v10.
-BIO_UP = 120.0 - 17.3312
-BIO_DOMESTIC = ["solid biomass", "unsustainable solid biomass"]
+# Paper v10 (2026-12-03): fuels raised one at a time, and all together, at a low and a high level (EUR/MWh).
+#   gas 60 / 120 (about x2 / x4), hard coal linked to gas (17 / 33), oil 60 / 120, lignite never shocked (not traded).
+#   Solid biomass: the European supply price of both kinds (sustainable 17.33, unsustainable 15.24) is set to the same price,
+#   2.5 x 17.33 = 43.3 (low) or 83.3 (high), and the import (store price) keeps the model-case offset to it
+#   (54 - 17.33 = 36.67): 80 (low) / 120 (high). The bus price of the European biomass follows from the balance.
+# Run with --cases v10 (model + 8 cases).
 STORE_FUELS = ["solid biomass import"]
-CASES.update({
-    "v10_gas": {"gas": 120.0, "coal": 33.0},
-    "v10_oil": {"oil primary": 120.0},
-    "v10_bio": {"solid biomass import": 54.0 + BIO_UP, "+solid biomass": BIO_UP, "+unsustainable solid biomass": BIO_UP},
-    "v10_all": {"gas": 120.0, "coal": 33.0, "oil primary": 120.0, "solid biomass import": 54.0 + BIO_UP,
-                "+solid biomass": BIO_UP, "+unsustainable solid biomass": BIO_UP},
-})
-V10_CASES = ["model", "v10_gas", "v10_oil", "v10_bio", "v10_all"]
+BIO_DOMESTIC = ["solid biomass", "unsustainable solid biomass"]
+BIO_OFFSET = 54.0 - 17.3312
+
+
+def _bio(p_eu):
+    return {"solid biomass": p_eu, "unsustainable solid biomass": p_eu, "solid biomass import": p_eu + BIO_OFFSET}
+
+
+LEVELS = {"lo": {"gas": 60.0, "coal": 17.0, "oil": 60.0, "bio": 2.5 * 17.3312},
+          "hi": {"gas": 120.0, "coal": 33.0, "oil": 120.0, "bio": 120.0 - BIO_OFFSET}}
+for _k, _L in LEVELS.items():
+    CASES[f"v10_gas_{_k}"] = {"gas": _L["gas"], "coal": _L["coal"]}
+    CASES[f"v10_oil_{_k}"] = {"oil primary": _L["oil"]}
+    CASES[f"v10_bio_{_k}"] = _bio(_L["bio"])
+    CASES[f"v10_all_{_k}"] = {"gas": _L["gas"], "coal": _L["coal"], "oil primary": _L["oil"], **_bio(_L["bio"])}
+V10_CASES = ["model"] + [f"v10_{f}_{k}" for k in ("lo", "hi") for f in ("gas", "oil", "bio", "all")]
 
 
 CONFIGS = ("config/config.default.yaml", "config/config.ei_base.yaml",
@@ -246,10 +251,10 @@ def main():
                 if f in CASES[case]:
                     n.generators.loc[g, "marginal_cost"] = CASES[case][f]
                 prices[f] = float(n.generators.loc[g, "marginal_cost"].mean()) if len(g) else float("nan")
-            for f in BIO_DOMESTIC:  # increments of the domestic biomass supply price
+            for f in BIO_DOMESTIC:  # European biomass supply price (both kinds set to the same price)
                 g = n.generators.index[n.generators.carrier == f]
-                if f"+{f}" in CASES[case] and len(g):
-                    n.generators.loc[g, "marginal_cost"] += CASES[case][f"+{f}"]
+                if f in CASES[case] and len(g):
+                    n.generators.loc[g, "marginal_cost"] = CASES[case][f]
             prices["solid biomass domestic"] = float(n.generators.loc[n.generators.index[n.generators.carrier == "solid biomass"],
                                                                        "marginal_cost"].mean())
             for f in STORE_FUELS:
