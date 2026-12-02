@@ -8,7 +8,7 @@ European secure production P(t) in the independence year T, then stays at P(t):
 Each fuel may always use up to its own European secure production P_c(t) without counting as import
 (coloured stack); the allowance M_T(t) on top may be used by any fuel (free mix, total import cap);
 from T on, M_T = 0 and every fuel stays within its own European production.
-Right: solid biomass, European potential (ENSPRESO medium) plus imports of the same shape:\nB0 * M_T(t) / M(2025), B0 = 21.5 TWh (2024 extra-EU wood pellet imports); inset: zoom on the imports.
+Right: solid biomass, European supply plus an import allowance of the same shape: B0 * M_T(t) / M(2025),\nwith B0 = European biomass supply 2025 x today's fossil import ratio M(2025) / P(2025) (about 1909 TWh).
 
 Usage: python3 build_limits_early_late_draft.py out_dir   (writes fig1_limits_early_late_draft.png)
 """
@@ -41,7 +41,6 @@ FOSSIL = ["oil", "gas", "coal", "lignite"]
 NAME = {"oil": "oil", "gas": "natural gas", "coal": "hard coal", "lignite": "lignite"}
 COL = {"oil": _CC["oil"], "gas": _CC["gas"], "coal": _CC["coal"], "lignite": "#c49c94"}
 ALLOW, BIO, INK, GRID = "#6b8fb3", _CC["solid biomass"], "#333333", "#e6e6e6"
-B0 = 21.5  # TWh, solid biomass imports at the start
 # European solid biomass potential, TWh/yr (ENSPRESO medium; sum over the 50 nodes of
 # resources/main_bt1/biomass_potentials_<year>.csv): ("solid biomass", "unsustainable solid biomass"), shown merged
 BIO_POT = {2025: (13.6, 1210.1), 2030: (354.0, 798.7), 2035: (687.8, 399.3), 2040: (1024.9, 0.0),
@@ -50,6 +49,8 @@ BIO_U = "#b5c98a"
 
 net = lambda y: g["eu"](y) - dlt(y) - PROC(y)  # net CO2 limit (LULUCF correction, net of process CO2)
 M0 = max(net(2025), P(2025)) - P(2025)
+# biomass import allowance at the start: today's fossil import ratio (M0 / P(2025)) applied to the European biomass supply
+B0 = sum(BIO_POT[2025]) * M0 / P(2025)
 x = np.array(YF)
 T_early = next(y for y in YF if net(y) <= P(y))
 CASES = [("Early independence (about %d): the CO$_2$ limit sets the pace" % round(T_early), 0.0, T_early),
@@ -95,21 +96,21 @@ for r, (title, s, T) in enumerate(CASES):
     bx.plot(x, dom + b, color="black", lw=1.2)
     for y in H:
         v = B0 * Mt(y) / M0
-        if v > 0.05 and not (y > 2025 and abs(v - B0 * Mt(y - 5) / M0) < 0.05):
-            bx.text(y + (0.4 if y == 2025 else 0), sum(BIO_POT[y]) + v + 25, f"{v:.1f}", ha="left" if y == 2025 else "center",
+        if v > 0.5 and not (y > 2025 and abs(v - B0 * Mt(y - 5) / M0) < 0.5):
+            bx.text(y + (0.4 if y == 2025 else 0), sum(BIO_POT[y]) + v + 25, f"{v:.0f}", ha="left" if y == 2025 else "center",
                     va="bottom", fontsize=7.5, color="#2f5f8f", fontweight="bold")
     for y in (2025, 2035, 2050):
         bx.text(y + (0.4 if y == 2025 else (-0.4 if y == 2050 else 0)), 60, f"{sum(BIO_POT[y]):.0f}",
                 ha="left" if y == 2025 else ("right" if y == 2050 else "center"), fontsize=7.5, color="white", fontweight="bold")
     bx.axvline(T, color="#333333", lw=1, ls=(0, (4, 3)))
-    bx.set_ylim(0, 1450); bx.set_ylabel("TWh/yr")
-    bx.set_title("Solid biomass: European potential (white)\n+ import limit (blue), TWh/yr", fontsize=9, loc="left", fontweight="bold")
+    bx.set_ylim(0, 3500); bx.set_ylabel("TWh/yr")
+    bx.set_title("Solid biomass: European supply (white)\n+ import allowance (blue), TWh/yr", fontsize=9, loc="left", fontweight="bold")
     # same slope: both allowances as % of 2025
     cx.plot(x, 100 * m / M0, color=ALLOW, lw=3.2, solid_capstyle="butt")
     cx.plot(x, 100 * b / B0, color=BIO, lw=1.4, ls=(0, (3, 2)))
     cx.axvline(T, color="#333333", lw=1, ls=(0, (4, 3)))
     cx.set_ylim(0, 112); cx.set_yticks([0, 50, 100]); cx.set_ylabel("% of 2025")
-    cx.set_title("Same slope: fossil allowance (blue) and\nbiomass import limit (green dashed)", fontsize=8, loc="left", fontweight="bold")
+    cx.set_title("Same slope: fossil allowance (blue) and\nbiomass import allowance (green dashed)", fontsize=8, loc="left", fontweight="bold")
     for a in (ax, bx, cx):
         a.set_xlim(2025, 2050.6); a.set_xticks(H if a is ax else [2025, 2035, 2050]); a.axhline(0, color="#999999", lw=.6)
         a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
@@ -122,7 +123,7 @@ handles = [Patch(color=COL[c], alpha=.75, label=f"European secure production: {N
     plt.Line2D([], [], color="#d62728", lw=1.2, ls=":", label="CO$_2$ limit shifted up (late independence)"),
     plt.Line2D([], [], color="#333333", lw=1, ls=(0, (4, 3)), label="independence year"),
     Patch(color=BIO, alpha=.8, label="European solid biomass: today's use, replaced by ENSPRESO medium by 2040"),
-    Patch(color=ALLOW, alpha=.8, label="solid biomass import limit: 21.5 TWh x allowance / allowance(2025)")]
+    Patch(color=ALLOW, alpha=.8, label="solid biomass import allowance: %.0f TWh x allowance / allowance(2025)" % B0)]
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8, frameon=False)
 fig.subplots_adjust(left=0.06, right=0.98, top=0.95, bottom=0.14)
 fig.savefig(f"{out_dir}/fig1_limits_early_late_draft.png", dpi=200)
