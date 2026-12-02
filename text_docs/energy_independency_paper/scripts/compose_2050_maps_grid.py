@@ -95,16 +95,52 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 import tempfile, os as _os  # noqa: E401,E402
+GROUPS = ["Electricity and heat generation", "Storage and networks", "Hydrogen and fuel production", "Industry",
+          "Buildings, transport and other fuel use", "Carbon capture", "CO2 removal and storage"]
+STORAGE_NET = {"battery discharger", "battery charger", "PHS", "electricity distribution grid", "H2 pipeline",
+               "gas pipeline", "gas pipeline new", "CH4 liquefaction"}
+FUELS = {"H2 Electrolysis", "SMR", "H2 for industry", "ammonia cracker", "Fischer-Tropsch", "Sabatier", "methanolisation",
+         "electrobiofuels", "Haber-Bosch", "biomass-to-methanol", "biogas to gas", "oil refining"}
+INDUSTRY = {"DRI", "EAF", "H2 DRI", "cement kiln", "cement finishing", "cement heat biomass", "steel emission"}
+OTHER_USE = {"kerosene for aviation", "shipping LNG", "shipping methanol", "agriculture machinery oil", "solid biomass import"}
+
+
+def group(t):
+    if t.endswith(" CC"):
+        return "Carbon capture"
+    if t == "DAC" or t.startswith("co2 ") or t.startswith("stored in"):
+        return "CO2 removal and storage"
+    if t in STORAGE_NET:
+        return "Storage and networks"
+    if t in FUELS:
+        return "Hydrogen and fuel production"
+    if t in INDUSTRY or "industry" in t:
+        return "Industry"
+    if t in OTHER_USE or "boiler" in t:
+        return "Buildings, transport and other fuel use"
+    return "Electricity and heat generation"
+
+
+handles = []
+for g in GROUPS:
+    items = [(t, c) for t, c in uniq.items() if group(t) == g]
+    if not items:
+        continue
+    handles.append(Patch(facecolor="none", edgecolor="none", label=g))  # heading
+    handles += [Patch(facecolor=c, edgecolor="none", label=t) for t, c in items]
 LH = H - HEAD
 fig = plt.figure(figsize=(LEG_W / 72, LH / 72))
-fig.legend(handles=[Patch(facecolor=c, edgecolor="none", label=t) for t, c in uniq.items()], loc="upper left",
-           frameon=False, fontsize=9.5, handlelength=1.3, handleheight=1.0, labelspacing=0.42, borderaxespad=0.2)
+leg = fig.legend(handles=handles, loc="upper left", frameon=False, fontsize=9.5, handlelength=1.3, handleheight=1.0,
+                 labelspacing=0.42, borderaxespad=0.2)
+for txt in leg.get_texts():
+    if txt.get_text() in GROUPS:
+        txt.set_fontweight("bold"); txt.set_x(-22)  # heading flush left, over the colour squares
 tmp = _os.path.join(tempfile.mkdtemp(), "legend.pdf")
 fig.savefig(tmp); plt.close(fig)
 xl = MARGIN_L + 3 * (mw + GAP)
 page.insert_textbox(fitz.Rect(xl, 6, W, HEAD), "Legend", fontsize=13, fontname="hebo", align=0)
 page.show_pdf_page(fitz.Rect(xl, HEAD, xl + LEG_W, HEAD + LH), fitz.open(tmp), 0)
 out.save(f"{stem}.pdf")
-open(f"{stem}.svg", "w").write(page.get_svg_image(text_as_path=False))
 page.get_pixmap(dpi=220).save(f"{stem}.png")
-print("wrote", f"{stem}.pdf/.svg/.png", f"({W:.0f} x {H:.0f} pt)")
+print("wrote", f"{stem}.pdf/.png", f"({W:.0f} x {H:.0f} pt)", "| groups:",
+      {g: sum(group(t) == g for t in uniq) for g in GROUPS})
