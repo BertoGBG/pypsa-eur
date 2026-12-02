@@ -6,7 +6,7 @@
 set -o pipefail
 cd /home/albal/workspace/pypsa-eur_AA/pypsa-eur
 export KMP_AFFINITY=disabled
-SC=(ui_fast ui_slow early_fast late_fast late_slow)
+SC=(${DISPATCH_SC:-ui_fast ui_slow early_fast late_fast late_slow})  # override: sbatch --export=ALL,DISPATCH_SC=perfuel_early --array=0-4
 YR=(2030 2035 2040 2045 2050)
 i=${SLURM_ARRAY_TASK_ID:-0}
 s=${SC[$((i / 5))]}

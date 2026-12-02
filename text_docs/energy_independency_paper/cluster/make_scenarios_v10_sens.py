@@ -3,7 +3,7 @@ Sensitivities of paper v10 (2026-12-03), written to config/test_ei/scenarios_v10
 of the early (2036) and late (2050) independence scenarios in scenarios_v10.yaml (so run make_scenarios_v10.py first).
   cdroff_<early|late>   no novel CDR: afforestation, perennials, rock weathering and biochar off (DAC and BECCS stay)
   s400_<early|late>     CO2 storage 0/0/64/160/288/400/400 Mt/yr instead of 250
-  grid15_<early|late>   power grid x1.5 by 2050 (v1.085 per horizon) instead of x1.25
+  grid15_early          power grid x1.5 by 2050 (v1.085 per horizon) instead of x1.25
   perfuel_early         per-fuel independence at the same pace (as main_bf1: each fuel P_c + sigma_c M), with the v10 biomass
                         allowance and the fast policy set
 Usage (cluster, pypsa-eur root): pixi run python text_docs/energy_independency_paper/cluster/make_scenarios_v10_sens.py
@@ -25,8 +25,9 @@ for imp in ("early", "late"):
     out[f"cdroff_{imp}"] = x
     x = copy.deepcopy(base); x["sector"]["co2_sequestration_potential"] = dict(S400)
     out[f"s400_{imp}"] = x
-    x = copy.deepcopy(base); x.setdefault("electricity", {})["transmission_limit"] = {y: ("v1.0" if y == 2025 else "v1.085") for y in YEARS}
-    out[f"grid15_{imp}"] = x
+    if imp == "early":  # the grid lever matters in the 2035-2040 transition, not in late independence
+        x = copy.deepcopy(base); x.setdefault("electricity", {})["transmission_limit"] = {y: ("v1.0" if y == 2025 else "v1.085") for y in YEARS}
+        out[f"grid15_{imp}"] = x
 x = copy.deepcopy(main["main_bf1"])
 x["h2_production_growth_limit"] = dict(v10["early_fast"]["h2_production_growth_limit"])
 x["sector"]["solid_biomass_import"]["max_amount"] = dict(v10["early_fast"]["sector"]["solid_biomass_import"]["max_amount"])
