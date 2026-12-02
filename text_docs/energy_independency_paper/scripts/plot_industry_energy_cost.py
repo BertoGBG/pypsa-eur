@@ -2,7 +2,7 @@
 Figure: energy and emission cost of ammonia, steel and cement (2026-11-30),
 from industry_energy_cost.csv. Rows: products; columns: the three main scenarios (unlimited imports,
 energy security, energy security per fuel). Stacked bars by stream; black mark: total.
-2026-12-02: main runs only (industry_energy_cost_main_v2.csv), CO2 split into "CO2 emitted (CO2 price)"
+2026-12-02: main runs only; with industry_energy_cost_main_v3.csv (industry_cost_no_credit.py) no carbon credits, CO2 split into "CO2 emitted (CO2 price)"
 (cost) and "biogenic carbon taken up (credit at CO2 price)" (credit: biomass burned with capture,
 e.g. cement kilns on solid biomass with carbon capture, is a net removal).
 Colours: PyPSA-Eur tech_colors where available.
@@ -28,7 +28,8 @@ Y = [2025, 2030, 2035, 2040, 2045, 2050]
 CATS = [("electricity", TC["electricity"]), ("hydrogen", TC["H2"]), ("methane", TC["gas"]),
         ("coal", TC["coal"]), ("solid biomass", TC["solid biomass"]), ("oil", TC["oil"]),
         ("methanol", TC["methanol"]), ("heat", TC.get("urban central heat", "#b22222")),
-        ("CO2 emitted (CO2 price)", "#f0c419"), ("biogenic carbon taken up (credit at CO2 price)", "#7fbf7b"),
+        ("CO2 emitted (CO2 price)", "#f0c419"), ("CO2 emitted, net (CO2 price)", "#f0c419"),
+        ("biogenic carbon taken up (credit at CO2 price)", "#7fbf7b"),
         ("CO2 captured (disposal)", TC.get("co2 stored", "#f29dae")),
         ("variable operating cost", "#cfcfcf"), ("plant capital cost", "#8c564b")]
 PROD = [("ammonia", "Ammonia", "EUR/t NH$_3$"), ("steel", "Steel", "EUR/t steel"), ("cement", "Cement", "EUR/t cement")]

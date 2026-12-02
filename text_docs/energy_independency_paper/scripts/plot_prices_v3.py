@@ -33,7 +33,7 @@ COLS = [("main_a1", "Unlimited imports"), ("main_bt1", "Energy security"), ("mai
 INK, GRID = "#333333", "#e6e6e6"
 summ = pd.read_csv(f"{src}/main/main_summary.csv").set_index(["run", "year"])
 st = pd.read_csv(f"{src}/main/nodal_prices_main_carriers.csv").set_index(["run", "carrier", "year"])
-ic = pd.read_csv(f"{src}/main/industry_energy_cost_main.csv")
+ic = pd.read_csv(f"{src}/main/industry_energy_cost_main_v3.csv")  # no carbon credits (industry_cost_no_credit.py)
 ic = ic[(ic.category != "internal") & ~ic.category.str.startswith("memo")]
 IND = ic.groupby(["product", "run", "year"]).EUR_per_unit.sum()
 
