@@ -96,15 +96,14 @@ for r, (title, s, T) in enumerate(CASES):
     for y in H:
         v = B0 * Mt(y) / M0
         if v > 0.05 and not (y > 2025 and abs(v - B0 * Mt(y - 5) / M0) < 0.05):
-            bx.text(y + (0.4 if y == 2025 else 0), sum(BIO_POT[y]) + v + 12, f"{v:.1f}", ha="left" if y == 2025 else "center",
+            bx.text(y + (0.4 if y == 2025 else 0), sum(BIO_POT[y]) + v + 25, f"{v:.1f}", ha="left" if y == 2025 else "center",
                     va="bottom", fontsize=7.5, color="#2f5f8f", fontweight="bold")
-    for y in (2025, 2050):
-        bx.text(y + (0.4 if y == 2025 else -0.4), 830, f"{sum(BIO_POT[y]):.0f}", ha="left" if y == 2025 else "right",
-                fontsize=7.5, color="white", fontweight="bold")
+    for y in (2025, 2035, 2050):
+        bx.text(y + (0.4 if y == 2025 else (-0.4 if y == 2050 else 0)), 60, f"{sum(BIO_POT[y]):.0f}",
+                ha="left" if y == 2025 else ("right" if y == 2050 else "center"), fontsize=7.5, color="white", fontweight="bold")
     bx.axvline(T, color="#333333", lw=1, ls=(0, (4, 3)))
-    bx.set_ylim(800, 1320); bx.set_ylabel("TWh/yr")
-    bx.text(1.0, -0.02, "axis starts at 800", transform=bx.transAxes, ha="right", va="top", fontsize=6.5, color="#777777")
-    bx.set_title("Solid biomass: European potential\n+ import limit (label: TWh/yr)", fontsize=9, loc="left", fontweight="bold")
+    bx.set_ylim(0, 1450); bx.set_ylabel("TWh/yr")
+    bx.set_title("Solid biomass: European potential (white)\n+ import limit (blue), TWh/yr", fontsize=9, loc="left", fontweight="bold")
     # same slope: both allowances as % of 2025
     cx.plot(x, 100 * m / M0, color=ALLOW, lw=3.2, solid_capstyle="butt")
     cx.plot(x, 100 * b / B0, color=BIO, lw=1.4, ls=(0, (3, 2)))
@@ -122,7 +121,7 @@ handles = [Patch(color=COL[c], alpha=.75, label=f"European secure production: {N
     plt.Line2D([], [], color="#d62728", lw=1.6, ls="--", label="CO$_2$ limit (net of process CO$_2$, LULUCF correction)"),
     plt.Line2D([], [], color="#d62728", lw=1.2, ls=":", label="CO$_2$ limit shifted up (late independence)"),
     plt.Line2D([], [], color="#333333", lw=1, ls=(0, (4, 3)), label="independence year"),
-    Patch(color=BIO, alpha=.8, label="European potential: solid biomass (ENSPRESO medium)"),
+    Patch(color=BIO, alpha=.8, label="European solid biomass: today's use, replaced by ENSPRESO medium by 2040"),
     Patch(color=ALLOW, alpha=.8, label="solid biomass import limit: 21.5 TWh x allowance / allowance(2025)")]
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8, frameon=False)
 fig.subplots_adjust(left=0.06, right=0.98, top=0.95, bottom=0.14)
