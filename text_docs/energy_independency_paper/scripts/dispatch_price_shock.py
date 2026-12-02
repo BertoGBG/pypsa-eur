@@ -60,14 +60,20 @@ DEFAULT_CASES = ["model", "shock_60", "shock_120"]
 FUELS = ["gas", "oil primary", "coal", "lignite"]
 # Paper v10 (2026-12-03): one fuel at a time raised to 120 EUR/MWh, plus the three together. Hard coal is
 # linked to gas (33 EUR/MWh when gas is 120, as in shock_120); lignite is never shocked (not traded);
-# imported solid biomass is the price of the "solid biomass import" store; the price of the domestic
-# biomass is not set, it follows from the bus balance. Run with --cases v10.
+# the biomass shock raises the European supply price of solid biomass to 120 EUR/MWh (from 17.33; the
+# unsustainable solid biomass, 15.24, by the same +102.67; keys starting with "+" are increments) and raises
+# the imported biomass (price of the "solid biomass import" store) by the same amount, 54 -> 156.67, so the model-case
+# offset between import and European biomass (36.67 EUR/MWh) stays. The bus price of the European biomass is not
+# set, it follows from the balance. Run with --cases v10.
+BIO_UP = 120.0 - 17.3312
+BIO_DOMESTIC = ["solid biomass", "unsustainable solid biomass"]
 STORE_FUELS = ["solid biomass import"]
 CASES.update({
     "v10_gas": {"gas": 120.0, "coal": 33.0},
     "v10_oil": {"oil primary": 120.0},
-    "v10_bio": {"solid biomass import": 120.0},
-    "v10_all": {"gas": 120.0, "coal": 33.0, "oil primary": 120.0, "solid biomass import": 120.0},
+    "v10_bio": {"solid biomass import": 54.0 + BIO_UP, "+solid biomass": BIO_UP, "+unsustainable solid biomass": BIO_UP},
+    "v10_all": {"gas": 120.0, "coal": 33.0, "oil primary": 120.0, "solid biomass import": 54.0 + BIO_UP,
+                "+solid biomass": BIO_UP, "+unsustainable solid biomass": BIO_UP},
 })
 V10_CASES = ["model", "v10_gas", "v10_oil", "v10_bio", "v10_all"]
 
@@ -189,6 +195,7 @@ def summarise(n, run, year, case, prices):
             row[f"{f}_cost_bn"] = float((pst * n.stores.loc[st, "marginal_cost"]).sum().sum() / 1e9)
     gb = n.generators.index[n.generators.carrier.isin(["solid biomass", "unsustainable solid biomass"])]
     row["solid biomass domestic_TWh"] = float(n.generators_t.p[gb].mul(w, axis=0).sum().sum() / 1e6) if len(gb) else 0.0
+    row["solid biomass domestic_cost_bn"] = float((n.generators_t.p[gb].mul(w, axis=0) * n.generators.loc[gb, "marginal_cost"]).sum().sum() / 1e9) if len(gb) else 0.0
     bb = n.buses.index[n.buses.carrier == "solid biomass"]
     if len(bb) and len(n.buses_t.marginal_price.columns):
         mp = n.buses_t.marginal_price.reindex(columns=bb).dropna(axis=1, how="all")
@@ -239,6 +246,12 @@ def main():
                 if f in CASES[case]:
                     n.generators.loc[g, "marginal_cost"] = CASES[case][f]
                 prices[f] = float(n.generators.loc[g, "marginal_cost"].mean()) if len(g) else float("nan")
+            for f in BIO_DOMESTIC:  # increments of the domestic biomass supply price
+                g = n.generators.index[n.generators.carrier == f]
+                if f"+{f}" in CASES[case] and len(g):
+                    n.generators.loc[g, "marginal_cost"] += CASES[case][f"+{f}"]
+            prices["solid biomass domestic"] = float(n.generators.loc[n.generators.index[n.generators.carrier == "solid biomass"],
+                                                                       "marginal_cost"].mean())
             for f in STORE_FUELS:
                 st = n.stores.index[n.stores.carrier == f]
                 if f in CASES[case]:
