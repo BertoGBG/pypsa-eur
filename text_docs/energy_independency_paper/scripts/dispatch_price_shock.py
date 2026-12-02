@@ -58,6 +58,18 @@ for _g in (None, 60.0, 120.0):
             **({"gas": _g} if _g else {}), **({"oil primary": _o} if _o else {})}
 DEFAULT_CASES = ["model", "shock_60", "shock_120"]
 FUELS = ["gas", "oil primary", "coal", "lignite"]
+# Paper v10 (2026-12-03): one fuel at a time raised to 120 EUR/MWh, plus the three together. Hard coal is
+# linked to gas (33 EUR/MWh when gas is 120, as in shock_120); lignite is never shocked (not traded);
+# imported solid biomass is the price of the "solid biomass import" store; the price of the domestic
+# biomass is not set, it follows from the bus balance. Run with --cases v10.
+STORE_FUELS = ["solid biomass import"]
+CASES.update({
+    "v10_gas": {"gas": 120.0, "coal": 33.0},
+    "v10_oil": {"oil primary": 120.0},
+    "v10_bio": {"solid biomass import": 120.0},
+    "v10_all": {"gas": 120.0, "coal": 33.0, "oil primary": 120.0, "solid biomass import": 120.0},
+})
+V10_CASES = ["model", "v10_gas", "v10_oil", "v10_bio", "v10_all"]
 
 
 CONFIGS = ("config/config.default.yaml", "config/config.ei_base.yaml",
@@ -169,6 +181,18 @@ def summarise(n, run, year, case, prices):
         twh = float(n.generators_t.p[g].mul(w, axis=0).sum().sum() / 1e6) if len(g) else 0.0
         row[f"{f}_TWh"] = twh
         row[f"{f}_cost_bn"] = float((n.generators_t.p[g].mul(w, axis=0) * n.generators.loc[g, "marginal_cost"]).sum().sum() / 1e9) if len(g) else 0.0
+    for f in STORE_FUELS:  # imported solid biomass: use and cost at the store price
+        st = n.stores.index[n.stores.carrier == f]
+        if len(st):
+            pst = n.stores_t.p[st].clip(lower=0).mul(w, axis=0)
+            row[f"{f}_TWh"] = float(pst.sum().sum() / 1e6)
+            row[f"{f}_cost_bn"] = float((pst * n.stores.loc[st, "marginal_cost"]).sum().sum() / 1e9)
+    gb = n.generators.index[n.generators.carrier.isin(["solid biomass", "unsustainable solid biomass"])]
+    row["solid biomass domestic_TWh"] = float(n.generators_t.p[gb].mul(w, axis=0).sum().sum() / 1e6) if len(gb) else 0.0
+    bb = n.buses.index[n.buses.carrier == "solid biomass"]
+    if len(bb) and len(n.buses_t.marginal_price.columns):
+        mp = n.buses_t.marginal_price.reindex(columns=bb).dropna(axis=1, how="all")
+        row["price_biomass_bus"] = float(mp.mul(w, axis=0).sum().sum() / (w.sum() * max(len(mp.columns), 1)))
     gc = n.global_constraints
     for name in gc.index:
         if str(name).startswith(("CO2Limit", "like_for_like", "fossil_import_cap", "energy_limit_security", "co2_sequestration")):
@@ -181,12 +205,14 @@ def main():
     ap.add_argument("--year", type=int, default=2035)
     ap.add_argument("--out", required=True)
     ap.add_argument("--cases", nargs="*", default=DEFAULT_CASES,
-                    help='case names, or "grid" for the 8 gas x oil grid points')
+                    help='case names, "grid" for the 8 gas x oil grid points, or "v10" for the paper v10 cases')
     ap.add_argument("--save-dir", default=None, help="export each solved dispatch network here")
     ap.add_argument("runs", nargs="+")
     a = ap.parse_args()
     if a.cases == ["grid"]:
         a.cases = [c for c in CASES if c.startswith("grid_")]
+    elif a.cases == ["v10"]:
+        a.cases = V10_CASES
     opts = solver_options()
     mopts = model_options()
     print("model options", mopts, flush=True)
@@ -213,6 +239,11 @@ def main():
                 if f in CASES[case]:
                     n.generators.loc[g, "marginal_cost"] = CASES[case][f]
                 prices[f] = float(n.generators.loc[g, "marginal_cost"].mean()) if len(g) else float("nan")
+            for f in STORE_FUELS:
+                st = n.stores.index[n.stores.carrier == f]
+                if f in CASES[case]:
+                    n.stores.loc[st, "marginal_cost"] = CASES[case][f]
+                prices[f] = float(n.stores.loc[st, "marginal_cost"].mean()) if len(st) else float("nan")
             # include_objective_constant=False: with all capacities fixed, the investment cost is one large
             # constant; as a variable it worsens the numerics (tr_b1 2035 stopped "suboptimal" with it)
             status, cond = n.optimize(solver_name="gurobi", solver_options=opts, **mopts,
