@@ -1,6 +1,6 @@
 """
 Compact vector figure of the 2050 energy systems (2026-12-02): 3x3 grid of the official PyPSA-Eur
-balance maps (rows: electricity, hydrogen, stored CO2; columns: the three scenarios), each map with its
+balance maps (rows: electricity, hydrogen, stored CO2, and stored CO2 with the land and rock removals; columns: the three scenarios), each map with its
 own colour bar, and one legend per row in a column on the right. The source PDFs are placed as vector
 clips (PyMuPDF show_pdf_page), so the output PDF and SVG stay editable (e.g. in Inkscape).
 For each row the legend is taken from the scenario whose legend has the most entries; the script
@@ -15,7 +15,10 @@ import fitz
 
 mdir, stem = sys.argv[1], sys.argv[2]
 runs, titles = sys.argv[3:6], sys.argv[6:9]
-ROWS = [("AC", "Electricity"), ("H2", "Hydrogen"), ("co2_stored", "Stored CO2")]
+ROWS = [("AC", "Electricity"), ("H2", "Hydrogen"), ("co2_stored", "Stored CO2"),
+        ("co2cdr", "Stored CO2 and CO2 removal")]  # co2cdr: plot_balance_map_co2_cdr.py (land and rock removals added)
+import os  # noqa: E402
+ROWS = [(c, t) for c, t in ROWS if all(os.path.exists(f"{mdir}/{r}_{c}.pdf") for r in runs)]
 TOP_CUT = 24          # drop the small carrier title at the top of each source map
 GAP, MARGIN_L, HEAD = 8, 34, 30
 LEG_W = 330           # width of the legend column (pt)
@@ -37,7 +40,7 @@ mw = src[(ROWS[0][0], runs[0])][1].width
 maph = max(v[2] - 4 - TOP_CUT for v in src.values())
 rowh = maph
 W = MARGIN_L + 3 * mw + 2 * GAP + GAP + LEG_W + 10
-H = HEAD + 3 * rowh + 2 * GAP + 10
+H = HEAD + len(ROWS) * rowh + (len(ROWS) - 1) * GAP + 10
 out = fitz.open()
 page = out.new_page(width=W, height=H)
 for k, t in enumerate(titles):
@@ -46,7 +49,7 @@ for k, t in enumerate(titles):
 page.insert_textbox(fitz.Rect(MARGIN_L + 3 * (mw + GAP), 6, W, HEAD), "Legend", fontsize=13, fontname="hebo", align=1)
 for i, (carrier, rtitle) in enumerate(ROWS):
     y0 = HEAD + i * (rowh + GAP)
-    page.insert_text(fitz.Point(22, y0 + rowh / 2 + 40), rtitle, fontsize=13, fontname="hebo", rotate=90)
+    page.insert_text(fitz.Point(22, y0 + rowh / 2 + 3.2 * len(rtitle)), rtitle, fontsize=13, fontname="hebo", rotate=90)
     for k, r in enumerate(runs):
         d, rect, sup, ymax, _ = src[(carrier, r)]
         clip = fitz.Rect(0, TOP_CUT, rect.width, sup - 4)
