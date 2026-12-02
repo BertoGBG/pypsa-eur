@@ -1,7 +1,7 @@
 """
 Compact vector figure of the 2050 energy systems (2026-12-02): 3x3 grid of the official PyPSA-Eur
 balance maps (rows: electricity, hydrogen, stored CO2, and stored CO2 with the land and rock removals; columns: the three scenarios), each map with its
-own colour bar, and one legend per row in a column on the right. The source PDFs are placed as vector
+own colour bar, and one legend for the whole figure in a column on the right (every entry once, read from the source maps). The source PDFs are placed as vector
 clips (PyMuPDF show_pdf_page), so the output PDF and SVG stay editable (e.g. in Inkscape).
 For each row the legend is taken from the scenario whose legend has the most entries; the script
 reports whether it contains the entries of the other two.
@@ -25,6 +25,29 @@ GAP, MARGIN_L, HEAD = 8, 34, 30
 LEG_W = 330           # width of the legend column (pt)
 
 
+HEADINGS = {"Supply", "Consumption", "Emissions (upper half)", "Removals (lower half)"}
+
+
+def legend_entries(page, sup, ymax):
+    """(label, rgb) of every legend entry: a small filled square and the label to its right."""
+    rects = [(d["rect"], d["fill"]) for d in page.get_drawings()
+             if d.get("fill") is not None and d["rect"].y0 >= sup - 2 and d["rect"].height < 15 and d["rect"].width < 25]
+    out = []
+    for b in page.get_text("dict")["blocks"]:
+        if b.get("type") != 0 or b["bbox"][1] < sup:
+            continue
+        for l in b["lines"]:
+            for sp in l["spans"]:
+                t = sp["text"].strip()
+                if not t or t in HEADINGS:
+                    continue
+                yc = (sp["bbox"][1] + sp["bbox"][3]) / 2
+                cand = [(sp["bbox"][0] - r.x1, f) for r, f in rects if abs((r.y0 + r.y1) / 2 - yc) < 4 and r.x1 <= sp["bbox"][0] + 1]
+                if cand:
+                    out.append((t, min(cand)[1]))
+    return out
+
+
 def analyse(f):
     d = fitz.open(f)
     p = d[0]
@@ -34,7 +57,7 @@ def analyse(f):
     ymax = max(b["bbox"][3] for b in blocks)
     entries = {s["text"].strip() for b in blocks if b["bbox"][1] >= sup for l in b["lines"] for s in l["spans"]}
     top = TOP_CUT if any("Supply" in text(b) for b in blocks) else 0  # official maps carry a small title
-    return d, p.rect, sup, ymax, entries, top
+    return d, p.rect, sup, ymax, entries, top, legend_entries(p, sup, ymax)
 
 
 src = {(c, r): analyse(f"{mdir}/{r}_{c}.pdf") for c, _ in ROWS for r in runs}
@@ -48,22 +71,39 @@ page = out.new_page(width=W, height=H)
 for k, t in enumerate(titles):
     x = MARGIN_L + k * (mw + GAP)
     page.insert_textbox(fitz.Rect(x, 6, x + mw, HEAD), t, fontsize=13, fontname="hebo", align=1)
-page.insert_textbox(fitz.Rect(MARGIN_L + 3 * (mw + GAP), 6, W, HEAD), "Legend", fontsize=13, fontname="hebo", align=1)
+
 for i, (carrier, rtitle) in enumerate(ROWS):
     y0 = HEAD + i * (rowh + GAP)
     page.insert_text(fitz.Point(22, y0 + rowh / 2 + 3.2 * len(rtitle)), rtitle, fontsize=13, fontname="hebo", rotate=90)
     for k, r in enumerate(runs):
-        d, rect, sup, ymax, _, top = src[(carrier, r)]
+        d, rect, sup, ymax, _, top, _l = src[(carrier, r)]
         clip = fitz.Rect(0, top, rect.width, sup - 4)
         x = MARGIN_L + k * (mw + GAP)
         page.show_pdf_page(fitz.Rect(x, y0, x + mw, y0 + rowh), d, 0, clip=clip)
-    best = max(runs, key=lambda r: len(src[(carrier, r)][4]))
-    d, rect, sup, ymax, ent, _ = src[(carrier, best)]
-    missing = set().union(*(src[(carrier, r)][4] for r in runs)) - ent
-    print(f"{rtitle}: legend from {best} ({len(ent)} entries); missing from it: {sorted(missing) or 'none'}")
-    clip = fitz.Rect(0, sup - 4, rect.width, ymax + 4)
-    xl = MARGIN_L + 3 * (mw + GAP)
-    page.show_pdf_page(fitz.Rect(xl, y0, xl + LEG_W, y0 + rowh), d, 0, clip=clip, keep_proportion=True)
+# one legend for all rows: every entry once, in the order of first appearance (rows top to bottom)
+uniq, clash = {}, []
+for carrier, _ in ROWS:
+    for r in runs:
+        for t, col in src[(carrier, r)][6]:
+            if t not in uniq:
+                uniq[t] = col
+            elif max(abs(a - b) for a, b in zip(uniq[t], col)) > 0.02:
+                clash.append(t)
+print(f"unique legend: {len(uniq)} entries; labels with differing colours: {sorted(set(clash)) or 'none'}")
+import matplotlib  # noqa: E402
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+import tempfile, os as _os  # noqa: E401,E402
+LH = H - HEAD
+fig = plt.figure(figsize=(LEG_W / 72, LH / 72))
+fig.legend(handles=[Patch(facecolor=c, edgecolor="none", label=t) for t, c in uniq.items()], loc="upper left",
+           frameon=False, fontsize=9.5, handlelength=1.3, handleheight=1.0, labelspacing=0.42, borderaxespad=0.2)
+tmp = _os.path.join(tempfile.mkdtemp(), "legend.pdf")
+fig.savefig(tmp); plt.close(fig)
+xl = MARGIN_L + 3 * (mw + GAP)
+page.insert_textbox(fitz.Rect(xl, 6, W, HEAD), "Legend", fontsize=13, fontname="hebo", align=0)
+page.show_pdf_page(fitz.Rect(xl, HEAD, xl + LEG_W, HEAD + LH), fitz.open(tmp), 0)
 out.save(f"{stem}.pdf")
 open(f"{stem}.svg", "w").write(page.get_svg_image(text_as_path=False))
 page.get_pixmap(dpi=220).save(f"{stem}.png")
