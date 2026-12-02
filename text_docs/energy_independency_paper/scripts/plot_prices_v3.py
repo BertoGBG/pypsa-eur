@@ -76,6 +76,27 @@ def band(run, carrier):
     return d
 
 
+# constraints whose binding is marked on each price line (as in the earlier price figure)
+REL = {"CO2": ["co2", "lfl"], "AC": ["gas", "imp"], "gas": ["gas", "imp"], "H2": [], "coal": ["coal"],
+       "lignite": ["coal"], "kerosene for aviation": ["oil", "imp"], "shipping": ["oil", "gas", "imp"]}
+MK = {c: m for c, _, m in CONS}
+
+
+def draw(ax, run, key, vals, col):
+    """Price line; marker of a binding constraint where one that acts on this carrier binds, else a dot."""
+    ax.plot(Y, vals, color=col, lw=1.6, zorder=3)
+    rel = REL.get(key, [] if key.startswith("P:") else ["gas", "imp"])  # heat buses: gas limit / import cap
+    for y, v in zip(Y, vals):
+        if v is None or pd.isna(v):
+            continue
+        b = [c for c in rel if c in binds(run, y)]
+        if not b:
+            ax.plot(y, v, marker="o", ms=3, color=col, zorder=4)
+        for k, c in enumerate(b):
+            ax.plot(y + (k - (len(b) - 1) / 2) * 0.9, v, marker=MK[c], ms=MSIZE[MK[c]] * 0.9, color=col,
+                    mec="white", mew=0.5, zorder=5)
+
+
 def co2(run):
     cp = pd.Series([summ.loc[(run, y)].get("co2_price", 0.0) for y in Y], index=Y).fillna(0).clip(lower=0)
     lf = pd.Series([-summ.loc[(run, y)].get("mu_like_for_like", 0.0) for y in Y], index=Y).fillna(0).clip(lower=0)
@@ -116,21 +137,21 @@ for i, (rlab, unit, lines) in enumerate(ROWS, start=1):
         ax = axes[i, j]
         for key, llab, col in lines:
             if key == "CO2":
-                ax.plot(Y, co2(run).values, color=col, lw=1.6, marker="o", ms=3)
+                draw(ax, run, "CO2", co2(run).values, col)
                 continue
             if key.startswith("P:"):
                 try:
                     v = IND.loc[key[2:]].loc[run].reindex(Y)
                 except KeyError:
                     continue
-                ax.plot(Y, v.values, color=col, lw=1.6, marker="o", ms=3)
+                draw(ax, run, key, v.values, col)
                 continue
             d = band(run, key)
             if d is None:
                 continue
             if (d.p90 - d.p10).abs().max() > 0.5:
                 ax.fill_between(Y, d.p10.values, d.p90.values, color=col, alpha=.16, lw=0)
-            ax.plot(Y, d["mean"].values, color=col, lw=1.6, marker="o", ms=3)
+            draw(ax, run, key, d["mean"].values, col)
         if j == 0:
             ax.set_ylabel(f"{rlab}\n{unit}", fontsize=8.5)
     if len(lines) > 1 or i == 1:
@@ -147,8 +168,10 @@ for ax in axes.flat:
         ax.spines[s].set_visible(False)
     ax.set_xticks(Y)
 fig.legend(handles=[Line2D([], [], color="#777777", lw=1.6, marker="o", ms=3, label="European mean, weighted by demand"),
-                    Patch(color="#777777", alpha=.25, label="spread across nodes (10th-90th percentile)")],
-           loc="lower center", ncol=2, fontsize=8, frameon=False)
+                    Patch(color="#777777", alpha=.25, label="spread across nodes (10th-90th percentile)"),
+                    Line2D([], [], ls="", marker="^", ms=6, color="#777777",
+                           label="marker as in the top row: that constraint binds and acts on this price")],
+           loc="lower center", ncol=3, fontsize=8, frameon=False)
 fig.tight_layout(rect=(0, .025, 1, 1))
 fig.savefig(f"{out}/main_fig4_prices.png", dpi=200); fig.savefig(f"{out}/main_fig4_prices.pdf")
 print("wrote", f"{out}/main_fig4_prices.png")
