@@ -40,7 +40,7 @@ from paper_style import CARRIER_COLORS as _CC  # noqa: E402
 FOSSIL = ["oil", "gas", "coal", "lignite"]
 NAME = {"oil": "oil", "gas": "natural gas", "coal": "hard coal", "lignite": "lignite"}
 COL = {"oil": _CC["oil"], "gas": _CC["gas"], "coal": _CC["coal"], "lignite": "#c49c94"}
-ALLOW, BIO, INK, GRID = "#6b8fb3", _CC["solid biomass"], "#333333", "#e6e6e6"
+ALLOW, BIO, INK, GRID = "#b4cbe2", _CC["solid biomass"], "#333333", "#e6e6e6"
 # European solid biomass potential, TWh/yr (ENSPRESO medium; sum over the 50 nodes of
 # resources/main_bt1/biomass_potentials_<year>.csv): ("solid biomass", "unsustainable solid biomass"), shown merged
 BIO_POT = {2025: (13.6, 1210.1), 2030: (354.0, 798.7), 2035: (687.8, 399.3), 2040: (1024.9, 0.0),
