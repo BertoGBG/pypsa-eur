@@ -1,8 +1,10 @@
 """
 Figure: energy and emission cost of ammonia, steel and cement (2026-11-30),
-from industry_energy_cost.csv. Rows: products; columns: scenarios a, b, c
-with the LULUCF correction. Stacked bars: base runs (core_*1) by stream;
-black diamonds: total of the fast land-transport runs (tr_*1).
+from industry_energy_cost.csv. Rows: products; columns: the three main scenarios (unlimited imports,
+energy security, energy security per fuel). Stacked bars by stream; black mark: total.
+2026-12-02: main runs only (industry_energy_cost_main_v2.csv), CO2 split into "CO2 emitted (CO2 price)"
+(cost) and "biogenic carbon taken up (credit at CO2 price)" (credit: biomass burned with capture,
+e.g. cement kilns on solid biomass with carbon capture, is a net removal).
 Colours: PyPSA-Eur tech_colors where available.
 
 Usage: python3 plot_industry_energy_cost.py industry_energy_cost.csv out_dir
@@ -26,17 +28,17 @@ Y = [2025, 2030, 2035, 2040, 2045, 2050]
 CATS = [("electricity", TC["electricity"]), ("hydrogen", TC["H2"]), ("methane", TC["gas"]),
         ("coal", TC["coal"]), ("solid biomass", TC["solid biomass"]), ("oil", TC["oil"]),
         ("methanol", TC["methanol"]), ("heat", TC.get("urban central heat", "#b22222")),
-        ("CO2 emitted (CO2 price)", "#4d4d4d"), ("CO2 captured (disposal)", TC.get("co2 stored", "#f29dae")),
+        ("CO2 emitted (CO2 price)", "#f0c419"), ("biogenic carbon taken up (credit at CO2 price)", "#7fbf7b"),
+        ("CO2 captured (disposal)", TC.get("co2 stored", "#f29dae")),
         ("variable operating cost", "#cfcfcf"), ("plant capital cost", "#8c564b")]
 PROD = [("ammonia", "Ammonia", "EUR/t NH$_3$"), ("steel", "Steel", "EUR/t steel"), ("cement", "Cement", "EUR/t cement")]
-SC = [("a", "a: climate target only"), ("b", "b: imports end with the climate target"), ("c", "c: early independence")]
+SC = [("main_a1", "Unlimited imports"), ("main_bt1", "Energy security"), ("main_bf1", "Energy security per fuel")]
 
 fig, axes = plt.subplots(3, 3, figsize=(14, 11.5), sharex=True, sharey="row")
 for i, (prod, plab, unit) in enumerate(PROD):
     for j, (s, slab) in enumerate(SC):
         ax = axes[i, j]
-        base = d[(d["run"] == f"core_{s}1") & (d["product"] == prod)].pivot_table(index="year", columns="category", values="EUR_per_unit", aggfunc="sum").reindex(Y)
-        tr = d[(d["run"] == f"tr_{s}1") & (d["product"] == prod)].groupby("year").EUR_per_unit.sum().reindex(Y)
+        base = d[(d["run"] == s) & (d["product"] == prod)].pivot_table(index="year", columns="category", values="EUR_per_unit", aggfunc="sum").reindex(Y)
         pos = np.zeros(len(Y)); neg = np.zeros(len(Y))
         for cat, col in CATS:
             if cat not in base:
@@ -47,18 +49,14 @@ for i, (prod, plab, unit) in enumerate(PROD):
             pos += np.where(v > 0, v, 0); neg += np.where(v < 0, v, 0)
         total = base.fillna(0).sum(axis=1).values
         ax.plot(Y, total, ls="", marker="_", ms=16, mew=2.2, color="black")
-        ax.plot(Y, tr.values, ls="", marker="D", ms=5, color="black", mfc="white", mew=1.3)
         for x, t in zip(Y, total):
             ax.text(x, max(pos.max(), t) * 1.02 if False else t, "", fontsize=6)
         ax.axhline(0, color="black", lw=.6); ax.grid(alpha=.3, axis="y"); ax.set_xticks(Y)
-        if i == 0: ax.set_title(slab, fontsize=10)
+        if i == 0: ax.set_title(slab, fontsize=10.5, fontweight="bold")
         if j == 0: ax.set_ylabel(f"{plab}\n{unit}", fontsize=9)
 handles = [Patch(color=c, label=("CO2 captured (disposal or sale)" if l == "CO2 captured (disposal)" else l)) for l, c in CATS if (d.category == l).any()]
-handles += [Line2D([], [], ls="", marker="_", ms=16, mew=2.2, color="black", label="total, base"),
-            Line2D([], [], ls="", marker="D", ms=5, color="black", mfc="white", label="total, fast land transport")]
+handles += [Line2D([], [], ls="", marker="_", ms=16, mew=2.2, color="black", label="total")]
 fig.legend(handles=handles, loc="lower center", ncol=5, fontsize=8.5, frameon=False)
-fig.suptitle("Levelised production cost of industrial products (energy, emissions, operating and plant capital cost), reference path with LULUCF correction",
-             fontsize=11.5)
-fig.tight_layout(rect=(0, .07, 1, .97))
+fig.tight_layout(rect=(0, .07, 1, 1))
 fig.savefig(f"{out}/industry_energy_cost.png", dpi=170); plt.close(fig)
 print("written")

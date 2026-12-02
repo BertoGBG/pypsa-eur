@@ -20,6 +20,8 @@ ROWS = [("AC", "Electricity: average marginal price and supply/consumption"),
         ("H2", "Hydrogen: average marginal price, production and use, pipelines"),
         ("co2_stored", "Stored CO$_2$: capture, sequestration and use, pipelines")]
 COLS = ["a: climate target only", "b: imports end with the climate target", "c: early independence"]
+if len(sys.argv) > 6:  # optional column titles (2026-12-02: main scenarios)
+    COLS = sys.argv[6:9]
 DPI = 220
 
 
