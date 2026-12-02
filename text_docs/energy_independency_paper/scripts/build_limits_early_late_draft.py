@@ -59,22 +59,17 @@ CASES = [("Early independence (about %d): the CO$_2$ limit sets the pace" % roun
 H = [2025, 2030, 2035, 2040, 2045, 2050]
 
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
-fig = plt.figure(figsize=(12.5, 8.6))
+fig = plt.figure(figsize=(12.5, 8.2))
 gs = fig.add_gridspec(2, 2, width_ratios=[2.3, 1], hspace=0.32, wspace=0.18)
 for r, (title, s, T) in enumerate(CASES):
     Mt = lambda y: min(M0, max(0.0, max(net(y) + s, P(y)) - P(y)))
     ax = fig.add_subplot(gs[r, 0])
-    sub = gs[r, 1].subgridspec(2, 1, height_ratios=[1.9, 1], hspace=0.55)
-    bx, cx = fig.add_subplot(sub[0]), fig.add_subplot(sub[1])
+    bx = fig.add_subplot(gs[r, 1])
     secs = [np.array([SEC[c](y) for y in YF]) for c in FOSSIL]
     m = np.array([Mt(y) for y in YF])
     ax.stackplot(x, *secs, m, colors=[COL[c] for c in FOSSIL] + [ALLOW], alpha=0.75, edgecolor="white", linewidth=.3)
     ax.plot(x, sum(secs) + m, color="black", lw=1.8)
     ax.plot(x, [net(y) for y in YF], color="#d62728", lw=1.6, ls="--")
-    if s > 0:
-        ax.plot(x, [net(y) + s for y in YF], color="#d62728", lw=1.2, ls=":")
-        ax.annotate("CO$_2$ limit + %.0f Mt\n(sets the pace of the allowance)" % s, (2037, net(2037) + s),
-                    xytext=(2040.5, 2300), fontsize=8, color="#d62728", arrowprops=dict(arrowstyle="-", color="#d62728", lw=.7))
     ax.axvline(T, color="#333333", lw=1, ls=(0, (4, 3)))
     # explanation of the two regimes
     if T < 2049:
@@ -104,27 +99,19 @@ for r, (title, s, T) in enumerate(CASES):
                 ha="left" if y == 2025 else ("right" if y == 2050 else "center"), fontsize=7.5, color="white", fontweight="bold")
     bx.axvline(T, color="#333333", lw=1, ls=(0, (4, 3)))
     bx.set_ylim(0, 3500); bx.set_ylabel("TWh/yr")
-    bx.set_title("Solid biomass: European supply (white)\n+ import allowance (blue), TWh/yr", fontsize=9, loc="left", fontweight="bold")
-    # same slope: both allowances as % of 2025
-    cx.plot(x, 100 * m / M0, color=ALLOW, lw=3.2, solid_capstyle="butt")
-    cx.plot(x, 100 * b / B0, color=BIO, lw=1.4, ls=(0, (3, 2)))
-    cx.axvline(T, color="#333333", lw=1, ls=(0, (4, 3)))
-    cx.set_ylim(0, 112); cx.set_yticks([0, 50, 100]); cx.set_ylabel("% of 2025")
-    cx.set_title("Same slope: fossil allowance (blue) and\nbiomass import allowance (green dashed)", fontsize=8, loc="left", fontweight="bold")
-    for a in (ax, bx, cx):
+    bx.set_title("Solid biomass", fontsize=10, loc="left", fontweight="bold")
+    for a in (ax, bx):
         a.set_xlim(2025, 2050.6); a.set_xticks(H if a is ax else [2025, 2035, 2050]); a.axhline(0, color="#999999", lw=.6)
         a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
         for sp in ("top", "right"):
             a.spines[sp].set_visible(False)
 handles = [Patch(color=COL[c], alpha=.75, label=f"European secure production: {NAME[c]}") for c in FOSSIL] + [
-    Patch(color=ALLOW, alpha=.75, label="import allowance (any fuel; label: MtCO$_2$)"),
+    Patch(color=ALLOW, alpha=.75, label="import allowance (any fuel)"),
     plt.Line2D([], [], color="black", lw=1.8, label="total fossil limit"),
     plt.Line2D([], [], color="#d62728", lw=1.6, ls="--", label="CO$_2$ limit (net of process CO$_2$, LULUCF correction)"),
-    plt.Line2D([], [], color="#d62728", lw=1.2, ls=":", label="CO$_2$ limit shifted up (late independence)"),
     plt.Line2D([], [], color="#333333", lw=1, ls=(0, (4, 3)), label="independence year"),
-    Patch(color=BIO, alpha=.8, label="European solid biomass: today's use, replaced by ENSPRESO medium by 2040"),
-    Patch(color=ALLOW, alpha=.8, label="solid biomass import allowance: %.0f TWh x allowance / allowance(2025)" % B0)]
+    Patch(color=BIO, alpha=.8, label="European solid biomass potential")]
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8, frameon=False)
-fig.subplots_adjust(left=0.06, right=0.98, top=0.95, bottom=0.14)
+fig.subplots_adjust(left=0.06, right=0.98, top=0.95, bottom=0.12)
 fig.savefig(f"{out_dir}/fig1_limits_early_late_draft.png", dpi=200)
 print("wrote", f"{out_dir}/fig1_limits_early_late_draft.png", "| early T =", round(T_early, 1))
