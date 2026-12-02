@@ -5,7 +5,8 @@ scenarios (columns: unlimited imports, energy security, energy security per fuel
 Top row: which constraint binds in which year (dual above 0.5 EUR per unit).
 Price rows: demand-weighted European mean (line) and the spread across nodes (band: 10th-90th
 percentile of the node prices, weighted by consumption; nodal_price_stats.py). Carriers on a
-single European bus (oil products, methanol) have no band. Methane: price at the gas bus, without
+single European bus (oil products, methanol, hard coal, lignite) have no band. Hard coal and lignite are not
+shown in years with less than 1 TWh of use (shadow price not determined). Methane: price at the gas bus, without
 the CO2 cost, which is paid where the gas is burned; oil products (aviation-fuel bus, the same price
 as land-transport fuel while that is used) and shipping fuel include the CO2 cost of combustion. Fossil CO2: price of the CO2 limit plus
 the like-for-like price. Industrial products: levelised cost including the capital cost of the
@@ -64,9 +65,14 @@ def binds(run, year):
 
 def band(run, carrier):
     try:
-        d = st.loc[(run, carrier)].reindex(Y)
+        d = st.loc[(run, carrier)].reindex(Y).copy()
     except KeyError:
         return None
+    # a bus with (almost) no use has no meaningful shadow price (e.g. lignite after its phase-out)
+    # (only for the single-bus solid fuels: the consumption measure counts loads and link inputs at bus0,
+    #  so carriers used at other ports, e.g. hydrogen in Haber-Bosch, would be dropped wrongly)
+    if carrier in ("coal", "lignite"):
+        d.loc[d.consumption_TWh < 1, ["mean", "p10", "p90"]] = float("nan")
     return d
 
 
@@ -78,8 +84,9 @@ def co2(run):
 
 ROWS = [
     ("Fossil CO$_2$", "EUR/tCO$_2$", [("CO2", "CO$_2$ limit + like-for-like", "#000000")]),
-    ("Electricity and\nmethane", "EUR/MWh", [("AC", "electricity", "#1f77b4"), ("gas", "methane", "#e05b09")]),
-    ("Hydrogen", "EUR/MWh", [("H2", "hydrogen", "#9467bd")]),
+    ("Electricity, methane,\nhydrogen and coal", "EUR/MWh", [("AC", "electricity", "#1f77b4"), ("gas", "methane", "#e05b09"),
+                                                       ("H2", "hydrogen", "#9467bd"), ("coal", "hard coal", "#8c564b"),
+                                                       ("lignite", "lignite", "#c49c94")]),
     ("Transport fuels", "EUR/MWh", [("kerosene for aviation", "oil products for land transport\nand aviation (incl. CO$_2$ cost)", "#555555"),
                                     ("shipping", "shipping (LNG, methanol, oil)", "#17becf")]),
     ("Low-temperature heat\n(buildings, agriculture,\nindustry <100 °C)", "EUR/MWh",
