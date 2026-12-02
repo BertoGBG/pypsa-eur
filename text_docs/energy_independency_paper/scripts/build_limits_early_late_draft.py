@@ -53,14 +53,14 @@ M0 = max(net(2025), P(2025)) - P(2025)
 B0 = sum(BIO_POT[2025]) * M0 / P(2025)
 x = np.array(YF)
 T_early = next(y for y in YF if net(y) <= P(y))
-CASES = [("Early independence (about %d): the CO$_2$ limit sets the pace" % round(T_early), 0.0, T_early),
-         ("Late independence (2050): the CO$_2$ limit shifted up by %.0f Mt" % (P(2050) - net(2050)),
-          P(2050) - net(2050), 2050)]
+CASES = [("Early independence (about %d)" % round(T_early), 0.0, T_early),
+         ("Late independence (2050)", P(2050) - net(2050), 2050)]
 H = [2025, 2030, 2035, 2040, 2045, 2050]
 
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
 fig = plt.figure(figsize=(12.5, 8.2))
-gs = fig.add_gridspec(2, 2, width_ratios=[2.3, 1], hspace=0.32, wspace=0.18)
+gs = fig.add_gridspec(2, 2, width_ratios=[2.3, 1], hspace=0.52, wspace=0.18)
+ROWS = []
 for r, (title, s, T) in enumerate(CASES):
     Mt = lambda y: min(M0, max(0.0, max(net(y) + s, P(y)) - P(y)))
     ax = fig.add_subplot(gs[r, 0])
@@ -83,7 +83,8 @@ for r, (title, s, T) in enumerate(CASES):
         if v > 1:
             ax.text(y + (0.35 if y == 2025 else 0), P(y) + v + 45, f"{v:.0f}", ha="left" if y == 2025 else "center", va="bottom", fontsize=7.5, color="#2f5f8f", fontweight="bold")
     ax.set_ylim(-300, 3800); ax.set_ylabel("MtCO$_2$/yr")
-    ax.set_title(title, fontsize=10, loc="left", fontweight="bold")
+    ax.set_title("Fossil fuels", fontsize=9.5, loc="left", fontweight="bold")
+    ROWS.append((ax, bx, title))
     # solid biomass: European potential (ENSPRESO medium) as the base, import limit on top (same shape)
     dom = np.interp(x, H, [sum(BIO_POT[y]) for y in H])
     b = B0 * m / M0
@@ -99,7 +100,7 @@ for r, (title, s, T) in enumerate(CASES):
                 ha="left" if y == 2025 else ("right" if y == 2050 else "center"), fontsize=7.5, color="white", fontweight="bold")
     bx.axvline(T, color="#333333", lw=1, ls=(0, (4, 3)))
     bx.set_ylim(0, 3500); bx.set_ylabel("TWh/yr")
-    bx.set_title("Solid biomass", fontsize=10, loc="left", fontweight="bold")
+    bx.set_title("Solid biomass", fontsize=9.5, loc="left", fontweight="bold")
     for a in (ax, bx):
         a.set_xlim(2025, 2050.6); a.set_xticks(H if a is ax else [2025, 2035, 2050]); a.axhline(0, color="#999999", lw=.6)
         a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
@@ -112,6 +113,13 @@ handles = [Patch(color=COL[c], alpha=.75, label=f"European secure production: {N
     plt.Line2D([], [], color="#333333", lw=1, ls=(0, (4, 3)), label="independence year"),
     Patch(color=BIO, alpha=.8, label="European solid biomass potential")]
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8, frameon=False)
-fig.subplots_adjust(left=0.06, right=0.98, top=0.95, bottom=0.12)
+fig.subplots_adjust(left=0.07, right=0.975, top=0.92, bottom=0.13)
+from matplotlib.patches import FancyBboxPatch  # noqa: E402
+for ax, bx, title in ROWS:  # one card per row: both limits apply together
+    pa, pb = ax.get_position(), bx.get_position()
+    x0, x1, y0, y1 = pa.x0 - 0.062, pb.x1 + 0.012, pa.y0 - 0.048, pa.y1 + 0.068
+    fig.patches.append(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.008",
+                                      transform=fig.transFigure, facecolor="#f3f3f3", edgecolor="#d0d0d0", lw=.8, zorder=-1))
+    fig.text(x0 + 0.01, y1 - 0.012, title, fontsize=12, fontweight="bold", va="top", ha="left")
 fig.savefig(f"{out_dir}/fig1_limits_early_late_draft.png", dpi=200)
 print("wrote", f"{out_dir}/fig1_limits_early_late_draft.png", "| early T =", round(T_early, 1))
