@@ -343,6 +343,8 @@ rule compose_network:
         fossil_import_cap=config_provider("fossil_import_cap"),
         fossil_import_cap_values=config_provider("fossil_import_cap_values"),
         fossil_import_cap_domestic=config_provider("fossil_import_cap_domestic"),
+        h2_production_growth_limit=config_provider("h2_production_growth_limit"),
+        h2_production_growth_carriers=config_provider("h2_production_growth_carriers"),
         adjustments=config_provider("adjustments"),
         nice_names=config_provider("plotting", "nice_names"),
         tech_colors=config_provider("plotting", "tech_colors"),

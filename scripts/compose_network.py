@@ -50,6 +50,7 @@ from scripts.prepare_sector_network import (
     add_energy_limit_per_carrier,
     add_like_for_like,
     add_fossil_import_cap,
+    add_h2_production_growth_limit,
     add_fossil_fuel_limit,
     main as add_sector_components,
 )
@@ -138,7 +139,7 @@ if __name__ == "__main__":
     # fossil supply limits (energy-security lens); after sanitize_carriers so
     # the carriers they tag already exist
     fossil_limits = {
-        key: getattr(params, key)
+        key: getattr(params, key, None)  # None if the rule predates a key
         for key in [
             "fossil_limit",
             "fossil_limit_values",
@@ -149,6 +150,8 @@ if __name__ == "__main__":
             "fossil_import_cap",
             "fossil_import_cap_values",
             "fossil_import_cap_domestic",
+            "h2_production_growth_limit",
+            "h2_production_growth_carriers",
             "lulucf_deviation",
             "lulucf_deviation_values",
         ]
@@ -158,6 +161,7 @@ if __name__ == "__main__":
     # after apply_co2_budget_constraints: reads the CO2 limit of the horizon
     add_like_for_like(n, costs, fossil_limits, current_horizon, nyears)
     add_fossil_import_cap(n, costs, fossil_limits, current_horizon, nyears)
+    add_h2_production_growth_limit(n, fossil_limits, current_horizon)
     sanitize_locations(n)
     n.meta["snakemake_config"] = dict(
         snakemake.config, wildcards=dict(snakemake.wildcards)

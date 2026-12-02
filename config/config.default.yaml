@@ -175,6 +175,14 @@ fossil_import_cap_values:
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#fossil_import_cap_domestic_cf
 fossil_import_cap_domestic:
 
+# docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#h2_production_growth_limit_cf
+h2_production_growth_limit:
+
+# docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#h2_production_growth_carriers_cf
+h2_production_growth_carriers:
+- H2 Electrolysis
+- SMR CC
+
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf
 electricity:
   voltages:

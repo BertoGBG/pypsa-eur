@@ -1275,6 +1275,36 @@ def add_fossil_import_cap_constraint(n: pypsa.Network, sns: pd.DatetimeIndex) ->
     )
 
 
+def add_h2_production_growth_constraint(n: pypsa.Network, sns: pd.DatetimeIndex) -> None:
+    """
+    Ramp on low-carbon hydrogen production (see add_h2_production_growth_limit in
+    prepare_sector_network): the hydrogen output capacity (p_nom x efficiency) of the
+    extendable links of the counted carriers, i.e. the capacity built in this planning
+    horizon, may not exceed the constant of the "h2_production_growth" GlobalConstraint (MW).
+    """
+    gc = n.global_constraints.query('type == "h2_production_growth"')
+    if gc.empty:
+        return
+    if n._multi_invest:
+        logger.warning("h2_production_growth_limit | not implemented for perfect foresight. Skipped.")
+        return
+    name = gc.index[0]
+    flag = n.carriers.get(gc.at[name, "carrier_attribute"], pd.Series(dtype=float)).fillna(0.0)
+    counted = flag.index[flag > 0]
+    ext = n.links.index[n.links.p_nom_extendable & n.links.carrier.isin(counted)]
+    if ext.empty:
+        logger.warning("h2_production_growth_limit | no extendable links of the counted carriers. Skipped.")
+        return
+    p_nom = n.model["Link-p_nom"].loc[ext]
+    dim = p_nom.dims[0]
+    eff = xr.DataArray(n.links.loc[ext, "efficiency"].values.astype(float), coords={dim: list(ext)}, dims=dim)
+    n.model.add_constraints((p_nom * eff).sum() <= gc.at[name, "constant"], name=f"GlobalConstraint-{name}")
+    logger.info(
+        f"h2_production_growth_limit | new H2 output capacity of {len(ext)} links "
+        f"<= {gc.at[name, 'constant'] / 1e3:.1f} GW."
+    )
+
+
 def add_like_for_like_constraint(n: pypsa.Network, sns: pd.DatetimeIndex) -> None:
     """
     Like-for-like constraint G - D <= E (see add_like_for_like in
@@ -1450,6 +1480,7 @@ def extra_functionality(
         add_co2_atmosphere_constraint(n, snapshots)
     add_like_for_like_constraint(n, snapshots)
     add_fossil_import_cap_constraint(n, snapshots)
+    add_h2_production_growth_constraint(n, snapshots)
 
     egs = config["sector"]["enhanced_geothermal"]
     if egs["enable"] and egs["flexible"]:

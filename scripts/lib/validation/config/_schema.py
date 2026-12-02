@@ -210,6 +210,14 @@ class ConfigSchema(BaseModel):
         None,
         description="European-safe production per carrier (gas, oil, coal, lignite) in MtCO2-eq per year for fossil_import_cap; supply up to this amount does not count as import.",
     )
+    h2_production_growth_limit: dict[int, float | None] | None = Field(
+        None,
+        description="Ramp on low-carbon hydrogen production: the hydrogen output capacity (p_nom x efficiency) of the technologies in h2_production_growth_carriers built in a planning horizon may not exceed this value, in GW of hydrogen per planning horizon (null: no limit). E.g. about 100 GW of H2 per horizon (125 GW of electricity input at the 2035 electrolysis efficiency of 0.8) lets Europe produce about 666 TWh (20 Mt, the REPowerEU 2030 ambition including imports) by 2035 at the load factor of electrolysis in the 336-h preliminary runs; at finer time resolution the load factor and hence the energy are lower. Myopic/overnight only (add_h2_production_growth_limit in prepare_sector_network, enforced in solve_network).",
+    )
+    h2_production_growth_carriers: list[str] = Field(
+        ["H2 Electrolysis", "SMR CC"],
+        description="Technologies whose new hydrogen output capacity counts against h2_production_growth_limit.",
+    )
     electricity: ElectricityConfig = Field(
         default_factory=ElectricityConfig,
         description="Electricity sector configuration.",

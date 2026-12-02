@@ -2269,6 +2269,41 @@ def add_like_for_like(n, costs, config, investment_year, nyears=1.0):
     )
 
 
+def add_h2_production_growth_limit(n, config, investment_year):
+    """
+    Prepare the ramp on low-carbon hydrogen production (enforced in solve_network):
+
+        sum_l eff_l * p_nom_l <= R_t   over the extendable links l of the counted carriers,
+
+    i.e. the hydrogen output capacity built in this planning horizon may not exceed
+    R_t (`h2_production_growth_limit`, GW of H2 per horizon; null: no limit). The counted
+    carriers (`h2_production_growth_carriers`, default H2 Electrolysis and SMR CC) are
+    flagged in n.carriers["h2_production_growth"], R_t is stored in MW as a
+    GlobalConstraint of type "h2_production_growth".
+    """
+    # direct lookup, no interpolation: a planning year that is missing or null has no limit
+    limits = config.get("h2_production_growth_limit") or {}
+    R_t = limits.get(investment_year, limits.get(str(investment_year)))
+    if R_t is None:
+        return
+    carriers = config.get("h2_production_growth_carriers") or ["H2 Electrolysis", "SMR CC"]
+    present = [c for c in carriers if c in n.carriers.index]
+    if not present:
+        logger.warning("h2_production_growth_limit | none of the counted carriers in the network. Skipped.")
+        return
+    n.carriers["h2_production_growth"] = 0.0
+    n.carriers.loc[present, "h2_production_growth"] = 1.0
+    n.add(
+        "GlobalConstraint",
+        "h2_production_growth_limit",
+        type="h2_production_growth",
+        carrier_attribute="h2_production_growth",
+        sense="<=",
+        constant=R_t * 1e3,
+    )
+    logger.info(f"Adding H2 production growth limit for {investment_year}: new H2 output capacity of {present} <= {R_t:.1f} GW.")
+
+
 def add_fossil_import_cap(n, costs, config, investment_year, nyears=1.0):
     """
     Prepare the cap on total fossil imports (enforced in solve_network):
