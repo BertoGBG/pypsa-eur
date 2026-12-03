@@ -57,9 +57,9 @@ print(t.set_index(["scenario", "year"])[[c for c in ["gas_shock_bn", "oil_shock_
                                                   "bio_import_TWh"] if c in t]].round(1).to_string())
 
 NAME = {"ui_fast": "unlimited, fast", "ui_slow": "unlimited, slow", "early_fast": "early (2036), fast", "late_fast": "late (2050), fast",
-        "late_slow": "late (2050), slow", "early_slow": "early (2036), slow"}
-COL = {"ui": "#59a14f", "early": "#b07aa1", "late": "#e8a33d"}
-sty = lambda sc: (COL[sc.split("_")[0]], "-" if sc.endswith("fast") else "--")
+        "late_slow": "late (2050), slow", "early_slow": "early (2036), slow", "perfuel_early": "per fuel (2036), fast"}
+COL = {"ui": "#59a14f", "early": "#b07aa1", "late": "#e8a33d", "perfuel": "#4d4d4d"}
+sty = lambda sc: (COL[sc.split("_")[0]], ":" if sc.startswith("perfuel") else ("-" if sc.endswith("fast") else "--"))
 INK, GRID = "#333333", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
 # --- gradient figure
