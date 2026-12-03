@@ -25,3 +25,24 @@ Dispatch (price shocks) is run only for perfuel_early; for CDR, storage and grid
 - A sensitivity on late_slow or ui_fast if the main results show a lever that matters there.
 - Decomposition of the early_slow infeasibility: fast transport with slow H2, and slow transport with fast H2, up to 2035.
 - Biomass import price supply curve and equal cost of fuelwood and solid biomass (production runs).
+
+## Results of the first set (2026-12-03, cost of 2025-2050, linear between horizons, undiscounted)
+| Run | vs base | Cumulative cost | Annual cost difference (bn EUR/yr, 2035 / 2040 / 2050) |
+|---|---|---|---|
+| perfuel_early | early_fast | +0.31 trillion (+1.3%) | +26 / +9 / +4 |
+| cdroff_early | early_fast | +0.10 trillion (+0.4%) | 0 / +1 / +27 |
+| cdroff_late | late_fast | +0.30 trillion (+1.3%) | +3 / +18 / +35 |
+| s400_early | early_fast | -0.05 trillion (-0.2%) | 0 / 0 / -19 |
+| s400_late | late_fast | -0.17 trillion (-0.8%) | -2 / -14 / -12 |
+| grid15_early | early_fast | -0.04 trillion (-0.2%) | -2 / -3 / -2 |
+
+Main runs: early_fast +1.37 trillion (+6.1%) over ui_fast (22.6 trillion; +147 bn/yr in 2035); late_fast only +0.05 (+0.2%);
+ui_slow +0.9 trillion over ui_fast (+4%) from the slow policy alone. The choice of bases was confirmed: CDR and storage
+matter about three times more in late independence (CDR off +1.3% vs +0.4%; 400 Mt -0.8% vs -0.2%), the grid x1.5 lever
+is nearly irrelevant (-0.2%), and the per-fuel pace is the most expensive design (+1.3%).
+
+## Added after these results: decomposition of the infeasible early_slow (launched 2026-12-03)
+early_h2slow (fast land transport, slow H2) and early_trslow (slow land transport, fast H2), both as early_fast otherwise.
+Reason: ui_slow shows the slow policy costs 4% even without import limits, and early_slow is infeasible; the decomposition
+tells which of the two levers (hydrogen ramp or land-transport electrification) is the binding one for early independence,
+which is the lever-ranking question of the paper.
