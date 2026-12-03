@@ -12,7 +12,7 @@ TAG=${TAG:-v10}
 PY="$HOME/.pixi/bin/pixi run python"
 echo "Start $(date) on $(hostname): $NAMES"
 $PY $S/final_demand_by_sector.py $O/final_demand_$TAG.csv $R > $O/final_demand_$TAG.log 2>&1 &
-$PY $S/energy_inputs_by_sector.py $O/energy_inputs_$TAG.csv $R > $O/energy_inputs_$TAG.log 2>&1 &
+$PY $S/energy_inputs_by_sector.py $R $O/energy_inputs_$TAG.csv > $O/energy_inputs_$TAG.log 2>&1 &  # output path last
 $PY $S/nodal_price_stats.py $O/nodal_prices_$TAG $R > $O/nodal_prices_$TAG.log 2>&1 &
 $PY $S/industry_energy_cost.py $R $O/industry_energy_cost_$TAG.csv > $O/industry_$TAG.log 2>&1 &
 $PY $S/co2_flows.py $O/co2_flows_$TAG.csv $R > $O/co2_flows_$TAG.log 2>&1 &
