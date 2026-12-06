@@ -72,12 +72,17 @@ for pol in RUNS:
                     ha="center", fontsize=7.5)
     for _, r in q[~q.feasible].iterrows():
         ax.plot(r.target_year, 0, marker="x", color=COL[pol], ms=9, mew=2)
-        ax.annotate(f"infeasible\nin {r.first_infeasible}", (r.target_year, 0), xytext=(0, -24), textcoords="offset points",
-                    ha="center", fontsize=7, color=COL[pol])
+        ax.annotate(f"slow set infeasible\nin {r.first_infeasible}" if pol == "slow" else f"infeasible in {r.first_infeasible}",
+                    (r.target_year, 0), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=7, color=COL[pol])
     for _, r in f.iterrows():
         bx.plot(x, [r[f"d{y}"] for y in Y], color=COL[pol], ls="-" if pol == "fast" else "--", lw=1.6, marker="o", ms=3,
                 alpha=0.4 + 0.6 * (r.target_year - 2036) / 14, label=f"{pol}, independent by {r.target_year}")
 ax.axhline(0, color="#777777", lw=.8)
+if ui_slow is not None:
+    d_us = np.trapezoid(ui_slow.values, x) / 1e3 - ref_tot
+    ax.axhline(d_us, color=COL["slow"], lw=.9, ls=":")
+    ax.text(2050.3, d_us, "unlimited imports,\nslow set", fontsize=7, color=COL["slow"], va="center", ha="left")
+ax.set_xlim(2034.5, 2053.5)
 ax.set_xticks([2036, 2040, 2045, 2050]); ax.set_xlabel("year of independence")
 ax.set_ylabel("cumulative cost 2025-2050 minus unlimited\nimports, fast (trillion EUR, undiscounted)")
 ax.set_title("(a) Extra cost by year of independence", fontsize=10, loc="left", fontweight="bold")
@@ -85,7 +90,8 @@ ax.legend(frameon=False, fontsize=8)
 bx.axhline(0, color="black", lw=1.2)
 bx.set_xticks(x); bx.set_ylabel("annual cost minus unlimited imports, fast (bn EUR/yr)")
 bx.set_title("(b) When the extra cost is paid", fontsize=10, loc="left", fontweight="bold")
-bx.legend(frameon=False, fontsize=7, ncol=2)
+bx.legend(frameon=False, fontsize=7, ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.0))
+bx.set_ylim(None, 200)
 for a in (ax, bx):
     a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
     for s in ("top", "right"):

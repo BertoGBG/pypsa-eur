@@ -63,3 +63,13 @@ First result (12:37): ind2040_slow is infeasible in 2040 (2025-2035 solve).
 ind2040_h2slow (fast transport, slow H2) and ind2040_trslow (slow transport, fast H2), as for 2036. Why: in 2036 transport
 decided feasibility and hydrogen the cost; if the same holds in 2040, the message "the vehicle path decides when Europe
 can be independent" is robust to the target year; if hydrogen binds in 2040 instead, the bottleneck shifts with time.
+
+## Results of the 2040/2045 runs (2026-12-06, cumulative cost 2025-2050 above ui_fast = 22.59 trillion EUR)
+| Independence by | Fast policy set | Slow policy set |
+|---|---|---|
+| 2036 | +1.37 trn (+6.1%) | infeasible in 2035 |
+| 2040 | +0.40 trn (+1.8%) | infeasible in 2040 |
+| 2045 | +0.20 trn (+0.9%) | +1.43 trn (+6.3%); +0.49 trn (+2.1%) above ui_slow |
+| 2050 | +0.05 trn (+0.2%) | +0.99 trn (+4.4%) |
+ind2045_slow pays +108/+113 bn EUR/yr in 2040/2045 vs ui_fast; slow H2 ramp binds 2035 and 2040. ind2040_fast: fast ramp
+binds in 2040 (+125 GW). At the pace of current policy the earliest tested independence year is 2045.
