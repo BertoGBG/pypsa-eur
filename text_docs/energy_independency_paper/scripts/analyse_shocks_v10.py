@@ -6,7 +6,7 @@ Input: <dir>/<scenario>_<year>.csv written by dispatch_price_shock.py --cases v1
   additivity    = joint shock minus the sum of the three single shocks
   biomass       = response of the domestic biomass price and of the biomass imports to each shock
 Writes <out>/exposure_v10_summary.csv and the figures
-  exposure_v10_gradient.png : (a) direction (ternary: shares of gas, oil, biomass in the gradient) and (b) size
+  exposure_v10_gradient.png : one ternary per scenario: direction (shares of gas, oil, biomass in the gradient), label = total size
   exposure_v10_matrix.png   : shock cost of each single shock and of the joint shock, per scenario and year
 Usage: python3 analyse_shocks_v10.py dispatch_dir out_dir
 """
@@ -62,36 +62,51 @@ COL = {"ui": "#59a14f", "early": "#b07aa1", "late": "#e8a33d", "perfuel": "#4d4d
 sty = lambda sc: (COL[sc.split("_")[0]], ":" if sc.startswith("perfuel") else ("-" if sc.endswith("fast") else "--"))
 INK, GRID = "#333333", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
-# --- gradient figure
+# --- gradient figure: one ternary per scenario, 20% share grid; label = year and total sensitivity
 V = {"gas": np.array([0.0, 0.0]), "oil": np.array([1.0, 0.0]), "bio": np.array([0.5, np.sqrt(3) / 2])}
-fig, (ax, bx) = plt.subplots(1, 2, figsize=(12, 5.6), gridspec_kw={"width_ratios": [1.25, 1]})
-tri = np.array([V["gas"], V["oil"], V["bio"], V["gas"]])
-ax.plot(tri[:, 0], tri[:, 1], color="#777777", lw=1)
-for k, (dx, dy, ha) in {"gas": (-0.03, -0.05, "right"), "oil": (0.03, -0.05, "left"), "bio": (0, 0.04, "center")}.items():
-    ax.text(V[k][0] + dx, V[k][1] + dy, {"gas": "gas", "oil": "oil", "bio": "imported biomass"}[k], ha=ha, fontsize=9.5, fontweight="bold")
-for sc, g in t.groupby("scenario"):
-    g = g.dropna(subset=["gas_gradient", "oil_gradient", "bio_gradient"]).sort_values("year")
-    if g.empty:
-        continue
+FU = ("gas", "oil", "bio")
+PAN = [("ui_fast", "Unlimited imports, fast"), ("early_fast", "Early independence (2036), fast"), ("late_fast", "Late independence (2050), fast"),
+       ("ui_slow", "Unlimited imports, slow"), ("late_slow", "Late independence (2050), slow"), ("perfuel_early", "Early (2036), per-fuel limits, fast")]
+PAN = [(sc, ti) for sc, ti in PAN if sc in set(t.scenario)]
+nc = 3; nr = int(np.ceil(len(PAN) / nc))
+fig, axs = plt.subplots(nr, nc, figsize=(4.6 * nc, 4.3 * nr + 0.4))
+tern = lambda w: sum(V[k] * w[i] for i, k in enumerate(FU))
+for ax, (sc, title) in zip(np.ravel(axs), PAN):
+    for c in np.arange(0.2, 1.0, 0.2):  # grid: share of fuel k = c, line between its two edges
+        for i, k in enumerate(FU):
+            j1, j2 = [f for f in FU if f != k]
+            p1, p2 = c * V[k] + (1 - c) * V[j1], c * V[k] + (1 - c) * V[j2]
+            ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color=GRID, lw=.7, zorder=0)
+            # tick on one edge per fuel: gas on the bottom edge, oil on the right edge, biomass on the left edge
+            q, off, ha = {"gas": (c * V["gas"] + (1 - c) * V["oil"], (0, -0.045), "center"),
+                          "oil": (c * V["oil"] + (1 - c) * V["bio"], (0.035, 0.0), "left"),
+                          "bio": (c * V["bio"] + (1 - c) * V["gas"], (-0.035, 0.0), "right")}[k]
+            ax.text(q[0] + off[0], q[1] + off[1], f"{c * 100:.0f}", fontsize=6.5, color="#888888", ha=ha, va="center")
+    tri = np.array([V["gas"], V["oil"], V["bio"], V["gas"]])
+    ax.plot(tri[:, 0], tri[:, 1], color="#777777", lw=1)
+    ax.text(0.5, -0.13, "gas share (%)", ha="center", fontsize=7.5, color="#666666")
+    ax.text(0.86, 0.47, "oil share (%)", ha="center", rotation=-60, fontsize=7.5, color="#666666")
+    ax.text(0.14, 0.47, "biomass share (%)", ha="center", rotation=60, fontsize=7.5, color="#666666")
+    for k, (dx, dy, ha) in {"gas": (-0.02, -0.04, "right"), "oil": (0.02, -0.04, "left"), "bio": (0, 0.03, "center")}.items():
+        ax.text(V[k][0] + dx, V[k][1] + dy, {"gas": "gas", "oil": "oil", "bio": "biomass"}[k], ha=ha, fontsize=9, fontweight="bold")
+    g = t[t.scenario == sc].dropna(subset=["gas_gradient", "oil_gradient", "bio_gradient"]).sort_values("year")
     gr = g[["gas_gradient", "oil_gradient", "bio_gradient"]].clip(lower=0).values
     tot = gr.sum(axis=1)
-    pts = np.array([sum(V[k] * v / T for k, v in zip(("gas", "oil", "bio"), row)) for row, T in zip(gr, tot)])
+    pts = np.array([tern(w / T) for w, T in zip(gr, tot)])
     col, ls = sty(sc)
-    ax.plot(pts[:, 0], pts[:, 1], color=col, ls=ls, lw=2, label=NAME.get(sc, sc))
-    ax.scatter(pts[:, 0], pts[:, 1], s=30 + 55 * tot / max(tot.max(), 1e-9), color=col, edgecolor="white", zorder=3)
-    for y, p in zip(g.year, pts):
-        if y in (2030, 2050):
-            ax.annotate(str(y), p, xytext=(6, -3), textcoords="offset points", fontsize=7.5, color=col)
-    bx.plot(g.year, tot * 1e3, color=col, ls=ls, lw=2, marker="o", ms=4, label=NAME.get(sc, sc))
-ax.set_xlim(-0.12, 1.12); ax.set_ylim(-0.1, 0.98); ax.set_aspect("equal"); ax.axis("off")
-ax.set_title("(a) Direction: which fuel price the cost depends on", fontsize=10, loc="left", fontweight="bold")
-ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0.0, 0.92))
-bx.set_title("(b) Size: total sensitivity of the annual cost", fontsize=10, loc="left", fontweight="bold")
-bx.set_ylabel("M EUR/yr per +1 EUR/MWh on gas, oil and imported biomass")
-bx.set_xticks([2030, 2035, 2040, 2045, 2050]); bx.set_ylim(0, None); bx.grid(color=GRID, lw=.6); bx.set_axisbelow(True)
-for sp in ("top", "right"):
-    bx.spines[sp].set_visible(False)
-fig.tight_layout(); fig.savefig(f"{out}/exposure_v10_gradient.png", dpi=200); plt.close(fig)
+    ax.plot(pts[:, 0], pts[:, 1], color=col, ls=ls, lw=1.6, zorder=2)
+    ax.scatter(pts[:, 0], pts[:, 1], s=25 + 140 * tot / 7.5, color=col, edgecolor="white", lw=1, zorder=3)
+    for n, (y, p_, v) in enumerate(zip(g.year, pts, tot)):
+        ax.annotate(f"{y}: {v:.1f}", p_, xytext=(9, 0) if n % 2 == 0 else (-9, 0), textcoords="offset points", va="center",
+                    ha="left" if n % 2 == 0 else "right", fontsize=7.5, color=INK, zorder=4,
+                    bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.8))
+    ax.set_xlim(-0.16, 1.16); ax.set_ylim(-0.17, 0.95); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_title(title, fontsize=9.5, loc="left", fontweight="bold")
+for ax in np.ravel(axs)[len(PAN):]:
+    ax.axis("off")
+fig.text(0.5, 0.01, "Position: share of gas (hard coal linked), oil and biomass in the sensitivity of the annual operating cost to their prices. "
+         "Label: year and total sensitivity, bn EUR/yr per +1 EUR/MWh on all three (marker size).", ha="center", fontsize=8, color="#555555")
+fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(f"{out}/exposure_v10_gradient.png", dpi=200); plt.close(fig)
 # --- matrix figure: shock cost per scenario and year
 cols = [("gas", "gas to 120 (coal linked)"), ("oil", "oil to 120"), ("bio", "imported biomass to 120"), ("joint", "all three")]
 scs = [s for s in NAME if s in set(t.scenario)]
