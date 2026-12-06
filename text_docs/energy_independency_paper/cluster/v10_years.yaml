@@ -17,8 +17,3 @@ clustering:
     segmentation: false
 solving:
   mem_mb: 32000
-# Zenodo outage (2026-12-06): the CO2-removal dataset v1.0.4 is taken from its identical GitHub release instead.
-data:
-  version_files:
-  - data/versions.csv
-  - text_docs/energy_independency_paper/cluster/versions_co2removal_github.csv
