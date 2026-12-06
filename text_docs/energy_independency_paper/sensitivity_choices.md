@@ -76,4 +76,5 @@ binds in 2040 (+125 GW). At the pace of current policy the earliest tested indep
 
 ## Results of the 2040 decomposition (2026-12-06, ~16:00)
 ind2040_h2slow (fast transport, slow H2) solves all six horizons; ind2040_trslow (slow transport, fast H2) is infeasible in
-2040. Same as for 2036: land-transport electrification decides feasibility, whatever the target year. Cost pending (csvs).
+2040. Same as for 2036: land-transport electrification decides feasibility, whatever the target year. ind2040_h2slow costs
+23.12 trn, +0.12 (+0.5%) over ind2040_fast, +2.3% over ui_fast (+22 bn EUR in 2040; electrolysis 74 GW in 2040, at the slow ramp).
