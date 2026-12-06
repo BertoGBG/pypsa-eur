@@ -73,3 +73,7 @@ can be independent" is robust to the target year; if hydrogen binds in 2040 inst
 | 2050 | +0.05 trn (+0.2%) | +0.99 trn (+4.4%) |
 ind2045_slow pays +108/+113 bn EUR/yr in 2040/2045 vs ui_fast; slow H2 ramp binds 2035 and 2040. ind2040_fast: fast ramp
 binds in 2040 (+125 GW). At the pace of current policy the earliest tested independence year is 2045.
+
+## Results of the 2040 decomposition (2026-12-06, ~16:00)
+ind2040_h2slow (fast transport, slow H2) solves all six horizons; ind2040_trslow (slow transport, fast H2) is infeasible in
+2040. Same as for 2036: land-transport electrification decides feasibility, whatever the target year. Cost pending (csvs).
