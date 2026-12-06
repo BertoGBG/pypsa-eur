@@ -11,7 +11,8 @@ of gas, oil and biomass in the cost sensitivity, from the high level: shock cost
 year and total sensitivity (bn EUR/yr per +1 EUR/MWh on all three fuels), as in analyse_shocks_v10.py.
 Fast set: the early-independence triangle also shows the per-fuel sensitivity (perfuel_early, dotted, squares).
 Inputs: data/dispatch_v10/<scenario>_<year>.csv, cluster/scenarios_main.yaml (European secure production P_c).
-Usage: python3 plot_shock_v10.py data_dir out_dir [fast|slow|perfuel]
+Usage: python3 plot_shock_v10.py data_dir out_dir [main|main2045|fast|slow|perfuel]
+main (2026-12-06): unlimited imports slow, independence by 2036 fast, by 2050 slow (main2045: by 2045 slow)
 """
 import os
 import sys
@@ -26,12 +27,16 @@ import yaml  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
 src, out = sys.argv[1], sys.argv[2]
-which = sys.argv[3] if len(sys.argv) > 3 else "fast"
+which = sys.argv[3] if len(sys.argv) > 3 else "main"
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = yaml.safe_load(open(os.path.join(HERE, "..", "cluster", "scenarios_main.yaml")))["main_bt1"]["fossil_import_cap_domestic"]
 EPS = {"gas": 0.198, "oil": 0.2571, "coal": 0.3361}  # tCO2/MWh
 YEARS = [2030, 2035, 2040, 2045, 2050]
-PANELS = {"fast": [("ui_fast", "Unlimited imports"), ("early_fast", "Early independence (2036)"), ("late_fast", "Late independence (2050)")],
+PANELS = {"main": [("ui_slow", "Unlimited imports, slow policies"), ("early_fast", "Independent by 2036, fast policies"),
+                   ("late_slow", "Independent by 2050, slow policies")],
+          "main2045": [("ui_slow", "Unlimited imports, slow policies"), ("early_fast", "Independent by 2036, fast policies"),
+                       ("ind2045_slow", "Independent by 2045, slow policies")],
+          "fast": [("ui_fast", "Unlimited imports"), ("early_fast", "Early independence (2036)"), ("late_fast", "Late independence (2050)")],
           "slow": [("ui_slow", "Unlimited imports"), ("early_slow", "Early independence (2036)"), ("late_slow", "Late independence (2050)")],
           "perfuel": [("early_fast", "Early independence, total cap"), ("perfuel_early", "Early independence, per fuel")]}[which]
 FUEL = {"gas": ("#e05b09", "gas (coal linked)"), "oil": ("#555555", "oil"), "bio": ("#6b8e23", "solid biomass")}
@@ -68,7 +73,7 @@ def split(d, y):
 rows = []
 INK, GRID = "#333333", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
-SCOL = {"ui": "#59a14f", "early": "#b07aa1", "late": "#e8a33d", "perfuel": "#4d4d4d"}
+SCOL = {"ui": "#59a14f", "early": "#b07aa1", "late": "#9c6b30", "ind2045": "#e8a33d", "ind2040": "#c08a3e", "perfuel": "#4d4d4d"}
 V = {"gas": np.array([0.0, 0.0]), "oil": np.array([1.0, 0.0]), "bio": np.array([0.5, np.sqrt(3) / 2])}
 FU = ("gas", "oil", "bio")
 PCOL = {"gas": "price_gas", "oil": "price_oil primary", "bio": "price_solid biomass import"}
@@ -119,7 +124,7 @@ def ternary(ax, sc, extra=False, ref=None, side=None):
     return dict(zip(ys, tots))
 
 
-EXTRA = {"early_fast": ["perfuel_early"]} if which == "fast" else {}  # sensitivity overlays in the triangles
+EXTRA = {"early_fast": ["perfuel_early"]} if which in ("fast", "main", "main2045") else {}  # sensitivity overlays in the triangles
 nr = len(PANELS)
 fig, grid = plt.subplots(nr, 2, figsize=(10.5, 3.05 * nr + 1.0), gridspec_kw={"width_ratios": [1.55, 1]}, squeeze=False)
 axes = grid[:, 0]
@@ -161,7 +166,7 @@ handles.append(plt.Line2D([], [], color="black", marker="D", ls="", label="all t
 handles.append(plt.Line2D([], [], color="#888888", marker="o", ls="-", label="triangle: fuel shares; label: year: bn EUR/yr per +1 EUR/MWh"))
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.8, frameon=False)
 fig.tight_layout(rect=(0, 0.085 * 3 / nr, 1, 1))
-name = {"fast": "main_fig6_shocks.png", "slow": "si_shocks_slow.png", "perfuel": "si_shocks_perfuel.png"}[which]
+name = {"main": "main_fig6_shocks.png", "main2045": "main_fig6_shocks_2045.png", "fast": "si_shocks_fast.png", "slow": "si_shocks_slow.png", "perfuel": "si_shocks_perfuel.png"}[which]
 fig.savefig(f"{out}/{name}", dpi=200); plt.close(fig)
 t = pd.DataFrame(rows)
 t.round(1).to_csv(f"{src}/dispatch_v10/shock_split_{which}.csv", index=False)

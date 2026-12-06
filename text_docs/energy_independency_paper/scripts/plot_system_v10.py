@@ -1,5 +1,6 @@
 """
-Fig. 3 of paper v10 (2026-12-03; from plot_system_differences.py, run with fast|slow): how each sector is supplied in the three
+Fig. 3 of paper v10 (2026-12-03; from plot_system_differences.py, run with fast|slow|main|main2045; main = the main cases
+ui_slow, early_fast, late_slow since 2026-12-06, main2045 once ind2045_slow is extracted): how each sector is supplied in the three
 scenarios, and how much of it is made from imported fuels. Reworked from plot_final_demand.py.
 
 Columns: unlimited imports, energy security, energy security per fuel (main runs: LULUCF
@@ -51,7 +52,12 @@ ei = pd.DataFrame(columns=["run", "year", "sector", "input", "TWh"])  # shipping
 Y = [2030, 2035, 2040, 2045, 2050]  # 2025 left out: the same starting point in all scenarios
 WHICH = sys.argv[3] if len(sys.argv) > 3 else "fast"
 SCEN = {"fast": [("ui_fast", "Unlimited imports"), ("early_fast", "Early independence (2036)"), ("late_fast", "Late independence (2050)")],
-        "slow": [("ui_slow", "Unlimited imports, slow"), ("late_slow", "Late independence (2050), slow")]}[WHICH]
+        "slow": [("ui_slow", "Unlimited imports, slow"), ("late_slow", "Late independence (2050), slow")],
+        # main cases of the paper (2026-12-06): reference = unlimited imports with today's (slow) policies
+        "main": [("ui_slow", "Unlimited imports, slow policies"), ("early_fast", "Independent by 2036, fast policies"),
+                 ("late_slow", "Independent by 2050, slow policies")],
+        "main2045": [("ui_slow", "Unlimited imports, slow policies"), ("early_fast", "Independent by 2036, fast policies"),
+                     ("ind2045_slow", "Independent by 2045, slow policies")]}[WHICH]
 CAT = [  # category, colour
     ("wind", "#235ebc"), ("solar", "#f9d002"), ("hydro", "#298c81"), ("nuclear", "#ff8c00"),
     ("electricity", "#6baed6"), ("hydrogen", "#9467bd"),

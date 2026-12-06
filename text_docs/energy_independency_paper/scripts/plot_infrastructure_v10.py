@@ -1,12 +1,15 @@
 """
-Fig. 4 of paper v10 (2026-12-03): infrastructure of the five feasible scenarios.
-(a) Electrolysis capacity (GW of electricity input); triangle: the hydrogen ramp binds in that horizon (new capacity
-    at least 99% of the limit: 125 GW of electricity input per horizon in the fast set, 62.5 GW in the slow set).
-(b) Transmission volume of the power grid (AC and DC), the hydrogen pipelines and the CO2 pipelines, 2035 and 2050 (TWkm).
-(c) Loading of the power lines: share of the line-hours at the limit (loading >= 0.99 of the usable capacity),
-    weighted by capacity x length x time (line_loading.py).
+Fig. 4 of paper v10 (2026-12-03, reworked 2026-12-06): infrastructure of the main cases, unlimited imports with the
+slow policies (reference), independence by 2036 with the fast policies, independence by 2050 (or 2045: arg main2045)
+with the slow policies.
+(a) Electrolysis capacity (GW of electricity input). Binding constraints are discussed with Fig. 5.
+(b) Hydrogen and CO2 pipelines, 2035 and 2050 (TWkm). The power grid (AC + DC) is at its volume limit (x1.25 of today
+    by 2050) in every case and year, so it is given as a note, not as bars.
+(c) Loading of the power lines: one violin per case and year (weighted Gaussian kernel density over all lines and time
+    steps, weight = capacity x length x time, reflected at 0 and 1; as plot_line_loading_v10.py); white bar: median;
+    label: share of the line-hours at the limit (loading >= 0.99).
 Inputs: data/v10/capacities_<run>.csv, network_volumes_v10.csv, line_loading_v10.csv.
-Usage: python3 plot_infrastructure_v10.py data_dir out_dir
+Usage: python3 plot_infrastructure_v10.py data_dir out_dir [main|main2045]
 """
 import sys
 
@@ -16,59 +19,85 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
 
 src, out = sys.argv[1], sys.argv[2]
+which = sys.argv[3] if len(sys.argv) > 3 else "main"
 Y = [2025, 2030, 2035, 2040, 2045, 2050]
-SC = [("ui_fast", "unlimited, fast", "#59a14f", "-"), ("early_fast", "early (2036), fast", "#b07aa1", "-"),
-      ("late_fast", "late (2050), fast", "#e8a33d", "-"), ("ui_slow", "unlimited, slow", "#59a14f", "--"),
-      ("late_slow", "late (2050), slow", "#e8a33d", "--")]
-RAMP = {"fast": 125.0, "slow": 62.5}  # GW of electricity input per horizon
+late = ("ind2045_slow", "independent by 2045, slow policies") if which == "main2045" else ("late_slow", "independent by 2050, slow policies")
+SC = [("ui_slow", "unlimited imports, slow policies", "#59a14f", "--"),
+      ("early_fast", "independent by 2036, fast policies", "#b07aa1", "-"),
+      (late[0], late[1], "#9c6b30" if which == "main" else "#e8a33d", ":" if which == "main" else "--")]
 INK, GRID = "#333333", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
-fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(13.5, 4.3), gridspec_kw={"width_ratios": [1, 1.25, 1]})
+fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(14, 4.6), gridspec_kw={"width_ratios": [1, 0.9, 1.35]})
+# (a) electrolysis
 for r, lab, col, ls in SC:
     c = pd.read_csv(f"{src}/v10/capacities_{r}.csv")
     e = c[(c.iloc[:, 0] == "Link") & (c.iloc[:, 1] == "H2 Electrolysis")].iloc[0, 2:].astype(float).values / 1e3
     ax.plot(Y, e, color=col, ls=ls, lw=2, marker="o", ms=4, label=lab)
-    lim = RAMP["fast" if r.endswith("fast") else "slow"]
-    for i in range(1, len(Y)):
-        if e[i] - e[i - 1] >= 0.99 * lim:
-            ax.plot(Y[i], e[i] + 9, marker="v", color=col, ms=7, mec="white")
 ax.set_xticks(Y); ax.set_ylabel("electrolysis (GW of electricity input)")
-ax.set_title("(a) Electrolysis; triangle: hydrogen ramp binds", fontsize=9.5, fontweight="bold", loc="left")
-ax.legend(frameon=False, fontsize=7.8, loc="upper left")
+ax.set_title("(a) Electrolysis", fontsize=9.5, fontweight="bold", loc="left")
+# (b) pipelines; power grid as a note
 nv = pd.read_csv(f"{src}/v10/network_volumes_v10.csv")
-grp = {"power grid": ["AC lines", "DC"], "hydrogen pipelines": ["H2 pipeline (new)", "H2 pipeline (retrofitted)"], "CO$_2$ pipelines": ["CO2 pipeline"]}
-w = 0.15
+grp = {"hydrogen pipelines": ["H2 pipeline (new)", "H2 pipeline (retrofitted)"], "CO$_2$ pipelines": ["CO2 pipeline"]}
+w = 0.24
 for k, (g, nets) in enumerate(grp.items()):
     for j, y in enumerate((2035, 2050)):
         for i, (r, lab, col, ls) in enumerate(SC):
             v = nv[(nv.run == r) & (nv.year == y) & nv.network.isin(nets)].TWkm.sum()
-            x = k * 2.2 + j * 0.95 + (i - 2) * w
-            bx.bar(x, v, w, color=col, alpha=1.0 if ls == "-" else 0.45, edgecolor="white", lw=.3)
-        bx.text(k * 2.2 + j * 0.95, -0.07, str(y), transform=bx.get_xaxis_transform(), ha="center", fontsize=8)
-    bx.text(k * 2.2 + 0.475, -0.16, g, transform=bx.get_xaxis_transform(), ha="center", fontsize=8.5, fontweight="bold")
-bx.set_xticks([]); bx.set_yscale("log"); bx.set_ylim(1, 400)
-bx.set_ylabel("transmission volume (TWkm, log scale)")
-bx.set_title("(b) Networks (pale: slow policy set)", fontsize=9.5, fontweight="bold", loc="left")
+            xx = k * 2.0 + j * 0.85 + (i - 1) * w
+            bx.bar(xx, v, w, color=col, edgecolor="white", lw=.4)
+            bx.text(xx, v + 1.5, f"{v:.0f}", ha="center", fontsize=6.5)
+        bx.text(k * 2.0 + j * 0.85, -0.06, str(y), transform=bx.get_xaxis_transform(), ha="center", fontsize=8)
+    bx.text(k * 2.0 + 0.425, -0.14, g, transform=bx.get_xaxis_transform(), ha="center", fontsize=8.5, fontweight="bold")
+grid = {y: nv[(nv.run == SC[0][0]) & (nv.year == y) & nv.network.isin(["AC lines", "DC"])].TWkm.sum() for y in (2035, 2050)}
+bx.text(0.98, 0.97, f"power grid at its limit in all cases:\n{grid[2035]:.0f} TWkm in 2035, {grid[2050]:.0f} in 2050",
+        transform=bx.transAxes, ha="right", va="top", fontsize=7.5, color="#555555")
+bx.set_xticks([]); bx.set_ylabel("transmission volume (TWkm)")
+bx.set_title("(b) Pipelines", fontsize=9.5, fontweight="bold", loc="left")
+# (c) line loading violins
 ll = pd.read_csv(f"{src}/v10/line_loading_v10.csv")
-for r, lab, col, ls in SC:
-    q = ll[ll.run == r]
-    sh = [100 * q[(q.year == y) & (q.loading >= 0.99)].weight.sum() / q[q.year == y].weight.sum() if (q.year == y).any() else np.nan for y in Y[1:]]
-    cx.plot(Y[1:], sh, color=col, ls=ls, lw=2, marker="o", ms=4)
-cx.set_xticks(Y[1:]); cx.set_ylim(0, None)
-cx.set_ylabel("power line-hours at the limit (%)")
-cx.set_title("(c) Congestion of the power grid", fontsize=9.5, fontweight="bold", loc="left")
+ll["loading"] = ll.loading.clip(upper=1.0)
+GY = np.linspace(0, 1, 201); BW = 0.035
+
+
+def wkde(xv, wv):
+    xv, wv = np.asarray(xv), np.asarray(wv) / np.sum(wv)
+    dens = np.zeros_like(GY)
+    for xx in (xv, -xv, 2 - xv):
+        dens += (wv[None, :] * np.exp(-0.5 * ((GY[:, None] - xx[None, :]) / BW) ** 2)).sum(axis=1)
+    return dens
+
+
+YV = [2030, 2035, 2040, 2045, 2050]
+for i, y in enumerate(YV):
+    for k, (r, lab, col, ls) in enumerate(SC):
+        q = ll[(ll.run == r) & (ll.year == y) & (ll.weight > 0)]
+        if q.empty:
+            continue
+        x0 = i + (k - 1) * 0.28
+        h = wkde(q.loading.values, q.weight.values); h = h / h.max() * 0.12
+        cx.fill_betweenx(GY, x0 - h, x0 + h, color=col, alpha=0.85, lw=0)
+        wq = q.sort_values("loading"); cw = (wq.weight.cumsum() / wq.weight.sum()).values
+        med = float(wq.loading.values[np.searchsorted(cw, 0.5)])
+        cx.plot([x0 - 0.06, x0 + 0.06], [med, med], color="white", lw=1.5)
+        at = q.weight[q.loading >= 0.99].sum() / q.weight.sum()
+        cx.text(x0, 1.02, f"{100 * at:.0f}", ha="center", va="bottom", fontsize=6.5)
+cx.axhline(1.0, color="#999999", lw=0.8, ls="--")
+cx.set_xticks(range(len(YV))); cx.set_xticklabels(YV); cx.set_ylim(0, 1.12)
+cx.set_ylabel("loading of the power lines (flow / usable capacity)")
+cx.set_title("(c) Loading of the power lines (label: % of line-hours at the limit)", fontsize=9.5, fontweight="bold", loc="left")
 for a in (ax, bx, cx):
     a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
     for s in ("top", "right"):
         a.spines[s].set_visible(False)
-fig.tight_layout(); fig.subplots_adjust(bottom=0.2)
-fig.savefig(f"{out}/main_fig4_infrastructure.png", dpi=200)
-print("wrote", f"{out}/main_fig4_infrastructure.png")
+handles = [plt.Line2D([], [], color=col, ls=ls, lw=2.2, marker="s", ms=7, label=lab) for r, lab, col, ls in SC]
+handles.append(Patch(facecolor="white", edgecolor="#999999", label="(c) white bar: median"))
+fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=8.5, frameon=False, handlelength=4)
+fig.tight_layout(rect=(0, 0.09, 1, 1))
+name = "main_fig4_infrastructure.png" if which == "main" else "main_fig4_infrastructure_2045.png"
+fig.savefig(f"{out}/{name}", dpi=200)
+print("wrote", f"{out}/{name}")
 t = nv[nv.run.isin([s[0] for s in SC]) & nv.year.isin([2035, 2050])].copy()
-t["group"] = t.network.map({n: g for g, ns in grp.items() for n in ns})
-print(t.dropna(subset=["group"]).pivot_table(index=["group", "year"], columns="run", values="TWkm", aggfunc="sum").round(1).to_string())
-for r, *_ in SC:
-    q = ll[ll.run == r]
-    print(r, {y: round(100 * q[(q.year == y) & (q.loading >= 0.99)].weight.sum() / q[q.year == y].weight.sum(), 1) for y in Y[1:]})
+print(t.pivot_table(index=["network", "year"], columns="run", values="TWkm", aggfunc="sum").round(1).to_string())
