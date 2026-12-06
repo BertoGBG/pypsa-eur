@@ -41,8 +41,9 @@ ic = pd.read_csv(f"{src}/v10/industry_energy_cost_v10_nocredit.csv")  # no carbo
 ic = ic[(ic.category != "internal") & ~ic.category.str.startswith("memo")]
 IND = ic.groupby(["product", "run", "year"]).EUR_per_unit.sum()
 
-# oil and gas limits are left out (2026-12-06): they apply only to the per-fuel sensitivity, not to the cases shown here
-CONS = [("coal", "Coal/lignite limit", "X"),
+# single-fuel limits (oil, gas, coal/lignite) are left out (2026-12-06): they apply to the per-fuel sensitivity, not to
+# the one-cap cases shown here (the coal/lignite dual of 2025 is the starting-year production bound)
+CONS = [
         ("imp", "Total import cap", "p"), ("co2", "CO$_2$ limit", "*"), ("lfl", "Like-for-like", "D"),
         ("seq", "CO$_2$ storage limit", "P"), ("bio", "Biomass import limit", "v"),
         ("h2", "Hydrogen ramp", "h"), ("grid", "Power grid limit", "d")]
