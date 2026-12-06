@@ -39,7 +39,7 @@ PANELS = {"main": [("ui_slow", "Unlimited imports, slow policies"), ("early_fast
                        ("ind2045_slow", "Independent by 2045, slow policies")],
           "fast": [("ui_fast", "Unlimited imports"), ("early_fast", "Early independence (2036)"), ("late_fast", "Late independence (2050)")],
           "slow": [("ui_slow", "Unlimited imports"), ("early_slow", "Early independence (2036)"), ("late_slow", "Late independence (2050)")],
-          "perfuel": [("early_fast", "Early independence, total cap"), ("perfuel_early", "Early independence, per fuel")]}[which]
+          "perfuel": [("early_fast", "Independent by 2036, one cap for all fuels"), ("perfuel_early", "Independent by 2036, limits per fuel at the same pace")]}[which]
 FUEL = {"gas": ("#e05b09", "gas (coal linked)"), "oil": ("#555555", "oil"), "bio": ("#6b8e23", "solid biomass")}
 
 
@@ -132,7 +132,7 @@ def ternary(ax, sc, extra=False, ref=None, side=None):
     return dict(zip(ys, tots))
 
 
-EXTRA = {"early_fast": ["perfuel_early"]} if which == "fast" else {}  # per-fuel overlay only in the SI variant
+EXTRA = {"fast": {"early_fast": ["perfuel_early"]}, "perfuel": {"perfuel_early": ["early_fast"]}}.get(which, {})  # overlays (SI only)
 nr = len(PANELS)
 fig, grid = plt.subplots(nr, 2, figsize=(10.5, 3.05 * nr + 1.0), gridspec_kw={"width_ratios": [1.55, 1]}, squeeze=False)
 axes = grid[:, 0]
@@ -159,13 +159,16 @@ for k_, (ax, (sc, title)) in enumerate(zip(axes, PANELS)):
     ax.grid(axis="y", color=GRID, lw=.6); ax.set_axisbelow(True)
     for s_ in ("top", "right"):
         ax.spines[s_].set_visible(False)
-    ref = ternary(grid[k_, 1], sc, side="right" if EXTRA.get(sc) else None)
+    ms_, es_ = ("left", "right") if which == "perfuel" else ("right", "left")  # labels away from the overlay path
+    ref = ternary(grid[k_, 1], sc, side=ms_ if EXTRA.get(sc) else None)
     for ex in EXTRA.get(sc, []):
-        ternary(grid[k_, 1], ex, extra=True, ref=ref, side="left")
+        ternary(grid[k_, 1], ex, extra=True, ref=ref, side=es_)
     if EXTRA.get(sc):
-        grid[k_, 1].legend(handles=[plt.Line2D([], [], color=SCOL[sc.split("_")[0]], marker="o", label="one cap, all fuels"),
-                                    plt.Line2D([], [], color=SCOL["perfuel"], marker="s", mfc="none", ls=":", label="limits per fuel, same pace")],
-                           loc="upper left", bbox_to_anchor=(-0.08, 1.02), fontsize=7, frameon=False)
+        LAB = {"early_fast": "one cap, all fuels", "perfuel_early": "limits per fuel, same pace"}
+        ex = EXTRA[sc][0]
+        grid[k_, 1].legend(handles=[plt.Line2D([], [], color=SCOL[sc.split("_")[0]], marker="o", label=LAB.get(sc, sc)),
+                                    plt.Line2D([], [], color=SCOL[ex.split("_")[0]], marker="s", mfc="none", ls=":", label=LAB.get(ex, ex))],
+                           loc="upper right", bbox_to_anchor=(1.08, 0.98), fontsize=7, frameon=False)
     grid[k_, 1].set_title(f"({'abcdef'[2 * k_ + 1]}) Which fuel it depends on", fontsize=9.5, fontweight="bold", loc="left")
 handles = []
 for f in FUEL:
