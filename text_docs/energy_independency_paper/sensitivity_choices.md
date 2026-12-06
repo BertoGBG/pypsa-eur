@@ -46,3 +46,9 @@ early_h2slow (fast land transport, slow H2) and early_trslow (slow land transpor
 Reason: ui_slow shows the slow policy costs 4% even without import limits, and early_slow is infeasible; the decomposition
 tells which of the two levers (hydrogen ramp or land-transport electrification) is the binding one for early independence,
 which is the lever-ranking question of the paper.
+
+## Results of the decomposition (2026-12-06)
+early_h2slow (fast land transport, slow H2 ramp) is feasible: 24.31 trillion EUR, +0.35 (+1.5%) over early_fast
+(+42 bn EUR/yr in 2035, +19 in 2040); electrolysis at the slow ramp in 2035 (62 GW) and 2040 (125 GW).
+early_trslow (slow land transport, fast H2 ramp) is infeasible in 2035 (Gurobi: infeasible model), like early_slow.
+Land-transport electrification decides whether early independence is feasible; the hydrogen ramp decides its cost.
