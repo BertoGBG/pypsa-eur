@@ -78,3 +78,8 @@ binds in 2040 (+125 GW). At the pace of current policy the earliest tested indep
 ind2040_h2slow (fast transport, slow H2) solves all six horizons; ind2040_trslow (slow transport, fast H2) is infeasible in
 2040. Same as for 2036: land-transport electrification decides feasibility, whatever the target year. ind2040_h2slow costs
 23.12 trn, +0.12 (+0.5%) over ind2040_fast, +2.3% over ui_fast (+22 bn EUR in 2040; electrolysis 74 GW in 2040, at the slow ramp).
+
+## CDR-off robustness of the earliest independence years (launched 2026-12-06 ~17:30, orchestrator 11600192)
+The paper will be restructured around the earliest feasible independence year of each policy set: 2036 (fast) and 2045
+(slow). Are these years robust to novel CDR? Fast: already answered, cdroff_early (2036 without CDR) is feasible, +0.4%.
+Slow: cdroff_ind2045_slow (2045 without CDR) and, in parallel in case it fails, cdroff_late_slow (2050 without CDR).
