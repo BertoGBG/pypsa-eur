@@ -52,3 +52,14 @@ early_h2slow (fast land transport, slow H2 ramp) is feasible: 24.31 trillion EUR
 (+42 bn EUR/yr in 2035, +19 in 2040); electrolysis at the slow ramp in 2035 (62 GW) and 2040 (125 GW).
 early_trslow (slow land transport, fast H2 ramp) is infeasible in 2035 (Gurobi: infeasible model), like early_slow.
 Land-transport electrification decides whether early independence is feasible; the hydrogen ramp decides its cost.
+
+## Independence in 2040 and 2045 (launched 2026-12-06)
+ind2040_<fast|slow>, ind2045_<fast|slow>: same construction as early/late, the net CO2 limit for fuels shifted up so that it
+meets European secure production in the target year (s = 458.1 Mt for 2040, 629.4 Mt for 2045). Question: from which year
+can the slow policy set (standard land transport, 50 GW/horizon H2 ramp) reach independence? Price-shock dispatch chained.
+First result (12:37): ind2040_slow is infeasible in 2040 (2025-2035 solve).
+
+## Decomposition of ind2040_slow (launched 2026-12-06, after the result above)
+ind2040_h2slow (fast transport, slow H2) and ind2040_trslow (slow transport, fast H2), as for 2036. Why: in 2036 transport
+decided feasibility and hydrogen the cost; if the same holds in 2040, the message "the vehicle path decides when Europe
+can be independent" is robust to the target year; if hydrogen binds in 2040 instead, the bottleneck shifts with time.
