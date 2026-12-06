@@ -39,7 +39,8 @@ ic = pd.read_csv(f"{src}/v10/industry_energy_cost_v10_nocredit.csv")  # no carbo
 ic = ic[(ic.category != "internal") & ~ic.category.str.startswith("memo")]
 IND = ic.groupby(["product", "run", "year"]).EUR_per_unit.sum()
 
-CONS = [("oil", "Oil limit", "^"), ("gas", "Gas limit", "s"), ("coal", "Coal/lignite limit", "X"),
+# oil and gas limits are left out (2026-12-06): they apply only to the per-fuel sensitivity, not to the cases shown here
+CONS = [("coal", "Coal/lignite limit", "X"),
         ("imp", "Total import cap", "p"), ("co2", "CO$_2$ limit", "*"), ("lfl", "Like-for-like", "D"),
         ("seq", "CO$_2$ storage limit", "P"), ("bio", "Biomass import limit", "v"),
         ("h2", "Hydrogen ramp", "h"), ("grid", "Power grid limit", "d")]
@@ -115,7 +116,7 @@ def draw(ax, run, key, vals, col):
     for y, v in zip(Y, vals):
         if v is None or pd.isna(v):
             continue
-        b = [c for c in rel if c in binds(run, y)]
+        b = [c for c in rel if c in binds(run, y) and c in MK]
         if not b:
             ax.plot(y, v, marker="o", ms=3, color=col, zorder=4)
         for k, c in enumerate(b):
