@@ -9,7 +9,8 @@ producers (lighter; the rest). Diamond: the three shocks together (joint run).
 Layout (2026-12-06): one row per import scenario; left the bars, right a ternary of the direction of the exposure (shares
 of gas, oil and biomass in the cost sensitivity, from the high level: shock cost / price rise), 20% share grid, labels =
 year and total sensitivity (bn EUR/yr per +1 EUR/MWh on all three fuels), as in analyse_shocks_v10.py.
-Fast set: the early-independence triangle also shows the per-fuel sensitivity (perfuel_early, dotted, squares).
+Points coloured by the total sensitivity on one shared sequential scale (colour bar under the triangles). The per-fuel
+overlay (perfuel_early, dotted, squares) is drawn only in the SI variant 'fast'.
 Inputs: data/dispatch_v10/<scenario>_<year>.csv, cluster/scenarios_main.yaml (European secure production P_c).
 Usage: python3 plot_shock_v10.py data_dir out_dir [main|main2045|fast|slow|perfuel]
 main (2026-12-06): unlimited imports slow, independence by 2036 fast, by 2050 slow (main2045: by 2045 slow)
@@ -77,6 +78,11 @@ SCOL = {"ui": "#59a14f", "early": "#b07aa1", "late": "#9c6b30", "ind2045": "#e8a
 V = {"gas": np.array([0.0, 0.0]), "oil": np.array([1.0, 0.0]), "bio": np.array([0.5, np.sqrt(3) / 2])}
 FU = ("gas", "oil", "bio")
 PCOL = {"gas": "price_gas", "oil": "price_oil primary", "bio": "price_solid biomass import"}
+# total sensitivity (bn EUR/yr per +1 EUR/MWh on gas, oil and biomass) as colour, one shared sequential scale (2026-12-06)
+from matplotlib.colors import LinearSegmentedColormap, Normalize  # noqa: E402
+
+SENS_CMAP = LinearSegmentedColormap.from_list("sens", plt.get_cmap("Blues")(np.linspace(0.22, 1.0, 256)))
+SENS_NORM = Normalize(0.0, 7.5)
 
 
 def ternary(ax, sc, extra=False, ref=None, side=None):
@@ -109,11 +115,13 @@ def ternary(ax, sc, extra=False, ref=None, side=None):
         ax.text(0.5, 0.3, "infeasible", ha="center", color="#999999", fontsize=9)
         return
     pts = np.array(pts); col = SCOL[sc.split("_")[0]]
-    ax.plot(pts[:, 0], pts[:, 1], color=col, lw=1.6, ls=":" if extra else "-", zorder=2)
     if extra:
+        ax.plot(pts[:, 0], pts[:, 1], color=col, lw=1.6, ls=":", zorder=2)
         ax.scatter(pts[:, 0], pts[:, 1], s=28, marker="s", facecolor="none", edgecolor=col, lw=1.3, zorder=5)
-    else:
-        ax.scatter(pts[:, 0], pts[:, 1], s=[20 + 110 * t / 7.5 for t in tots], color=col, edgecolor="white", lw=1, zorder=3)
+    else:  # path in the scenario colour, points coloured by the total sensitivity on the shared scale
+        ax.plot(pts[:, 0], pts[:, 1], color=col, lw=1.4, zorder=2, alpha=0.8)
+        ax.scatter(pts[:, 0], pts[:, 1], s=[45 + 90 * t / 7.5 for t in tots], c=SENS_CMAP(SENS_NORM(np.array(tots))),
+                   edgecolor=col, lw=1.4, zorder=3)
     for n, (y, p_, v) in enumerate(zip(ys, pts, tots)):
         right = (n % 2 == 0) != extra if side is None else side == "right"
         if extra and ref is not None and abs(ref.get(y, -9) - v) < 0.05:
@@ -124,7 +132,7 @@ def ternary(ax, sc, extra=False, ref=None, side=None):
     return dict(zip(ys, tots))
 
 
-EXTRA = {"early_fast": ["perfuel_early"]} if which in ("fast", "main", "main2045") else {}  # sensitivity overlays in the triangles
+EXTRA = {"early_fast": ["perfuel_early"]} if which == "fast" else {}  # per-fuel overlay only in the SI variant
 nr = len(PANELS)
 fig, grid = plt.subplots(nr, 2, figsize=(10.5, 3.05 * nr + 1.0), gridspec_kw={"width_ratios": [1.55, 1]}, squeeze=False)
 axes = grid[:, 0]
@@ -163,9 +171,15 @@ handles = []
 for f in FUEL:
     handles += [Patch(color=FUEL[f][0], label=f"{FUEL[f][1]}: paid abroad"), Patch(color=FUEL[f][0], alpha=.38, label=f"{FUEL[f][1]}: paid to European producers")]
 handles.append(plt.Line2D([], [], color="black", marker="D", ls="", label="all three together (label)"))
-handles.append(plt.Line2D([], [], color="#888888", marker="o", ls="-", label="triangle: fuel shares; label: year: bn EUR/yr per +1 EUR/MWh"))
+handles.append(plt.Line2D([], [], color="#888888", marker="o", mfc=SENS_CMAP(0.6), ls="-",
+                          label="triangle: fuel shares; point colour and label: total sensitivity"))
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.8, frameon=False)
 fig.tight_layout(rect=(0, 0.085 * 3 / nr, 1, 1))
+pb = grid[-1, 1].get_position()  # shared colour bar under the triangles
+cax = fig.add_axes([pb.x0 + 0.1 * pb.width, pb.y0 - 0.012, 0.8 * pb.width, 0.012])
+cb = fig.colorbar(plt.cm.ScalarMappable(norm=SENS_NORM, cmap=SENS_CMAP), cax=cax, orientation="horizontal")
+cb.set_label("total sensitivity, bn EUR/yr per +1 EUR/MWh on all three fuels", fontsize=7.5)
+cb.ax.tick_params(labelsize=7); cb.outline.set_visible(False)
 name = {"main": "main_fig6_shocks.png", "main2045": "main_fig6_shocks_2045.png", "fast": "si_shocks_fast.png", "slow": "si_shocks_slow.png", "perfuel": "si_shocks_perfuel.png"}[which]
 fig.savefig(f"{out}/{name}", dpi=200); plt.close(fig)
 t = pd.DataFrame(rows)
