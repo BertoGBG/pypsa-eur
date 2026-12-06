@@ -176,6 +176,7 @@ def panel(run, year, j):
 
 
 share_rows = []
+val_rows = []  # per category, for the text (2026-12-06)
 fig, axes = plt.subplots(len(PANELS), len(SCEN), figsize=(10.5, 1.95 * len(PANELS) + 1.9), sharex=True, sharey="row")
 for i, (run, rlab) in enumerate(SCEN):
     for j, plab in enumerate(PANELS):
@@ -184,6 +185,8 @@ for i, (run, rlab) in enumerate(SCEN):
         bottom = np.zeros(len(Y)); imp_tot = np.zeros(len(Y)); tot = np.zeros(len(Y))
         for cat, col in CAT:
             v = np.array([d.get(cat, (0.0, 0.0))[0] for d in data]); im = np.array([d.get(cat, (0.0, 0.0))[1] for d in data])
+            val_rows += [{"run": run, "panel": plab.replace("\n", " "), "year": yy, "category": cat, "TWh": vv, "imported_TWh": ii}
+                         for yy, vv, ii in zip(Y, v, im)]
             if v.sum() <= 0: continue
             ax.bar(Y, v - im, 3.6, bottom=bottom, color=col, edgecolor="white", lw=.3); bottom += v - im
             ax.bar(Y, im, 3.6, bottom=bottom, color=col, edgecolor="black", lw=.3, hatch="////", alpha=.85)
@@ -207,4 +210,5 @@ fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.5, frameon=Fa
 fig.tight_layout(rect=(0, .085, 1, 1))
 fig.savefig(outfile, dpi=170); plt.close(fig)
 pd.DataFrame(share_rows).to_csv(f"{src}/v10/system_import_shares_{WHICH}.csv", index=False)
+pd.DataFrame(val_rows).round(1).to_csv(f"{src}/v10/system_values_{WHICH}.csv", index=False)
 print("written")

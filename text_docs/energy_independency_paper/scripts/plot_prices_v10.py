@@ -30,8 +30,10 @@ from matplotlib.patches import Patch  # noqa: E402
 
 src, out = sys.argv[1], sys.argv[2]
 Y = [2025, 2030, 2035, 2040, 2045, 2050]
-COLS = [("ui_fast", "Unlimited imports,\nfast"), ("early_fast", "Early (2036),\nfast"), ("late_fast", "Late (2050),\nfast"),
-        ("ui_slow", "Unlimited imports,\nslow"), ("late_slow", "Late (2050),\nslow")]
+# main cases first (2026-12-06): reference, independence by 2036 (fast), by 2045 (slow); then two comparisons
+COLS = [("ui_slow", "Unlimited imports,\nslow policies"), ("early_fast", "Independent by 2036,\nfast policies"),
+        ("ind2045_slow", "Independent by 2045,\nslow policies"), ("late_slow", "Independent by 2050,\nslow policies"),
+        ("ui_fast", "Unlimited imports,\nfast policies")]
 INK, GRID = "#333333", "#e6e6e6"
 summ = pd.read_csv(f"{src}/v10/summary_v10.csv").set_index(["run", "year"])
 st = pd.read_csv(f"{src}/v10/nodal_prices_v10_carriers.csv").set_index(["run", "carrier", "year"])

@@ -21,9 +21,10 @@ src, out = sys.argv[1], sys.argv[2]
 d = pd.read_csv(f"{src}/v10/line_loading_v10.csv")
 d["loading"] = d.loading.clip(upper=1.0)
 YEARS = [2030, 2035, 2040, 2045, 2050]
-PANELS = [("Fast policy set", [("ui_fast", "unlimited imports", "#59a14f"), ("early_fast", "early independence (2036)", "#b07aa1"),
-                                 ("late_fast", "late independence (2050)", "#e8a33d")]),
-          ("Slow policy set (early independence infeasible)", [("ui_slow", "unlimited imports", "#59a14f"), ("late_slow", "late independence (2050)", "#e8a33d")])]
+PANELS = [("Fast policy set", [("ui_fast", "unlimited imports", "#59a14f"), ("early_fast", "independence by 2036", "#b07aa1"),
+                                 ("late_fast", "independence by 2050", "#9c6b30")]),
+          ("Slow policy set (independence by 2036 or 2040 infeasible)", [("ui_slow", "unlimited imports", "#59a14f"),
+                                                ("ind2045_slow", "independence by 2045", "#e8a33d"), ("late_slow", "independence by 2050", "#9c6b30")])]
 GRIDY = np.linspace(0, 1, 201)
 BW = 0.035  # kernel bandwidth (loading units)
 
@@ -67,7 +68,7 @@ for ax, (ptitle, SC) in zip(axes, PANELS):
     ax.text(len(YEARS) - 0.55, 1.03, "label: share of\nline-hours at the limit", ha="left", va="bottom", fontsize=7.5, color="#777777")
 axes[-1].set_xticks(range(len(YEARS))); axes[-1].set_xticklabels(YEARS)
 axes[-1].set_xlim(-0.5, len(YEARS) + 0.1)
-axes[-1].legend(handles=[Patch(color=c, label=l) for _, l, c in PANELS[0][1]] + [Patch(facecolor="white", edgecolor="#999999", label="white bar: median")],
+axes[-1].legend(handles=[Patch(color=c, label=l) for _, l, c in PANELS[0][1] + [PANELS[1][1][1]]] + [Patch(facecolor="white", edgecolor="#999999", label="white bar: median")],
                 loc="lower center", bbox_to_anchor=(0.5, -0.3), ncol=4, frameon=False, fontsize=8.5)
 fig.tight_layout()
 fig.savefig(f"{out}/si_line_loading_v10.png", dpi=200); plt.close(fig)

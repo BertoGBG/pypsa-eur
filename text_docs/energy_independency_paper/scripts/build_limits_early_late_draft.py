@@ -10,7 +10,7 @@ Each fuel may always use up to its own European secure production P_c(t) without
 from T on, M_T = 0 and every fuel stays within its own European production.
 Right: solid biomass, European supply plus an import allowance of the same shape: B0 * M_T(t) / M(2025),\nwith B0 = European biomass supply 2025 x today's fossil import ratio M(2025) / P(2025) (about 1909 TWh).
 
-Usage: python3 build_limits_early_late_draft.py out_dir   (writes fig1_limits_early_late_draft.png)
+Usage: python3 build_limits_early_late_draft.py out_dir [T_late, default 2045]   (writes fig1_limits_<T_late>.png)
 """
 import contextlib
 import io
@@ -53,8 +53,10 @@ M0 = max(net(2025), P(2025)) - P(2025)
 B0 = sum(BIO_POT[2025]) * M0 / P(2025)
 x = np.array(YF)
 T_early = next(y for y in YF if net(y) <= P(y))
-CASES = [("Early independence (about %d)" % round(T_early), 0.0, T_early),
-         ("Late independence (2050)", P(2050) - net(2050), 2050)]
+T_LATE = int(sys.argv[2]) if len(sys.argv) > 2 else 2045  # 2026-12-06: the paper's slow-policy case is independence by 2045
+CASES = [("Independence by about %d: the earliest with the fast policies" % round(T_early), 0.0, T_early),
+         ("Independence by %d: the earliest with the slow policies" % T_LATE if T_LATE < 2050 else "Independence by 2050",
+          P(T_LATE) - net(T_LATE), T_LATE)]
 H = [2025, 2030, 2035, 2040, 2045, 2050]
 
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
@@ -121,5 +123,5 @@ for ax, bx, title in ROWS:  # one card per row: both limits apply together
     fig.patches.append(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.008",
                                       transform=fig.transFigure, facecolor="#f3f3f3", edgecolor="#d0d0d0", lw=.8, zorder=-1))
     fig.text(x0 + 0.01, y1 - 0.012, title, fontsize=12, fontweight="bold", va="top", ha="left")
-fig.savefig(f"{out_dir}/fig1_limits_early_late_draft.png", dpi=200)
-print("wrote", f"{out_dir}/fig1_limits_early_late_draft.png", "| early T =", round(T_early, 1))
+fig.savefig(f"{out_dir}/fig1_limits_{T_LATE}.png", dpi=200)
+print("wrote", f"{out_dir}/fig1_limits_{T_LATE}.png", "| early T =", round(T_early, 1), "| s_late =", round(P(T_LATE) - net(T_LATE), 1))
