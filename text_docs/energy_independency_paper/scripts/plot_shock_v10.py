@@ -6,6 +6,10 @@ cases v10) and one fuel raised to its high shock level: gas 120 EUR/MWh (hard co
 shock, split into the part paid abroad (darker; imports x price rise, imports = use above the European secure
 production of the fuel, as in the import cap; for biomass the imported biomass) and the part paid to European
 producers (lighter; the rest). Diamond: the three shocks together (joint run).
+Layout (2026-12-06): one row per import scenario; left the bars, right a ternary of the direction of the exposure (shares
+of gas, oil and biomass in the cost sensitivity, from the high level: shock cost / price rise), 20% share grid, labels =
+year and total sensitivity (bn EUR/yr per +1 EUR/MWh on all three fuels), as in analyse_shocks_v10.py.
+Fast set: the early-independence triangle also shows the per-fuel sensitivity (perfuel_early, dotted, squares).
 Inputs: data/dispatch_v10/<scenario>_<year>.csv, cluster/scenarios_main.yaml (European secure production P_c).
 Usage: python3 plot_shock_v10.py data_dir out_dir [fast|slow|perfuel]
 """
@@ -64,8 +68,62 @@ def split(d, y):
 rows = []
 INK, GRID = "#333333", "#e6e6e6"
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
-fig, axes = plt.subplots(1, len(PANELS), figsize=(3.9 * len(PANELS), 4.3), sharey=True)
-for ax, (sc, title) in zip(np.atleast_1d(axes), PANELS):
+SCOL = {"ui": "#59a14f", "early": "#b07aa1", "late": "#e8a33d", "perfuel": "#4d4d4d"}
+V = {"gas": np.array([0.0, 0.0]), "oil": np.array([1.0, 0.0]), "bio": np.array([0.5, np.sqrt(3) / 2])}
+FU = ("gas", "oil", "bio")
+PCOL = {"gas": "price_gas", "oil": "price_oil primary", "bio": "price_solid biomass import"}
+
+
+def ternary(ax, sc, extra=False, ref=None, side=None):
+    """Ternary of one scenario; extra=True draws it as an overlay (dotted, labels on the other side)."""
+    for c in np.arange(0.2, 1.0, 0.2):
+        for k in FU:
+            j1, j2 = [f for f in FU if f != k]
+            p1, p2 = c * V[k] + (1 - c) * V[j1], c * V[k] + (1 - c) * V[j2]
+            ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color=GRID, lw=.7, zorder=0)
+            q, off, ha = {"gas": (c * V["gas"] + (1 - c) * V["oil"], (0, -0.05), "center"),
+                          "oil": (c * V["oil"] + (1 - c) * V["bio"], (0.035, 0.0), "left"),
+                          "bio": (c * V["bio"] + (1 - c) * V["gas"], (-0.035, 0.0), "right")}[k]
+            ax.text(q[0] + off[0], q[1] + off[1], f"{c * 100:.0f}", fontsize=6, color="#999999", ha=ha, va="center")
+    tri = np.array([V["gas"], V["oil"], V["bio"], V["gas"]])
+    ax.plot(tri[:, 0], tri[:, 1], color="#777777", lw=1)
+    for k, (dx, dy, ha) in {"gas": (-0.03, -0.03, "right"), "oil": (0.03, -0.03, "left"), "bio": (0, 0.035, "center")}.items():
+        ax.text(V[k][0] + dx, V[k][1] + dy, {"gas": "gas %", "oil": "oil %", "bio": "biomass %"}[k], ha=ha, fontsize=8, fontweight="bold")
+    ys, pts, tots = [], [], []
+    for y in YEARS:
+        d = load(sc, y)
+        if d is None:
+            continue
+        m = d.loc["model"]
+        g = np.array([max(0.0, (d.loc[f"v10_{f}_hi"].opex_bn - m.opex_bn) / (d.loc[f"v10_{f}_hi"][PCOL[f]] - m[PCOL[f]])) for f in FU])
+        ys.append(y); tots.append(g.sum()); pts.append(sum(V[k] * g[i] / g.sum() for i, k in enumerate(FU)))
+    ax.set_xlim(-0.2, 1.2); ax.set_ylim(-0.12, 0.95); ax.set_aspect("equal"); ax.axis("off")
+    if not ys and extra:
+        return
+    if not ys:
+        ax.text(0.5, 0.3, "infeasible", ha="center", color="#999999", fontsize=9)
+        return
+    pts = np.array(pts); col = SCOL[sc.split("_")[0]]
+    ax.plot(pts[:, 0], pts[:, 1], color=col, lw=1.6, ls=":" if extra else "-", zorder=2)
+    if extra:
+        ax.scatter(pts[:, 0], pts[:, 1], s=28, marker="s", facecolor="none", edgecolor=col, lw=1.3, zorder=5)
+    else:
+        ax.scatter(pts[:, 0], pts[:, 1], s=[20 + 110 * t / 7.5 for t in tots], color=col, edgecolor="white", lw=1, zorder=3)
+    for n, (y, p_, v) in enumerate(zip(ys, pts, tots)):
+        right = (n % 2 == 0) != extra if side is None else side == "right"
+        if extra and ref is not None and abs(ref.get(y, -9) - v) < 0.05:
+            continue  # same total as the main case: its label is enough
+        ax.annotate(f"{y}: {v:.1f}", p_, xytext=(8, 0) if right else (-8, 0), textcoords="offset points", va="center",
+                    ha="left" if right else "right", fontsize=7, color="#666666" if extra else INK, zorder=4,
+                    bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
+    return dict(zip(ys, tots))
+
+
+EXTRA = {"early_fast": ["perfuel_early"]} if which == "fast" else {}  # sensitivity overlays in the triangles
+nr = len(PANELS)
+fig, grid = plt.subplots(nr, 2, figsize=(10.5, 3.05 * nr + 1.0), gridspec_kw={"width_ratios": [1.55, 1]}, squeeze=False)
+axes = grid[:, 0]
+for k_, (ax, (sc, title)) in enumerate(zip(axes, PANELS)):
     for i, y in enumerate(YEARS):
         d = load(sc, y)
         if d is None:
@@ -79,21 +137,30 @@ for ax, (sc, title) in zip(np.atleast_1d(axes), PANELS):
             ax.bar(i, ab, 0.62, bottom=b, color=col, edgecolor="white", lw=.4); b += ab
             ax.bar(i, eu, 0.62, bottom=b, color=col, alpha=0.38, edgecolor="white", lw=.4); b += eu
         ax.plot(i, r["joint"], marker="D", ms=5, color="black", zorder=4)
-        ax.text(i, max(b, r["joint"]) + 12, f"{r['joint']:.0f}", ha="center", fontsize=7.5)
+        ax.text(i, max(b, r["joint"]) + 15, f"{r['joint']:.0f}", ha="center", fontsize=7.5)
         rows.append({"scenario": sc, "year": y, **{f"{f}_abroad": r[f][0] for f in FUEL}, **{f"{f}_europe": r[f][1] for f in FUEL},
                      "joint": r["joint"], "abroad_total": sum(r[f][0] for f in FUEL)})
-    ax.set_title(title, fontsize=10, fontweight="bold", loc="left")
+    ax.set_title(f"({'abcdef'[2 * k_]}) {title}: cost of a price shock", fontsize=9.5, fontweight="bold", loc="left")
     ax.set_xticks(range(len(YEARS))); ax.set_xticklabels(YEARS)
+    ax.set_ylim(0, 690); ax.set_ylabel("bn EUR/yr")
     ax.grid(axis="y", color=GRID, lw=.6); ax.set_axisbelow(True)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-np.atleast_1d(axes)[0].set_ylabel("extra operating cost of a price shock\n(bn EUR/yr, capacities fixed)")
+    for s_ in ("top", "right"):
+        ax.spines[s_].set_visible(False)
+    ref = ternary(grid[k_, 1], sc, side="right" if EXTRA.get(sc) else None)
+    for ex in EXTRA.get(sc, []):
+        ternary(grid[k_, 1], ex, extra=True, ref=ref, side="left")
+    if EXTRA.get(sc):
+        grid[k_, 1].legend(handles=[plt.Line2D([], [], color=SCOL[sc.split("_")[0]], marker="o", label="one cap, all fuels"),
+                                    plt.Line2D([], [], color=SCOL["perfuel"], marker="s", mfc="none", ls=":", label="limits per fuel, same pace")],
+                           loc="upper left", bbox_to_anchor=(-0.08, 1.02), fontsize=7, frameon=False)
+    grid[k_, 1].set_title(f"({'abcdef'[2 * k_ + 1]}) Which fuel it depends on", fontsize=9.5, fontweight="bold", loc="left")
 handles = []
 for f in FUEL:
     handles += [Patch(color=FUEL[f][0], label=f"{FUEL[f][1]}: paid abroad"), Patch(color=FUEL[f][0], alpha=.38, label=f"{FUEL[f][1]}: paid to European producers")]
 handles.append(plt.Line2D([], [], color="black", marker="D", ls="", label="all three together (label)"))
-fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=7.8, frameon=False)
-fig.tight_layout(rect=(0, 0.14, 1, 1))
+handles.append(plt.Line2D([], [], color="#888888", marker="o", ls="-", label="triangle: fuel shares; label: year: bn EUR/yr per +1 EUR/MWh"))
+fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.8, frameon=False)
+fig.tight_layout(rect=(0, 0.085 * 3 / nr, 1, 1))
 name = {"fast": "main_fig6_shocks.png", "slow": "si_shocks_slow.png", "perfuel": "si_shocks_perfuel.png"}[which]
 fig.savefig(f"{out}/{name}", dpi=200); plt.close(fig)
 t = pd.DataFrame(rows)
