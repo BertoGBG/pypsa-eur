@@ -2,7 +2,8 @@
 Fig. 5 of paper v10 (2026-12-03, from plot_prices_v3.py): binding constraints and shadow prices of the five
 feasible scenarios.
 
-Top row: which constraint binds in which year (dual above 0.5 EUR per unit).
+Top row: which constraint binds in which year (dual above 0.5 EUR per unit; hydrogen ramp and power-grid limit
+derived from capacities and network volumes, see derived()).
 Price rows: demand-weighted European mean (line) and the spread across nodes (band: 10th-90th
 percentile of the node prices, weighted by consumption; nodal_price_stats.py). Carriers on a
 single European bus (oil products, methanol, hard coal, lignite) have no band. Hard coal and lignite are not
@@ -40,8 +41,32 @@ IND = ic.groupby(["product", "run", "year"]).EUR_per_unit.sum()
 
 CONS = [("oil", "Oil limit", "^"), ("gas", "Gas limit", "s"), ("coal", "Coal/lignite limit", "X"),
         ("imp", "Total import cap", "p"), ("co2", "CO$_2$ limit", "*"), ("lfl", "Like-for-like", "D"),
-        ("seq", "CO$_2$ storage limit", "P"), ("bio", "Biomass import limit", "v")]
-MSIZE = {"^": 7, "s": 6, "*": 10, "D": 6, "P": 7, "v": 7, "X": 7, "p": 8}
+        ("seq", "CO$_2$ storage limit", "P"), ("bio", "Biomass import limit", "v"),
+        ("h2", "Hydrogen ramp", "h"), ("grid", "Power grid limit", "d")]
+MSIZE = {"^": 7, "s": 6, "*": 10, "D": 6, "P": 7, "v": 7, "X": 7, "p": 8, "h": 8, "d": 7}
+# constraints without a stored dual (2026-12-06), derived from the results:
+#  hydrogen ramp: new electrolysis in the horizon >= 99% of the ramp (125 GW of electricity input per horizon in the
+#                 fast set, 62.5 GW in the slow set; 100 / 50 GW of H2 output at 80% efficiency)
+#  power grid:    AC + DC volume >= 99.9% of 1.046 x the volume of the previous horizon (transmission_limit v1.046)
+RAMP = {"fast": 125.0, "slow": 62.5}
+_NV = pd.read_csv(f"{src}/v10/network_volumes_v10.csv")
+GRIDV = _NV[_NV.network.isin(["AC lines", "DC"])].groupby(["run", "year"]).TWkm.sum()
+ELY = {}
+for _r, _ in COLS:
+    _c = pd.read_csv(f"{src}/v10/capacities_{_r}.csv")
+    ELY[_r] = pd.Series(_c[(_c.iloc[:, 0] == "Link") & (_c.iloc[:, 1] == "H2 Electrolysis")].iloc[0, 2:].astype(float).values / 1e3,
+                        index=[int(v) for v in _c.columns[2:]])
+
+
+def derived(run, year):
+    out = set()
+    if year > Y[0]:
+        e = ELY.get(run)
+        if e is not None and year in e and (year - 5) in e and e[year] - e[year - 5] >= 0.99 * RAMP[run.rsplit("_", 1)[1]]:
+            out.add("h2")
+        if (run, year) in GRIDV and (run, year - 5) in GRIDV and GRIDV[(run, year)] >= 0.999 * 1.046 * GRIDV[(run, year - 5)]:
+            out.add("grid")
+    return out
 
 
 def mu(run, year, col):
@@ -61,7 +86,7 @@ def binds(run, year):
     k = (run, "solid biomass import", year)
     if k in st.index and st.loc[k, "mean"] > 54.5:  # import price above its cost: the import limit binds
         out.add("bio")
-    return out
+    return out | derived(run, year)
 
 
 def band(run, carrier):
@@ -78,7 +103,7 @@ def band(run, carrier):
 
 
 # constraints whose binding is marked on each price line (as in the earlier price figure)
-REL = {"CO2": ["co2", "lfl"], "AC": ["gas", "imp"], "gas": ["gas", "imp"], "H2": [], "coal": ["coal"],
+REL = {"CO2": ["co2", "lfl"], "AC": ["gas", "imp", "grid"], "gas": ["gas", "imp"], "H2": ["h2"], "coal": ["coal"],
        "lignite": ["coal"], "kerosene for aviation": ["oil", "imp"], "shipping": ["oil", "gas", "imp"]}
 MK = {c: m for c, _, m in CONS}
 
@@ -123,7 +148,7 @@ ROWS = [
 
 plt.rcParams.update({"font.size": 8.5, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
 fig, axes = plt.subplots(len(ROWS) + 1, len(COLS), figsize=(14.5, 1.75 * (len(ROWS) + 1) + 1.0), sharex=True, sharey="row",
-                         gridspec_kw={"height_ratios": [1.3] + [1] * len(ROWS)})
+                         gridspec_kw={"height_ratios": [1.6] + [1] * len(ROWS)})
 for j, (run, clab) in enumerate(COLS):
     ax = axes[0, j]
     for ci, (c, _, m) in enumerate(CONS):
