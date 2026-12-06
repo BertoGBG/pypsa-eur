@@ -1,0 +1,2 @@
+dataset,version,source,tags,added,note,url
+co2_removal_data,v1.0.4,primary,latest supported,2026-11-04,"Input data for the carbon dioxide removal technologies (afforestation, perennialisation) and the upstream emissions of unsustainable biomass, CO2-removal v1.0.4 GitHub copy of the Zenodo release, used while Zenodo is down",https://github.com/BertoGBG/CO2-removal/archive/refs/tags/v1.0.4.zip
