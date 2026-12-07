@@ -4,6 +4,8 @@ config/test_ei/scenarios_v10_cdroff_slow.yaml. Question: is independence by 2045
 without novel CDR, or does it move to 2050? (For the fast set, cdroff_early, independence by 2036 without CDR, is feasible.)
   cdroff_ind2045_slow  ind2045_slow without novel CDR (afforestation, perennials, rock weathering, biochar off; DAC, BECCS stay)
   cdroff_late_slow     late_slow (independence by 2050) without novel CDR, run in parallel in case 2045 fails
+  cdroff_ui_slow       ui_slow (the reference, unlimited imports, slow policies) without novel CDR (added 2026-12-07):
+                       do CDRs mainly make continued imports cheaper?
 CDR switches as cdroff_<early|late> in make_scenarios_v10_sens.py.
 Usage (cluster, pypsa-eur root, after make_scenarios_v10.py and make_scenarios_v10_years.py):
   pixi run python text_docs/energy_independency_paper/cluster/make_scenarios_v10_cdroff_slow.py
@@ -17,7 +19,8 @@ v10 = yaml.safe_load(open(f"{T}/scenarios_v10.yaml"))
 yrs = yaml.safe_load(open(f"{T}/scenarios_v10_years.yaml"))
 OFF = {"afforestation": False, "perennials": False, "rock_weathering": False, "biochar": {"enable": False}}
 out = {}
-for name, base in (("cdroff_ind2045_slow", yrs["ind2045_slow"]), ("cdroff_late_slow", v10["late_slow"])):
+for name, base in (("cdroff_ind2045_slow", yrs["ind2045_slow"]), ("cdroff_late_slow", v10["late_slow"]),
+                   ("cdroff_ui_slow", v10["ui_slow"])):
     x = copy.deepcopy(base)
     x["sector"].update(OFF)
     out[name] = x
