@@ -224,6 +224,15 @@ possible "tier 2" if more precision is wanted later.
 
 ### 4.1. Norway
 
+**Update 2026-12-07: annual base scenario and sourced gas share.** Source: Sodir Resource Report 2024 PDF and its
+background data (ressursrapport-resource-report-2024-bakgrunnsdata-numbers.xlsx, sheet "Fig. 4.7", base scenario):
+243.0/197.9/167.1/137.0/105.0/83.2 million Sm3 o.e. in 2025/30/35/40/45/50 (old: 243/215 back-solved/160/interp/interp/83).
+Gas share: 50.2% in 2025 (117 bn Sm3 gas exported in 2023, p. 39, of 233.15 million Sm3 o.e. produced) rising linearly
+to 55.4% in 2050 (gas share of remaining reserves, Fig. 5.1: 1366.13 gas, 1099.585 liquids); the report says the gas share
+rises over time (p. 24). Old assumption: constant 62.8% gas (0.22 tCO2/MWh blend), too high. With NSTA for the UK:
+secure gas+oil MtCO2 685/557/381/303/240/182 -> 708/541/431/340/255/198; 2025 self-sufficiency gas 46.8% -> 38.7%, oil
+19.7% -> 24.8%. v10 runs still use the old values; configs NOT updated. The text below is the superseded method.
+
 Source: Norwegian Offshore Directorate (Sodir), *Resource Report 2024*,
 "Three potential scenarios for the NCS leading up to 2050" —
 <https://www.sodir.no/en/whats-new/publications/reports/resource-report/resource-report-2024/three-potential-scenarios-for-the-ncs-leading-up-to-2050/>

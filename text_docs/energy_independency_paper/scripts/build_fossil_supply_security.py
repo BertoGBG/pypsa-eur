@@ -69,27 +69,31 @@ ANCHOR_YEAR = 2025
 ANCHOR_2024_MTCO2 = 2993.2
 
 # ---------------------------------------------------------------------------
-# Norway: Sodir "Resource Report 2024", three scenarios to 2050, million
-# Sm3 o.e./yr. Central ("gradual decline") points directly reported; other
-# years linearly interpolated (flagged, not sourced). 2030 back-solved
-# from a separately-reported ~3.5M boe/d rate.
-NO_SCM_OE = {2025: 243, 2030: 215, 2035: 160, 2050: 83}
+# Norway: Norwegian Offshore Directorate (Sodir), Resource Report 2024, base scenario, total production in million Sm3
+# o.e. per year (background data of figure 4.7, updated 2026-12-07; previously 2025/2035/2050 points, a back-solved 2030
+# and interpolated 2040-2045). Gas share of production: 50% in 2025 (117 billion Sm3 of gas exported in 2023, p. 39, of
+# 233 million Sm3 o.e. produced) rising linearly to 55% in 2050, the gas share of the remaining reserves (figure 5.1:
+# 1366 of 2466 million Sm3 o.e.); the report states that the gas share rises over time (p. 24). The linear path between
+# the two sourced shares is an assumption.
+NO_SCM_OE = {2024: 233.105158, 2025: 243.002241, 2026: 237.695339, 2027: 231.53582, 2028: 223.906047, 2029: 210.415347,
+             2030: 197.892584, 2031: 187.553542, 2032: 179.590892, 2033: 175.087392, 2034: 171.699602, 2035: 167.057937,
+             2036: 161.754712, 2037: 156.912582, 2038: 151.26099, 2039: 143.979521, 2040: 136.963423, 2041: 129.693948,
+             2042: 122.526661, 2043: 115.94697, 2044: 109.946752, 2045: 105.0101, 2046: 100.298188, 2047: 96.085676,
+             2048: 91.826033, 2049: 87.398828, 2050: 83.230027}
 SCM_OE_TO_MWH = 9.9  # 1 Sm3 o.e. ~ 9.9 MWh (IEA: 1 toe=11.63 MWh, ~0.85 toe/m3 oil)
-NO_BLENDED_INTENSITY = 0.22  # tCO2/MWh, gas-majority oil/gas export mix blend
+NO_GAS_SHARE_2025 = 117 / 233.15
+NO_GAS_SHARE_2050 = 1366.13 / (1366.13 + 1099.585)
 no_years_reported = sorted(NO_SCM_OE)
 
+
+def no_gas_share(year):
+    x = min(max((year - 2025) / 25, 0.0), 1.0)
+    return NO_GAS_SHARE_2025 + (NO_GAS_SHARE_2050 - NO_GAS_SHARE_2025) * x
+
+
 def no_mtco2(year):
-    if year in NO_SCM_OE:
-        scm = NO_SCM_OE[year]
-    elif year > max(no_years_reported):
-        scm = NO_SCM_OE[max(no_years_reported)]
-    elif year < min(no_years_reported):
-        scm = NO_SCM_OE[min(no_years_reported)]
-    else:
-        lo = max(y for y in no_years_reported if y <= year)
-        hi = min(y for y in no_years_reported if y >= year)
-        scm = NO_SCM_OE[lo] + (NO_SCM_OE[hi] - NO_SCM_OE[lo]) * (year - lo) / (hi - lo)
-    return scm * SCM_OE_TO_MWH * NO_BLENDED_INTENSITY
+    e = no_energy_mwh(year) / 1e6
+    return e * (no_gas_share(year) * 0.198 + (1 - no_gas_share(year)) * 0.2571)
 
 # ---------------------------------------------------------------------------
 # UK: NSTA, "Projections of UK oil and gas production and expenditure", October 2026 (public table; 2025 outturn and
@@ -131,17 +135,8 @@ def nouk_mtco2(year):
 # energy-basis mix panel (Section 5) -- same lookup/decay shape, just
 # without the CO2-intensity multiplication.
 def no_energy_mwh(year):
-    if year in NO_SCM_OE:
-        scm = NO_SCM_OE[year]
-    elif year > max(no_years_reported):
-        scm = NO_SCM_OE[max(no_years_reported)]
-    elif year < min(no_years_reported):
-        scm = NO_SCM_OE[min(no_years_reported)]
-    else:
-        lo = max(y for y in no_years_reported if y <= year)
-        hi = min(y for y in no_years_reported if y >= year)
-        scm = NO_SCM_OE[lo] + (NO_SCM_OE[hi] - NO_SCM_OE[lo]) * (year - lo) / (hi - lo)
-    return scm * SCM_OE_TO_MWH * 1e6  # -> MWh
+    year = min(max(year, min(no_years_reported)), max(no_years_reported))
+    return float(np.interp(year, no_years_reported, [NO_SCM_OE[y] for y in no_years_reported])) * SCM_OE_TO_MWH * 1e6
 
 def uk_energy_mwh(year):
     return uk_oil_energy_mwh(year) + uk_gas_energy_mwh(year)
@@ -153,21 +148,21 @@ def uk_energy_mwh(year):
 # introducing new unsourced per-fuel data -- the fraction is held constant
 # across years in both cases (a simplification, flagged in the doc).
 #
-# Norway: NO_BLENDED_INTENSITY = 0.22 = x*0.198 + (1-x)*0.2571 (gas/oil
-# CO2 intensities) => x (gas energy share) = 0.6278.
-NO_GAS_ENERGY_SHARE = (0.2571 - NO_BLENDED_INTENSITY) / (0.2571 - 0.198)
-
+# Norway: gas share no_gas_share(year) from the Sodir report (see above).
 def no_gas_mtco2(year):
-    return no_energy_mwh(year) * NO_GAS_ENERGY_SHARE * 0.198 / 1e6
+    return no_energy_mwh(year) * no_gas_share(year) * 0.198 / 1e6
+
 
 def no_oil_mtco2(year):
-    return no_energy_mwh(year) * (1 - NO_GAS_ENERGY_SHARE) * 0.2571 / 1e6
+    return no_energy_mwh(year) * (1 - no_gas_share(year)) * 0.2571 / 1e6
+
 
 def no_gas_energy_mwh(year):
-    return no_energy_mwh(year) * NO_GAS_ENERGY_SHARE
+    return no_energy_mwh(year) * no_gas_share(year)
+
 
 def no_oil_energy_mwh(year):
-    return no_energy_mwh(year) * (1 - NO_GAS_ENERGY_SHARE)
+    return no_energy_mwh(year) * (1 - no_gas_share(year))
 
 # UK: oil and gas each from the NSTA projection above (no constant split needed).
 def uk_oil_mtco2(year):
