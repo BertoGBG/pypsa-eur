@@ -133,6 +133,8 @@ def ternary(ax, sc, extra=False, ref=None, side=None):
 
 
 EXTRA = {"fast": {"early_fast": ["perfuel_early"]}, "perfuel": {"perfuel_early": ["early_fast"]}}.get(which, {})  # overlays (SI only)
+_ELF = f"{src}/v10/electrification_share_v10.csv"  # electrification share of final energy (shock_by_sector_v10.py)
+ELS = pd.read_csv(_ELF).set_index(["run", "year"]).electrification_share if os.path.exists(_ELF) else pd.Series(dtype=float)
 nr = len(PANELS)
 fig, grid = plt.subplots(nr, 2, figsize=(10.5, 3.05 * nr + 1.0), gridspec_kw={"width_ratios": [1.55, 1]}, squeeze=False)
 axes = grid[:, 0]
@@ -154,7 +156,8 @@ for k_, (ax, (sc, title)) in enumerate(zip(axes, PANELS)):
         rows.append({"scenario": sc, "year": y, **{f"{f}_abroad": r[f][0] for f in FUEL}, **{f"{f}_europe": r[f][1] for f in FUEL},
                      "joint": r["joint"], "abroad_total": sum(r[f][0] for f in FUEL)})
     ax.set_title(f"({'abcdef'[2 * k_]}) {title}: cost of a price shock", fontsize=9.5, fontweight="bold", loc="left")
-    ax.set_xticks(range(len(YEARS))); ax.set_xticklabels(YEARS)
+    ax.set_xticks(range(len(YEARS)))
+    ax.set_xticklabels([f"{y}\n{100 * ELS[(sc, y)]:.0f}%" if (sc, y) in ELS.index else str(y) for y in YEARS])
     ax.set_ylim(0, 690); ax.set_ylabel("bn EUR/yr")
     ax.grid(axis="y", color=GRID, lw=.6); ax.set_axisbelow(True)
     for s_ in ("top", "right"):
@@ -174,6 +177,7 @@ handles = []
 for f in FUEL:
     handles += [Patch(color=FUEL[f][0], label=f"{FUEL[f][1]}: paid abroad"), Patch(color=FUEL[f][0], alpha=.38, label=f"{FUEL[f][1]}: paid to European producers")]
 handles.append(plt.Line2D([], [], color="black", marker="D", ls="", label="all three together (label)"))
+handles.append(plt.Line2D([], [], ls="", marker="", label="% under the year: electricity share of final energy"))
 handles.append(plt.Line2D([], [], color="#888888", marker="o", mfc=SENS_CMAP(0.6), ls="-",
                           label="triangle: fuel shares; point colour and label: total sensitivity"))
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.8, frameon=False)
