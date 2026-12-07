@@ -83,3 +83,20 @@ ind2040_h2slow (fast transport, slow H2) solves all six horizons; ind2040_trslow
 The paper will be restructured around the earliest feasible independence year of each policy set: 2036 (fast) and 2045
 (slow). Are these years robust to novel CDR? Fast: already answered, cdroff_early (2036 without CDR) is feasible, +0.4%.
 Slow: cdroff_ind2045_slow (2045 without CDR) and, in parallel in case it fails, cdroff_late_slow (2050 without CDR).
+
+## CDR-off of the reference and the slow cases (2026-12-07)
+| Run | vs base | Cumulative cost |
+|---|---|---|
+| cdroff_ui_slow | ui_slow (reference) | +0.54 trn (+2.3%) |
+| cdroff_ind2045_slow | ind2045_slow | +0.31 trn (+1.3%) |
+| cdroff_late_slow | late_slow | +0.59 trn (+2.5%) |
+| cdroff_early | early_fast | +0.10 trn (+0.4%) |
+CDRs are worth most to the systems that keep importing: without them the cost of independence relative to the reference
+falls from +1.8% to 0.0% (2036, fast) and from +2.1% to +1.1% (2045, slow). Removals and fuel imports are partial
+substitutes under the climate target. All CDR-off runs are feasible: the earliest independence years do not depend on CDR.
+Like-for-like: its dual is zero in every v10 run and year (max |mu| 6e-7): it never binds.
+
+## LULUCF-correction sensitivity (launched 2026-12-07, orchestrator 11827218)
+lulucf_off_<ui_slow|early_fast|ind2045_slow>: lulucf_deviation false, import caps unchanged (fixed values), so only the
+CO2 limit changes (looser by 70/96/113/129 Mt in 2030/35/40/50). Why: the correction is the largest of the three climate
+assumptions (CDR, like-for-like, LULUCF) and had not been tested in v10.
