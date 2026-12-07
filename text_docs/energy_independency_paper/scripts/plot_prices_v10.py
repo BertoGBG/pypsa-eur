@@ -202,6 +202,9 @@ fig.legend(handles=[Line2D([], [], color="#777777", lw=1.6, marker="o", ms=3, la
                     Line2D([], [], ls="", marker="^", ms=6, color="#777777",
                            label="marker as in the top row: that constraint binds and acts on this price")],
            loc="lower center", ncol=3, fontsize=8, frameon=False)
+for j, row in enumerate(axes):  # row letters for the text (2026-12-08)
+    row[0].text(-0.62 if j == 0 else -0.42, 1.04, "abcdefghij"[j], transform=row[0].transAxes, fontsize=12,
+                fontweight="bold", va="bottom", ha="left")
 fig.tight_layout(rect=(0, .025, 1, 1))
 fig.savefig(f"{out}/main_fig5_prices.png", dpi=200)
 print("wrote", f"{out}/main_fig5_prices.png")

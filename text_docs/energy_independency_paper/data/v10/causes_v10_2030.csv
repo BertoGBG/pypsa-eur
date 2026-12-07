@@ -1,0 +1,132 @@
+run,year,kind,bus,comp,carrier,value
+ui_slow,2030,balance,H2,Link,SMR,62.30406415649185
+ui_slow,2030,balance,H2,Link,Haber-Bosch,-68.71838839619288
+ui_slow,2030,balance,H2,Load,H2 for industry,6.417561348
+ui_slow,2030,balance,agriculture machinery oil,Link,agriculture machinery oil,50.43692058589904
+ui_slow,2030,balance,agriculture machinery oil,Load,agriculture machinery oil,-50.43692058589904
+ui_slow,2030,balance,biogas,Link,biogas to gas,-130.28883017572093
+ui_slow,2030,balance,biogas,Generator,unsustainable biogas,130.28855145589833
+ui_slow,2030,balance,coal,Link,BOF,-359.2597418029452
+ui_slow,2030,balance,coal,Link,coal,-496.61617647033734
+ui_slow,2030,balance,coal,Link,coal for industry,-12.35341204527498
+ui_slow,2030,balance,coal,Generator,coal,868.2293302339712
+ui_slow,2030,balance,industry methanol,Link,industry methanol,5.926955759999999
+ui_slow,2030,balance,industry methanol,Load,industry methanol,-5.926955759999999
+ui_slow,2030,balance,kerosene for aviation,Link,kerosene for aviation,699.0170539932293
+ui_slow,2030,balance,kerosene for aviation,Load,kerosene for aviation,-699.0170539932293
+ui_slow,2030,balance,land transport oil,Link,land transport oil,2608.0108258040123
+ui_slow,2030,balance,land transport oil,Load,land transport oil,-2608.0108258040123
+ui_slow,2030,balance,methanol,Link,industry methanol,-5.926955759999999
+ui_slow,2030,balance,methanol,Link,grey methanol,5.926805839228857
+ui_slow,2030,balance,naphtha for industry,Link,naphtha for industry,465.74087274812604
+ui_slow,2030,balance,naphtha for industry,Load,naphtha for industry,-465.74087274812604
+ui_slow,2030,balance,oil,Link,agriculture machinery oil,-50.43692058589904
+ui_slow,2030,balance,oil,Link,kerosene for aviation,-699.0170539932293
+ui_slow,2030,balance,oil,Link,land transport oil,-2608.0108258040123
+ui_slow,2030,balance,oil,Link,naphtha for industry,-465.74087274812604
+ui_slow,2030,balance,oil,Link,rural oil boiler,-20.10749409878435
+ui_slow,2030,balance,oil,Link,urban decentral oil boiler,-19.245737689305894
+ui_slow,2030,balance,oil,Link,oil refining,3862.559071306248
+ui_slow,2030,balance,oil primary,Link,oil refining,-4068.266846508956
+ui_slow,2030,balance,oil primary,Generator,oil primary,4068.266846508956
+ui_slow,2030,balance,solid biomass,Link,cement heat biomass,-38.998425017483356
+ui_slow,2030,balance,solid biomass,Link,heat200-500 industry solid biomass,-11.720181130041045
+ui_slow,2030,balance,solid biomass,Link,rural biomass boiler,-246.6666225378588
+ui_slow,2030,balance,solid biomass,Link,solid biomass for industry,-85.80335852327805
+ui_slow,2030,balance,solid biomass,Link,urban central solid biomass CHP,-260.1568631695431
+ui_slow,2030,balance,solid biomass,Link,urban decentral biomass boiler,-464.13017870225985
+ui_slow,2030,balance,solid biomass,Generator,solid biomass,353.9970385189219
+ui_slow,2030,balance,solid biomass,Generator,unsustainable solid biomass,753.222350112722
+ui_slow,2030,balance,solid biomass for industry,Link,solid biomass for industry,85.80335852327805
+ui_slow,2030,balance,solid biomass for industry,Load,solid biomass for industry,-85.8037286984377
+ui_slow,2030,balance,steel,Link,BOF,67.27710520654404
+ui_slow,2030,balance,steel,Load,steel,-67.75196
+early_fast,2030,balance,H2,Link,SMR,62.302126531483005
+early_fast,2030,balance,H2,Link,Haber-Bosch,-68.71825345460053
+early_fast,2030,balance,H2,Load,H2 for industry,6.417561348
+early_fast,2030,balance,agriculture machinery oil,Link,agriculture machinery oil,50.43692058589904
+early_fast,2030,balance,agriculture machinery oil,Load,agriculture machinery oil,-50.43692058589904
+early_fast,2030,balance,biogas,Link,biogas to gas,-130.28867417791702
+early_fast,2030,balance,biogas,Generator,unsustainable biogas,130.28855137488466
+early_fast,2030,balance,coal,Link,BOF,-359.2601018362537
+early_fast,2030,balance,coal,Link,coal,-161.63301150098258
+early_fast,2030,balance,coal,Link,coal for industry,-12.35341204527498
+early_fast,2030,balance,coal,Generator,coal,533.246525369421
+early_fast,2030,balance,industry methanol,Link,industry methanol,5.926955759999999
+early_fast,2030,balance,industry methanol,Load,industry methanol,-5.926955759999999
+early_fast,2030,balance,kerosene for aviation,Link,kerosene for aviation,699.0170539932293
+early_fast,2030,balance,kerosene for aviation,Load,kerosene for aviation,-699.0170539932293
+early_fast,2030,balance,land transport oil,Link,land transport oil,2347.209743223611
+early_fast,2030,balance,land transport oil,Load,land transport oil,-2347.209743223611
+early_fast,2030,balance,methanol,Link,industry methanol,-5.926955759999999
+early_fast,2030,balance,methanol,Link,grey methanol,5.926845680473017
+early_fast,2030,balance,naphtha for industry,Link,naphtha for industry,465.74087274812604
+early_fast,2030,balance,naphtha for industry,Load,naphtha for industry,-465.74087274812604
+early_fast,2030,balance,oil,Link,agriculture machinery oil,-50.43692058589904
+early_fast,2030,balance,oil,Link,kerosene for aviation,-699.0170539932293
+early_fast,2030,balance,oil,Link,land transport oil,-2347.209743223611
+early_fast,2030,balance,oil,Link,naphtha for industry,-465.74087274812604
+early_fast,2030,balance,oil,Link,rural oil boiler,-18.46908106325732
+early_fast,2030,balance,oil,Link,urban decentral oil boiler,-20.815948242700028
+early_fast,2030,balance,oil,Link,oil refining,3601.6897374506966
+early_fast,2030,balance,oil primary,Link,oil refining,-3793.504430555404
+early_fast,2030,balance,oil primary,Generator,oil primary,3793.504430555404
+early_fast,2030,balance,solid biomass,Link,cement heat biomass,-41.86549381961531
+early_fast,2030,balance,solid biomass,Link,heat100-200 industry solid biomass,-4.673378921455199
+early_fast,2030,balance,solid biomass,Link,heat200-500 industry solid biomass,-11.693309801073609
+early_fast,2030,balance,solid biomass,Link,rural biomass boiler,-239.07503357569254
+early_fast,2030,balance,solid biomass,Link,solid biomass for industry,-85.80353938213528
+early_fast,2030,balance,solid biomass,Link,urban central solid biomass CHP,-271.03018985758354
+early_fast,2030,balance,solid biomass,Link,urban decentral biomass boiler,-475.5756591958613
+early_fast,2030,balance,solid biomass,Link,solid biomass import,0.6993198081309275
+early_fast,2030,balance,solid biomass,Generator,solid biomass,353.9970750282
+early_fast,2030,balance,solid biomass,Generator,unsustainable solid biomass,775.0213743727281
+early_fast,2030,balance,solid biomass for industry,Link,solid biomass for industry,85.80353938213528
+early_fast,2030,balance,solid biomass for industry,Load,solid biomass for industry,-85.8037286984377
+early_fast,2030,balance,solid biomass import,Link,solid biomass import,-0.6993198081309275
+early_fast,2030,balance,solid biomass import,Store,solid biomass import,0.6993197901087329
+early_fast,2030,balance,steel,Link,BOF,67.27717262851193
+early_fast,2030,balance,steel,Load,steel,-67.75196
+ind2045_slow,2030,balance,H2,Link,SMR,62.30283859337617
+ind2045_slow,2030,balance,H2,Link,Haber-Bosch,-68.71830679768783
+ind2045_slow,2030,balance,H2,Load,H2 for industry,6.417561348
+ind2045_slow,2030,balance,agriculture machinery oil,Link,agriculture machinery oil,50.43692058589904
+ind2045_slow,2030,balance,agriculture machinery oil,Load,agriculture machinery oil,-50.43692058589904
+ind2045_slow,2030,balance,biogas,Link,biogas to gas,-130.2887378255759
+ind2045_slow,2030,balance,biogas,Generator,unsustainable biogas,130.28855137865617
+ind2045_slow,2030,balance,coal,Link,BOF,-359.2600985118228
+ind2045_slow,2030,balance,coal,Link,coal,-491.1584291786114
+ind2045_slow,2030,balance,coal,Link,coal for industry,-12.35341204527498
+ind2045_slow,2030,balance,coal,Generator,coal,862.7719397192548
+ind2045_slow,2030,balance,industry methanol,Link,industry methanol,5.926955759999999
+ind2045_slow,2030,balance,industry methanol,Load,industry methanol,-5.926955759999999
+ind2045_slow,2030,balance,kerosene for aviation,Link,kerosene for aviation,699.0170539932293
+ind2045_slow,2030,balance,kerosene for aviation,Load,kerosene for aviation,-699.0170539932293
+ind2045_slow,2030,balance,land transport oil,Link,land transport oil,2608.0108258040123
+ind2045_slow,2030,balance,land transport oil,Load,land transport oil,-2608.0108258040123
+ind2045_slow,2030,balance,methanol,Link,industry methanol,-5.926955759999999
+ind2045_slow,2030,balance,methanol,Link,grey methanol,5.926841543902657
+ind2045_slow,2030,balance,naphtha for industry,Link,naphtha for industry,465.74087274812604
+ind2045_slow,2030,balance,naphtha for industry,Load,naphtha for industry,-465.74087274812604
+ind2045_slow,2030,balance,oil,Link,agriculture machinery oil,-50.43692058589904
+ind2045_slow,2030,balance,oil,Link,kerosene for aviation,-699.0170539932293
+ind2045_slow,2030,balance,oil,Link,land transport oil,-2608.0108258040123
+ind2045_slow,2030,balance,oil,Link,naphtha for industry,-465.74087274812604
+ind2045_slow,2030,balance,oil,Link,rural oil boiler,-21.844354198533043
+ind2045_slow,2030,balance,oil,Link,urban decentral oil boiler,-20.830532743213187
+ind2045_slow,2030,balance,oil,Link,oil refining,3865.880701849342
+ind2045_slow,2030,balance,oil primary,Link,oil refining,-4071.765376671307
+ind2045_slow,2030,balance,oil primary,Generator,oil primary,4071.765376671307
+ind2045_slow,2030,balance,solid biomass,Link,cement heat biomass,-39.384439647941015
+ind2045_slow,2030,balance,solid biomass,Link,heat100-200 industry solid biomass,-4.931773426475521
+ind2045_slow,2030,balance,solid biomass,Link,heat200-500 industry solid biomass,-9.911225010520827
+ind2045_slow,2030,balance,solid biomass,Link,rural biomass boiler,-241.70671641919498
+ind2045_slow,2030,balance,solid biomass,Link,solid biomass for industry,-85.80350574921225
+ind2045_slow,2030,balance,solid biomass,Link,urban central solid biomass CHP,-273.8101614615464
+ind2045_slow,2030,balance,solid biomass,Link,urban decentral biomass boiler,-465.89698429633563
+ind2045_slow,2030,balance,solid biomass,Generator,solid biomass,353.9970566453839
+ind2045_slow,2030,balance,solid biomass,Generator,unsustainable solid biomass,767.1765127127503
+ind2045_slow,2030,balance,solid biomass for industry,Link,solid biomass for industry,85.80350574921225
+ind2045_slow,2030,balance,solid biomass for industry,Load,solid biomass for industry,-85.8037286984377
+ind2045_slow,2030,balance,steel,Link,BOF,67.27717200595932
+ind2045_slow,2030,balance,steel,Load,steel,-67.75196

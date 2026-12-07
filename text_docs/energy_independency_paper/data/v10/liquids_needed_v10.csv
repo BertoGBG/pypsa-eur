@@ -1,0 +1,7 @@
+independence,horizon,policy,needed_TWh,feasible,produced_TWh
+2036,2035,fast,1060.0,True,1128.0
+2036,2035,slow,1582.0,False,
+2040,2040,fast,870.0,True,896.0
+2040,2040,slow,1489.0,False,
+2045,2045,fast,557.0,True,577.0
+2045,2045,slow,1046.0,True,1066.0

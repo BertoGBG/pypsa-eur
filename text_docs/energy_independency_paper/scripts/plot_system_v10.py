@@ -64,7 +64,7 @@ CAT = [  # category, colour
     ("fossil gas", CC["gas"]), ("biomethane and synthetic methane", "#fdae6b"),
     ("fossil oil", CC["oil"]), ("synthetic and biogenic liquids", "#2ca02c"), ("methanol", "#c5b0d5"),
     ("hard coal", CC["coal"]), ("lignite", "#c49c94"), ("solid biomass and biogas", CC["biomass"]),
-    ("other (geothermal, waste heat of fuel plants, by-product hydrogen)", "#bbbbbb")]
+    ("other (geothermal, waste heat of fuel\nplants, by-product hydrogen)", "#bbbbbb")]
 COL = dict(CAT)
 # low-temperature heat: buildings, agriculture and industrial heat below 100 C share the same heat buses
 # (rural, urban decentral, urban central heat), so they are one panel; industrial heat above 100 C is the other
@@ -177,8 +177,8 @@ def panel(run, year, j):
 
 share_rows = []
 val_rows = []  # per category, for the text (2026-12-06)
-NCDR = 2  # two rows of carbon removal and storage below the energy rows (2026-12-07)
-fig, axes = plt.subplots(len(PANELS) + NCDR, len(SCEN), figsize=(10.5, 1.8 * (len(PANELS) + NCDR) + 2.2), sharex=True,
+NCDR = 3  # liquid fuels by origin (2026-12-08), carbon removal and storage (2026-12-07) below the energy rows
+fig, axes = plt.subplots(len(PANELS) + NCDR, len(SCEN), figsize=(13.2, 1.75 * (len(PANELS) + NCDR) + 0.6), sharex=True,
                          sharey="row")
 for i, (run, rlab) in enumerate(SCEN):
     for j, plab in enumerate(PANELS):
@@ -212,15 +212,24 @@ for i, (run, rlab) in enumerate(SCEN):
 # flows (co2_flows_v10.csv): the captured CO2 is pooled before storage or use, so the split is an allocation.
 CDR = [("afforestation", "cdr_afforestation_Mt", "#1b7837"), ("perennial crops", "cdr_perennials_Mt", "#a6d96a"),
        ("biochar", "cdr_biochar_Mt", "#8c510a"), ("enhanced rock weathering", "cdr_rock weathering_Mt", "#9e9ac8")]
-STO = [("fossil fuels", "fossil", "#555555"), ("industrial processes (cement, other)", "process", "#c7a17a"),
+STO = [("fossil fuels", "fossil", "#555555"), ("industrial processes", "process", "#c7a17a"),
        ("biomass (BECCS)", "biomass", CC["biomass"]), ("direct air capture", "air (DAC)", "#4393c3")]
 LULUCF_EEA = {2025: 54.4, 2030: 69.5, 2035: 96.1, 2040: 112.8, 2045: 116.7, 2050: 129.3}
 flows = pd.read_csv(f"{src}/v10/co2_flows_v10.csv")
 cap = flows[flows.kind == "capture"].groupby(["run", "year", "group"]).MtCO2.sum()
 sm = summ.set_index(["run", "year"])
 cdr_rows = []
+# liquid fuels by origin (2026-12-08): data/v10/causes_v10.csv (2035-2050) and causes_v10_2030.csv, supply into the "oil" bus
+LIQ_ROUTES = [("fossil oil (refined)", "oil refining", CC["oil"]),
+              ("electrobiofuels (biomass + H$_2$)", "electrobiofuels", "#2ca02c"),
+              ("crop-based biofuels", "unsustainable bioliquids", "#bcbd22"),
+              ("Fischer-Tropsch (CO$_2$ + H$_2$)", "Fischer-Tropsch", "#98df8a"),
+              ("biomass to liquid", "biomass to liquid", "#637939")]
+_cz = pd.concat([pd.read_csv(f) for f in (f"{src}/v10/causes_v10.csv", f"{src}/v10/causes_v10_2030.csv") if os.path.exists(f)])
+_cz = _cz[(_cz.kind == "balance") & (_cz.bus == "oil") & (_cz.value > 0)]
+liq = _cz.groupby(["run", "year", "carrier"]).value.sum().to_dict()
 for i, (run, rlab) in enumerate(SCEN):
-    ax, bx = axes[len(PANELS), i], axes[len(PANELS) + 1, i]
+    lx, ax, bx = axes[len(PANELS), i], axes[len(PANELS) + 1, i], axes[len(PANELS) + 2, i]
     b = np.zeros(len(Y))
     for lab, colname, col in CDR:
         v = np.array([float(sm.loc[(run, y), colname]) for y in Y])
@@ -237,8 +246,19 @@ for i, (run, rlab) in enumerate(SCEN):
         v = np.array(v)
         bx.bar(Y, v, 3.6, bottom=b, color=col, edgecolor="white", lw=.3); b += v
         cdr_rows += [{"run": run, "row": "storage", "year": y, "category": lab, "MtCO2": x} for y, x in zip(Y, v)]
-    for a_, lab in ((ax, "Carbon dioxide\nremoval"), (bx, "Geological CO$_2$\nstorage by origin")):
-        if i == 0: a_.set_ylabel(f"{lab}\nMtCO$_2$/yr", fontsize=8.5)
+    # liquid hydrocarbons by origin: supply into the oil bus of the solved networks (analyse_causes_v10.py)
+    b = np.zeros(len(Y))
+    for lab, car, col in LIQ_ROUTES:
+        v = np.array([liq.get((run, y, car), 0.0) for y in Y])
+        if car == "oil refining":  # fossil oil, the imported part hatched as in the rows above
+            im = np.array([vv * D(run, y, "oil") for vv, y in zip(v, Y)])
+            lx.bar(Y, v - im, 3.6, bottom=b, color=col, edgecolor="white", lw=.3); b += v - im
+            lx.bar(Y, im, 3.6, bottom=b, color=col, edgecolor="black", lw=.3, hatch="////", alpha=.85); b += im
+        else:
+            lx.bar(Y, v, 3.6, bottom=b, color=col, edgecolor="white", lw=.3); b += v
+        cdr_rows += [{"run": run, "row": "liquids", "year": y, "category": lab, "MtCO2": x} for y, x in zip(Y, v)]
+    for a_, lab in ((lx, "Liquid fuels\nby origin\nTWh/yr"), (ax, "Carbon dioxide\nremoval"), (bx, "Geological CO$_2$\nstorage by origin")):
+        if i == 0: a_.set_ylabel(lab if a_ is lx else f"{lab}\nMtCO$_2$/yr", fontsize=8.5)
         a_.set_xticks(Y); a_.set_xticklabels([str(y) for y in Y], fontsize=8); a_.grid(alpha=.3, axis="y")
         a_.tick_params(axis="y", labelsize=8)
         for sp in ("top", "right"):
@@ -247,13 +267,19 @@ pd.DataFrame(cdr_rows).round(1).to_csv(f"{src}/v10/system_cdr_{WHICH}.csv", inde
 for row in axes:
     row[0].set_ylim(0, row[0].get_ylim()[1] * 1.12)
 handles = [Patch(color=c, label=LABEL[l]) for l, c in CAT]
+handles += [Patch(color=c, label=f"liquids: {l}") for l, _, c in LIQ_ROUTES[1:]]
 handles += [Patch(color=c, label=f"removal: {l}") for l, _, c in CDR]
 handles.append(plt.Line2D([], [], ls="", marker="_", ms=12, mew=2.2, color="black",
-                          label="LULUCF shortfall (land-based removals may balance it)"))
+                          label="LULUCF shortfall (land-based\nremovals may balance it)"))
 handles += [Patch(color=c, label=f"stored CO$_2$ from {l}") for l, _, c in STO]
-handles.append(Patch(facecolor="white", edgecolor="black", hatch="////", label="made from imported fuels (label: % of the bar)"))
-fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.5, frameon=False)
-fig.tight_layout(rect=(0, .1, 1, 1))
+handles.append(Patch(facecolor="white", edgecolor="black", hatch="////", label="made from imported fuels\n(label: % of the bar)"))
+# row letters for the text (2026-12-08)
+for j, row in enumerate(axes):
+    row[0].text(-0.42, 1.04, "abcdefghijklmnop"[j], transform=row[0].transAxes, fontsize=12, fontweight="bold",
+                va="bottom", ha="left")
+fig.legend(handles=handles, loc="center left", bbox_to_anchor=(0.775, 0.5), ncol=1, fontsize=8, frameon=False,
+           labelspacing=0.9)
+fig.tight_layout(rect=(0, 0, 0.775, 1))
 fig.savefig(outfile, dpi=170); plt.close(fig)
 pd.DataFrame(share_rows).to_csv(f"{src}/v10/system_import_shares_{WHICH}.csv", index=False)
 pd.DataFrame(val_rows).round(1).to_csv(f"{src}/v10/system_values_{WHICH}.csv", index=False)

@@ -105,3 +105,13 @@ assumptions (CDR, like-for-like, LULUCF) and had not been tested in v10.
 lulucf_off_ind2040_slow solves 2025-2035 and is infeasible in 2040 (Gurobi: infeasible model), as with the correction.
 The earliest independence year with the slow policies (2045) does not depend on the LULUCF correction. The orchestrator
 (11827375) and the IIS solve (11834351) were cancelled after the result. Costs of the other three LULUCF-off runs pending.
+
+## Result: the three runs without the LULUCF correction (2026-12-08)
+All feasible in every horizon. Cumulative cost 2025-2050 (undiscounted, linear between horizons), with / without correction:
+reference (ui_slow) 23.53 / 22.94 trn EUR, the correction costs 0.59 trn (2.6%); independence by 2036 (early_fast) 23.96 /
+23.69, 0.27 trn (1.1%); independence by 2045 (ind2045_slow) 24.02 / 23.53, 0.49 trn (2.1%). Extra cost of independence
+against the reference without the correction: +3.3% (2036) and +2.6% (2045), against +1.8% and +2.1% with it. The import
+cap already pushes emissions below the climate limit (2036 path: no extra cost of the correction in 2035, CO2 price zero),
+so a tighter climate target costs an independent system less: independence and the land-sink correction partly overlap.
+With independence by 2040 under slow policies infeasible with and without the correction, the earliest independence
+years do not depend on it. Data: data/v10/costs_lulucf_off_*.csv.
