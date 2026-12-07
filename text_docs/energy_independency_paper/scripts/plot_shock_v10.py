@@ -39,7 +39,10 @@ PANELS = {"main": [("ui_slow", "Unlimited imports, slow policies"), ("early_fast
                        ("ind2045_slow", "Independent by 2045, slow policies")],
           "fast": [("ui_fast", "Unlimited imports"), ("early_fast", "Early independence (2036)"), ("late_fast", "Late independence (2050)")],
           "slow": [("ui_slow", "Unlimited imports"), ("early_slow", "Early independence (2036)"), ("late_slow", "Late independence (2050)")],
-          "perfuel": [("early_fast", "Independent by 2036, one cap for all fuels"), ("perfuel_early", "Independent by 2036, limits per fuel at the same pace")]}[which]
+          "perfuel": [("early_fast", "Independent by 2036, one cap for all fuels"), ("perfuel_early", "Independent by 2036, limits per fuel at the same pace")],
+          # main Fig. 6 since 2026-12-08: the three bar panels and one large ternary with all paths (+ per-fuel overlay)
+          "single": [("ui_slow", "Unlimited imports, slow policies"), ("early_fast", "Independent by 2036, fast policies"),
+                     ("ind2045_slow", "Independent by 2045, slow policies")]}[which]
 FUEL = {"gas": ("#e05b09", "gas (coal linked)"), "oil": ("#555555", "oil"), "bio": ("#6b8e23", "solid biomass")}
 
 
@@ -85,9 +88,12 @@ SENS_CMAP = LinearSegmentedColormap.from_list("sens", plt.get_cmap("Blues")(np.l
 SENS_NORM = Normalize(0.0, 7.5)
 
 
-def ternary(ax, sc, extra=False, ref=None, side=None):
+LABEL_OFFSET = {("early_fast", 2035): (-6, -13)} if which == "single" else {}  # label clear of the per-fuel square
+
+
+def ternary(ax, sc, extra=False, ref=None, side=None, grid_on=True, label_years=None):
     """Ternary of one scenario; extra=True draws it as an overlay (dotted, labels on the other side)."""
-    for c in np.arange(0.2, 1.0, 0.2):
+    for c in (np.arange(0.2, 1.0, 0.2) if grid_on else []):
         for k in FU:
             j1, j2 = [f for f in FU if f != k]
             p1, p2 = c * V[k] + (1 - c) * V[j1], c * V[k] + (1 - c) * V[j2]
@@ -97,9 +103,10 @@ def ternary(ax, sc, extra=False, ref=None, side=None):
                           "bio": (c * V["bio"] + (1 - c) * V["gas"], (-0.035, 0.0), "right")}[k]
             ax.text(q[0] + off[0], q[1] + off[1], f"{c * 100:.0f}", fontsize=6, color="#999999", ha=ha, va="center")
     tri = np.array([V["gas"], V["oil"], V["bio"], V["gas"]])
-    ax.plot(tri[:, 0], tri[:, 1], color="#777777", lw=1)
-    for k, (dx, dy, ha) in {"gas": (-0.03, -0.03, "right"), "oil": (0.03, -0.03, "left"), "bio": (0, 0.035, "center")}.items():
-        ax.text(V[k][0] + dx, V[k][1] + dy, {"gas": "gas %", "oil": "oil %", "bio": "biomass %"}[k], ha=ha, fontsize=8, fontweight="bold")
+    if grid_on:
+        ax.plot(tri[:, 0], tri[:, 1], color="#777777", lw=1)
+        for k, (dx, dy, ha) in {"gas": (-0.03, -0.03, "right"), "oil": (0.03, -0.03, "left"), "bio": (0, 0.035, "center")}.items():
+            ax.text(V[k][0] + dx, V[k][1] + dy, {"gas": "gas %", "oil": "oil %", "bio": "biomass %"}[k], ha=ha, fontsize=8, fontweight="bold")
     ys, pts, tots = [], [], []
     for y in YEARS:
         d = load(sc, y)
@@ -123,10 +130,13 @@ def ternary(ax, sc, extra=False, ref=None, side=None):
         ax.scatter(pts[:, 0], pts[:, 1], s=[45 + 90 * t / 7.5 for t in tots], c=SENS_CMAP(SENS_NORM(np.array(tots))),
                    edgecolor=col, lw=1.4, zorder=3)
     for n, (y, p_, v) in enumerate(zip(ys, pts, tots)):
+        if label_years is not None and y not in label_years:
+            continue
         right = (n % 2 == 0) != extra if side is None else side == "right"
         if extra and ref is not None and abs(ref.get(y, -9) - v) < 0.05:
             continue  # same total as the main case: its label is enough
-        ax.annotate(f"{y}: {v:.1f}", p_, xytext=(8, 0) if right else (-8, 0), textcoords="offset points", va="center",
+        off = LABEL_OFFSET.get((sc, y), (8, 0) if right else (-8, 0))
+        ax.annotate(f"{y}: {v:.1f}", p_, xytext=off, textcoords="offset points", va="center",
                     ha="left" if right else "right", fontsize=7, color="#666666" if extra else INK, zorder=4,
                     bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
     return dict(zip(ys, tots))
@@ -136,8 +146,16 @@ EXTRA = {"fast": {"early_fast": ["perfuel_early"]}, "perfuel": {"perfuel_early":
 _ELF = f"{src}/v10/electrification_share_v10.csv"  # electrification share of final energy (shock_by_sector_v10.py)
 ELS = pd.read_csv(_ELF).set_index(["run", "year"]).electrification_share if os.path.exists(_ELF) else pd.Series(dtype=float)
 nr = len(PANELS)
-fig, grid = plt.subplots(nr, 2, figsize=(10.5, 3.05 * nr + 1.0), gridspec_kw={"width_ratios": [1.55, 1]}, squeeze=False)
-axes = grid[:, 0]
+SINGLE = which == "single"
+if SINGLE:
+    fig = plt.figure(figsize=(12.5, 3.05 * nr + 1.0))
+    gs_ = fig.add_gridspec(nr, 2, width_ratios=[1.3, 1])
+    axes = [fig.add_subplot(gs_[k, 0]) for k in range(nr)]
+    tax = fig.add_subplot(gs_[:, 1])
+    grid = None
+else:
+    fig, grid = plt.subplots(nr, 2, figsize=(10.5, 3.05 * nr + 1.0), gridspec_kw={"width_ratios": [1.55, 1]}, squeeze=False)
+    axes = grid[:, 0]
 for k_, (ax, (sc, title)) in enumerate(zip(axes, PANELS)):
     for i, y in enumerate(YEARS):
         d = load(sc, y)
@@ -155,13 +173,16 @@ for k_, (ax, (sc, title)) in enumerate(zip(axes, PANELS)):
         ax.text(i, max(b, r["joint"]) + 15, f"{r['joint']:.0f}", ha="center", fontsize=7.5)
         rows.append({"scenario": sc, "year": y, **{f"{f}_abroad": r[f][0] for f in FUEL}, **{f"{f}_europe": r[f][1] for f in FUEL},
                      "joint": r["joint"], "abroad_total": sum(r[f][0] for f in FUEL)})
-    ax.set_title(f"({'abcdef'[2 * k_]}) {title}: cost of a price shock", fontsize=9.5, fontweight="bold", loc="left")
+    ax.set_title(f"({('abc' if SINGLE else 'abcdef')[k_ if SINGLE else 2 * k_]}) {title}: cost of a price shock", fontsize=9.5,
+                 fontweight="bold", loc="left")
     ax.set_xticks(range(len(YEARS)))
     ax.set_xticklabels([f"{y}\n{100 * ELS[(sc, y)]:.0f}%" if (sc, y) in ELS.index else str(y) for y in YEARS])
     ax.set_ylim(0, 690); ax.set_ylabel("bn EUR/yr")
     ax.grid(axis="y", color=GRID, lw=.6); ax.set_axisbelow(True)
     for s_ in ("top", "right"):
         ax.spines[s_].set_visible(False)
+    if SINGLE:
+        continue
     ms_, es_ = ("left", "right") if which == "perfuel" else ("right", "left")  # labels away from the overlay path
     ref = ternary(grid[k_, 1], sc, side=ms_ if EXTRA.get(sc) else None)
     for ex in EXTRA.get(sc, []):
@@ -173,6 +194,25 @@ for k_, (ax, (sc, title)) in enumerate(zip(axes, PANELS)):
                                     plt.Line2D([], [], color=SCOL[ex.split("_")[0]], marker="s", mfc="none", ls=":", label=LAB.get(ex, ex))],
                            loc="upper right", bbox_to_anchor=(1.08, 0.98), fontsize=7, frameon=False)
     grid[k_, 1].set_title(f"({'abcdef'[2 * k_ + 1]}) Which fuel it depends on", fontsize=9.5, fontweight="bold", loc="left")
+if SINGLE:  # one ternary: every path, labels at the first and last year and the independence year
+    LABY = {"ui_slow": {2050}, "early_fast": {2035, 2050}, "ind2045_slow": {2045, 2050}}
+    SIDE = {"ui_slow": "right", "early_fast": "left", "ind2045_slow": "left"}
+    for k_, (sc, title) in enumerate(PANELS):
+        ternary(tax, sc, grid_on=(k_ == 0), side=SIDE[sc], label_years=LABY[sc])
+    tots30 = {}
+    for sc, _ in PANELS:
+        d30 = load(sc, 2030); m30 = d30.loc["model"]
+        tots30[sc] = sum(max(0.0, (d30.loc[f"v10_{f}_hi"].opex_bn - m30.opex_bn) / (d30.loc[f"v10_{f}_hi"][PCOL[f]] - m30[PCOL[f]])) for f in FU)
+    ternary(tax, "perfuel_early", extra=True, grid_on=False, side="right", label_years=set())
+    p30 = np.array([0.72, 0.09])  # the three 2030 points nearly coincide: one label
+    tax.annotate(f"2030: {min(tots30.values()):.1f}-{max(tots30.values()):.1f}", (0.70, 0.075), xytext=(10, -2),
+                 textcoords="offset points", ha="left", va="center", fontsize=7, color=INK)
+    tax.set_ylim(-0.12, 1.22)
+    tax.legend(handles=[plt.Line2D([], [], color=SCOL[sc.split("_")[0]], marker="o", lw=1.6, label=t) for sc, t in PANELS] +
+               [plt.Line2D([], [], color=SCOL["perfuel"], marker="s", mfc="none", ls=":", lw=1.6,
+                           label="Independent by 2036, limits per fuel")],
+               loc="upper center", bbox_to_anchor=(0.5, 1.0), fontsize=7.5, frameon=False, ncol=1)
+    tax.set_title("(d) Which fuel each system depends on", fontsize=9.5, fontweight="bold", loc="left")
 handles = []
 for f in FUEL:
     handles += [Patch(color=FUEL[f][0], label=f"{FUEL[f][1]}: paid abroad"), Patch(color=FUEL[f][0], alpha=.38, label=f"{FUEL[f][1]}: paid to European producers")]
@@ -182,12 +222,13 @@ handles.append(plt.Line2D([], [], color="#888888", marker="o", mfc=SENS_CMAP(0.6
                           label="triangle: fuel shares; point colour and label: total sensitivity"))
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.8, frameon=False)
 fig.tight_layout(rect=(0, 0.085 * 3 / nr, 1, 1))
-pb = grid[-1, 1].get_position()  # shared colour bar under the triangles
+fig.canvas.draw()  # the drawn (aspect-corrected) position of the triangle axes
+pb = (tax if SINGLE else grid[-1, 1]).get_position()  # shared colour bar under the triangles
 cax = fig.add_axes([pb.x0 + 0.1 * pb.width, pb.y0 - 0.012, 0.8 * pb.width, 0.012])
 cb = fig.colorbar(plt.cm.ScalarMappable(norm=SENS_NORM, cmap=SENS_CMAP), cax=cax, orientation="horizontal")
 cb.set_label("total sensitivity, bn EUR/yr per +1 EUR/MWh on all three fuels", fontsize=7.5)
 cb.ax.tick_params(labelsize=7); cb.outline.set_visible(False)
-name = {"main": "main_fig6_shocks.png", "main2045": "main_fig6_shocks_2045.png", "fast": "si_shocks_fast.png", "slow": "si_shocks_slow.png", "perfuel": "si_shocks_perfuel.png"}[which]
+name = {"single": "main_fig6_shocks_single.png", "main": "main_fig6_shocks.png", "main2045": "main_fig6_shocks_2045.png", "fast": "si_shocks_fast.png", "slow": "si_shocks_slow.png", "perfuel": "si_shocks_perfuel.png"}[which]
 fig.savefig(f"{out}/{name}", dpi=200); plt.close(fig)
 t = pd.DataFrame(rows)
 t.round(1).to_csv(f"{src}/dispatch_v10/shock_split_{which}.csv", index=False)

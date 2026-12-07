@@ -32,7 +32,7 @@ src, out = sys.argv[1], sys.argv[2]
 Y = [2025, 2030, 2035, 2040, 2045, 2050]
 # main cases first (2026-12-06): reference, independence by 2036 (fast), by 2045 (slow); then two comparisons
 COLS = [("ui_slow", "Unlimited imports,\nslow policies"), ("early_fast", "Independent by 2036,\nfast policies"),
-        ("ind2045_slow", "Independent by 2045,\nslow policies"), ("late_slow", "Independent by 2050,\nslow policies"),
+        ("ind2045_slow", "Independent by 2045,\nslow policies"),  # late_slow dropped 2026-12-08
         ("ui_fast", "Unlimited imports,\nfast policies")]
 INK, GRID = "#333333", "#e6e6e6"
 summ = pd.read_csv(f"{src}/v10/summary_v10.csv").set_index(["run", "year"])
@@ -151,7 +151,7 @@ ROWS = [
 ]
 
 plt.rcParams.update({"font.size": 8.5, "axes.edgecolor": "#777777", "text.color": INK, "axes.labelcolor": INK})
-fig, axes = plt.subplots(len(ROWS) + 1, len(COLS), figsize=(14.5, 1.75 * (len(ROWS) + 1) + 1.0), sharex=True, sharey="row",
+fig, axes = plt.subplots(len(ROWS) + 1, len(COLS), figsize=(12.2, 1.75 * (len(ROWS) + 1) + 1.0), sharex=True, sharey="row",
                          gridspec_kw={"height_ratios": [1.6] + [1] * len(ROWS)})
 for j, (run, clab) in enumerate(COLS):
     ax = axes[0, j]

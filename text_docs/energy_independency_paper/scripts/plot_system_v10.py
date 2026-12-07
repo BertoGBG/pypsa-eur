@@ -177,12 +177,19 @@ def panel(run, year, j):
 
 share_rows = []
 val_rows = []  # per category, for the text (2026-12-06)
-NCDR = 3  # liquid fuels by origin (2026-12-08), carbon removal and storage (2026-12-07) below the energy rows
-fig, axes = plt.subplots(len(PANELS) + NCDR, len(SCEN), figsize=(13.2, 1.75 * (len(PANELS) + NCDR) + 0.6), sharex=True,
-                         sharey="row")
+# rows (2026-12-08): energy rows by their index in PANELS, then "liquids" (liquid fuels by origin), "ely" and "h2pipe"
+# (electrolysis and hydrogen pipelines by build year), "cdr" (removals), "storage" (geological storage by origin).
+# LAYOUT "full": every row (Supplemental Note S12); "lasting": the rows that independence changes (main Fig. 4).
+LAYOUT = sys.argv[4] if len(sys.argv) > 4 else "full"
+ROWS = {"full": list(range(len(PANELS))) + ["liquids", "cdr", "storage"],
+        "lasting": [3, 5, 7, "ely", "h2pipe", "cdr", "storage"]}[LAYOUT]
+RI = {r: k for k, r in enumerate(ROWS)}
+used_cats = set()
+fig, axes = plt.subplots(len(ROWS), len(SCEN), figsize=(13.2, 1.75 * len(ROWS) + 0.6), sharex=True, sharey="row")
 for i, (run, rlab) in enumerate(SCEN):
     for j, plab in enumerate(PANELS):
-        ax = axes[j, i]
+        if j not in RI: continue
+        ax = axes[RI[j], i]
         data = [panel(run, y, j) for y in Y]
         bottom = np.zeros(len(Y)); imp_tot = np.zeros(len(Y)); tot = np.zeros(len(Y))
         for cat, col in CAT:
@@ -190,6 +197,7 @@ for i, (run, rlab) in enumerate(SCEN):
             val_rows += [{"run": run, "panel": plab.replace("\n", " "), "year": yy, "category": cat, "TWh": vv, "imported_TWh": ii}
                          for yy, vv, ii in zip(Y, v, im)]
             if v.sum() <= 0: continue
+            used_cats.add(cat)
             ax.bar(Y, v - im, 3.6, bottom=bottom, color=col, edgecolor="white", lw=.3); bottom += v - im
             ax.bar(Y, im, 3.6, bottom=bottom, color=col, edgecolor="black", lw=.3, hatch="////", alpha=.85)
             bottom += im; imp_tot += im; tot += v
@@ -198,7 +206,7 @@ for i, (run, rlab) in enumerate(SCEN):
                                "imported_share": im / t if t > 0 else 0.0})
             if t > 0 and im / t >= .005:
                 ax.text(x, t * 1.01, f"{100 * im / t:.0f}%", ha="center", va="bottom", fontsize=6.5)
-        if j == 0: ax.set_title(rlab, fontsize=10.5, fontweight="bold")
+        if RI[j] == 0: ax.set_title(rlab, fontsize=10.5, fontweight="bold")
         if i == 0: ax.set_ylabel(f"{plab}\nTWh/yr", fontsize=8.5)
         ax.set_xticks(Y); ax.set_xticklabels([str(y) for y in Y], fontsize=8); ax.grid(alpha=.3, axis="y")
         ax.tick_params(axis="y", labelsize=8)
@@ -211,7 +219,7 @@ for i, (run, rlab) in enumerate(SCEN):
 # Row 2, CO2 injected into geological storage, split by the origin of the captured CO2 in proportion to the capture
 # flows (co2_flows_v10.csv): the captured CO2 is pooled before storage or use, so the split is an allocation.
 CDR = [("afforestation", "cdr_afforestation_Mt", "#1b7837"), ("perennial crops", "cdr_perennials_Mt", "#a6d96a"),
-       ("biochar", "cdr_biochar_Mt", "#8c510a"), ("enhanced rock weathering", "cdr_rock weathering_Mt", "#9e9ac8")]
+       ("biochar", "cdr_biochar_Mt", "#8c510a"), ("enhanced rock weathering", "cdr_rock weathering_Mt", "#80cdc1")]
 STO = [("fossil fuels", "fossil", "#555555"), ("industrial processes", "process", "#c7a17a"),
        ("biomass (BECCS)", "biomass", CC["biomass"]), ("direct air capture", "air (DAC)", "#4393c3")]
 LULUCF_EEA = {2025: 54.4, 2030: 69.5, 2035: 96.1, 2040: 112.8, 2045: 116.7, 2050: 129.3}
@@ -228,8 +236,35 @@ LIQ_ROUTES = [("fossil oil (refined)", "oil refining", CC["oil"]),
 _cz = pd.concat([pd.read_csv(f) for f in (f"{src}/v10/causes_v10.csv", f"{src}/v10/causes_v10_2030.csv") if os.path.exists(f)])
 _cz = _cz[(_cz.kind == "balance") & (_cz.bus == "oil") & (_cz.value > 0)]
 liq = _cz.groupby(["run", "year", "carrier"]).value.sum().to_dict()
+# electrolysis and hydrogen pipelines by build year (2026-12-08): capacities of the 2050 networks by build year
+# (analyse_causes_v10.py); in the brownfield runs a vintage keeps its capacity until its lifetime ends (18 years for
+# electrolysis, 50 for pipelines), so the stock in horizon y is the sum of the vintages built up to y.
+_cc = pd.concat([pd.read_csv(f) for f in (f"{src}/v10/causes_v10.csv",) if os.path.exists(f)])
+_cc = _cc[(_cc.kind == "capacity") & (_cc.year == 2050)]
+VINT = [(2030, "built by 2030", "#f2f0f7"), (2035, "built in 2035", "#3f007d"), (2040, "built in 2040", "#6a51a3"),
+        (2045, "built in 2045", "#9e9ac8"), (2050, "built in 2050", "#d4d1e8")]
+def vintage(run, carrier, col, y_built_lo, y_built_hi):
+    q = _cc[(_cc.run == run) & (_cc.carrier == carrier)]
+    by = q.comp.astype(int)
+    return float(q[(by > y_built_lo) & (by <= y_built_hi)][col].sum())
+dummy = plt.figure(); _free = dummy.add_subplot(); plt.close(dummy)
 for i, (run, rlab) in enumerate(SCEN):
-    lx, ax, bx = axes[len(PANELS), i], axes[len(PANELS) + 1, i], axes[len(PANELS) + 2, i]
+    lx = axes[RI["liquids"], i] if "liquids" in RI else _free
+    ax, bx = axes[RI["cdr"], i], axes[RI["storage"], i]
+    for rid, carrier, colname, scale, ylab in (("ely", "H2 Electrolysis", "value", 1e3, "Electrolysis\nby build year\nGW"),
+                                               ("h2pipe", "H2 pipeline", "twkm", 1.0, "Hydrogen pipelines\nby build year\nTWkm")):
+        if rid not in RI: continue
+        ex = axes[RI[rid], i]; b = np.zeros(len(Y)); lo = 0
+        for vy, vlab, vcol in VINT:
+            v = np.array([vintage(run, carrier, colname, lo, vy) / scale if y >= vy else 0.0 for y in Y])
+            ex.bar(Y, v, 3.6, bottom=b, color=vcol, edgecolor="white", lw=.3); b += v
+            cdr_rows += [{"run": run, "row": rid, "year": y, "category": vlab, "MtCO2": x} for y, x in zip(Y, v)]
+            lo = vy
+        if i == 0: ex.set_ylabel(ylab, fontsize=8.5)
+        ex.set_xticks(Y); ex.set_xticklabels([str(y) for y in Y], fontsize=8); ex.grid(alpha=.3, axis="y")
+        ex.tick_params(axis="y", labelsize=8)
+        for sp in ("top", "right"):
+            ex.spines[sp].set_visible(False)
     b = np.zeros(len(Y))
     for lab, colname, col in CDR:
         v = np.array([float(sm.loc[(run, y), colname]) for y in Y])
@@ -257,17 +292,21 @@ for i, (run, rlab) in enumerate(SCEN):
         else:
             lx.bar(Y, v, 3.6, bottom=b, color=col, edgecolor="white", lw=.3); b += v
         cdr_rows += [{"run": run, "row": "liquids", "year": y, "category": lab, "MtCO2": x} for y, x in zip(Y, v)]
-    for a_, lab in ((lx, "Liquid fuels\nby origin\nTWh/yr"), (ax, "Carbon dioxide\nremoval"), (bx, "Geological CO$_2$\nstorage by origin")):
+    for a_, lab in [(a, l) for a, l in ((lx, "Liquid fuels\nby origin\nTWh/yr"), (ax, "Carbon dioxide\nremoval"),
+                                         (bx, "Geological CO$_2$\nstorage by origin")) if a is not _free]:
         if i == 0: a_.set_ylabel(lab if a_ is lx else f"{lab}\nMtCO$_2$/yr", fontsize=8.5)
         a_.set_xticks(Y); a_.set_xticklabels([str(y) for y in Y], fontsize=8); a_.grid(alpha=.3, axis="y")
         a_.tick_params(axis="y", labelsize=8)
         for sp in ("top", "right"):
             a_.spines[sp].set_visible(False)
-pd.DataFrame(cdr_rows).round(1).to_csv(f"{src}/v10/system_cdr_{WHICH}.csv", index=False)
+pd.DataFrame(cdr_rows).round(1).to_csv(f"{src}/v10/system_cdr_{WHICH}_{LAYOUT}.csv", index=False)
 for row in axes:
     row[0].set_ylim(0, row[0].get_ylim()[1] * 1.12)
-handles = [Patch(color=c, label=LABEL[l]) for l, c in CAT]
-handles += [Patch(color=c, label=f"liquids: {l}") for l, _, c in LIQ_ROUTES[1:]]
+handles = [Patch(color=c, label=LABEL[l]) for l, c in CAT if LAYOUT == "full" or l in used_cats]
+if "liquids" in RI:
+    handles += [Patch(color=c, label=f"liquids: {l}") for l, _, c in LIQ_ROUTES[1:]]
+if "ely" in RI:
+    handles += [Patch(color=c, label=f"capacity {l}") for _, l, c in VINT]
 handles += [Patch(color=c, label=f"removal: {l}") for l, _, c in CDR]
 handles.append(plt.Line2D([], [], ls="", marker="_", ms=12, mew=2.2, color="black",
                           label="LULUCF shortfall (land-based\nremovals may balance it)"))
@@ -281,6 +320,7 @@ fig.legend(handles=handles, loc="center left", bbox_to_anchor=(0.775, 0.5), ncol
            labelspacing=0.9)
 fig.tight_layout(rect=(0, 0, 0.775, 1))
 fig.savefig(outfile, dpi=170); plt.close(fig)
-pd.DataFrame(share_rows).to_csv(f"{src}/v10/system_import_shares_{WHICH}.csv", index=False)
-pd.DataFrame(val_rows).round(1).to_csv(f"{src}/v10/system_values_{WHICH}.csv", index=False)
+if LAYOUT == "full":
+    pd.DataFrame(share_rows).to_csv(f"{src}/v10/system_import_shares_{WHICH}.csv", index=False)
+    pd.DataFrame(val_rows).round(1).to_csv(f"{src}/v10/system_values_{WHICH}.csv", index=False)
 print("written")

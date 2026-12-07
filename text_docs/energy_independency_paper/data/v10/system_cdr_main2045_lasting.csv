@@ -1,0 +1,346 @@
+run,row,year,category,MtCO2
+ui_slow,ely,2030,built by 2030,0.0
+ui_slow,ely,2035,built by 2030,0.0
+ui_slow,ely,2040,built by 2030,0.0
+ui_slow,ely,2045,built by 2030,0.0
+ui_slow,ely,2050,built by 2030,0.0
+ui_slow,ely,2030,built in 2035,0.0
+ui_slow,ely,2035,built in 2035,16.1
+ui_slow,ely,2040,built in 2035,16.1
+ui_slow,ely,2045,built in 2035,16.1
+ui_slow,ely,2050,built in 2035,16.1
+ui_slow,ely,2030,built in 2040,0.0
+ui_slow,ely,2035,built in 2040,0.0
+ui_slow,ely,2040,built in 2040,62.5
+ui_slow,ely,2045,built in 2040,62.5
+ui_slow,ely,2050,built in 2040,62.5
+ui_slow,ely,2030,built in 2045,0.0
+ui_slow,ely,2035,built in 2045,0.0
+ui_slow,ely,2040,built in 2045,0.0
+ui_slow,ely,2045,built in 2045,48.8
+ui_slow,ely,2050,built in 2045,48.8
+ui_slow,ely,2030,built in 2050,0.0
+ui_slow,ely,2035,built in 2050,0.0
+ui_slow,ely,2040,built in 2050,0.0
+ui_slow,ely,2045,built in 2050,0.0
+ui_slow,ely,2050,built in 2050,48.5
+ui_slow,h2pipe,2030,built by 2030,0.2
+ui_slow,h2pipe,2035,built by 2030,0.2
+ui_slow,h2pipe,2040,built by 2030,0.2
+ui_slow,h2pipe,2045,built by 2030,0.2
+ui_slow,h2pipe,2050,built by 2030,0.2
+ui_slow,h2pipe,2030,built in 2035,0.0
+ui_slow,h2pipe,2035,built in 2035,4.3
+ui_slow,h2pipe,2040,built in 2035,4.3
+ui_slow,h2pipe,2045,built in 2035,4.3
+ui_slow,h2pipe,2050,built in 2035,4.3
+ui_slow,h2pipe,2030,built in 2040,0.0
+ui_slow,h2pipe,2035,built in 2040,0.0
+ui_slow,h2pipe,2040,built in 2040,24.0
+ui_slow,h2pipe,2045,built in 2040,24.0
+ui_slow,h2pipe,2050,built in 2040,24.0
+ui_slow,h2pipe,2030,built in 2045,0.0
+ui_slow,h2pipe,2035,built in 2045,0.0
+ui_slow,h2pipe,2040,built in 2045,0.0
+ui_slow,h2pipe,2045,built in 2045,15.5
+ui_slow,h2pipe,2050,built in 2045,15.5
+ui_slow,h2pipe,2030,built in 2050,0.0
+ui_slow,h2pipe,2035,built in 2050,0.0
+ui_slow,h2pipe,2040,built in 2050,0.0
+ui_slow,h2pipe,2045,built in 2050,0.0
+ui_slow,h2pipe,2050,built in 2050,2.3
+ui_slow,removal,2030,afforestation,0.0
+ui_slow,removal,2035,afforestation,73.9
+ui_slow,removal,2040,afforestation,76.6
+ui_slow,removal,2045,afforestation,76.6
+ui_slow,removal,2050,afforestation,76.6
+ui_slow,removal,2030,perennial crops,0.0
+ui_slow,removal,2035,perennial crops,10.0
+ui_slow,removal,2040,perennial crops,14.7
+ui_slow,removal,2045,perennial crops,14.7
+ui_slow,removal,2050,perennial crops,14.7
+ui_slow,removal,2030,biochar,0.0
+ui_slow,removal,2035,biochar,0.0
+ui_slow,removal,2040,biochar,0.0
+ui_slow,removal,2045,biochar,0.0
+ui_slow,removal,2050,biochar,0.0
+ui_slow,removal,2030,enhanced rock weathering,0.0
+ui_slow,removal,2035,enhanced rock weathering,30.3
+ui_slow,removal,2040,enhanced rock weathering,36.5
+ui_slow,removal,2045,enhanced rock weathering,36.5
+ui_slow,removal,2050,enhanced rock weathering,36.5
+ui_slow,storage,2030,fossil fuels,0.0
+ui_slow,storage,2035,fossil fuels,3.0
+ui_slow,storage,2040,fossil fuels,0.1
+ui_slow,storage,2045,fossil fuels,3.3
+ui_slow,storage,2050,fossil fuels,2.0
+ui_slow,storage,2030,industrial processes,0.0
+ui_slow,storage,2035,industrial processes,58.4
+ui_slow,storage,2040,industrial processes,111.7
+ui_slow,storage,2045,industrial processes,112.1
+ui_slow,storage,2050,industrial processes,110.8
+ui_slow,storage,2030,biomass (BECCS),0.0
+ui_slow,storage,2035,biomass (BECCS),38.6
+ui_slow,storage,2040,biomass (BECCS),68.2
+ui_slow,storage,2045,biomass (BECCS),97.8
+ui_slow,storage,2050,biomass (BECCS),96.9
+ui_slow,storage,2030,direct air capture,0.0
+ui_slow,storage,2035,direct air capture,0.0
+ui_slow,storage,2040,direct air capture,0.0
+ui_slow,storage,2045,direct air capture,36.7
+ui_slow,storage,2050,direct air capture,40.3
+ui_slow,liquids,2030,fossil oil (refined),3862.6
+ui_slow,liquids,2035,fossil oil (refined),2937.1
+ui_slow,liquids,2040,fossil oil (refined),1748.1
+ui_slow,liquids,2045,fossil oil (refined),1080.8
+ui_slow,liquids,2050,fossil oil (refined),175.2
+ui_slow,liquids,2030,electrobiofuels (biomass + H$_2$),0.0
+ui_slow,liquids,2035,electrobiofuels (biomass + H$_2$),0.0
+ui_slow,liquids,2040,electrobiofuels (biomass + H$_2$),254.8
+ui_slow,liquids,2045,electrobiofuels (biomass + H$_2$),372.3
+ui_slow,liquids,2050,electrobiofuels (biomass + H$_2$),729.4
+ui_slow,liquids,2030,crop-based biofuels,0.0
+ui_slow,liquids,2035,crop-based biofuels,0.0
+ui_slow,liquids,2040,crop-based biofuels,0.0
+ui_slow,liquids,2045,crop-based biofuels,0.0
+ui_slow,liquids,2050,crop-based biofuels,0.0
+ui_slow,liquids,2030,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ui_slow,liquids,2035,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ui_slow,liquids,2040,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ui_slow,liquids,2045,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ui_slow,liquids,2050,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ui_slow,liquids,2030,biomass to liquid,0.0
+ui_slow,liquids,2035,biomass to liquid,6.3
+ui_slow,liquids,2040,biomass to liquid,6.2
+ui_slow,liquids,2045,biomass to liquid,0.0
+ui_slow,liquids,2050,biomass to liquid,0.0
+early_fast,ely,2030,built by 2030,0.0
+early_fast,ely,2035,built by 2030,0.0
+early_fast,ely,2040,built by 2030,0.0
+early_fast,ely,2045,built by 2030,0.0
+early_fast,ely,2050,built by 2030,0.0
+early_fast,ely,2030,built in 2035,0.0
+early_fast,ely,2035,built in 2035,125.0
+early_fast,ely,2040,built in 2035,125.0
+early_fast,ely,2045,built in 2035,125.0
+early_fast,ely,2050,built in 2035,125.0
+early_fast,ely,2030,built in 2040,0.0
+early_fast,ely,2035,built in 2040,0.0
+early_fast,ely,2040,built in 2040,67.7
+early_fast,ely,2045,built in 2040,67.7
+early_fast,ely,2050,built in 2040,67.7
+early_fast,ely,2030,built in 2045,0.0
+early_fast,ely,2035,built in 2045,0.0
+early_fast,ely,2040,built in 2045,0.0
+early_fast,ely,2045,built in 2045,0.0
+early_fast,ely,2050,built in 2045,0.0
+early_fast,ely,2030,built in 2050,0.0
+early_fast,ely,2035,built in 2050,0.0
+early_fast,ely,2040,built in 2050,0.0
+early_fast,ely,2045,built in 2050,0.0
+early_fast,ely,2050,built in 2050,45.0
+early_fast,h2pipe,2030,built by 2030,0.2
+early_fast,h2pipe,2035,built by 2030,0.2
+early_fast,h2pipe,2040,built by 2030,0.2
+early_fast,h2pipe,2045,built by 2030,0.2
+early_fast,h2pipe,2050,built by 2030,0.2
+early_fast,h2pipe,2030,built in 2035,0.0
+early_fast,h2pipe,2035,built in 2035,32.2
+early_fast,h2pipe,2040,built in 2035,32.2
+early_fast,h2pipe,2045,built in 2035,32.2
+early_fast,h2pipe,2050,built in 2035,32.2
+early_fast,h2pipe,2030,built in 2040,0.0
+early_fast,h2pipe,2035,built in 2040,0.0
+early_fast,h2pipe,2040,built in 2040,50.2
+early_fast,h2pipe,2045,built in 2040,50.2
+early_fast,h2pipe,2050,built in 2040,50.2
+early_fast,h2pipe,2030,built in 2045,0.0
+early_fast,h2pipe,2035,built in 2045,0.0
+early_fast,h2pipe,2040,built in 2045,0.0
+early_fast,h2pipe,2045,built in 2045,10.7
+early_fast,h2pipe,2050,built in 2045,10.7
+early_fast,h2pipe,2030,built in 2050,0.0
+early_fast,h2pipe,2035,built in 2050,0.0
+early_fast,h2pipe,2040,built in 2050,0.0
+early_fast,h2pipe,2045,built in 2050,0.0
+early_fast,h2pipe,2050,built in 2050,10.9
+early_fast,removal,2030,afforestation,0.0
+early_fast,removal,2035,afforestation,0.0
+early_fast,removal,2040,afforestation,29.9
+early_fast,removal,2045,afforestation,39.5
+early_fast,removal,2050,afforestation,76.6
+early_fast,removal,2030,perennial crops,0.0
+early_fast,removal,2035,perennial crops,0.0
+early_fast,removal,2040,perennial crops,2.0
+early_fast,removal,2045,perennial crops,5.2
+early_fast,removal,2050,perennial crops,14.5
+early_fast,removal,2030,biochar,0.0
+early_fast,removal,2035,biochar,0.0
+early_fast,removal,2040,biochar,0.0
+early_fast,removal,2045,biochar,0.0
+early_fast,removal,2050,biochar,0.0
+early_fast,removal,2030,enhanced rock weathering,0.0
+early_fast,removal,2035,enhanced rock weathering,0.0
+early_fast,removal,2040,enhanced rock weathering,0.0
+early_fast,removal,2045,enhanced rock weathering,0.0
+early_fast,removal,2050,enhanced rock weathering,36.5
+early_fast,storage,2030,fossil fuels,0.0
+early_fast,storage,2035,fossil fuels,0.0
+early_fast,storage,2040,fossil fuels,13.4
+early_fast,storage,2045,fossil fuels,64.0
+early_fast,storage,2050,fossil fuels,12.0
+early_fast,storage,2030,industrial processes,0.0
+early_fast,storage,2035,industrial processes,0.0
+early_fast,storage,2040,industrial processes,76.3
+early_fast,storage,2045,industrial processes,108.7
+early_fast,storage,2050,industrial processes,100.6
+early_fast,storage,2030,biomass (BECCS),0.0
+early_fast,storage,2035,biomass (BECCS),0.0
+early_fast,storage,2040,biomass (BECCS),32.2
+early_fast,storage,2045,biomass (BECCS),72.2
+early_fast,storage,2050,biomass (BECCS),69.9
+early_fast,storage,2030,direct air capture,0.0
+early_fast,storage,2035,direct air capture,0.0
+early_fast,storage,2040,direct air capture,0.0
+early_fast,storage,2045,direct air capture,3.9
+early_fast,storage,2050,direct air capture,67.6
+early_fast,liquids,2030,fossil oil (refined),3601.7
+early_fast,liquids,2035,fossil oil (refined),1267.0
+early_fast,liquids,2040,fossil oil (refined),493.4
+early_fast,liquids,2045,fossil oil (refined),387.0
+early_fast,liquids,2050,fossil oil (refined),154.9
+early_fast,liquids,2030,electrobiofuels (biomass + H$_2$),0.0
+early_fast,liquids,2035,electrobiofuels (biomass + H$_2$),939.9
+early_fast,liquids,2040,electrobiofuels (biomass + H$_2$),842.4
+early_fast,liquids,2045,electrobiofuels (biomass + H$_2$),621.8
+early_fast,liquids,2050,electrobiofuels (biomass + H$_2$),709.5
+early_fast,liquids,2030,crop-based biofuels,0.0
+early_fast,liquids,2035,crop-based biofuels,188.2
+early_fast,liquids,2040,crop-based biofuels,0.0
+early_fast,liquids,2045,crop-based biofuels,0.0
+early_fast,liquids,2050,crop-based biofuels,0.0
+early_fast,liquids,2030,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+early_fast,liquids,2035,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+early_fast,liquids,2040,Fischer-Tropsch (CO$_2$ + H$_2$),53.8
+early_fast,liquids,2045,Fischer-Tropsch (CO$_2$ + H$_2$),26.9
+early_fast,liquids,2050,Fischer-Tropsch (CO$_2$ + H$_2$),40.1
+early_fast,liquids,2030,biomass to liquid,0.0
+early_fast,liquids,2035,biomass to liquid,0.0
+early_fast,liquids,2040,biomass to liquid,0.0
+early_fast,liquids,2045,biomass to liquid,0.0
+early_fast,liquids,2050,biomass to liquid,0.0
+ind2045_slow,ely,2030,built by 2030,0.0
+ind2045_slow,ely,2035,built by 2030,0.0
+ind2045_slow,ely,2040,built by 2030,0.0
+ind2045_slow,ely,2045,built by 2030,0.0
+ind2045_slow,ely,2050,built by 2030,0.0
+ind2045_slow,ely,2030,built in 2035,0.0
+ind2045_slow,ely,2035,built in 2035,16.1
+ind2045_slow,ely,2040,built in 2035,16.1
+ind2045_slow,ely,2045,built in 2035,16.1
+ind2045_slow,ely,2050,built in 2035,16.1
+ind2045_slow,ely,2030,built in 2040,0.0
+ind2045_slow,ely,2035,built in 2040,0.0
+ind2045_slow,ely,2040,built in 2040,62.5
+ind2045_slow,ely,2045,built in 2040,62.5
+ind2045_slow,ely,2050,built in 2040,62.5
+ind2045_slow,ely,2030,built in 2045,0.0
+ind2045_slow,ely,2035,built in 2045,0.0
+ind2045_slow,ely,2040,built in 2045,0.0
+ind2045_slow,ely,2045,built in 2045,62.5
+ind2045_slow,ely,2050,built in 2045,62.5
+ind2045_slow,ely,2030,built in 2050,0.0
+ind2045_slow,ely,2035,built in 2050,0.0
+ind2045_slow,ely,2040,built in 2050,0.0
+ind2045_slow,ely,2045,built in 2050,0.0
+ind2045_slow,ely,2050,built in 2050,58.4
+ind2045_slow,h2pipe,2030,built by 2030,0.2
+ind2045_slow,h2pipe,2035,built by 2030,0.2
+ind2045_slow,h2pipe,2040,built by 2030,0.2
+ind2045_slow,h2pipe,2045,built by 2030,0.2
+ind2045_slow,h2pipe,2050,built by 2030,0.2
+ind2045_slow,h2pipe,2030,built in 2035,0.0
+ind2045_slow,h2pipe,2035,built in 2035,4.3
+ind2045_slow,h2pipe,2040,built in 2035,4.3
+ind2045_slow,h2pipe,2045,built in 2035,4.3
+ind2045_slow,h2pipe,2050,built in 2035,4.3
+ind2045_slow,h2pipe,2030,built in 2040,0.0
+ind2045_slow,h2pipe,2035,built in 2040,0.0
+ind2045_slow,h2pipe,2040,built in 2040,12.8
+ind2045_slow,h2pipe,2045,built in 2040,12.8
+ind2045_slow,h2pipe,2050,built in 2040,12.8
+ind2045_slow,h2pipe,2030,built in 2045,0.0
+ind2045_slow,h2pipe,2035,built in 2045,0.0
+ind2045_slow,h2pipe,2040,built in 2045,0.0
+ind2045_slow,h2pipe,2045,built in 2045,59.5
+ind2045_slow,h2pipe,2050,built in 2045,59.5
+ind2045_slow,h2pipe,2030,built in 2050,0.0
+ind2045_slow,h2pipe,2035,built in 2050,0.0
+ind2045_slow,h2pipe,2040,built in 2050,0.0
+ind2045_slow,h2pipe,2045,built in 2050,0.0
+ind2045_slow,h2pipe,2050,built in 2050,14.0
+ind2045_slow,removal,2030,afforestation,0.0
+ind2045_slow,removal,2035,afforestation,73.9
+ind2045_slow,removal,2040,afforestation,76.6
+ind2045_slow,removal,2045,afforestation,76.6
+ind2045_slow,removal,2050,afforestation,76.6
+ind2045_slow,removal,2030,perennial crops,0.0
+ind2045_slow,removal,2035,perennial crops,10.0
+ind2045_slow,removal,2040,perennial crops,4.1
+ind2045_slow,removal,2045,perennial crops,0.1
+ind2045_slow,removal,2050,perennial crops,14.0
+ind2045_slow,removal,2030,biochar,0.0
+ind2045_slow,removal,2035,biochar,0.0
+ind2045_slow,removal,2040,biochar,0.0
+ind2045_slow,removal,2045,biochar,0.0
+ind2045_slow,removal,2050,biochar,0.0
+ind2045_slow,removal,2030,enhanced rock weathering,0.0
+ind2045_slow,removal,2035,enhanced rock weathering,29.9
+ind2045_slow,removal,2040,enhanced rock weathering,36.5
+ind2045_slow,removal,2045,enhanced rock weathering,0.0
+ind2045_slow,removal,2050,enhanced rock weathering,36.5
+ind2045_slow,storage,2030,fossil fuels,0.0
+ind2045_slow,storage,2035,fossil fuels,3.0
+ind2045_slow,storage,2040,fossil fuels,32.1
+ind2045_slow,storage,2045,fossil fuels,58.8
+ind2045_slow,storage,2050,fossil fuels,30.9
+ind2045_slow,storage,2030,industrial processes,0.0
+ind2045_slow,storage,2035,industrial processes,59.2
+ind2045_slow,storage,2040,industrial processes,109.8
+ind2045_slow,storage,2045,industrial processes,107.7
+ind2045_slow,storage,2050,industrial processes,107.2
+ind2045_slow,storage,2030,biomass (BECCS),0.0
+ind2045_slow,storage,2035,biomass (BECCS),37.8
+ind2045_slow,storage,2040,biomass (BECCS),38.2
+ind2045_slow,storage,2045,biomass (BECCS),40.1
+ind2045_slow,storage,2050,biomass (BECCS),66.2
+ind2045_slow,storage,2030,direct air capture,0.0
+ind2045_slow,storage,2035,direct air capture,0.0
+ind2045_slow,storage,2040,direct air capture,0.0
+ind2045_slow,storage,2045,direct air capture,21.8
+ind2045_slow,storage,2050,direct air capture,45.7
+ind2045_slow,liquids,2030,fossil oil (refined),3865.9
+ind2045_slow,liquids,2035,fossil oil (refined),2935.7
+ind2045_slow,liquids,2040,fossil oil (refined),1126.0
+ind2045_slow,liquids,2045,fossil oil (refined),387.0
+ind2045_slow,liquids,2050,fossil oil (refined),191.5
+ind2045_slow,liquids,2030,electrobiofuels (biomass + H$_2$),0.0
+ind2045_slow,liquids,2035,electrobiofuels (biomass + H$_2$),0.0
+ind2045_slow,liquids,2040,electrobiofuels (biomass + H$_2$),720.6
+ind2045_slow,liquids,2045,electrobiofuels (biomass + H$_2$),869.9
+ind2045_slow,liquids,2050,electrobiofuels (biomass + H$_2$),705.7
+ind2045_slow,liquids,2030,crop-based biofuels,0.0
+ind2045_slow,liquids,2035,crop-based biofuels,0.0
+ind2045_slow,liquids,2040,crop-based biofuels,155.1
+ind2045_slow,liquids,2045,crop-based biofuels,188.2
+ind2045_slow,liquids,2050,crop-based biofuels,0.0
+ind2045_slow,liquids,2030,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ind2045_slow,liquids,2035,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ind2045_slow,liquids,2040,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ind2045_slow,liquids,2045,Fischer-Tropsch (CO$_2$ + H$_2$),8.3
+ind2045_slow,liquids,2050,Fischer-Tropsch (CO$_2$ + H$_2$),7.3
+ind2045_slow,liquids,2030,biomass to liquid,0.0
+ind2045_slow,liquids,2035,biomass to liquid,6.5
+ind2045_slow,liquids,2040,biomass to liquid,7.4
+ind2045_slow,liquids,2045,biomass to liquid,0.0
+ind2045_slow,liquids,2050,biomass to liquid,0.0
