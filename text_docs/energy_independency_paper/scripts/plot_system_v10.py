@@ -177,7 +177,9 @@ def panel(run, year, j):
 
 share_rows = []
 val_rows = []  # per category, for the text (2026-12-06)
-fig, axes = plt.subplots(len(PANELS), len(SCEN), figsize=(10.5, 1.95 * len(PANELS) + 1.9), sharex=True, sharey="row")
+NCDR = 2  # two rows of carbon removal and storage below the energy rows (2026-12-07)
+fig, axes = plt.subplots(len(PANELS) + NCDR, len(SCEN), figsize=(10.5, 1.8 * (len(PANELS) + NCDR) + 2.2), sharex=True,
+                         sharey="row")
 for i, (run, rlab) in enumerate(SCEN):
     for j, plab in enumerate(PANELS):
         ax = axes[j, i]
@@ -202,12 +204,56 @@ for i, (run, rlab) in enumerate(SCEN):
         ax.tick_params(axis="y", labelsize=8)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
+# ---- carbon removal and geological storage (2026-12-07)
+# Row 1, novel CDR as the CO2 flow taken from the atmosphere (summary_v10.csv, the quantity the CO2 limit counts); the
+# black bars mark the LULUCF shortfall Delta, the part of the CO2 limit that land-based removals may balance under the
+# like-for-like constraint (land-based removals below Delta: the constraint cannot bind).
+# Row 2, CO2 injected into geological storage, split by the origin of the captured CO2 in proportion to the capture
+# flows (co2_flows_v10.csv): the captured CO2 is pooled before storage or use, so the split is an allocation.
+CDR = [("afforestation", "cdr_afforestation_Mt", "#1b7837"), ("perennial crops", "cdr_perennials_Mt", "#a6d96a"),
+       ("biochar", "cdr_biochar_Mt", "#8c510a"), ("enhanced rock weathering", "cdr_rock weathering_Mt", "#9e9ac8")]
+STO = [("fossil fuels", "fossil", "#555555"), ("industrial processes (cement, other)", "process", "#c7a17a"),
+       ("biomass (BECCS)", "biomass", CC["biomass"]), ("direct air capture", "air (DAC)", "#4393c3")]
+LULUCF_EEA = {2025: 54.4, 2030: 69.5, 2035: 96.1, 2040: 112.8, 2045: 116.7, 2050: 129.3}
+flows = pd.read_csv(f"{src}/v10/co2_flows_v10.csv")
+cap = flows[flows.kind == "capture"].groupby(["run", "year", "group"]).MtCO2.sum()
+sm = summ.set_index(["run", "year"])
+cdr_rows = []
+for i, (run, rlab) in enumerate(SCEN):
+    ax, bx = axes[len(PANELS), i], axes[len(PANELS) + 1, i]
+    b = np.zeros(len(Y))
+    for lab, colname, col in CDR:
+        v = np.array([float(sm.loc[(run, y), colname]) for y in Y])
+        ax.bar(Y, v, 3.6, bottom=b, color=col, edgecolor="white", lw=.3); b += v
+        cdr_rows += [{"run": run, "row": "removal", "year": y, "category": lab, "MtCO2": x} for y, x in zip(Y, v)]
+    ax.plot(Y, [LULUCF_EEA[y] for y in Y], ls="", marker="_", ms=15, mew=2.2, color="black")
+    b = np.zeros(len(Y))
+    for lab, grp, col in STO:
+        v = []
+        for y in Y:
+            c = cap.loc[(run, y)] if (run, y) in cap.index else pd.Series(dtype=float)
+            tot = float(c.sum())
+            v.append(float(sm.loc[(run, y), "co2_stored_Mt"]) * float(c.get(grp, 0.0)) / tot if tot > 0 else 0.0)
+        v = np.array(v)
+        bx.bar(Y, v, 3.6, bottom=b, color=col, edgecolor="white", lw=.3); b += v
+        cdr_rows += [{"run": run, "row": "storage", "year": y, "category": lab, "MtCO2": x} for y, x in zip(Y, v)]
+    for a_, lab in ((ax, "Carbon dioxide\nremoval"), (bx, "Geological CO$_2$\nstorage by origin")):
+        if i == 0: a_.set_ylabel(f"{lab}\nMtCO$_2$/yr", fontsize=8.5)
+        a_.set_xticks(Y); a_.set_xticklabels([str(y) for y in Y], fontsize=8); a_.grid(alpha=.3, axis="y")
+        a_.tick_params(axis="y", labelsize=8)
+        for sp in ("top", "right"):
+            a_.spines[sp].set_visible(False)
+pd.DataFrame(cdr_rows).round(1).to_csv(f"{src}/v10/system_cdr_{WHICH}.csv", index=False)
 for row in axes:
     row[0].set_ylim(0, row[0].get_ylim()[1] * 1.12)
 handles = [Patch(color=c, label=LABEL[l]) for l, c in CAT]
+handles += [Patch(color=c, label=f"removal: {l}") for l, _, c in CDR]
+handles.append(plt.Line2D([], [], ls="", marker="_", ms=12, mew=2.2, color="black",
+                          label="LULUCF shortfall (land-based removals may balance it)"))
+handles += [Patch(color=c, label=f"stored CO$_2$ from {l}") for l, _, c in STO]
 handles.append(Patch(facecolor="white", edgecolor="black", hatch="////", label="made from imported fuels (label: % of the bar)"))
 fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=7.5, frameon=False)
-fig.tight_layout(rect=(0, .085, 1, 1))
+fig.tight_layout(rect=(0, .1, 1, 1))
 fig.savefig(outfile, dpi=170); plt.close(fig)
 pd.DataFrame(share_rows).to_csv(f"{src}/v10/system_import_shares_{WHICH}.csv", index=False)
 pd.DataFrame(val_rows).round(1).to_csv(f"{src}/v10/system_values_{WHICH}.csv", index=False)
