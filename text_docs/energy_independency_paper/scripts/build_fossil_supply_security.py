@@ -92,23 +92,37 @@ def no_mtco2(year):
     return scm * SCM_OE_TO_MWH * NO_BLENDED_INTENSITY
 
 # ---------------------------------------------------------------------------
-# UK: NSTA 2025 rate (1.09M boe/d) as e0, remaining-recoverable-resource
-# (218 Mt oil + 2060 TWh gas) as the cumulative "budget" B -- legitimately
-# fit with the Victoria/Zeyen/Brown (Joule 2022) decay-to-a-budget formula
-# since a remaining reserve genuinely is a bounded physical quantity
-# (unlike an assumed political target -- see doc Section 2).
-BOE_TO_MWH = 1.7
+# UK: NSTA, "Projections of UK oil and gas production and expenditure", October 2026 (public table; 2025 outturn and
+# projections 2026-2031): oil (crude + NGLs) and net gas production in mtoe. 1 toe = 11.63 MWh. After 2031 each fuel
+# continues at its own average decline rate of 2026-2031 (oil 8.6%/yr, gas 12.9%/yr), the extension of NSTA's trend.
+# (Until 2026-12-07 the UK used the decay-to-a-budget formula of Victoria et al. with e0 = 1.09 Mboe/d and a remaining
+# resource of 218 Mt oil + 2060 TWh gas from press coverage; replaced by the official projection.)
 TONNE_OIL_TO_MWH = 11.63
-UK_E0_TWH = 1.09e6 * 365 * BOE_TO_MWH / 1e6
-uk_oil_mt, uk_gas_twh = 218, 2060
-UK_BUDGET_TWH = uk_oil_mt * TONNE_OIL_TO_MWH + uk_gas_twh
-UK_M = 2 * UK_E0_TWH / UK_BUDGET_TWH  # r=0 closed form: m = 2*e0/B
-UK_BLENDED_INTENSITY = (uk_oil_mt * TONNE_OIL_TO_MWH) / UK_BUDGET_TWH * 0.2571 + \
-                       (uk_gas_twh / UK_BUDGET_TWH) * 0.198
+BOE_TO_MWH = 1.7
+TOE_TO_MWH = 11.63
+UK_NSTA_OIL_MTOE = dict(zip(range(2025, 2032), [34.12, 31.182563, 28.687958, 26.177565, 23.756498, 21.618413, 19.875043]))
+UK_NSTA_GAS_MTOE = dict(zip(range(2025, 2032), [25.391641, 23.611885, 21.227794, 18.429347, 15.696002, 13.695332, 11.859381]))
+_UK_K = {f: -np.log(d[2031] / d[2026]) / 5 for f, d in (("oil", UK_NSTA_OIL_MTOE), ("gas", UK_NSTA_GAS_MTOE))}
+
+
+def _uk_mtoe(d, f, year):
+    year = max(year, 2025)
+    if year <= 2031:
+        return float(np.interp(year, list(d), list(d.values())))
+    return d[2031] * np.exp(-_UK_K[f] * (year - 2031))
+
+
+def uk_oil_energy_mwh(year):
+    return _uk_mtoe(UK_NSTA_OIL_MTOE, "oil", year) * TOE_TO_MWH * 1e6
+
+
+def uk_gas_energy_mwh(year):
+    return _uk_mtoe(UK_NSTA_GAS_MTOE, "gas", year) * TOE_TO_MWH * 1e6
+
 
 def uk_mtco2(year):
-    t = max(year, 2025) - 2025
-    return UK_E0_TWH * (1 + UK_M * t) * np.exp(-UK_M * t) * UK_BLENDED_INTENSITY
+    return (uk_oil_energy_mwh(year) * 0.2571 + uk_gas_energy_mwh(year) * 0.198) / 1e6
+
 
 def nouk_mtco2(year):
     return no_mtco2(year) + uk_mtco2(year)
@@ -130,8 +144,7 @@ def no_energy_mwh(year):
     return scm * SCM_OE_TO_MWH * 1e6  # -> MWh
 
 def uk_energy_mwh(year):
-    t = max(year, 2025) - 2025
-    return UK_E0_TWH * (1 + UK_M * t) * np.exp(-UK_M * t) * 1e6  # -> MWh
+    return uk_oil_energy_mwh(year) + uk_gas_energy_mwh(year)
 
 # ---------------------------------------------------------------------------
 # Gas/oil split for Norway and UK (added 2026-09-01, see doc Section 5.4),
@@ -156,24 +169,14 @@ def no_gas_energy_mwh(year):
 def no_oil_energy_mwh(year):
     return no_energy_mwh(year) * (1 - NO_GAS_ENERGY_SHARE)
 
-# UK: same energy-share fraction as the cumulative 218 Mt oil / 2060 TWh
-# gas remaining-reserve budget used to build UK_BLENDED_INTENSITY --
-# assumes oil and gas deplete at the same relative rate under the single
-# decay curve (a simplification: the reserve mix could in reality shift
-# over 2025-2050, but no separate oil-only/gas-only decay data was found).
-UK_OIL_ENERGY_SHARE = (uk_oil_mt * TONNE_OIL_TO_MWH) / UK_BUDGET_TWH
-
+# UK: oil and gas each from the NSTA projection above (no constant split needed).
 def uk_oil_mtco2(year):
-    return uk_energy_mwh(year) * UK_OIL_ENERGY_SHARE * 0.2571 / 1e6
+    return uk_oil_energy_mwh(year) * 0.2571 / 1e6
+
 
 def uk_gas_mtco2(year):
-    return uk_energy_mwh(year) * (1 - UK_OIL_ENERGY_SHARE) * 0.198 / 1e6
+    return uk_gas_energy_mwh(year) * 0.198 / 1e6
 
-def uk_oil_energy_mwh(year):
-    return uk_energy_mwh(year) * UK_OIL_ENERGY_SHARE
-
-def uk_gas_energy_mwh(year):
-    return uk_energy_mwh(year) * (1 - UK_OIL_ENERGY_SHARE)
 
 # ---------------------------------------------------------------------------
 # EU-domestic coal+lignite: PRODUCTION (not consumption -- hard coal is
