@@ -100,3 +100,8 @@ Like-for-like: its dual is zero in every v10 run and year (max |mu| 6e-7): it ne
 lulucf_off_<ui_slow|early_fast|ind2045_slow>: lulucf_deviation false, import caps unchanged (fixed values), so only the
 CO2 limit changes (looser by 70/96/113/129 Mt in 2030/35/40/50). Why: the correction is the largest of the three climate
 assumptions (CDR, like-for-like, LULUCF) and had not been tested in v10.
+
+## Result: independence by 2040, slow policies, without the LULUCF correction (2026-12-07)
+lulucf_off_ind2040_slow solves 2025-2035 and is infeasible in 2040 (Gurobi: infeasible model), as with the correction.
+The earliest independence year with the slow policies (2045) does not depend on the LULUCF correction. The orchestrator
+(11827375) and the IIS solve (11834351) were cancelled after the result. Costs of the other three LULUCF-off runs pending.
