@@ -56,8 +56,8 @@ def b(run, y, bus, car):
     return float(bal.get((run, y, bus, car), 0.0))
 
 
-fig = plt.figure(figsize=(15.5, 8.6))
-gs = fig.add_gridspec(2, 4, width_ratios=[1.25, 1, 1, 1], hspace=0.42, wspace=0.28)
+fig = plt.figure(figsize=(15.5, 9.4))
+gs = fig.add_gridspec(2, 4, width_ratios=[1.25, 1, 1, 1], hspace=0.62, wspace=0.28)
 
 # ---- (a) liquids needed
 ax = fig.add_subplot(gs[0, 0])
@@ -88,31 +88,34 @@ ax.axhline(ceiling, color="#555555", ls="--", lw=1)
 ax.set_xticks(range(3)); ax.set_xticklabels([f"by {g}\n({h})" for g, h, _ in TGT])
 ax.set_xlabel("independence (horizon in which imports end)")
 ax.set_ylabel("synthetic and biogenic liquids needed (TWh/yr)")
-ax.set_ylim(0, 2350)
+ax.set_ylim(0, 1800)
 ax.set_title("(a) Liquid fuels needed", fontsize=10, loc="left", fontweight="bold")
 ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=COL["fast"], label="fast policy set"),
                    plt.Rectangle((0, 0), 1, 1, color=COL["slow"], label="slow policy set"),
                    plt.Rectangle((0, 0), 1, 1, facecolor="white", edgecolor="#777777", hatch="xx", label="infeasible"),
                    plt.Line2D([], [], ls="", marker="o", color="black", ms=4.5, label="produced by the run"),
                    plt.Line2D([], [], ls="--", color="#555555", lw=1, label=f"most produced by any feasible run ({ceiling:.0f})")],
-          frameon=False, fontsize=7.5, loc="upper right", ncol=2)
+          frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2)
 pd.DataFrame(rows).round(0).to_csv(f"{src}/v10/liquids_needed_v10.csv", index=False)
 
 # ---- (b) liquid fuels by origin, (c) biomass against potential
-ROUTES = [("fossil oil", "oil refining", CC["oil"]), ("electrobiofuels (biomass + H$_2$)", "electrobiofuels", "#2ca02c"),
-          ("crop-based biofuels", "unsustainable bioliquids", "#bcbd22"), ("Fischer-Tropsch (CO$_2$ + H$_2$)", "Fischer-Tropsch", "#98df8a"),
-          ("biomass to liquid", "biomass to liquid", "#637939")]
-BIO = [("European solid biomass", ["solid biomass", "unsustainable solid biomass"], CC["biomass"], None),
-       ("crop-based biofuels (European)", None, "#bcbd22", None),
-       ("imported solid biomass", ["solid biomass import"], CC["biomass"], "////")]
+# official PyPSA-Eur tech_colors (config/plotting.default.yaml), 2026-12-08
+TC = {"oil": "#c9c9c9", "electrobiofuels": "#ff0000", "Fischer-Tropsch": "#25c49a", "biofuels": "#32CD32",
+      "solid biomass": "#baa741", "solid biomass import": "#d5ca8d"}
+ROUTES = [("fossil oil", ["oil refining"], TC["oil"]), ("electrobiofuels (biomass + H$_2$)", ["electrobiofuels"], TC["electrobiofuels"]),
+          ("biofuels (crop-based, biomass to liquid)", ["unsustainable bioliquids", "biomass to liquid"], TC["biofuels"]),
+          ("Fischer-Tropsch (CO$_2$ + H$_2$)", ["Fischer-Tropsch"], TC["Fischer-Tropsch"])]
+BIO = [("European solid biomass", ["solid biomass", "unsustainable solid biomass"], TC["solid biomass"], None),
+       ("crop-based biofuels (European)", None, TC["biofuels"], None),
+       ("imported solid biomass", ["solid biomass import"], TC["solid biomass import"], "////")]
 axb, axc = [], []
 for i, (run, lab, pol) in enumerate(CASES):
     bx = fig.add_subplot(gs[0, i + 1], sharey=axb[0] if axb else None); axb.append(bx)
     cx = fig.add_subplot(gs[1, i + 1], sharey=axc[0] if axc else None); axc.append(cx)
     bot = np.zeros(len(Y))
-    for rl, car, col in ROUTES:
-        v = np.array([b(run, y, "oil", car) for y in Y])
-        if car == "oil refining":
+    for rl, cars, col in ROUTES:
+        v = np.array([sum(b(run, y, "oil", c) for c in cars) for y in Y])
+        if cars == ["oil refining"]:
             share = np.array([max(0.0, summ.loc[(run, y), "oil_TWh"] - OIL_SECURE_MT[y] / EPS_OIL) / summ.loc[(run, y), "oil_TWh"]
                               if summ.loc[(run, y), "oil_TWh"] > 0 else 0.0 for y in Y])
             im = v * share
@@ -127,8 +130,9 @@ for i, (run, lab, pol) in enumerate(CASES):
                       for y in Y])
         cx.bar(Y, v, 3.6, bottom=bot, color=col, edgecolor="black" if hatch else "white", lw=.3, hatch=hatch,
                alpha=.85 if hatch else 1); bot += v
-    potv = [float(pot.loc[y, "solid total"]) + CROP_POT for y in Y]
-    cx.plot(Y, potv, ls="", marker="_", ms=16, mew=2.4, color="black")
+    # two potentials: European solid biomass alone, and with the crop-based biofuels on top
+    cx.plot(Y, [float(pot.loc[y, "solid total"]) for y in Y], ls="", marker="_", ms=16, mew=2.4, color="black")
+    cx.plot(Y, [float(pot.loc[y, "solid total"]) + CROP_POT for y in Y], ls="", marker="_", ms=16, mew=1.6, color="#888888")
     for a_ in (bx, cx):
         a_.set_xticks(Y); a_.set_xticklabels([str(y) for y in Y], fontsize=8)
         a_.grid(axis="y", color=GRID, lw=.6); a_.set_axisbelow(True)
@@ -139,12 +143,13 @@ for i, (run, lab, pol) in enumerate(CASES):
 axb[0].set_ylabel("liquid hydrocarbons by origin (TWh/yr)")
 axc[0].set_ylabel("biomass used (TWh/yr)")
 fig.text(0.355, 0.955, "(b) Where the liquid fuels come from", fontsize=10, fontweight="bold", ha="left")
-fig.text(0.355, 0.475, "(c) Biomass used against the European potential", fontsize=10, fontweight="bold", ha="left")
+fig.text(0.355, 0.455, "(c) Biomass used against the European potential", fontsize=10, fontweight="bold", ha="left")
 axb[-1].legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c, label=l) for l, _, c in ROUTES] +
                [plt.Rectangle((0, 0), 1, 1, facecolor="white", edgecolor="black", hatch="////", label="imported")],
                frameon=False, fontsize=7.5, loc="upper left", bbox_to_anchor=(1.02, 1.0))
 axc[-1].legend(handles=[plt.Rectangle((0, 0), 1, 1, facecolor=c, hatch=h, edgecolor="black" if h else c, label=l) for l, _, c, h in BIO] +
-               [plt.Line2D([], [], ls="", marker="_", ms=12, mew=2.2, color="black", label="European potential")],
+               [plt.Line2D([], [], ls="", marker="_", ms=12, mew=2.2, color="black", label="potential of European solid biomass"),
+                plt.Line2D([], [], ls="", marker="_", ms=12, mew=1.6, color="#888888", label="... plus crop-based biofuels")],
                frameon=False, fontsize=7.5, loc="upper left", bbox_to_anchor=(1.02, 1.0))
 
 # ---- (d) new electrolysis per horizon against the ramp

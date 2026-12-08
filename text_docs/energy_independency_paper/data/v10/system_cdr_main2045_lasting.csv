@@ -24,31 +24,6 @@ ui_slow,ely,2035,built in 2050,0.0
 ui_slow,ely,2040,built in 2050,0.0
 ui_slow,ely,2045,built in 2050,0.0
 ui_slow,ely,2050,built in 2050,48.5
-ui_slow,h2pipe,2030,built by 2030,0.2
-ui_slow,h2pipe,2035,built by 2030,0.2
-ui_slow,h2pipe,2040,built by 2030,0.2
-ui_slow,h2pipe,2045,built by 2030,0.2
-ui_slow,h2pipe,2050,built by 2030,0.2
-ui_slow,h2pipe,2030,built in 2035,0.0
-ui_slow,h2pipe,2035,built in 2035,4.3
-ui_slow,h2pipe,2040,built in 2035,4.3
-ui_slow,h2pipe,2045,built in 2035,4.3
-ui_slow,h2pipe,2050,built in 2035,4.3
-ui_slow,h2pipe,2030,built in 2040,0.0
-ui_slow,h2pipe,2035,built in 2040,0.0
-ui_slow,h2pipe,2040,built in 2040,24.0
-ui_slow,h2pipe,2045,built in 2040,24.0
-ui_slow,h2pipe,2050,built in 2040,24.0
-ui_slow,h2pipe,2030,built in 2045,0.0
-ui_slow,h2pipe,2035,built in 2045,0.0
-ui_slow,h2pipe,2040,built in 2045,0.0
-ui_slow,h2pipe,2045,built in 2045,15.5
-ui_slow,h2pipe,2050,built in 2045,15.5
-ui_slow,h2pipe,2030,built in 2050,0.0
-ui_slow,h2pipe,2035,built in 2050,0.0
-ui_slow,h2pipe,2040,built in 2050,0.0
-ui_slow,h2pipe,2045,built in 2050,0.0
-ui_slow,h2pipe,2050,built in 2050,2.3
 ui_slow,removal,2030,afforestation,0.0
 ui_slow,removal,2035,afforestation,73.9
 ui_slow,removal,2040,afforestation,76.6
@@ -139,31 +114,6 @@ early_fast,ely,2035,built in 2050,0.0
 early_fast,ely,2040,built in 2050,0.0
 early_fast,ely,2045,built in 2050,0.0
 early_fast,ely,2050,built in 2050,45.0
-early_fast,h2pipe,2030,built by 2030,0.2
-early_fast,h2pipe,2035,built by 2030,0.2
-early_fast,h2pipe,2040,built by 2030,0.2
-early_fast,h2pipe,2045,built by 2030,0.2
-early_fast,h2pipe,2050,built by 2030,0.2
-early_fast,h2pipe,2030,built in 2035,0.0
-early_fast,h2pipe,2035,built in 2035,32.2
-early_fast,h2pipe,2040,built in 2035,32.2
-early_fast,h2pipe,2045,built in 2035,32.2
-early_fast,h2pipe,2050,built in 2035,32.2
-early_fast,h2pipe,2030,built in 2040,0.0
-early_fast,h2pipe,2035,built in 2040,0.0
-early_fast,h2pipe,2040,built in 2040,50.2
-early_fast,h2pipe,2045,built in 2040,50.2
-early_fast,h2pipe,2050,built in 2040,50.2
-early_fast,h2pipe,2030,built in 2045,0.0
-early_fast,h2pipe,2035,built in 2045,0.0
-early_fast,h2pipe,2040,built in 2045,0.0
-early_fast,h2pipe,2045,built in 2045,10.7
-early_fast,h2pipe,2050,built in 2045,10.7
-early_fast,h2pipe,2030,built in 2050,0.0
-early_fast,h2pipe,2035,built in 2050,0.0
-early_fast,h2pipe,2040,built in 2050,0.0
-early_fast,h2pipe,2045,built in 2050,0.0
-early_fast,h2pipe,2050,built in 2050,10.9
 early_fast,removal,2030,afforestation,0.0
 early_fast,removal,2035,afforestation,0.0
 early_fast,removal,2040,afforestation,29.9
@@ -254,31 +204,6 @@ ind2045_slow,ely,2035,built in 2050,0.0
 ind2045_slow,ely,2040,built in 2050,0.0
 ind2045_slow,ely,2045,built in 2050,0.0
 ind2045_slow,ely,2050,built in 2050,58.4
-ind2045_slow,h2pipe,2030,built by 2030,0.2
-ind2045_slow,h2pipe,2035,built by 2030,0.2
-ind2045_slow,h2pipe,2040,built by 2030,0.2
-ind2045_slow,h2pipe,2045,built by 2030,0.2
-ind2045_slow,h2pipe,2050,built by 2030,0.2
-ind2045_slow,h2pipe,2030,built in 2035,0.0
-ind2045_slow,h2pipe,2035,built in 2035,4.3
-ind2045_slow,h2pipe,2040,built in 2035,4.3
-ind2045_slow,h2pipe,2045,built in 2035,4.3
-ind2045_slow,h2pipe,2050,built in 2035,4.3
-ind2045_slow,h2pipe,2030,built in 2040,0.0
-ind2045_slow,h2pipe,2035,built in 2040,0.0
-ind2045_slow,h2pipe,2040,built in 2040,12.8
-ind2045_slow,h2pipe,2045,built in 2040,12.8
-ind2045_slow,h2pipe,2050,built in 2040,12.8
-ind2045_slow,h2pipe,2030,built in 2045,0.0
-ind2045_slow,h2pipe,2035,built in 2045,0.0
-ind2045_slow,h2pipe,2040,built in 2045,0.0
-ind2045_slow,h2pipe,2045,built in 2045,59.5
-ind2045_slow,h2pipe,2050,built in 2045,59.5
-ind2045_slow,h2pipe,2030,built in 2050,0.0
-ind2045_slow,h2pipe,2035,built in 2050,0.0
-ind2045_slow,h2pipe,2040,built in 2050,0.0
-ind2045_slow,h2pipe,2045,built in 2050,0.0
-ind2045_slow,h2pipe,2050,built in 2050,14.0
 ind2045_slow,removal,2030,afforestation,0.0
 ind2045_slow,removal,2035,afforestation,73.9
 ind2045_slow,removal,2040,afforestation,76.6

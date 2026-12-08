@@ -6,7 +6,7 @@ clips (PyMuPDF show_pdf_page), so the output PDF and SVG stay editable (e.g. in 
 For each row the legend is taken from the scenario whose legend has the most entries; the script
 reports whether it contains the entries of the other two.
 
-Usage: python3 compose_2050_maps_grid.py maps_dir out_stem run1 run2 run3 "title1" "title2" "title3"
+Usage: python3 compose_2050_maps_grid.py maps_dir out_stem run1 ... runN "title1" ... "titleN"
 (maps_dir holds <run>_<carrier>.pdf, carriers AC, H2, co2_stored; writes out_stem.pdf/.svg/.png)
 """
 import sys
@@ -14,7 +14,8 @@ import sys
 import fitz
 
 mdir, stem = sys.argv[1], sys.argv[2]
-runs, titles = sys.argv[3:6], sys.argv[6:9]
+_n = (len(sys.argv) - 3) // 2  # any number of columns: the runs, then as many titles (2026-12-08)
+runs, titles = sys.argv[3:3 + _n], sys.argv[3 + _n:3 + 2 * _n]
 ROWS = [("AC", "Electricity"), ("H2", "Hydrogen"), ("co2_stored", "Stored CO2"),
         ("co2atm", "Atmospheric CO2 balance")]  # co2atm: co2_atmosphere_map.py --no-values --no-title
 # (alternative fourth row: "co2cdr" from plot_balance_map_co2_cdr.py, stored CO2 with the land and rock removals)
@@ -64,7 +65,7 @@ src = {(c, r): analyse(f"{mdir}/{r}_{c}.pdf") for c, _ in ROWS for r in runs}
 mw = src[(ROWS[0][0], runs[0])][1].width
 maph = max((v[2] - 4 - v[5]) * mw / v[1].width for v in src.values())
 rowh = maph
-W = MARGIN_L + 3 * mw + 2 * GAP + GAP + LEG_W + 10
+W = MARGIN_L + len(runs) * mw + (len(runs) - 1) * GAP + GAP + LEG_W + 10
 H = HEAD + len(ROWS) * rowh + (len(ROWS) - 1) * GAP + 10
 out = fitz.open()
 page = out.new_page(width=W, height=H)
@@ -137,7 +138,7 @@ for txt in leg.get_texts():
         txt.set_fontweight("bold"); txt.set_x(-22)  # heading flush left, over the colour squares
 tmp = _os.path.join(tempfile.mkdtemp(), "legend.pdf")
 fig.savefig(tmp); plt.close(fig)
-xl = MARGIN_L + 3 * (mw + GAP)
+xl = MARGIN_L + len(runs) * (mw + GAP)
 page.insert_textbox(fitz.Rect(xl, 6, W, HEAD), "Legend", fontsize=13, fontname="hebo", align=0)
 page.show_pdf_page(fitz.Rect(xl, HEAD, xl + LEG_W, HEAD + LH), fitz.open(tmp), 0)
 out.save(f"{stem}.pdf")

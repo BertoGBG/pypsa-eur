@@ -29,8 +29,8 @@ ui_slow,Electricity generation,2035,hydrogen,0.0,0.0
 ui_slow,Electricity generation,2040,hydrogen,0.0,0.0
 ui_slow,Electricity generation,2045,hydrogen,0.0,0.0
 ui_slow,Electricity generation,2050,hydrogen,0.0,0.0
-ui_slow,Electricity generation,2030,fossil gas,138.5,74.9
-ui_slow,Electricity generation,2035,fossil gas,106.4,34.9
+ui_slow,Electricity generation,2030,fossil gas,138.5,56.0
+ui_slow,Electricity generation,2035,fossil gas,106.4,26.3
 ui_slow,Electricity generation,2040,fossil gas,17.4,0.0
 ui_slow,Electricity generation,2045,fossil gas,29.2,0.0
 ui_slow,Electricity generation,2050,fossil gas,25.7,0.0
@@ -104,8 +104,8 @@ ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,hydrogen,0.0,0.0
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,hydrogen,0.0,0.0
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,hydrogen,0.0,0.0
-ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil gas,1082.1,584.9
-ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil gas,432.5,141.9
+ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil gas,1082.1,437.3
+ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil gas,432.5,106.9
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,fossil gas,45.7,0.0
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,fossil gas,83.6,0.0
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,fossil gas,75.7,0.0
@@ -114,8 +114,8 @@ ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,biomethane and synthetic methane,39.3,0.0
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,biomethane and synthetic methane,39.7,0.0
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,biomethane and synthetic methane,37.2,0.0
-ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil oil,26.6,18.7
-ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil oil,18.5,12.8
+ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil oil,26.6,20.0
+ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil oil,18.5,14.5
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,fossil oil,0.0,0.0
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,fossil oil,0.0,0.0
 ui_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,fossil oil,0.0,0.0
@@ -179,8 +179,8 @@ ui_slow,Industrial heat above 100 °C,2035,hydrogen,0.0,0.0
 ui_slow,Industrial heat above 100 °C,2040,hydrogen,48.0,0.0
 ui_slow,Industrial heat above 100 °C,2045,hydrogen,148.5,0.0
 ui_slow,Industrial heat above 100 °C,2050,hydrogen,105.9,0.0
-ui_slow,Industrial heat above 100 °C,2030,fossil gas,305.8,165.3
-ui_slow,Industrial heat above 100 °C,2035,fossil gas,228.1,74.8
+ui_slow,Industrial heat above 100 °C,2030,fossil gas,305.8,123.6
+ui_slow,Industrial heat above 100 °C,2035,fossil gas,228.1,56.4
 ui_slow,Industrial heat above 100 °C,2040,fossil gas,76.4,0.0
 ui_slow,Industrial heat above 100 °C,2045,fossil gas,22.5,0.0
 ui_slow,Industrial heat above 100 °C,2050,fossil gas,45.3,0.0
@@ -254,8 +254,8 @@ ui_slow,Steel,2035,hydrogen,15.2,0.0
 ui_slow,Steel,2040,hydrogen,104.5,0.0
 ui_slow,Steel,2045,hydrogen,88.4,0.0
 ui_slow,Steel,2050,hydrogen,83.6,0.0
-ui_slow,Steel,2030,fossil gas,1.3,0.7
-ui_slow,Steel,2035,fossil gas,2.0,0.7
+ui_slow,Steel,2030,fossil gas,1.3,0.5
+ui_slow,Steel,2035,fossil gas,2.0,0.5
 ui_slow,Steel,2040,fossil gas,5.2,0.0
 ui_slow,Steel,2045,fossil gas,7.6,0.0
 ui_slow,Steel,2050,fossil gas,0.2,0.0
@@ -319,18 +319,18 @@ ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,nuclear,0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,nuclear,0.0,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,nuclear,0.0,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,nuclear,0.0,0.0
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,electricity,1010.3,42.6
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,electricity,1168.7,9.2
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,electricity,1010.3,37.9
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,electricity,1168.7,7.2
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,electricity,1321.6,2.1
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,electricity,1409.2,3.5
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,electricity,1492.7,5.4
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,hydrogen,68.7,32.0
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,hydrogen,68.7,23.9
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,hydrogen,68.7,0.1
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,hydrogen,68.7,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,hydrogen,68.7,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,hydrogen,68.7,0.0
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil gas,148.4,80.2
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil gas,61.3,20.1
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil gas,148.4,60.0
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil gas,61.3,15.1
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil gas,23.0,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil gas,21.4,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil gas,11.9,0.0
@@ -339,10 +339,10 @@ ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,biomethan
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,biomethane and synthetic methane,19.8,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,biomethane and synthetic methane,10.2,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,biomethane and synthetic methane,5.9,0.0
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil oil,465.7,327.6
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil oil,372.9,258.3
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil oil,245.0,147.1
-ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil oil,159.8,84.0
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil oil,465.7,350.8
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil oil,372.9,292.5
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil oil,245.0,175.9
+ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil oil,159.8,102.6
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil oil,30.0,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,synthetic and biogenic liquids,0.0,0.0
 ui_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,synthetic and biogenic liquids,0.8,0.0
@@ -394,8 +394,8 @@ ui_slow,Land transport,2035,nuclear,0.0,0.0
 ui_slow,Land transport,2040,nuclear,0.0,0.0
 ui_slow,Land transport,2045,nuclear,0.0,0.0
 ui_slow,Land transport,2050,nuclear,0.0,0.0
-ui_slow,Land transport,2030,electricity,224.9,9.5
-ui_slow,Land transport,2035,electricity,506.0,4.0
+ui_slow,Land transport,2030,electricity,224.9,8.4
+ui_slow,Land transport,2035,electricity,506.0,3.1
 ui_slow,Land transport,2040,electricity,787.2,1.2
 ui_slow,Land transport,2045,electricity,955.8,2.3
 ui_slow,Land transport,2050,electricity,1124.5,4.1
@@ -414,10 +414,10 @@ ui_slow,Land transport,2035,biomethane and synthetic methane,0.0,0.0
 ui_slow,Land transport,2040,biomethane and synthetic methane,0.0,0.0
 ui_slow,Land transport,2045,biomethane and synthetic methane,0.0,0.0
 ui_slow,Land transport,2050,biomethane and synthetic methane,0.0,0.0
-ui_slow,Land transport,2030,fossil oil,2608.0,1834.3
-ui_slow,Land transport,2035,fossil oil,1789.2,1239.4
-ui_slow,Land transport,2040,fossil oil,851.0,510.9
-ui_slow,Land transport,2045,fossil oil,363.7,191.2
+ui_slow,Land transport,2030,fossil oil,2608.0,1964.5
+ui_slow,Land transport,2035,fossil oil,1789.2,1403.4
+ui_slow,Land transport,2040,fossil oil,851.0,610.8
+ui_slow,Land transport,2045,fossil oil,363.7,233.4
 ui_slow,Land transport,2050,fossil oil,0.0,0.0
 ui_slow,Land transport,2030,synthetic and biogenic liquids,0.0,0.0
 ui_slow,Land transport,2035,synthetic and biogenic liquids,3.8,0.0
@@ -479,8 +479,8 @@ ui_slow,Shipping,2035,hydrogen,0.0,0.0
 ui_slow,Shipping,2040,hydrogen,0.0,0.0
 ui_slow,Shipping,2045,hydrogen,0.0,0.0
 ui_slow,Shipping,2050,hydrogen,0.0,0.0
-ui_slow,Shipping,2030,fossil gas,459.7,248.5
-ui_slow,Shipping,2035,fossil gas,459.7,150.8
+ui_slow,Shipping,2030,fossil gas,459.7,185.8
+ui_slow,Shipping,2035,fossil gas,459.7,113.6
 ui_slow,Shipping,2040,fossil gas,235.6,0.0
 ui_slow,Shipping,2045,fossil gas,298.4,0.0
 ui_slow,Shipping,2050,fossil gas,294.0,0.0
@@ -564,10 +564,10 @@ ui_slow,Aviation,2035,biomethane and synthetic methane,0.0,0.0
 ui_slow,Aviation,2040,biomethane and synthetic methane,0.0,0.0
 ui_slow,Aviation,2045,biomethane and synthetic methane,0.0,0.0
 ui_slow,Aviation,2050,biomethane and synthetic methane,0.0,0.0
-ui_slow,Aviation,2030,fossil oil,699.0,491.6
-ui_slow,Aviation,2035,fossil oil,697.5,483.2
-ui_slow,Aviation,2040,fossil oil,608.2,365.2
-ui_slow,Aviation,2045,fossil oil,519.8,273.3
+ui_slow,Aviation,2030,fossil oil,699.0,526.5
+ui_slow,Aviation,2035,fossil oil,697.5,547.1
+ui_slow,Aviation,2040,fossil oil,608.2,436.6
+ui_slow,Aviation,2045,fossil oil,519.8,333.7
 ui_slow,Aviation,2050,fossil oil,135.4,0.0
 ui_slow,Aviation,2030,synthetic and biogenic liquids,0.0,0.0
 ui_slow,Aviation,2035,synthetic and biogenic liquids,1.5,0.0
@@ -629,11 +629,11 @@ early_fast,Electricity generation,2035,hydrogen,0.0,0.0
 early_fast,Electricity generation,2040,hydrogen,0.0,0.0
 early_fast,Electricity generation,2045,hydrogen,0.0,0.0
 early_fast,Electricity generation,2050,hydrogen,0.0,0.0
-early_fast,Electricity generation,2030,fossil gas,83.1,42.7
-early_fast,Electricity generation,2035,fossil gas,34.1,3.7
-early_fast,Electricity generation,2040,fossil gas,61.3,6.6
-early_fast,Electricity generation,2045,fossil gas,56.3,7.9
-early_fast,Electricity generation,2050,fossil gas,36.5,3.6
+early_fast,Electricity generation,2030,fossil gas,83.1,30.7
+early_fast,Electricity generation,2035,fossil gas,34.1,0.0
+early_fast,Electricity generation,2040,fossil gas,61.3,0.0
+early_fast,Electricity generation,2045,fossil gas,56.3,0.0
+early_fast,Electricity generation,2050,fossil gas,36.5,0.0
 early_fast,Electricity generation,2030,biomethane and synthetic methane,4.5,0.0
 early_fast,Electricity generation,2035,biomethane and synthetic methane,6.1,0.0
 early_fast,Electricity generation,2040,biomethane and synthetic methane,12.0,0.0
@@ -704,18 +704,18 @@ early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",20
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,hydrogen,0.0,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,hydrogen,0.0,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,hydrogen,0.0,0.0
-early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil gas,1053.3,541.3
-early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil gas,141.4,15.2
-early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,fossil gas,208.6,22.4
-early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,fossil gas,169.8,24.0
-early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,fossil gas,78.4,7.7
+early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil gas,1053.3,389.3
+early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil gas,141.4,0.0
+early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,fossil gas,208.6,0.0
+early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,fossil gas,169.8,0.0
+early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,fossil gas,78.4,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,biomethane and synthetic methane,57.4,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,biomethane and synthetic methane,25.2,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,biomethane and synthetic methane,40.8,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,biomethane and synthetic methane,9.8,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,biomethane and synthetic methane,12.9,0.0
-early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil oil,26.5,18.1
-early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil oil,0.4,0.1
+early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil oil,26.5,19.5
+early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil oil,0.4,0.2
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,fossil oil,0.0,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,fossil oil,0.0,0.0
 early_fast,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,fossil oil,0.0,0.0
@@ -779,11 +779,11 @@ early_fast,Industrial heat above 100 °C,2035,hydrogen,0.0,0.0
 early_fast,Industrial heat above 100 °C,2040,hydrogen,99.2,0.0
 early_fast,Industrial heat above 100 °C,2045,hydrogen,216.5,0.0
 early_fast,Industrial heat above 100 °C,2050,hydrogen,195.5,0.0
-early_fast,Industrial heat above 100 °C,2030,fossil gas,305.0,156.7
-early_fast,Industrial heat above 100 °C,2035,fossil gas,216.2,23.2
-early_fast,Industrial heat above 100 °C,2040,fossil gas,106.6,11.4
-early_fast,Industrial heat above 100 °C,2045,fossil gas,6.8,1.0
-early_fast,Industrial heat above 100 °C,2050,fossil gas,14.3,1.4
+early_fast,Industrial heat above 100 °C,2030,fossil gas,305.0,112.7
+early_fast,Industrial heat above 100 °C,2035,fossil gas,216.2,0.0
+early_fast,Industrial heat above 100 °C,2040,fossil gas,106.6,0.0
+early_fast,Industrial heat above 100 °C,2045,fossil gas,6.8,0.0
+early_fast,Industrial heat above 100 °C,2050,fossil gas,14.3,0.0
 early_fast,Industrial heat above 100 °C,2030,biomethane and synthetic methane,16.6,0.0
 early_fast,Industrial heat above 100 °C,2035,biomethane and synthetic methane,38.6,0.0
 early_fast,Industrial heat above 100 °C,2040,biomethane and synthetic methane,20.9,0.0
@@ -854,7 +854,7 @@ early_fast,Steel,2035,hydrogen,0.0,0.0
 early_fast,Steel,2040,hydrogen,0.6,0.0
 early_fast,Steel,2045,hydrogen,14.0,0.0
 early_fast,Steel,2050,hydrogen,72.3,0.0
-early_fast,Steel,2030,fossil gas,1.3,0.6
+early_fast,Steel,2030,fossil gas,1.3,0.5
 early_fast,Steel,2035,fossil gas,0.0,0.0
 early_fast,Steel,2040,fossil gas,0.0,0.0
 early_fast,Steel,2045,fossil gas,0.1,0.0
@@ -919,28 +919,28 @@ early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,nuclea
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2040,nuclear,0.0,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2045,nuclear,0.0,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2050,nuclear,0.0,0.0
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,electricity,1010.3,14.1
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,electricity,1156.6,1.6
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2040,electricity,1319.1,1.2
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2045,electricity,1420.3,1.6
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2050,electricity,1494.3,0.7
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,hydrogen,68.7,30.4
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,hydrogen,68.7,0.9
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,electricity,1010.3,11.3
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,electricity,1156.6,0.9
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2040,electricity,1319.1,0.0
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2045,electricity,1420.3,0.0
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2050,electricity,1494.3,0.0
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,hydrogen,68.7,21.8
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,hydrogen,68.7,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2040,hydrogen,68.7,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2045,hydrogen,68.7,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2050,hydrogen,68.7,0.0
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil gas,145.6,74.8
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil gas,67.3,7.2
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil gas,48.0,5.1
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil gas,29.2,4.1
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil gas,16.0,1.6
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil gas,145.6,53.8
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil gas,67.3,0.0
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil gas,48.0,0.0
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil gas,29.2,0.0
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil gas,16.0,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,biomethane and synthetic methane,7.9,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,biomethane and synthetic methane,12.0,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2040,biomethane and synthetic methane,9.4,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2045,biomethane and synthetic methane,1.7,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2050,biomethane and synthetic methane,2.6,0.0
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil oil,465.7,317.6
-early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil oil,197.7,56.9
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil oil,465.7,342.5
+early_fast,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil oil,197.7,98.9
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil oil,100.0,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil oil,80.3,0.0
 early_fast,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil oil,26.6,0.0
@@ -994,11 +994,11 @@ early_fast,Land transport,2035,nuclear,0.0,0.0
 early_fast,Land transport,2040,nuclear,0.0,0.0
 early_fast,Land transport,2045,nuclear,0.0,0.0
 early_fast,Land transport,2050,nuclear,0.0,0.0
-early_fast,Land transport,2030,electricity,314.9,4.4
-early_fast,Land transport,2035,electricity,686.0,0.9
-early_fast,Land transport,2040,electricity,1000.8,0.9
-early_fast,Land transport,2045,electricity,1124.5,1.3
-early_fast,Land transport,2050,electricity,1124.5,0.5
+early_fast,Land transport,2030,electricity,314.9,3.5
+early_fast,Land transport,2035,electricity,686.0,0.5
+early_fast,Land transport,2040,electricity,1000.8,0.0
+early_fast,Land transport,2045,electricity,1124.5,0.0
+early_fast,Land transport,2050,electricity,1124.5,0.0
 early_fast,Land transport,2030,hydrogen,0.0,0.0
 early_fast,Land transport,2035,hydrogen,0.0,0.0
 early_fast,Land transport,2040,hydrogen,0.0,0.0
@@ -1014,8 +1014,8 @@ early_fast,Land transport,2035,biomethane and synthetic methane,0.0,0.0
 early_fast,Land transport,2040,biomethane and synthetic methane,0.0,0.0
 early_fast,Land transport,2045,biomethane and synthetic methane,0.0,0.0
 early_fast,Land transport,2050,biomethane and synthetic methane,0.0,0.0
-early_fast,Land transport,2030,fossil oil,2347.2,1600.4
-early_fast,Land transport,2035,fossil oil,672.6,193.5
+early_fast,Land transport,2030,fossil oil,2347.2,1726.1
+early_fast,Land transport,2035,fossil oil,672.6,336.4
 early_fast,Land transport,2040,fossil oil,127.3,0.0
 early_fast,Land transport,2045,fossil oil,0.0,0.0
 early_fast,Land transport,2050,fossil oil,0.0,0.0
@@ -1079,11 +1079,11 @@ early_fast,Shipping,2035,hydrogen,0.0,0.0
 early_fast,Shipping,2040,hydrogen,0.0,0.0
 early_fast,Shipping,2045,hydrogen,0.0,0.0
 early_fast,Shipping,2050,hydrogen,0.0,0.0
-early_fast,Shipping,2030,fossil gas,458.4,235.6
-early_fast,Shipping,2035,fossil gas,410.2,44.0
-early_fast,Shipping,2040,fossil gas,404.3,43.4
-early_fast,Shipping,2045,fossil gas,390.6,55.1
-early_fast,Shipping,2050,fossil gas,358.1,35.3
+early_fast,Shipping,2030,fossil gas,458.4,169.4
+early_fast,Shipping,2035,fossil gas,410.2,0.0
+early_fast,Shipping,2040,fossil gas,404.3,0.0
+early_fast,Shipping,2045,fossil gas,390.6,0.0
+early_fast,Shipping,2050,fossil gas,358.1,0.0
 early_fast,Shipping,2030,biomethane and synthetic methane,25.0,0.0
 early_fast,Shipping,2035,biomethane and synthetic methane,73.2,0.0
 early_fast,Shipping,2040,biomethane and synthetic methane,79.1,0.0
@@ -1164,8 +1164,8 @@ early_fast,Aviation,2035,biomethane and synthetic methane,0.0,0.0
 early_fast,Aviation,2040,biomethane and synthetic methane,0.0,0.0
 early_fast,Aviation,2045,biomethane and synthetic methane,0.0,0.0
 early_fast,Aviation,2050,biomethane and synthetic methane,0.0,0.0
-early_fast,Aviation,2030,fossil oil,699.0,476.6
-early_fast,Aviation,2035,fossil oil,369.8,106.4
+early_fast,Aviation,2030,fossil oil,699.0,514.0
+early_fast,Aviation,2035,fossil oil,369.8,184.9
 early_fast,Aviation,2040,fossil oil,248.2,0.0
 early_fast,Aviation,2045,fossil oil,261.2,0.0
 early_fast,Aviation,2050,fossil oil,119.7,0.0
@@ -1229,10 +1229,10 @@ ind2045_slow,Electricity generation,2035,hydrogen,0.0,0.0
 ind2045_slow,Electricity generation,2040,hydrogen,0.0,0.0
 ind2045_slow,Electricity generation,2045,hydrogen,0.0,0.0
 ind2045_slow,Electricity generation,2050,hydrogen,0.0,0.0
-ind2045_slow,Electricity generation,2030,fossil gas,135.5,73.8
-ind2045_slow,Electricity generation,2035,fossil gas,105.6,34.7
-ind2045_slow,Electricity generation,2040,fossil gas,26.0,2.8
-ind2045_slow,Electricity generation,2045,fossil gas,22.1,3.1
+ind2045_slow,Electricity generation,2030,fossil gas,135.5,55.4
+ind2045_slow,Electricity generation,2035,fossil gas,105.6,26.2
+ind2045_slow,Electricity generation,2040,fossil gas,26.0,0.0
+ind2045_slow,Electricity generation,2045,fossil gas,22.1,0.0
 ind2045_slow,Electricity generation,2050,fossil gas,18.3,0.0
 ind2045_slow,Electricity generation,2030,biomethane and synthetic methane,6.9,0.0
 ind2045_slow,Electricity generation,2035,biomethane and synthetic methane,5.4,0.0
@@ -1304,18 +1304,18 @@ ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,hydrogen,0.0,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,hydrogen,0.0,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,hydrogen,0.0,0.0
-ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil gas,1106.7,602.4
-ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil gas,434.5,142.7
-ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,fossil gas,75.0,8.0
-ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,fossil gas,64.9,9.2
+ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil gas,1106.7,452.7
+ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil gas,434.5,107.6
+ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,fossil gas,75.0,0.0
+ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,fossil gas,64.9,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,fossil gas,50.1,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,biomethane and synthetic methane,56.5,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,biomethane and synthetic methane,22.4,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,biomethane and synthetic methane,30.2,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,biomethane and synthetic methane,32.8,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,biomethane and synthetic methane,49.8,0.0
-ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil oil,28.8,20.3
-ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil oil,17.7,12.3
+ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2030,fossil oil,28.8,21.7
+ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2035,fossil oil,17.7,13.9
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2040,fossil oil,0.0,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2045,fossil oil,0.0,0.0
 ind2045_slow,"Low-temperature heat (buildings, agriculture, industry <100 °C)",2050,fossil oil,0.0,0.0
@@ -1379,10 +1379,10 @@ ind2045_slow,Industrial heat above 100 °C,2035,hydrogen,0.0,0.0
 ind2045_slow,Industrial heat above 100 °C,2040,hydrogen,0.0,0.0
 ind2045_slow,Industrial heat above 100 °C,2045,hydrogen,0.0,0.0
 ind2045_slow,Industrial heat above 100 °C,2050,hydrogen,220.0,0.0
-ind2045_slow,Industrial heat above 100 °C,2030,fossil gas,307.7,167.5
-ind2045_slow,Industrial heat above 100 °C,2035,fossil gas,228.0,74.9
-ind2045_slow,Industrial heat above 100 °C,2040,fossil gas,135.5,14.5
-ind2045_slow,Industrial heat above 100 °C,2045,fossil gas,198.7,28.0
+ind2045_slow,Industrial heat above 100 °C,2030,fossil gas,307.7,125.9
+ind2045_slow,Industrial heat above 100 °C,2035,fossil gas,228.0,56.4
+ind2045_slow,Industrial heat above 100 °C,2040,fossil gas,135.5,0.0
+ind2045_slow,Industrial heat above 100 °C,2045,fossil gas,198.7,0.0
 ind2045_slow,Industrial heat above 100 °C,2050,fossil gas,8.2,0.0
 ind2045_slow,Industrial heat above 100 °C,2030,biomethane and synthetic methane,15.7,0.0
 ind2045_slow,Industrial heat above 100 °C,2035,biomethane and synthetic methane,11.7,0.0
@@ -1451,13 +1451,13 @@ ind2045_slow,Steel,2045,electricity,15.7,0.0
 ind2045_slow,Steel,2050,electricity,38.6,0.0
 ind2045_slow,Steel,2030,hydrogen,0.0,0.0
 ind2045_slow,Steel,2035,hydrogen,16.3,0.1
-ind2045_slow,Steel,2040,hydrogen,2.9,0.1
+ind2045_slow,Steel,2040,hydrogen,2.9,0.0
 ind2045_slow,Steel,2045,hydrogen,13.2,0.0
 ind2045_slow,Steel,2050,hydrogen,44.5,0.0
-ind2045_slow,Steel,2030,fossil gas,1.3,0.7
-ind2045_slow,Steel,2035,fossil gas,0.9,0.3
-ind2045_slow,Steel,2040,fossil gas,42.6,4.6
-ind2045_slow,Steel,2045,fossil gas,5.7,0.8
+ind2045_slow,Steel,2030,fossil gas,1.3,0.5
+ind2045_slow,Steel,2035,fossil gas,0.9,0.2
+ind2045_slow,Steel,2040,fossil gas,42.6,0.0
+ind2045_slow,Steel,2045,fossil gas,5.7,0.0
 ind2045_slow,Steel,2050,fossil gas,2.7,0.0
 ind2045_slow,Steel,2030,biomethane and synthetic methane,0.1,0.0
 ind2045_slow,Steel,2035,biomethane and synthetic methane,0.0,0.0
@@ -1519,29 +1519,29 @@ ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,nucl
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,nuclear,0.0,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,nuclear,0.0,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,nuclear,0.0,0.0
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,electricity,1010.3,42.1
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,electricity,1168.8,9.1
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,electricity,1326.6,3.0
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,electricity,1418.9,0.6
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,electricity,1010.3,37.6
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,electricity,1168.8,7.1
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,electricity,1326.6,2.4
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,electricity,1418.9,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,electricity,1497.4,0.0
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,hydrogen,68.7,32.3
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,hydrogen,68.7,24.2
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,hydrogen,68.7,0.3
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,hydrogen,68.7,1.5
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,hydrogen,68.7,0.2
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,hydrogen,68.7,0.0
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,hydrogen,68.7,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,hydrogen,68.7,0.0
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil gas,148.2,80.7
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil gas,61.3,20.1
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil gas,30.5,3.3
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil gas,30.0,4.2
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil gas,148.2,60.6
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil gas,61.3,15.2
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil gas,30.5,0.0
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil gas,30.0,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil gas,15.1,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,biomethane and synthetic methane,7.6,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,biomethane and synthetic methane,3.2,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,biomethane and synthetic methane,12.3,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,biomethane and synthetic methane,15.2,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,biomethane and synthetic methane,15.0,0.0
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil oil,465.7,327.7
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil oil,372.9,258.2
-ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil oil,157.8,59.9
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil oil,465.7,350.9
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil oil,372.9,292.4
+ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil oil,157.8,88.7
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil oil,57.2,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil oil,32.8,0.0
 ind2045_slow,"Other industrial processes (cement, ammonia, chemicals)",2030,synthetic and biogenic liquids,0.0,0.0
@@ -1594,10 +1594,10 @@ ind2045_slow,Land transport,2035,nuclear,0.0,0.0
 ind2045_slow,Land transport,2040,nuclear,0.0,0.0
 ind2045_slow,Land transport,2045,nuclear,0.0,0.0
 ind2045_slow,Land transport,2050,nuclear,0.0,0.0
-ind2045_slow,Land transport,2030,electricity,224.9,9.4
-ind2045_slow,Land transport,2035,electricity,506.0,3.9
-ind2045_slow,Land transport,2040,electricity,787.2,1.8
-ind2045_slow,Land transport,2045,electricity,955.9,0.4
+ind2045_slow,Land transport,2030,electricity,224.9,8.4
+ind2045_slow,Land transport,2035,electricity,506.0,3.1
+ind2045_slow,Land transport,2040,electricity,787.2,1.4
+ind2045_slow,Land transport,2045,electricity,955.9,0.0
 ind2045_slow,Land transport,2050,electricity,1124.5,0.0
 ind2045_slow,Land transport,2030,hydrogen,0.0,0.0
 ind2045_slow,Land transport,2035,hydrogen,0.0,0.0
@@ -1614,9 +1614,9 @@ ind2045_slow,Land transport,2035,biomethane and synthetic methane,0.0,0.0
 ind2045_slow,Land transport,2040,biomethane and synthetic methane,0.0,0.0
 ind2045_slow,Land transport,2045,biomethane and synthetic methane,0.0,0.0
 ind2045_slow,Land transport,2050,biomethane and synthetic methane,0.0,0.0
-ind2045_slow,Land transport,2030,fossil oil,2608.0,1834.9
-ind2045_slow,Land transport,2035,fossil oil,1789.0,1239.0
-ind2045_slow,Land transport,2040,fossil oil,548.1,208.1
+ind2045_slow,Land transport,2030,fossil oil,2608.0,1965.0
+ind2045_slow,Land transport,2035,fossil oil,1789.0,1403.1
+ind2045_slow,Land transport,2040,fossil oil,548.1,307.9
 ind2045_slow,Land transport,2045,fossil oil,130.2,0.0
 ind2045_slow,Land transport,2050,fossil oil,0.0,0.0
 ind2045_slow,Land transport,2030,synthetic and biogenic liquids,0.0,0.0
@@ -1669,7 +1669,7 @@ ind2045_slow,Shipping,2035,nuclear,0.0,0.0
 ind2045_slow,Shipping,2040,nuclear,0.0,0.0
 ind2045_slow,Shipping,2045,nuclear,0.0,0.0
 ind2045_slow,Shipping,2050,nuclear,0.0,0.0
-ind2045_slow,Shipping,2030,electricity,17.4,0.7
+ind2045_slow,Shipping,2030,electricity,17.4,0.6
 ind2045_slow,Shipping,2035,electricity,17.4,0.1
 ind2045_slow,Shipping,2040,electricity,17.4,0.0
 ind2045_slow,Shipping,2045,electricity,17.4,0.0
@@ -1679,10 +1679,10 @@ ind2045_slow,Shipping,2035,hydrogen,0.0,0.0
 ind2045_slow,Shipping,2040,hydrogen,0.0,0.0
 ind2045_slow,Shipping,2045,hydrogen,0.0,0.0
 ind2045_slow,Shipping,2050,hydrogen,0.0,0.0
-ind2045_slow,Shipping,2030,fossil gas,459.9,250.3
-ind2045_slow,Shipping,2035,fossil gas,459.7,151.0
-ind2045_slow,Shipping,2040,fossil gas,344.5,37.0
-ind2045_slow,Shipping,2045,fossil gas,321.3,45.3
+ind2045_slow,Shipping,2030,fossil gas,459.9,188.1
+ind2045_slow,Shipping,2035,fossil gas,459.7,113.8
+ind2045_slow,Shipping,2040,fossil gas,344.5,0.0
+ind2045_slow,Shipping,2045,fossil gas,321.3,0.0
 ind2045_slow,Shipping,2050,fossil gas,242.4,0.0
 ind2045_slow,Shipping,2030,biomethane and synthetic methane,23.5,0.0
 ind2045_slow,Shipping,2035,biomethane and synthetic methane,23.7,0.0
@@ -1764,9 +1764,9 @@ ind2045_slow,Aviation,2035,biomethane and synthetic methane,0.0,0.0
 ind2045_slow,Aviation,2040,biomethane and synthetic methane,0.0,0.0
 ind2045_slow,Aviation,2045,biomethane and synthetic methane,0.0,0.0
 ind2045_slow,Aviation,2050,biomethane and synthetic methane,0.0,0.0
-ind2045_slow,Aviation,2030,fossil oil,699.0,491.8
-ind2045_slow,Aviation,2035,fossil oil,697.5,483.1
-ind2045_slow,Aviation,2040,fossil oil,391.8,148.7
+ind2045_slow,Aviation,2030,fossil oil,699.0,526.7
+ind2045_slow,Aviation,2035,fossil oil,697.5,547.0
+ind2045_slow,Aviation,2040,fossil oil,391.8,220.1
 ind2045_slow,Aviation,2045,fossil oil,186.1,0.0
 ind2045_slow,Aviation,2050,fossil oil,148.0,0.0
 ind2045_slow,Aviation,2030,synthetic and biogenic liquids,0.0,0.0

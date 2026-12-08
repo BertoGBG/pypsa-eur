@@ -42,7 +42,14 @@ try:
         exec(open(_g["__file__"]).read(), _g)
 finally:
     sys.argv = _argv
-SECURE = _g["SECURE_TWH"]
+# European secure production as used by the v10 runs (fossil_import_cap_domestic of the configs, MtCO2 -> TWh), not the
+# later update of build_fossil_supply_security.py (Sodir, NSTA 2026-12-07), which would mark part of the post-independence
+# use as imported (2026-12-08)
+import yaml  # noqa: E402
+_P10 = yaml.safe_load(open(os.path.join(HERE, "..", "cluster", "scenarios_main.yaml")))["main_bt1"]["fossil_import_cap_domestic"]
+_EPS = {"gas": 0.198, "oil": 0.2571, "coal": 0.3361, "lignite": 0.4069}
+SECURE = {c: (lambda c: (lambda y: float(np.interp(y, list(_P10[c]), list(_P10[c].values()))) / _EPS[c]))(c)
+          for c in ("gas", "oil", "coal", "lignite")}
 summ = pd.read_csv(f"{src}/v10/summary_v10.csv")
 dep = pd.DataFrame([{"run": r.run, "year": r.year,
                      **{f"D_{c}": (max(0.0, getattr(r, f"{c}_TWh") - SECURE[c](r.year)) / getattr(r, f"{c}_TWh")
@@ -58,13 +65,19 @@ SCEN = {"fast": [("ui_fast", "Unlimited imports"), ("early_fast", "Early indepen
                  ("late_slow", "Independent by 2050, slow policies")],
         "main2045": [("ui_slow", "Unlimited imports, slow policies"), ("early_fast", "Independent by 2036, fast policies"),
                      ("ind2045_slow", "Independent by 2045, slow policies")]}[WHICH]
-CAT = [  # category, colour
+CAT = [  # category, colour: official PyPSA-Eur tech_colors (config/plotting.default.yaml) since 2026-12-08
     ("wind", "#235ebc"), ("solar", "#f9d002"), ("hydro", "#298c81"), ("nuclear", "#ff8c00"),
-    ("electricity", "#6baed6"), ("hydrogen", "#9467bd"),
-    ("fossil gas", CC["gas"]), ("biomethane and synthetic methane", "#fdae6b"),
-    ("fossil oil", CC["oil"]), ("synthetic and biogenic liquids", "#2ca02c"), ("methanol", "#c5b0d5"),
-    ("hard coal", CC["coal"]), ("lignite", "#c49c94"), ("solid biomass and biogas", CC["biomass"]),
+    ("electricity", "#110d63"), ("hydrogen", "#bf13a0"),
+    ("fossil gas", "#e05b09"), ("biomethane and synthetic methane", "#e3d37d"),
+    ("fossil oil", "#c9c9c9"), ("synthetic and biogenic liquids", "#ff0000"), ("methanol", "#FF7B00"),
+    ("hard coal", "#545454"), ("lignite", "#826837"), ("solid biomass and biogas", "#baa741"),
     ("other (geothermal, waste heat of fuel\nplants, by-product hydrogen)", "#bbbbbb")]
+
+
+def hatch_edge(col):
+    """Hatch colour readable on the fill: white on dark colours, black on light ones."""
+    r, g, b_ = (int(col.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return "white" if 0.299 * r + 0.587 * g + 0.114 * b_ < 0.45 else "black"
 COL = dict(CAT)
 # low-temperature heat: buildings, agriculture and industrial heat below 100 C share the same heat buses
 # (rural, urban decentral, urban central heat), so they are one panel; industrial heat above 100 C is the other
@@ -182,7 +195,7 @@ val_rows = []  # per category, for the text (2026-12-06)
 # LAYOUT "full": every row (Supplemental Note S12); "lasting": the rows that independence changes (main Fig. 4).
 LAYOUT = sys.argv[4] if len(sys.argv) > 4 else "full"
 ROWS = {"full": list(range(len(PANELS))) + ["liquids", "cdr", "storage"],
-        "lasting": [3, 5, 7, "ely", "h2pipe", "cdr", "storage"]}[LAYOUT]
+        "lasting": [3, 4, 5, 6, 7, "ely", "cdr", "storage"]}[LAYOUT]  # pipelines dropped (same picture as electrolysis)
 RI = {r: k for k, r in enumerate(ROWS)}
 used_cats = set()
 fig, axes = plt.subplots(len(ROWS), len(SCEN), figsize=(13.2, 1.75 * len(ROWS) + 0.6), sharex=True, sharey="row")
@@ -199,7 +212,7 @@ for i, (run, rlab) in enumerate(SCEN):
             if v.sum() <= 0: continue
             used_cats.add(cat)
             ax.bar(Y, v - im, 3.6, bottom=bottom, color=col, edgecolor="white", lw=.3); bottom += v - im
-            ax.bar(Y, im, 3.6, bottom=bottom, color=col, edgecolor="black", lw=.3, hatch="////", alpha=.85)
+            ax.bar(Y, im, 3.6, bottom=bottom, color=col, edgecolor=hatch_edge(col), lw=.3, hatch="////", alpha=.85)
             bottom += im; imp_tot += im; tot += v
         for x, t, im in zip(Y, tot, imp_tot):
             share_rows.append({"run": run, "panel": plab.replace("\n", " "), "year": x, "TWh": t, "imported_TWh": im,
@@ -218,21 +231,22 @@ for i, (run, rlab) in enumerate(SCEN):
 # like-for-like constraint (land-based removals below Delta: the constraint cannot bind).
 # Row 2, CO2 injected into geological storage, split by the origin of the captured CO2 in proportion to the capture
 # flows (co2_flows_v10.csv): the captured CO2 is pooled before storage or use, so the split is an allocation.
-CDR = [("afforestation", "cdr_afforestation_Mt", "#1b7837"), ("perennial crops", "cdr_perennials_Mt", "#a6d96a"),
-       ("biochar", "cdr_biochar_Mt", "#8c510a"), ("enhanced rock weathering", "cdr_rock weathering_Mt", "#80cdc1")]
-STO = [("fossil fuels", "fossil", "#555555"), ("industrial processes", "process", "#c7a17a"),
-       ("biomass (BECCS)", "biomass", CC["biomass"]), ("direct air capture", "air (DAC)", "#4393c3")]
+CDR = [("afforestation", "cdr_afforestation_Mt", "#22cc22"), ("perennial crops", "cdr_perennials_Mt", "#008ffc"),
+       ("biochar", "cdr_biochar_Mt", "#005000"), ("enhanced rock weathering", "cdr_rock weathering_Mt", "#ab6ae9")]
+# official colours of the capture technologies: gas for industry CC, cement emission CC, solid biomass, DAC
+STO = [("fossil fuels", "fossil", "#692e0a"), ("industrial processes", "process", "#0C7489"),
+       ("biomass (BECCS)", "biomass", "#baa741"), ("direct air capture", "air (DAC)", "#ff5270")]
 LULUCF_EEA = {2025: 54.4, 2030: 69.5, 2035: 96.1, 2040: 112.8, 2045: 116.7, 2050: 129.3}
 flows = pd.read_csv(f"{src}/v10/co2_flows_v10.csv")
 cap = flows[flows.kind == "capture"].groupby(["run", "year", "group"]).MtCO2.sum()
 sm = summ.set_index(["run", "year"])
 cdr_rows = []
 # liquid fuels by origin (2026-12-08): data/v10/causes_v10.csv (2035-2050) and causes_v10_2030.csv, supply into the "oil" bus
-LIQ_ROUTES = [("fossil oil (refined)", "oil refining", CC["oil"]),
-              ("electrobiofuels (biomass + H$_2$)", "electrobiofuels", "#2ca02c"),
-              ("crop-based biofuels", "unsustainable bioliquids", "#bcbd22"),
-              ("Fischer-Tropsch (CO$_2$ + H$_2$)", "Fischer-Tropsch", "#98df8a"),
-              ("biomass to liquid", "biomass to liquid", "#637939")]
+LIQ_ROUTES = [("fossil oil (refined)", "oil refining", "#c9c9c9"),
+              ("electrobiofuels (biomass + H$_2$)", "electrobiofuels", "#ff0000"),
+              ("crop-based biofuels", "unsustainable bioliquids", "#32CD32"),
+              ("Fischer-Tropsch (CO$_2$ + H$_2$)", "Fischer-Tropsch", "#25c49a"),
+              ("biomass to liquid", "biomass to liquid", "#1f9e1f")]
 _cz = pd.concat([pd.read_csv(f) for f in (f"{src}/v10/causes_v10.csv", f"{src}/v10/causes_v10_2030.csv") if os.path.exists(f)])
 _cz = _cz[(_cz.kind == "balance") & (_cz.bus == "oil") & (_cz.value > 0)]
 liq = _cz.groupby(["run", "year", "carrier"]).value.sum().to_dict()
@@ -241,8 +255,8 @@ liq = _cz.groupby(["run", "year", "carrier"]).value.sum().to_dict()
 # electrolysis, 50 for pipelines), so the stock in horizon y is the sum of the vintages built up to y.
 _cc = pd.concat([pd.read_csv(f) for f in (f"{src}/v10/causes_v10.csv",) if os.path.exists(f)])
 _cc = _cc[(_cc.kind == "capacity") & (_cc.year == 2050)]
-VINT = [(2030, "built by 2030", "#f2f0f7"), (2035, "built in 2035", "#3f007d"), (2040, "built in 2040", "#6a51a3"),
-        (2045, "built in 2045", "#9e9ac8"), (2050, "built in 2050", "#d4d1e8")]
+VINT = [(2030, "built by 2030", "#ffe6f9"), (2035, "built in 2035", "#7a0d66"), (2040, "built in 2040", "#bf13a0"),
+        (2045, "built in 2045", "#ff29d9"), (2050, "built in 2050", "#ffa8ee")]  # shades of the H2 Electrolysis colour
 def vintage(run, carrier, col, y_built_lo, y_built_hi):
     q = _cc[(_cc.run == run) & (_cc.carrier == carrier)]
     by = q.comp.astype(int)
@@ -288,7 +302,7 @@ for i, (run, rlab) in enumerate(SCEN):
         if car == "oil refining":  # fossil oil, the imported part hatched as in the rows above
             im = np.array([vv * D(run, y, "oil") for vv, y in zip(v, Y)])
             lx.bar(Y, v - im, 3.6, bottom=b, color=col, edgecolor="white", lw=.3); b += v - im
-            lx.bar(Y, im, 3.6, bottom=b, color=col, edgecolor="black", lw=.3, hatch="////", alpha=.85); b += im
+            lx.bar(Y, im, 3.6, bottom=b, color=col, edgecolor=hatch_edge(col), lw=.3, hatch="////", alpha=.85); b += im
         else:
             lx.bar(Y, v, 3.6, bottom=b, color=col, edgecolor="white", lw=.3); b += v
         cdr_rows += [{"run": run, "row": "liquids", "year": y, "category": lab, "MtCO2": x} for y, x in zip(Y, v)]
@@ -306,7 +320,7 @@ handles = [Patch(color=c, label=LABEL[l]) for l, c in CAT if LAYOUT == "full" or
 if "liquids" in RI:
     handles += [Patch(color=c, label=f"liquids: {l}") for l, _, c in LIQ_ROUTES[1:]]
 if "ely" in RI:
-    handles += [Patch(color=c, label=f"capacity {l}") for _, l, c in VINT]
+    handles += [Patch(color=c, label=f"electrolysis {l}") for _, l, c in VINT]
 handles += [Patch(color=c, label=f"removal: {l}") for l, _, c in CDR]
 handles.append(plt.Line2D([], [], ls="", marker="_", ms=12, mew=2.2, color="black",
                           label="LULUCF shortfall (land-based\nremovals may balance it)"))
