@@ -121,7 +121,7 @@ for ax, bx, title in ROWS:  # one card per row: both limits apply together
     pa, pb = ax.get_position(), bx.get_position()
     x0, x1, y0, y1 = pa.x0 - 0.062, pb.x1 + 0.012, pa.y0 - 0.048, pa.y1 + 0.068
     fig.patches.append(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.008",
-                                      transform=fig.transFigure, facecolor="#f3f3f3", edgecolor="#d0d0d0", lw=.8, zorder=-1))
+                                      transform=fig.transFigure, facecolor="none", edgecolor="#d0d0d0", lw=.8, zorder=-1))  # no grey fill (2026-12-08)
     fig.text(x0 + 0.01, y1 - 0.012, title, fontsize=12, fontweight="bold", va="top", ha="left")
 fig.savefig(f"{out_dir}/fig1_limits_{T_LATE}.png", dpi=200)
 print("wrote", f"{out_dir}/fig1_limits_{T_LATE}.png", "| early T =", round(T_early, 1), "| s_late =", round(P(T_LATE) - net(T_LATE), 1))

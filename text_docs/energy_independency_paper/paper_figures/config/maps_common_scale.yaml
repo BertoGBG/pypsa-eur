@@ -1,0 +1,6 @@
+# Common price colour scales for the balance maps of the paper (2026-12-08): the same limits in every map of a carrier
+plotting:
+  balance_map:
+    AC: {vmin: 40, vmax: 90}
+    H2: {vmin: 75, vmax: 165}
+    co2_stored: {vmin: 0, vmax: 150}
