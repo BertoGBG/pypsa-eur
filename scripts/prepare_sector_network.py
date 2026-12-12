@@ -37,6 +37,7 @@ from pypsa.geo import haversine_pts
 from scripts._helpers import (
     get,
     get_temporal_resolution,
+    set_land_transport_ice_bounds,
 )
 from scripts.add_electricity import calculate_annuity, flatten
 from scripts.build_co2_totals import build_co2_totals, build_eea_co2, build_eurostat_co2
@@ -3916,6 +3917,22 @@ def add_land_transport(
     avail_profile = pd.read_csv(avail_profile_file, index_col=0, parse_dates=True)
     dsm_profile = pd.read_csv(dsm_profile_file, index_col=0, parse_dates=True)
 
+    if options.get("land_transport_endogenous", {}).get("enable", False):
+        _add_land_transport_endogenous(
+            n=n,
+            costs=costs,
+            p_set=transport[nodes],
+            number_cars=number_cars,
+            avail_profile=avail_profile,
+            dsm_profile=dsm_profile,
+            temperature=xr.open_dataarray(temp_air_total_file).to_pandas(),
+            cf_industry=cf_industry,
+            options=options,
+            spatial=spatial,
+            investment_year=investment_year,
+        )
+        return
+
     # exogenous share of passenger car type
     engine_types = ["fuel_cell", "electric", "ice"]
     shares = pd.Series()
@@ -3964,6 +3981,368 @@ def add_land_transport(
             cf_industry,
             spatial,
             options,
+        )
+
+
+def _land_transport_fixed_profile(
+    p_set: pd.DataFrame, efficiency: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.Series]:
+    """
+    Fuel input per unit of driven distance of one powertrain and its normalised
+    profile: input(t) = p_set(t) / efficiency(t), profile = input / max(input).
+
+    A powertrain link with p_min_pu = p_max_pu = profile and capacity p_nom
+    delivers p_nom / max(input) times the demand in every snapshot, i.e. its
+    share of the fleet is s = p_nom / max(input), the same in every hour.
+    """
+    fuel_input = p_set.div(efficiency)
+    peak = fuel_input.max()
+    return fuel_input.div(peak), peak
+
+
+def _set_lt_ratio(
+    n: pypsa.Network, component: str, names: pd.Index, ratio: pd.Series
+) -> None:
+    """
+    Tie the capacity of ``names`` (charger, EV battery, V2G of a node) to the
+    capacity of the new BEV link of the same node by a fixed ratio; the BEV link
+    is found through the node's EV battery bus (enforced by
+    add_land_transport_ratio_constraints in solve_network).
+    """
+    df = n.static(component)
+    if "lt_ratio" not in df.columns:
+        df["lt_ratio"] = np.nan
+    df.loc[names, "lt_ratio"] = np.asarray(ratio, dtype=float)
+
+
+def _add_land_transport_endogenous(
+    n: pypsa.Network,
+    costs: pd.DataFrame,
+    p_set: pd.DataFrame,
+    number_cars: pd.Series,
+    avail_profile: pd.DataFrame,
+    dsm_profile: pd.DataFrame,
+    temperature: pd.DataFrame,
+    cf_industry: dict,
+    options: dict,
+    spatial: SimpleNamespace,
+    investment_year: int,
+) -> None:
+    """
+    Endogenous land transport: the model chooses the shares of battery-electric
+    (BEV), fuel-cell (FCEV) and combustion (ICE) vehicles, analogous to
+    endogenous shipping.
+
+    Each powertrain is a Link from its energy carrier (EV battery, H2 via a
+    refuelling station, oil) that draws the fuel the whole fleet would need,
+    driven distance / temperature-corrected efficiency, times its share: a fixed
+    operating profile (p_min_pu = p_max_pu, see ``_land_transport_fixed_profile``),
+    so its capacity is its share of the fleet and the shares are the same in every
+    snapshot. The shares of a node add up to one (constraint in solve_network): the
+    model cannot switch vehicle type from hour to hour and builds no extra
+    vehicles. Fleet turnover follows the
+    approach of PyPSA-Eur PR #960: vehicles (and their chargers, EV batteries and
+    V2G) have a lifetime of ``vehicle_lifetime`` years, the existing fleet is
+    added as vintages by age in add_existing_baseyear, and add_brownfield carries
+    the vintages forward with their fixed driving profile until they retire, so
+    a powertrain's share can only fall as its vehicles retire. The total
+    zero-emission share is further bounded by ``max_zero_emission_share`` and
+    ``min_zero_emission_share``, imposed on the total ICE capacity of each node.
+
+    Vehicles carry no cost; ICE is the reference. BEV and FCEV carry their
+    infrastructure: the charging infrastructure as capital cost of the BEV
+    charger (``charging_infrastructure_cost``, EUR per MWh/yr of BEV
+    electricity), hydrogen refuelling stations as their own link, and optionally
+    the FCEV vehicle premium against ICE from technology-data. The BEV charger,
+    EV battery (smart charging) and V2G keep the sizing of ``add_EVs`` per unit
+    of BEV share: their capacities are tied to the BEV capacity by fixed ratios
+    (columns ``lt_ratio_base`` and ``lt_ratio``, enforced in solve_network).
+    """
+    cfg = options["land_transport_endogenous"]
+    nodes = spatial.nodes
+    nyears = n.snapshot_weightings.generators.sum() / 8760.0
+    weights = n.snapshot_weightings.generators
+    sns = n.snapshots
+    vehicle_lifetime = float(cfg["vehicle_lifetime"])
+    zev_max = float(get(cfg["max_zero_emission_share"], investment_year))
+    zev_min = float(get(cfg["min_zero_emission_share"], investment_year))
+    if not 0 <= zev_min <= zev_max <= 1:
+        raise ValueError(
+            f"land_transport_endogenous: need 0 <= min_zero_emission_share ({zev_min}) <= "
+            f"max_zero_emission_share ({zev_max}) <= 1 in {investment_year}."
+        )
+    logger.info(
+        f"Add endogenous land transport: zero-emission share between {zev_min:.0%} and {zev_max:.0%}"
+    )
+
+    for carrier in ["land transport", "H2 refuelling", "land transport ICE"]:
+        if carrier not in n.carriers.index:
+            n.add("Carrier", carrier)
+
+    # one land-transport bus per node: it anchors the powertrain links of the node.
+    # The demand is not a load on it: each powertrain draws its full-share fuel
+    # profile times its share, and the shares add up to one (constraint
+    # add_land_transport_share_constraints in solve_network). This keeps one time
+    # series per link, which the temporal aggregation averages exactly like the
+    # exogenous loads (a load of driven distance with time-dependent efficiencies
+    # would not stay balanced after averaging).
+    service = nodes + " land transport"
+    n.add(
+        "Bus", service, location=nodes, carrier="land transport", unit="share"
+    )
+
+    def temp_eff(base, lower_factor, upper_factor):
+        return get_temp_efficency(
+            base,
+            temperature,
+            options["transport_heating_deadband_lower"],
+            options["transport_heating_deadband_upper"],
+            options[lower_factor],
+            options[upper_factor],
+        )
+
+    def add_powertrain(name, carrier, bus0, efficiency, **kwargs):
+        # fuel input of the full fleet, p_set / temperature-corrected efficiency;
+        # the link draws share x this profile in every snapshot (no output)
+        profile, peak = _land_transport_fixed_profile(p_set, efficiency)
+        links = nodes + f" {name}"
+        n.add(
+            "Link",
+            links,
+            bus0=bus0,
+            bus1=service,
+            carrier=carrier,
+            efficiency=0.0,
+            p_min_pu=profile.loc[sns, nodes].set_axis(links, axis=1),
+            p_max_pu=profile.loc[sns, nodes].set_axis(links, axis=1),
+            p_nom_extendable=True,
+            lifetime=vehicle_lifetime,
+            **kwargs,
+        )
+        # capacity at a share of one and vehicle lifetime, for the retirement limit
+        # between horizons (add_brownfield.limit_land_transport_retirement)
+        df = n.static("Link")
+        for col, default in (("lt_peak", np.nan), ("lt_lifetime", np.nan)):
+            if col not in df.columns:
+                df[col] = default
+        df.loc[links, "lt_peak"] = peak.loc[nodes].values
+        df.loc[links, "lt_lifetime"] = float(cfg["vehicle_lifetime"])
+        return links, peak
+
+    zev_enabled = cfg["electric"] or cfg["fuel_cell"]
+    if not zev_enabled and zev_min > 0:
+        raise ValueError(
+            "land_transport_endogenous: min_zero_emission_share > 0 needs electric or fuel_cell."
+        )
+
+    # --- battery-electric vehicles
+    if cfg["electric"]:
+        n.add("Carrier", "EV battery") if "EV battery" not in n.carriers.index else None
+        n.add(
+            "Bus",
+            nodes,
+            suffix=" EV battery",
+            location=nodes,
+            carrier="EV battery",
+            unit="MWh_el",
+        )
+        efficiency = temp_eff(
+            options["transport_electric_efficiency"],
+            "EV_lower_degree_factor",
+            "EV_upper_degree_factor",
+        )
+        # same smoothing of the charging demand as add_EVs
+        p_shifted = (p_set + cycling_shift(p_set, 1) + cycling_shift(p_set, 2)) / 3
+        efficiency = efficiency * p_set.div(p_shifted)
+        bev, bev_peak = add_powertrain(
+            "land transport EV",
+            "land transport EV",
+            nodes + " EV battery",
+            efficiency,
+        )
+        # BEV electricity per year at a share of one, MWh/yr
+        bev_energy = (
+            p_set.div(efficiency).loc[sns, nodes].mul(weights, axis=0).sum() / nyears
+        )
+        charger_full = number_cars[nodes] * options["bev_charge_rate"]
+        # charging infrastructure: annual cost per MW of charger at full share
+        charger_cost = (
+            cfg["charging_infrastructure_cost"] * bev_energy / charger_full * nyears
+        )
+        chargers = nodes + " BEV charger"
+        n.add(
+            "Link",
+            chargers,
+            bus0=nodes,
+            bus1=nodes + " EV battery",
+            carrier="BEV charger",
+            p_nom_extendable=True,
+            p_max_pu=avail_profile.loc[sns, nodes].set_axis(chargers, axis=1),
+            efficiency=options["bev_charge_efficiency"],
+            capital_cost=charger_cost.values,
+            lifetime=vehicle_lifetime,
+        )
+        _set_lt_ratio(n, "Link", chargers, charger_full / bev_peak)
+        if options["bev_dsm"]:
+            battery_full = (
+                number_cars[nodes]
+                * options["bev_energy"]
+                * options["bev_dsm_availability"]
+            )
+            n.add(
+                "Store",
+                nodes,
+                suffix=" EV battery",
+                bus=nodes + " EV battery",
+                carrier="EV battery",
+                e_cyclic=True,
+                e_nom_extendable=True,
+                e_max_pu=1,
+                e_min_pu=dsm_profile.loc[sns, nodes].set_axis(
+                    nodes + " EV battery", axis=1
+                ),
+                lifetime=vehicle_lifetime,
+            )
+            _set_lt_ratio(n, "Store", nodes + " EV battery", battery_full / bev_peak)
+            if options["v2g"]:
+                v2g = nodes + " V2G"
+                n.add(
+                    "Link",
+                    v2g,
+                    bus0=nodes + " EV battery",
+                    bus1=nodes,
+                    carrier="V2G",
+                    p_nom_extendable=True,
+                    p_max_pu=avail_profile.loc[sns, nodes].set_axis(v2g, axis=1),
+                    efficiency=options["bev_charge_efficiency"],
+                    lifetime=vehicle_lifetime,
+                )
+                _set_lt_ratio(
+                    n,
+                    "Link",
+                    v2g,
+                    charger_full * options["bev_dsm_availability"] / bev_peak,
+                )
+
+    # --- fuel-cell vehicles, fed by hydrogen refuelling stations
+    if cfg["fuel_cell"]:
+        r = cfg["discount_rate"]
+        lt = cfg["h2_station_lifetime"]
+        annuity = r / (1 - (1 + r) ** -lt)
+        # EUR per (kg/day) -> EUR per MW of H2 throughput (1 kg/day = 33.33/24 kW, LHV)
+        station_capex = cfg["h2_station_capex"] / (33.33 / 24) * 1e3
+        stations = nodes + " H2 refuelling"
+        n.add(
+            "Bus",
+            stations,
+            location=nodes,
+            carrier="H2 refuelling",
+            unit="MWh_LHV",
+        )
+        n.add(
+            "Link",
+            stations,
+            bus0=spatial.h2.nodes,
+            bus1=stations,
+            bus2=nodes,
+            carrier="H2 refuelling",
+            efficiency=1.0,
+            efficiency2=-cfg["h2_station_electricity"],
+            p_nom_extendable=True,
+            capital_cost=station_capex * annuity * nyears,
+            marginal_cost=cfg["h2_station_maintenance"] / 0.03333,
+            lifetime=cfg["h2_station_lifetime"],
+        )
+        efficiency = temp_eff(
+            options["transport_fuel_cell_efficiency"],
+            "ICE_lower_degree_factor",
+            "ICE_upper_degree_factor",
+        )
+        premium = 0.0
+        if cfg["fcev_vehicle_premium"]:
+            fcev, ice = (
+                "Hydrogen fuel cell (passenger cars)",
+                "Liquid fuels ICE (passenger cars)",
+            )
+            if fcev in costs.index and ice in costs.index:
+                # EUR per car and year (annuity + FOM, already times nyears)
+                premium = max(
+                    costs.at[fcev, "capital_cost"] - costs.at[ice, "capital_cost"], 0.0
+                )
+            else:
+                logger.warning(
+                    "land_transport_endogenous: passenger car costs missing in technology-data, "
+                    "FCEV vehicle premium set to zero."
+                )
+        _, fc_peak = _land_transport_fixed_profile(p_set, efficiency)
+        add_powertrain(
+            "land transport fuel cell",
+            "land transport fuel cell",
+            stations,
+            efficiency,
+            capital_cost=(premium * number_cars[nodes] / fc_peak).values,
+        )
+
+    # --- combustion vehicles (reference, no cost); the zero-emission bounds act on them
+    if cfg["ice"]:
+        add_carrier_buses(
+            n=n,
+            carrier="oil",
+            costs=costs,
+            spatial=spatial,
+            options=options,
+            cf_industry=cf_industry,
+        )
+        if spatial.oil.land_transport[0] not in n.buses.index:
+            n.add(
+                "Bus",
+                spatial.oil.land_transport,
+                location=spatial.oil.demand_locations,
+                carrier="land transport oil",
+                unit="land transport",
+            )
+            n.add(
+                "Link",
+                spatial.oil.land_transport,
+                bus0=spatial.oil.nodes,
+                bus1=spatial.oil.land_transport,
+                bus2="co2 atmosphere",
+                carrier="land transport oil",
+                efficiency2=costs.at["oil", "CO2 intensity"],
+                p_nom_extendable=True,
+            )
+        oil_bus0 = (
+            nodes + " land transport oil"
+            if options["regional_oil_demand"]
+            else pd.Index(["EU land transport oil"] * len(nodes))
+        )
+        efficiency = temp_eff(
+            options["transport_ice_efficiency"],
+            "ICE_lower_degree_factor",
+            "ICE_upper_degree_factor",
+        )
+        _, ice_peak = _land_transport_fixed_profile(p_set, efficiency)
+        ice, _ = add_powertrain(
+            "land transport ICE",
+            "land transport ICE",
+            oil_bus0,
+            efficiency,
+        )
+        # bounds on the TOTAL ICE capacity of each node (new + existing vintages);
+        # the new link's bounds are set by set_land_transport_ice_bounds, again after
+        # add_existing_baseyear / add_brownfield have added the vintages
+        df = n.static("Link")
+        for col in ("lt_ice_min", "lt_ice_max"):
+            if col not in df.columns:
+                df[col] = np.nan
+        df.loc[ice, "lt_ice_min"] = ((1 - zev_max) * ice_peak).values
+        df.loc[ice, "lt_ice_max"] = (
+            ((1 - zev_min) * ice_peak).values if zev_enabled else np.inf
+        )
+        set_land_transport_ice_bounds(n)
+    elif zev_max < 1:
+        raise ValueError(
+            "land_transport_endogenous: max_zero_emission_share < 1 needs ice: true."
         )
 
 

@@ -375,6 +375,53 @@ class _SolidBiomassImportConfig(BaseModel):
     )
 
 
+class _LandTransportEndogenousConfig(BaseModel):
+    """Configuration for `sector.land_transport_endogenous` settings."""
+
+    enable: bool = Field(
+        False,
+        description="Endogenous land transport: the model chooses the shares of battery-electric, fuel-cell and combustion vehicles, fixed in every snapshot, instead of the exogenous land_transport_*_share. Vehicles carry no cost (combustion is the reference); BEV and FCEV carry their charging and refuelling infrastructure.",
+    )
+    electric: bool = Field(True, description="Allow battery-electric vehicles.")
+    fuel_cell: bool = Field(True, description="Allow fuel-cell vehicles.")
+    ice: bool = Field(True, description="Allow combustion vehicles.")
+    max_zero_emission_share: float | dict[int, float] = Field(
+        default_factory=lambda: {2020: 0, 2025: 0.05, 2030: 1, 2035: 1, 2040: 1, 2045: 1, 2050: 1},
+        description="Upper bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (policy or fleet bound; the retirement limit between horizons applies in addition).",
+    )
+    min_zero_emission_share: float | dict[int, float] = Field(
+        default_factory=lambda: {2020: 0, 2025: 0.05, 2030: 0, 2035: 0, 2040: 0, 2045: 0, 2050: 0},
+        description="Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum).",
+    )
+    vehicle_lifetime: float = Field(
+        15,
+        description="Vehicle lifetime (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they retire (PyPSA-Eur PR #960), so a powertrain's share can only fall as its vehicles retire.",
+    )
+    car_ages_file: str = Field(
+        "",
+        description="Optional CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv); empty: uniform ages over the vehicle lifetime.",
+    )
+    charging_infrastructure_cost: float = Field(
+        97.0,
+        description="Annualised cost of the charging infrastructure incl. O&M, currency per MWh/yr of BEV electricity, charged to the BEV charger (heuristic in text_docs/land_transport_endogenous).",
+    )
+    fcev_vehicle_premium: bool = Field(
+        True,
+        description="Charge fuel-cell vehicles the difference of their annualised cost to combustion vehicles from technology-data (passenger cars).",
+    )
+    h2_station_capex: float = Field(
+        2000.0, description="Hydrogen refuelling station investment, currency per kg/day of capacity."
+    )
+    h2_station_lifetime: float = Field(15, description="Hydrogen refuelling station lifetime (years).")
+    h2_station_maintenance: float = Field(
+        0.3, description="Hydrogen refuelling station maintenance, currency per kg dispensed."
+    )
+    h2_station_electricity: float = Field(
+        0.09, description="Electricity use of hydrogen refuelling (compression, cooling), MWh_el per MWh_H2."
+    )
+    discount_rate: float = Field(0.07, description="Discount rate for the refuelling station annuity.")
+
+
 class _CorridorConfig(BaseModel):
     """Configuration for the candidate corridors of one carrier."""
 
@@ -679,6 +726,11 @@ class SectorConfig(BaseModel):
             2050: 0,
         },
         description="The share of vehicles that uses internal combustion engines (ICE) in a given year. What is not EV or FCEV is oil-fuelled ICE.",
+    )
+
+    land_transport_endogenous: _LandTransportEndogenousConfig = Field(
+        default_factory=_LandTransportEndogenousConfig,
+        description="Endogenous choice of land-transport powertrains (see `_LandTransportEndogenousConfig`).",
     )
 
     transport_electric_efficiency: float = Field(

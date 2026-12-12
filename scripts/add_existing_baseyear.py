@@ -30,7 +30,7 @@ import powerplantmatching as pm
 import pypsa
 import xarray as xr
 
-from scripts._helpers import nuclear_representation
+from scripts._helpers import nuclear_representation, set_land_transport_ice_bounds
 from scripts.build_energy_totals import cartesian
 from scripts.definitions.heat_system import HeatSystem
 from scripts.prepare_sector_network import cluster_heat_buses, define_spatial
@@ -1133,6 +1133,79 @@ def add_existing_industry(
         )
 
 
+def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) -> None:
+    """
+    Endogenous land transport: add the existing combustion-vehicle fleet as
+    vintages by age, following PyPSA-Eur PR #960 (add_existing_land_transport).
+
+    The base-year ICE capacity (the total allowed by the zero-emission bounds of
+    the base year) is split by build year: from ``car_ages_file`` (shares per
+    country and build year, the format of PR #960's car_ages.csv, i.e. the last two
+    columns "Total" and "Average age" are ignored) or, without it, uniformly over
+    the vehicle lifetime. Build years are grouped in five-year intervals as in the
+    PR (year // 5 * 5 + 4, here capped at baseyear - 1). Each vintage is a fixed
+    link with the driving profile of the new ICE link and the vehicle lifetime;
+    vintages older than the lifetime are left out. add_brownfield carries the
+    vintages forward until they retire.
+    """
+    cfg = options.get("land_transport_endogenous", {})
+    if not cfg.get("enable", False) or not cfg.get("ice", True):
+        return
+    links = n.links
+    ice = links.index[
+        (links.carrier == "land transport ICE")
+        & links.p_nom_extendable
+        & (links.build_year == baseyear)
+    ]
+    if ice.empty:
+        return
+    lifetime = int(cfg["vehicle_lifetime"])
+    total = links.loc[ice, "lt_ice_max"].where(
+        np.isfinite(links.loc[ice, "lt_ice_max"]), links.loc[ice, "lt_peak"]
+    )
+    years = np.arange(baseyear - lifetime + 1, baseyear + 1)
+    countries = links.loc[ice, "bus1"].str[:2]
+    fn = cfg.get("car_ages_file") or ""
+    if fn:
+        ages = pd.read_csv(fn, index_col=0).iloc[:, :-2]
+        ages.columns = ages.columns.astype(int)
+        ages = ages.div(ages.sum(axis=1), axis=0)
+        shares = ages.reindex(countries.values).fillna(ages.mean())
+        shares.index = ice
+    else:
+        shares = pd.DataFrame(1.0 / len(years), index=ice, columns=years)
+    group = {y: min(y // 5 * 5 + 4, baseyear - 1) for y in shares.columns}
+    grouped = shares.T.groupby(group).sum().T
+    for build_year in grouped.columns:
+        if build_year + lifetime <= baseyear:
+            continue
+        names = pd.Index([i.replace(f"-{baseyear}", f"-{build_year}") for i in ice])
+        rename = dict(zip(ice, names))
+        dyn = {
+            attr: n.links_t[attr][ice].rename(columns=rename)
+            for attr in ("efficiency", "p_min_pu", "p_max_pu")
+            if not n.links_t[attr].empty and set(ice).issubset(n.links_t[attr].columns)
+        }
+        n.add(
+            "Link",
+            names,
+            bus0=links.loc[ice, "bus0"].values,
+            bus1=links.loc[ice, "bus1"].values,
+            carrier="land transport ICE",
+            p_nom=(total * grouped[build_year]).values,
+            p_nom_extendable=False,
+            build_year=build_year,
+            lifetime=lifetime,
+            **dyn,
+        )
+        n.links.loc[names, "lt_peak"] = links.loc[ice, "lt_peak"].values
+    set_land_transport_ice_bounds(n)
+    logger.info(
+        f"Added the existing ICE fleet as {len(grouped.columns)} vintage groups "
+        f"({'car ages from ' + fn if fn else 'uniform ages'}, lifetime {lifetime} years)"
+    )
+
+
 def main(
     n: pypsa.Network,
     inputs,
@@ -1148,6 +1221,7 @@ def main(
     # define spatial resolution of carriers
     spatial = define_spatial(n.buses[n.buses.carrier == "AC"].index, options)
     add_build_year_to_new_assets(n, baseyear)
+    add_existing_land_transport(n, baseyear, options)
 
     grouping_years_power = params.existing_capacities["grouping_years_power"]
     grouping_years_heat = params.existing_capacities["grouping_years_heat"]

@@ -1105,3 +1105,32 @@ def nuclear_representation(config: dict) -> str:
             f"got {value!r}"
         )
     return value
+
+
+def set_land_transport_ice_bounds(n) -> None:
+    """
+    Endogenous land transport: the zero-emission share bounds are bounds on the
+    TOTAL ICE capacity of a node (columns ``lt_ice_min``, ``lt_ice_max`` of the new
+    ICE link). Existing vintages (non-extendable ICE links into the same land
+    transport bus) count towards them, so the new link's p_nom_min / p_nom_max are
+    the bounds minus the existing capacity. Called after every step that adds
+    vintages (prepare_sector_network, add_existing_baseyear, add_brownfield).
+    """
+    if "lt_ice_min" not in n.links.columns:
+        return
+    links = n.links[n.links.carrier == "land transport ICE"]
+    new = links.index[links.p_nom_extendable & links.lt_ice_min.notna()]
+    if new.empty:
+        return
+    existing = links.loc[~links.p_nom_extendable].groupby("bus1").p_nom.sum()
+    fixed = links.loc[new, "bus1"].map(existing).fillna(0.0)
+    p_min = (links.loc[new, "lt_ice_min"] - fixed).clip(lower=0.0)
+    p_max = (links.loc[new, "lt_ice_max"] - fixed).clip(lower=0.0)
+    n.links.loc[new, "p_nom_min"] = p_min.values
+    n.links.loc[new, "p_nom_max"] = p_max.values
+    over = fixed > links.loc[new, "lt_ice_max"] + 1e-6
+    if over.any():
+        logger.warning(
+            f"Land transport: existing ICE vintages exceed the ICE bound at {over.sum()} nodes "
+            "(vehicles are not retired early; the zero-emission maximum is not reached there)."
+        )

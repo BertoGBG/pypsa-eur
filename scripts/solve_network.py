@@ -1057,6 +1057,65 @@ def add_battery_constraints(n: pypsa.Network) -> None:
     n.model.add_constraints(lhs == 0, name="Link-charger_ratio")
 
 
+def add_land_transport_share_constraints(n: pypsa.Network) -> None:
+    """
+    Endogenous land transport: the shares of the powertrains of each node add up
+    to one, sum_k p_nom_k / lt_peak_k = 1 over all powertrain links (new and
+    existing vintages) drawing into the node's land-transport bus (see
+    _add_land_transport_endogenous in prepare_sector_network).
+    """
+    if "lt_peak" not in n.links.columns:
+        return
+    pt = n.links[n.links.lt_peak.notna() & (n.links.lt_peak > 0)]
+    if pt.empty:
+        return
+    ext = pt[pt.p_nom_extendable]
+    fixed = (pt.loc[~pt.p_nom_extendable, "p_nom"] / pt.loc[~pt.p_nom_extendable, "lt_peak"]).groupby(
+        pt.loc[~pt.p_nom_extendable, "bus1"]
+    ).sum()
+    p_nom = n.model["Link-p_nom"]
+    for bus, links in ext.groupby("bus1"):
+        lhs = sum(p_nom.loc[name] / links.at[name, "lt_peak"] for name in links.index)
+        rhs = 1.0 - float(fixed.get(bus, 0.0))
+        n.model.add_constraints(lhs == rhs, name=f"Link-lt_share-{bus}")
+    logger.info(f"land transport: powertrain shares add up to one at {ext.bus1.nunique()} nodes")
+
+
+def add_land_transport_ratio_constraints(n: pypsa.Network) -> None:
+    """
+    Endogenous land transport: tie the capacity of the new BEV charger, EV
+    battery (smart charging) and V2G of each node to the capacity of the node's
+    new BEV link, capacity = lt_ratio * p_nom(BEV), so that they scale with the
+    BEV share as in the exogenous add_EVs (prepare_sector_network). The BEV link is
+    the extendable "land transport EV" link drawing from the same EV battery bus.
+    Existing vintages carry their own fixed capacities.
+    """
+    if "lt_ratio" not in n.links.columns and "lt_ratio" not in n.stores.columns:
+        return
+    links = n.links
+    bev = links[(links.carrier == "land transport EV") & links.p_nom_extendable]
+    if bev.empty:
+        return
+    bev_of_bus = pd.Series(bev.index, index=bev.bus0)
+    count = 0
+    for c, attr, bus_col in (("Link", "p", None), ("Store", "e", "bus")):
+        df = n.static(c)
+        if "lt_ratio" not in df.columns:
+            continue
+        sel = df.index[df.lt_ratio.notna() & df[f"{attr}_nom_extendable"]]
+        for name in sel:
+            if c == "Link":  # charger draws into the EV battery bus, V2G out of it
+                ev_bus = df.at[name, "bus1"] if df.at[name, "carrier"] == "BEV charger" else df.at[name, "bus0"]
+            else:
+                ev_bus = df.at[name, bus_col]
+            if ev_bus not in bev_of_bus.index:
+                continue
+            lhs = n.model[f"{c}-{attr}_nom"].loc[name] - float(df.at[name, "lt_ratio"]) * n.model["Link-p_nom"].loc[bev_of_bus[ev_bus]]
+            n.model.add_constraints(lhs == 0, name=f"{c}-lt_ratio-{name}")
+            count += 1
+    logger.info(f"land transport: {count} charger, EV battery and V2G capacities tied to the BEV share")
+
+
 def add_lossy_bidirectional_link_constraints(n: pypsa.Network) -> None:
     if not n.links.p_nom_extendable.any() or not any(n.links.get("reversed", [])):
         return
@@ -1470,6 +1529,8 @@ def extra_functionality(
     add_TES_energy_to_power_ratio_constraints(n)
     add_TES_charger_ratio_constraints(n)
     add_battery_constraints(n)
+    add_land_transport_share_constraints(n)
+    add_land_transport_ratio_constraints(n)
     add_lossy_bidirectional_link_constraints(n)
     add_pipe_retrofit_constraint(n)
     if n._multi_invest:

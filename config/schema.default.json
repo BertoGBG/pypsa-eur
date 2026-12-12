@@ -5368,6 +5368,104 @@
           "description": "The share of vehicles that uses internal combustion engines (ICE) in a given year. What is not EV or FCEV is oil-fuelled ICE.",
           "type": "object"
         },
+        "land_transport_endogenous": {
+          "description": "Configuration for `sector.land_transport_endogenous` settings.",
+          "properties": {
+            "enable": {
+              "default": false,
+              "description": "Endogenous land transport: the model chooses the shares of battery-electric, fuel-cell and combustion vehicles, fixed in every snapshot, instead of the exogenous land_transport_*_share. Vehicles carry no cost (combustion is the reference); BEV and FCEV carry their charging and refuelling infrastructure.",
+              "type": "boolean"
+            },
+            "electric": {
+              "default": true,
+              "description": "Allow battery-electric vehicles.",
+              "type": "boolean"
+            },
+            "fuel_cell": {
+              "default": true,
+              "description": "Allow fuel-cell vehicles.",
+              "type": "boolean"
+            },
+            "ice": {
+              "default": true,
+              "description": "Allow combustion vehicles.",
+              "type": "boolean"
+            },
+            "max_zero_emission_share": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object"
+                }
+              ],
+              "description": "Upper bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (policy or fleet bound; the retirement limit between horizons applies in addition)."
+            },
+            "min_zero_emission_share": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object"
+                }
+              ],
+              "description": "Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum)."
+            },
+            "vehicle_lifetime": {
+              "default": 15,
+              "description": "Vehicle lifetime (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they retire (PyPSA-Eur PR #960), so a powertrain's share can only fall as its vehicles retire.",
+              "type": "number"
+            },
+            "car_ages_file": {
+              "default": "",
+              "description": "Optional CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv); empty: uniform ages over the vehicle lifetime.",
+              "type": "string"
+            },
+            "charging_infrastructure_cost": {
+              "default": 97.0,
+              "description": "Annualised cost of the charging infrastructure incl. O&M, currency per MWh/yr of BEV electricity, charged to the BEV charger (heuristic in text_docs/land_transport_endogenous).",
+              "type": "number"
+            },
+            "fcev_vehicle_premium": {
+              "default": true,
+              "description": "Charge fuel-cell vehicles the difference of their annualised cost to combustion vehicles from technology-data (passenger cars).",
+              "type": "boolean"
+            },
+            "h2_station_capex": {
+              "default": 2000.0,
+              "description": "Hydrogen refuelling station investment, currency per kg/day of capacity.",
+              "type": "number"
+            },
+            "h2_station_lifetime": {
+              "default": 15,
+              "description": "Hydrogen refuelling station lifetime (years).",
+              "type": "number"
+            },
+            "h2_station_maintenance": {
+              "default": 0.3,
+              "description": "Hydrogen refuelling station maintenance, currency per kg dispensed.",
+              "type": "number"
+            },
+            "h2_station_electricity": {
+              "default": 0.09,
+              "description": "Electricity use of hydrogen refuelling (compression, cooling), MWh_el per MWh_H2.",
+              "type": "number"
+            },
+            "discount_rate": {
+              "default": 0.07,
+              "description": "Discount rate for the refuelling station annuity.",
+              "type": "number"
+            }
+          }
+        },
         "transport_electric_efficiency": {
           "default": 53.19,
           "description": "The conversion efficiencies of electric vehicles in transport.",
@@ -8998,6 +9096,104 @@
           ],
           "default": "None",
           "description": "Shell-style glob pattern (see Python's ``fnmatch``) used to select buses for the interactive bus balance plot, e.g. ``DE*`` for German buses. The default value matches no bus name literally, so no plots are generated unless overridden. Set to ``NONE_BY_DEFAULT`` to explicitly disable, or ``null``/empty to include all buses."
+        }
+      }
+    },
+    "_LandTransportEndogenousConfig": {
+      "description": "Configuration for `sector.land_transport_endogenous` settings.",
+      "properties": {
+        "enable": {
+          "default": false,
+          "description": "Endogenous land transport: the model chooses the shares of battery-electric, fuel-cell and combustion vehicles, fixed in every snapshot, instead of the exogenous land_transport_*_share. Vehicles carry no cost (combustion is the reference); BEV and FCEV carry their charging and refuelling infrastructure.",
+          "type": "boolean"
+        },
+        "electric": {
+          "default": true,
+          "description": "Allow battery-electric vehicles.",
+          "type": "boolean"
+        },
+        "fuel_cell": {
+          "default": true,
+          "description": "Allow fuel-cell vehicles.",
+          "type": "boolean"
+        },
+        "ice": {
+          "default": true,
+          "description": "Allow combustion vehicles.",
+          "type": "boolean"
+        },
+        "max_zero_emission_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            }
+          ],
+          "description": "Upper bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (policy or fleet bound; the retirement limit between horizons applies in addition)."
+        },
+        "min_zero_emission_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            }
+          ],
+          "description": "Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum)."
+        },
+        "vehicle_lifetime": {
+          "default": 15,
+          "description": "Vehicle lifetime (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they retire (PyPSA-Eur PR #960), so a powertrain's share can only fall as its vehicles retire.",
+          "type": "number"
+        },
+        "car_ages_file": {
+          "default": "",
+          "description": "Optional CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv); empty: uniform ages over the vehicle lifetime.",
+          "type": "string"
+        },
+        "charging_infrastructure_cost": {
+          "default": 97.0,
+          "description": "Annualised cost of the charging infrastructure incl. O&M, currency per MWh/yr of BEV electricity, charged to the BEV charger (heuristic in text_docs/land_transport_endogenous).",
+          "type": "number"
+        },
+        "fcev_vehicle_premium": {
+          "default": true,
+          "description": "Charge fuel-cell vehicles the difference of their annualised cost to combustion vehicles from technology-data (passenger cars).",
+          "type": "boolean"
+        },
+        "h2_station_capex": {
+          "default": 2000.0,
+          "description": "Hydrogen refuelling station investment, currency per kg/day of capacity.",
+          "type": "number"
+        },
+        "h2_station_lifetime": {
+          "default": 15,
+          "description": "Hydrogen refuelling station lifetime (years).",
+          "type": "number"
+        },
+        "h2_station_maintenance": {
+          "default": 0.3,
+          "description": "Hydrogen refuelling station maintenance, currency per kg dispensed.",
+          "type": "number"
+        },
+        "h2_station_electricity": {
+          "default": 0.09,
+          "description": "Electricity use of hydrogen refuelling (compression, cooling), MWh_el per MWh_H2.",
+          "type": "number"
+        },
+        "discount_rate": {
+          "default": 0.07,
+          "description": "Discount rate for the refuelling station annuity.",
+          "type": "number"
         }
       }
     },
@@ -13767,6 +13963,104 @@
           },
           "description": "The share of vehicles that uses internal combustion engines (ICE) in a given year. What is not EV or FCEV is oil-fuelled ICE.",
           "type": "object"
+        },
+        "land_transport_endogenous": {
+          "description": "Configuration for `sector.land_transport_endogenous` settings.",
+          "properties": {
+            "enable": {
+              "default": false,
+              "description": "Endogenous land transport: the model chooses the shares of battery-electric, fuel-cell and combustion vehicles, fixed in every snapshot, instead of the exogenous land_transport_*_share. Vehicles carry no cost (combustion is the reference); BEV and FCEV carry their charging and refuelling infrastructure.",
+              "type": "boolean"
+            },
+            "electric": {
+              "default": true,
+              "description": "Allow battery-electric vehicles.",
+              "type": "boolean"
+            },
+            "fuel_cell": {
+              "default": true,
+              "description": "Allow fuel-cell vehicles.",
+              "type": "boolean"
+            },
+            "ice": {
+              "default": true,
+              "description": "Allow combustion vehicles.",
+              "type": "boolean"
+            },
+            "max_zero_emission_share": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object"
+                }
+              ],
+              "description": "Upper bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (policy or fleet bound; the retirement limit between horizons applies in addition)."
+            },
+            "min_zero_emission_share": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object"
+                }
+              ],
+              "description": "Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum)."
+            },
+            "vehicle_lifetime": {
+              "default": 15,
+              "description": "Vehicle lifetime (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they retire (PyPSA-Eur PR #960), so a powertrain's share can only fall as its vehicles retire.",
+              "type": "number"
+            },
+            "car_ages_file": {
+              "default": "",
+              "description": "Optional CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv); empty: uniform ages over the vehicle lifetime.",
+              "type": "string"
+            },
+            "charging_infrastructure_cost": {
+              "default": 97.0,
+              "description": "Annualised cost of the charging infrastructure incl. O&M, currency per MWh/yr of BEV electricity, charged to the BEV charger (heuristic in text_docs/land_transport_endogenous).",
+              "type": "number"
+            },
+            "fcev_vehicle_premium": {
+              "default": true,
+              "description": "Charge fuel-cell vehicles the difference of their annualised cost to combustion vehicles from technology-data (passenger cars).",
+              "type": "boolean"
+            },
+            "h2_station_capex": {
+              "default": 2000.0,
+              "description": "Hydrogen refuelling station investment, currency per kg/day of capacity.",
+              "type": "number"
+            },
+            "h2_station_lifetime": {
+              "default": 15,
+              "description": "Hydrogen refuelling station lifetime (years).",
+              "type": "number"
+            },
+            "h2_station_maintenance": {
+              "default": 0.3,
+              "description": "Hydrogen refuelling station maintenance, currency per kg dispensed.",
+              "type": "number"
+            },
+            "h2_station_electricity": {
+              "default": 0.09,
+              "description": "Electricity use of hydrogen refuelling (compression, cooling), MWh_el per MWh_H2.",
+              "type": "number"
+            },
+            "discount_rate": {
+              "default": 0.07,
+              "description": "Discount rate for the refuelling station annuity.",
+              "type": "number"
+            }
+          }
         },
         "transport_electric_efficiency": {
           "default": 53.19,
