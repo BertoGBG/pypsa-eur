@@ -17,9 +17,11 @@ shares, in the same spirit as endogenous shipping:
 - **No vehicle costs.** ICE is the reference. BEV carries the cost of its charging infrastructure, FCEV the
   hydrogen refuelling stations and (optionally) its vehicle premium over ICE from technology-data. The BEV-ICE
   vehicle cost difference is set to zero by decision (it is small after 2030 and zero in 2050).
-- **Fleet turnover as in PyPSA-Eur PR #960.** Vehicles last 15 years; the existing ICE fleet enters as vintages by
-  age (ACEA, *Vehicles on European roads*, 2024); the brownfield step carries every vintage until it retires.
-  The share of a powertrain can therefore fall only as fast as its vehicles retire.
+- **Fleet turnover between two bounds.** The existing fleet enters as vintages by age (ACEA, *Vehicles on European
+  roads*, 2024, as in PyPSA-Eur PR #960). A **maximum age** of 20 years retires vehicles at the latest (lower bound
+  on renewal); a **market cap** of 17 million new vehicles per year limits how fast the fleet can be renewed
+  (upper bound). Between the two, vehicles may **retire early at a cost**: the remaining value of the vehicle, like a
+  scrappage incentive paid by society (Section 3.6).
 - **Smart charging and V2G are kept**, sized with the BEV share exactly as `add_EVs` sizes them with the
   exogenous electric share.
 - **Bounds on the zero-emission share** per year (`max_zero_emission_share`, `min_zero_emission_share`) act on
@@ -34,7 +36,7 @@ shares, in the same spirit as endogenous shipping:
 | Charging infrastructure **cost**, 97 €/MWh charged | heuristic (Section 4.2): NOW/RLI charger siting and power mix, Agora per-point costs, ICCT and Plötz for trucks; only the home wallbox cost is from technology-data | capital cost of the BEV charger link, scaled so the total is 97 € per MWh of BEV electricity whatever the charger size |
 | Charger **power** | `add_EVs` sizing (number of cars × 11 kW at full share), not the heuristic's 3.0 kW per MWh/yr; in the runs this gives 3.25–3.33 kW per MWh/yr, within about 10 % of the heuristic | ratio constraint: charger capacity = fixed ratio × BEV share, on the charging link |
 | H2 refuelling stations | Clean Hydrogen Partnership KPIs (capex, maintenance); lifetime and compression electricity assumed | own link between the H2 bus and the FCEV link |
-| Fleet turnover | PR #960: 15-year lifetime, existing fleet by age (ACEA) | vintages that keep driving until they retire; **no explicit ramp constraint** |
+| Fleet turnover | existing fleet by age (ACEA, as PR #960); maximum age 20 y; market cap 17 M new vehicles/yr (Eurostat `road_eqr_carpda`, 2019 peak 16.2 M) | vintages retire at the maximum age at the latest, or earlier paying their remaining value; new vehicles per horizon at most max(market cap, vehicles reaching the maximum age) |
 | Zero-emission bounds | config, per year | bounds on the total ICE share of each node |
 
 The cost of each powertrain: BEV pays its charging infrastructure; FCEV pays the H2 stations and its vehicle premium
@@ -56,7 +58,7 @@ infrastructure cost; ICE vintages are fixed links that retire with their lifetim
 | Charging infrastructure | annual cost per MWh charged, on the BEV charger | literature-based heuristic for the whole land-transport demand, trucks included (Section 4.2) |
 | H2 stations | own link, shared by cars and trucks | capex, maintenance and compression electricity (Section 4.3) |
 | Smart charging, V2G | kept, sized with the BEV share | unchanged behaviour of `add_EVs` |
-| Fleet turnover | PR #960 approach | the only existing PyPSA-Eur design for a vehicle stock (not merged upstream; last commit April 2024) |
+| Fleet turnover | PR #960's vintages and ages, plus a maximum age (20 y), a market cap (17 M/yr) and early retirement at the remaining value | PR #960 alone (15 y, vehicles must drive until they retire) creates unrealistic turnover waves (Figure 3) and makes late targets infeasible |
 
 ## 3. Formulation
 
@@ -154,28 +156,64 @@ p_nom(V2G) = lt_ratio · p_nom(BEV),   lt_ratio = number_cars · bev_charge_rate
 At a BEV share `s` this gives exactly the capacities of `add_EVs` at electric share `s`. Charger, store and V2G
 have the vehicle lifetime and retire with the BEV cohort they belong to.
 
-### 3.6 Fleet turnover (PR #960)
+### 3.6 Fleet turnover: maximum age, market cap and early retirement
 
-- **Lifetime.** All powertrain links, chargers, EV battery stores and V2G have `vehicle_lifetime` (15 years, as
-  PR #960).
+![Fleet turnover](figures/lte_turnover.png)
+
+*Figure 3. A: the fleet of 2025 by build year, from the ACEA age shares processed as in PR #960 (all cars older than
+10 years spread over 2005-2012, hence 43 % in 2005-09). B: if vehicles can only leave at the maximum age, the new
+vehicles of a horizon equal the vehicles reaching that age (lower bound); with 15 years (PR #960) the cars older than
+15 are replaced at once in the base year and their replacement cohort retires again in 2040 (56 % of the fleet in one
+horizon), with 20 years the waves fall in 2030 and 2050. Bars above the market cap (17 million new cars per year,
+28 % of the fleet per horizon) are turnover the car market has never delivered; with a fixed cap they make the model
+infeasible. C: this branch: vehicles may also retire early, paying their remaining value, so renewal can go up to the
+market cap; the cap is never below the vehicles reaching the maximum age (2030, 2050), so it cannot make the model
+infeasible. Shown for a model that renews at the cap with zero-emission vehicles only (the fastest possible path).*
+
+Why both bounds. A **lower bound** on renewal comes from the age of the vehicles: they leave the fleet at the latest
+at the maximum age. An **upper bound** comes from the car market: in the model countries 11.5-16.2 million new cars
+were registered per year in 2013-2025 (Eurostat `road_eqr_carpda`, UK included), against a fleet of about 305 million
+(`road_eqs_carage`); 17 million per year renews 5.6 % of the fleet per year, 28 % per five-year horizon, and
+reproduces the paper's fast path (28 / 61 / 89 / 100 % zero-emission in 2030-2045) almost exactly. The two bounds
+are only compatible if vehicles can also leave before the maximum age: otherwise the new vehicles of a horizon are
+fixed by the age structure (Figure 3B), the cap can never act and only makes the model infeasible when an age wave
+exceeds it. Early retirement opens the room between the bounds, at a cost.
+
+**Cost of early retirement: the remaining value of the vehicle, a cost to society.** A vehicle retired before its
+maximum age still had a value; retiring it means buying its replacement earlier. The model pays, for every year the
+vehicle would still have driven within the horizon, its annuity: technology-data investment of its powertrain
+(e.g. 31,432 EUR for an ICE passenger car in 2030) times the annuity factor (7 %, technology-data lifetime of 15
+years), about 3,450 EUR per car and year, times the number of cars per MW of the link. In present value this equals
+paying the remaining value of the car at retirement, i.e. the cost of a scrappage incentive that compensates the
+owner for the value of the car before its retirement: a cost to society, not a transfer that the model can ignore.
+Alternatively `early_retirement_cost` can be a fixed value per retired vehicle (a flat incentive), spread over the
+years of the horizon. The vehicles' purchase cost itself is sunk and not counted again.
+
+- **Maximum age.** All powertrain links, chargers, EV battery stores and V2G have `vehicle_lifetime` (20 years).
+  Vintages retire at the latest when `build_year + vehicle_lifetime ≤ year`.
 - **Existing fleet.** In the base year `add_existing_land_transport` splits the base-year ICE capacity (the ICE
   maximum allowed by the zero-emission bounds) by build year with the shares of `car_ages_file` (ACEA 2024, the
   same report and processing as PR #960, Section 4.4), groups build years as the PR does (`y // 5 * 5 + 4`, capped
   at the year before the base year) and adds each group as a fixed link (`p_nom_extendable = False`) with the
-  driving profile and lifetime. Groups older than the lifetime are left out; their share is covered by the new
-  ICE link of the base year.
+  driving profile and lifetime. Groups older than the maximum age are left out; with 20 years and the ACEA data
+  (nothing older than 2005) none is, so the base year has no artificial replacement cohort. The base-year fleet
+  cannot retire early.
 - **Carry-over.** `add_brownfield` copies the previous horizon's links (static data, the `lt_*` columns and the
-  time series) as fixed capacities and removes those with `build_year + lifetime ≤ year`. Vintages keep their
-  fixed profile: like in PR #960, existing vehicles keep driving and are not retired early.
-- **Zero-emission bounds.** `1 − zev_max ≤ Σ s_ICE,i ≤ 1 − zev_min` on the total ICE share of a node. Stored as
-  `lt_ice_min`, `lt_ice_max` on the new ICE link; `set_land_transport_ice_bounds` turns them into `p_nom_min`,
-  `p_nom_max` of the new link by subtracting the existing ICE capacity of the node, after every step that adds
-  vintages. If the vintages alone exceed the maximum, the new link gets zero and a warning is logged: the
-  zero-emission maximum is then not reached at that node.
+  time series) as fixed capacities and removes those with `build_year + lifetime ≤ year`. Then
+  `set_land_transport_retirement` makes every carried-over cohort retirable: its capacity becomes a variable between
+  0 and its existing capacity (no capital cost: sunk), and its early-retirement cost per MW and year
+  (`lt_retire_now`) enters the objective in solve_network. Retired capacity is gone in the next horizon. Vintages
+  that are kept drive their fixed profile.
+- **Market cap.** In each horizon after the first, the new powertrain links of a node may renew at most
+  `max(market_cap / total cars × years since the previous horizon, vehicles reaching the maximum age)` of its fleet
+  (`add_land_transport_market_cap`). The cap is a share of each node's fleet, with the European rate.
+- **Zero-emission bounds.** `1 − zev_max ≤ Σ s_ICE,i ≤ 1 − zev_min` on the total ICE capacity of a node (new link
+  plus kept cohorts), a constraint in solve_network (`add_land_transport_ice_constraints`), since existing ICE
+  capacity is now a variable.
 
-The consequence: the BEV + FCEV share can grow by at most the ICE share that retires between two horizons. There
-is no explicit ramp constraint; this is the only limit on the speed of substitution, and it acts both ways (BEVs
-built in one horizon also keep driving until they retire).
+The consequence: the zero-emission share can grow per horizon by at most the market cap (or the vehicles reaching
+the maximum age, if more), and the model retires combustion vehicles early only when the savings exceed their
+remaining value.
 
 ## 4. Data and sources
 
@@ -285,18 +323,18 @@ whole land-transport fleet (cars carry most of the demand); countries not in the
 
 ![Code map](figures/lte_code_map.png)
 
-*Figure 3. Where the changes sit in the workflow and what each step writes or enforces.*
+*Figure 4. Where the changes sit in the workflow and what each step writes or enforces.*
 
 | File | Function (line) | Change |
 |---|---|---|
 | `scripts/prepare_sector_network.py` | `add_land_transport` (3854) | with `enable: true` calls `_add_land_transport_endogenous` (3920) and returns; the exogenous path is untouched |
 | | `_land_transport_fixed_profile` (3987) | full-fleet fuel profile `F/max F` and its peak |
 | | `_set_lt_ratio` (4003) | writes the `lt_ratio` column |
-| | `_add_land_transport_endogenous` (4018) | buses, powertrain links, charger, EV battery store, V2G, H2 station, oil supply, columns `lt_peak`, `lt_ratio`, `lt_ice_min`, `lt_ice_max` |
-| `scripts/_helpers.py` | `set_land_transport_ice_bounds` (1110) | new ICE link bounds = total ICE bounds − existing ICE |
-| `scripts/add_existing_baseyear.py` | `add_existing_land_transport` (1136), call at the end of `main` (1292) | ICE vintages by age in the base year, added after the heating capacities |
-| `scripts/add_brownfield.py` | threshold exemption (147), call (565) | land-transport assets carried over at any size; ICE bounds again after the carry-over |
-| `scripts/solve_network.py` | `add_land_transport_share_constraints` (1060), `add_land_transport_ratio_constraints` (1084), calls (1532) | shares add up to one; charger, store, V2G tied to the BEV link |
+| | `_add_land_transport_endogenous` (4017) | buses, powertrain links, charger, EV battery store, V2G, H2 station, oil supply, columns `lt_peak`, `lt_ratio`, `lt_ice_min`, `lt_ice_max`, `lt_cap_rate`, `lt_retire_cost` / `lt_retire_value` |
+| `scripts/_helpers.py` | `set_land_transport_retirement` (1110) | after the carry-over: existing cohorts retirable with their cost of the horizon, market cap of the horizon on the new links |
+| `scripts/add_existing_baseyear.py` | `add_existing_land_transport` (1136), call at the end of `main` (1293) | ICE vintages by age in the base year, added after the heating capacities |
+| `scripts/add_brownfield.py` | threshold exemption (147), call of `set_land_transport_retirement` (565) | land-transport assets carried over at any size; early retirement and market cap of the horizon |
+| `scripts/solve_network.py` | `add_land_transport_share_constraints` (1060), `add_land_transport_ice_constraints` (1092), `add_land_transport_market_cap` (1123), `add_land_transport_retirement_cost` (1149), `add_land_transport_ratio_constraints` (1170), calls (1620) | shares add up to one; zero-emission bounds on total ICE; market cap; early-retirement cost in the objective; charger, store, V2G tied to the new BEV link |
 | `config/config.default.yaml` | `sector: land_transport_endogenous` (954) | options, default off |
 | `scripts/lib/validation/config/sector.py` | `_LandTransportEndogenousConfig` (378) | schema; `config/schema.default.json` regenerated |
 | `config/plotting.default.yaml`, `lib/validation/config/plotting.py` | | colours *land transport*, *land transport ICE*, *H2 refuelling* |
@@ -309,12 +347,15 @@ whole land-transport fleet (cars carry most of the demand); countries not in the
 | `electric`, `fuel_cell`, `ice` | `true` | which powertrains the model may choose |
 | `max_zero_emission_share` | 2020: 0, 2025: 0.05, 2030+: 1 | upper bound on BEV + FCEV share |
 | `min_zero_emission_share` | 2025: 0.05, else 0 | lower bound on BEV + FCEV share |
-| `vehicle_lifetime` | 15 | years, vehicles and their charger, EV battery, V2G |
+| `vehicle_lifetime` | 20 | maximum age, years, vehicles and their charger, EV battery, V2G |
+| `market_cap` | 17,000,000 | new vehicles per year in the whole model region; 0 = no cap |
+| `early_retirement` | `true` | existing cohorts may retire before the maximum age (from the second horizon) |
+| `early_retirement_cost` | `remaining_value` | annuity of the vehicle for the years it would still have driven; or a fixed value per vehicle |
 | `car_ages_file` | `""` | age shares of the existing fleet (PR #960 format); empty = uniform over the lifetime |
 | `charging_infrastructure_cost` | 97.0 | € per MWh of BEV electricity per year |
 | `fcev_vehicle_premium` | `true` | FCEV − ICE vehicle cost from technology-data |
 | `h2_station_capex`, `_lifetime`, `_maintenance`, `_electricity` | 2000, 15, 0.3, 0.09 | € per kg/day, years, € per kg, MWh_el per MWh_H2 |
-| `discount_rate` | 0.07 | for the H2 station annuity |
+| `discount_rate` | 0.07 | for the H2 station and vehicle annuities |
 
 ### 5.2 New columns
 
@@ -323,7 +364,11 @@ whole land-transport fleet (cars carry most of the demand); countries not in the
 | `lt_peak` | powertrain links (new and vintages) | capacity at a share of one, `max F` | share constraint |
 | `lt_lifetime` | powertrain links | vehicle lifetime (information) | — |
 | `lt_ratio` | charger, V2G links; EV battery stores | capacity per MW of BEV link | ratio constraint |
-| `lt_ice_min`, `lt_ice_max` | new ICE link | bounds on the total ICE capacity of the node | `set_land_transport_ice_bounds` |
+| `lt_ice_min`, `lt_ice_max` | new ICE link | bounds on the total ICE capacity of the node | `add_land_transport_ice_constraints` |
+| `lt_cap_rate` | powertrain links | market cap, share of the fleet per year | `set_land_transport_retirement` |
+| `lt_cap_share` | new powertrain links | market cap of the horizon (rate × years) | `add_land_transport_market_cap` |
+| `lt_retire_cost` / `lt_retire_value` | powertrain links | vehicle annuity per MW and year / fixed value per MW | `set_land_transport_retirement` |
+| `lt_retire_now` | retirable cohorts | early-retirement cost per MW and year in this horizon | `add_land_transport_retirement_cost` |
 
 ### 5.3 Key code
 
@@ -376,7 +421,7 @@ Launch: `cluster/run_snakemake_lte_local.sh` (one SLURM allocation, local execut
    threshold (same 10 MW) would likewise drop small cohorts between horizons. Fixed in `b538a6af`: the vintages are
    added last, and land-transport assets are carried over at any size.
 
-### 6.1 Results (after the fixes, job 12681965)
+### 6.1 Results (job 12681965, before early retirement and the market cap: maximum age 15 years, vehicles drive until they retire)
 
 All per-node checks pass: in 2025 the ICE share is exactly 95 % at every node, and the shares add up to one at every
 node, horizon and scenario.
@@ -405,7 +450,7 @@ node, horizon and scenario.
 
 ![Results](figures/lte_results.png)
 
-*Figure 4. A, B: powertrain shares weighted by distance driven, with the ICE share of the paper's slow and fast
+*Figure 5. A, B: powertrain shares weighted by distance driven, with the ICE share of the paper's slow and fast
 paths. C: system cost per horizon; the old cases and `lte_regression` pay no charging infrastructure.*
 
 - **The mechanism reproduces the old model in 2025** (526.93 vs 526.90 bn€, identical fuel use).
@@ -423,15 +468,13 @@ paths. C: system cost per horizon; the old cases and `lte_regression` pay no cha
 
 ## 7. Points for review
 
-1. **The 2025 ICE cohort.** In the base year every ICE car older than the lifetime (built before 2011: 48 % of
-   the fleet on average, 12-78 % by country, in the ACEA data) is replaced by the new ICE link of 2025, which then lasts until 2040. This
-   follows from PR #960's approach but locks in more ICE than five years of sales (about one third of the fleet)
-   would. Options: spread the replacement over the first horizons, or let vehicles older than the lifetime retire
-   gradually.
-2. **Vintages keep driving** (fixed profile, as PR #960); no early retirement. With an exogenous path this makes
-   late targets unreachable: `lte_regression` misses 100 % in 2050 because of the ICE built in 2040 (Section 6.1).
-   Alternatives: `p_min_pu = 0` for vintages (they may idle, but would then still count in the share constraint as
-   capacity), or early retirement at a cost.
+1. **The 2030 age wave.** PR #960's processing spreads all cars older than 10 years over 2005-2012, so 43 % of the
+   fleet is built in 2005-09 and reaches 20 years in 2030 (Figure 3); the cap is then raised to these 40 %, and the
+   2030 cohort retires again in 2050. Eurostat's age classes (17 % over 20 years, 37 % between 10 and 20) would give
+   a smoother start; kept as PR #960 by decision.
+2. **Early-retirement cost.** Remaining value (annuity of the vehicle for the years it would still have driven) by
+   default; a fixed value per vehicle (a flat scrappage incentive) is available. Both are a cost to society.
+   Retired BEV cohorts keep their chargers, EV batteries and V2G (sunk).
 3. **Car ages for the whole fleet.** Trucks are 20 % of road energy and have a different age structure
    (`truck_ages.csv` exists). Splitting trucks would need a separate demand, which PyPSA-Eur does not have.
 4. **ACEA data end in 2022**; 2023-2024 registrations are missing from the age shares (they fall to the new 2025

@@ -242,8 +242,117 @@ def results():
     save(fig, "lte_results.png")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+def turnover():
+    """Fleet turnover: lower bound (maximum age), upper bound (market cap), peaks, and early retirement at a cost."""
+    d = pd.read_csv(HERE / "car_ages.csv", index_col=0)
+    sh = d.iloc[:, :-2]
+    sh.columns = sh.columns.astype(int)
+    sh = sh.div(sh.sum(axis=1), axis=0)
+    w = d["Total"] / d["Total"].sum()
+    eu = sh.mul(w, axis=0).sum()                                   # ACEA, PR #960 processing, fleet-weighted
+    grp = eu.groupby(lambda y: min(y // 5 * 5 + 4, 2024)).sum()   # model build-year groups
+    H = [2025, 2030, 2035, 2040, 2045, 2050]
+    CAP = 17e6 / 305.5e6 * 5 * 100                                 # % of the fleet per 5-year horizon
+
+    def mustrun(L):                                                # no early retirement: new = aged out
+        g = grp * 95.0
+        g[2024] += 5.0                                             # BEVs of 2025 (all young)
+        drop = g[[b for b in g.index if b + L <= 2025]].sum()
+        g = g[[b for b in g.index if b + L > 2025]]
+        coh, rows = {2025: drop}, [drop]
+        for t in H[1:]:
+            f = g[[b for b in g.index if b + L <= t]].sum() + sum(v for h, v in coh.items() if h + L <= t)
+            g = g[[b for b in g.index if b + L > t]]
+            coh = {h: v for h, v in coh.items() if h + L > t}
+            coh[t] = f
+            rows.append(f)
+        return rows
+
+    def design(L=20):                                              # early retirement at a cost, cap = max(cap, aged out)
+        ice = grp * 95.0
+        bev = pd.Series({2024: 5.0})
+        coh = {}                                                   # model-built ZEV cohorts
+        forced_l, early_l, zev_l = [0.0], [0.0], [5.0]
+        for t in H[1:]:
+            f_ice = ice[[b for b in ice.index if b + L <= t]].sum()
+            f_bev = bev[[b for b in bev.index if b + L <= t]].sum() + sum(v for h, v in coh.items() if h + L <= t)
+            ice = ice[[b for b in ice.index if b + L > t]]
+            bev = bev[[b for b in bev.index if b + L > t]]
+            coh = {h: v for h, v in coh.items() if h + L > t}
+            forced = f_ice + f_bev
+            upper = max(CAP, forced)
+            early = min(upper - forced, ice.sum())
+            left = early
+            for b in sorted(ice.index):                            # oldest combustion cars first
+                take = min(ice[b], left)
+                ice[b] -= take
+                left -= take
+            coh[t] = forced + early                                # all new vehicles zero-emission
+            forced_l.append(forced)
+            early_l.append(early)
+            zev_l.append(100.0 - ice.sum())
+        return forced_l, early_l, zev_l
+
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 3.9), facecolor="white", gridspec_kw={"width_ratios": [0.75, 1.25, 1.25]})
+    ax = axes[0]
+    labels = ["2005-09", "2010-14", "2015-19", "2020-22"]
+    ax.bar(labels, 100 * grp.values, color=C_ICE_OLD, edgecolor="white")
+    for i, v in enumerate(100 * grp.values):
+        ax.text(i, v + 0.8, f"{v:.0f}%", ha="center", fontsize=8)
+    ax.set_title("A  Fleet in 2025 by build year\n    (ACEA 2024, PR #960 processing)", fontsize=9, loc="left")
+    ax.set_ylabel("% of the fleet")
+    ax.set_ylim(0, 50)
+
+    ax = axes[1]
+    x = np.arange(len(H))
+    m15, m20 = mustrun(15), mustrun(20)
+    for off, vals, c, lab in ((-0.2, m15, "#9a9a9a", "maximum age 15 y (PR #960)"), (0.2, m20, "#4d4d4d", "maximum age 20 y")):
+        bars = ax.bar(x + off, vals, width=0.38, color=c, edgecolor="white", label=lab)
+        for xi, v in zip(x + off, vals):
+            if v > CAP + 0.5:
+                ax.text(xi, v + 1, f"{v:.0f}", ha="center", fontsize=7.5, color=ORANGE, weight="bold")
+    ax.bar(x[0] - 0.2, m15[0], width=0.38, color="none", edgecolor="#555", hatch="///", lw=0)
+    ax.axhline(CAP, color=BLUE, lw=1.6, ls="--")
+    ax.text(5.45, CAP + 1, "upper bound: 17 M new cars/yr", color=BLUE, fontsize=7.5, ha="right")
+    ax.annotate("cars older than 15 y replaced\nat once in the base year", xy=(-0.2, m15[0]), xytext=(0.35, 50),
+                fontsize=7, color=INK2, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7))
+    ax.set_xticks(x, [str(h) for h in H])
+    ax.set_ylim(0, 62)
+    ax.set_ylabel("% of the fleet retired (= new vehicles)")
+    ax.set_title("B  Without early retirement: new vehicles = cars reaching the\n    maximum age (lower bound); peaks above the market (orange)", fontsize=9, loc="left")
+    ax.legend(frameon=False, fontsize=7.5, loc="upper right", bbox_to_anchor=(1.0, 0.86))
+
+    ax = axes[2]
+    forced, early, zev = design(20)
+    ax.bar(x[1:], forced[1:], width=0.6, color="#4d4d4d", edgecolor="white", label="reaching 20 y (forced)")
+    ax.bar(x[1:], early[1:], bottom=forced[1:], width=0.6, color=ORANGE_PALE, edgecolor=ORANGE, hatch="//",
+           label="early retirement, paid (remaining value)")
+    upper = [max(CAP, f) for f in forced]
+    ax.step(np.r_[x[1:] - 0.5, x[-1] + 0.5], np.r_[upper[1:], upper[-1]], where="post", color=BLUE, lw=1.6, ls="--",
+            label="upper bound: max(17 M/yr, forced)")
+    ax2 = ax.twinx()
+    ax2.plot(x, zev, color=GREEN, marker="o", ms=4, lw=1.6, label="zero-emission share (all new ZEV)")
+    ax2.plot(x, [5, 28, 61, 89, 100, 100], color=GREEN, ls=":", lw=1.2, label="paper fast path")
+    ax2.set_ylim(0, 105)
+    ax2.set_ylabel("zero-emission share, %", color=GREEN)
+    ax2.spines[["top"]].set_visible(False)
+    ax.set_xticks(x, [str(h) for h in H])
+    ax.set_ylim(0, 62)
+    ax.set_ylabel("% of the fleet renewed")
+    ax.set_title("C  This branch: cars may retire early at a cost, between the\n    lower bound and the market cap (model renewing at the cap)", fontsize=9, loc="left")
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=6.8, loc="upper left")
+    for a in axes:
+        a.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    save(fig, "lte_turnover.png")
+
+
 if __name__ == "__main__":
     concept()
     code_map()
     time_averaging()
+    turnover()
     results()
