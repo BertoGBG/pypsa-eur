@@ -25,6 +25,21 @@ shares, in the same spirit as endogenous shipping:
 - **Bounds on the zero-emission share** per year (`max_zero_emission_share`, `min_zero_emission_share`) act on
   the total ICE capacity of each node, vintages included.
 
+### 1.1 What comes from where (in short)
+
+| Element | Source | Where in the model |
+|---|---|---|
+| FCEV vehicle premium | technology-data: FCEV car − ICE car (annuity + FOM) | capital cost of the FCEV powertrain link |
+| BEV vehicle premium | **none**: BEV − ICE car set to 0 by decision | — |
+| Charging infrastructure **cost**, 97 €/MWh charged | heuristic (Section 4.2): NOW/RLI charger siting and power mix, Agora per-point costs, ICCT and Plötz for trucks; only the home wallbox cost is from technology-data | capital cost of the BEV charger link, scaled so the total is 97 € per MWh of BEV electricity whatever the charger size |
+| Charger **power** | `add_EVs` sizing (number of cars × 11 kW at full share), not the heuristic's 3.0 kW per MWh/yr; in the runs this gives 3.25–3.33 kW per MWh/yr, within about 10 % of the heuristic | ratio constraint: charger capacity = fixed ratio × BEV share, on the charging link |
+| H2 refuelling stations | Clean Hydrogen Partnership KPIs (capex, maintenance); lifetime and compression electricity assumed | own link between the H2 bus and the FCEV link |
+| Fleet turnover | PR #960: 15-year lifetime, existing fleet by age (ACEA) | vintages that keep driving until they retire; **no explicit ramp constraint** |
+| Zero-emission bounds | config, per year | bounds on the total ICE share of each node |
+
+The cost of each powertrain: BEV pays its charging infrastructure; FCEV pays the H2 stations and its vehicle premium
+(not the EV chargers); ICE pays nothing.
+
 ![Concept](figures/lte_concept.png)
 
 *Figure 1. A: today, one fixed load per powertrain. B: with the option, per node; yellow and pink boxes carry the
@@ -114,7 +129,8 @@ ICE carries no cost. Relative to it:
   charged, `c = 97 €/MWh` (`charging_infrastructure_cost`, Section 4.2). The charger of node *i* is sized as in
   `add_EVs` (`number_cars × bev_charge_rate` at full share), so its capital cost per MW is
   `c · E_BEV,i / P_charger,i · nyears`, with `E_BEV,i` the BEV electricity per year at full share: at any share the
-  charger costs `c` per MWh of BEV electricity.
+  charger costs `c` per MWh of BEV electricity. The heuristic's installed power (3.0 kW per MWh/yr) is not imposed;
+  the `add_EVs` sizing gives 3.25–3.33 kW per MWh/yr in the test runs, consistent with it.
 - **FCEV:** the vehicle premium `max(capital_cost(FCEV car) − capital_cost(ICE car), 0)` per car and year
   (technology-data rows *Hydrogen fuel cell (passenger cars)* and *Liquid fuels ICE (passenger cars)*, annuity
   plus FOM), times the number of cars, per MW of FCEV link at full share; and the **refuelling station** link from
@@ -157,7 +173,9 @@ have the vehicle lifetime and retire with the BEV cohort they belong to.
   vintages. If the vintages alone exceed the maximum, the new link gets zero and a warning is logged: the
   zero-emission maximum is then not reached at that node.
 
-The consequence: the BEV + FCEV share can grow by at most the ICE share that retires between two horizons.
+The consequence: the BEV + FCEV share can grow by at most the ICE share that retires between two horizons. There
+is no explicit ramp constraint; this is the only limit on the speed of substitution, and it acts both ways (BEVs
+built in one horizon also keep driving until they retire).
 
 ## 4. Data and sources
 
@@ -242,8 +260,8 @@ whole land-transport fleet (cars carry most of the demand); countries not in the
 | | `_set_lt_ratio` (4003) | writes the `lt_ratio` column |
 | | `_add_land_transport_endogenous` (4018) | buses, powertrain links, charger, EV battery store, V2G, H2 station, oil supply, columns `lt_peak`, `lt_ratio`, `lt_ice_min`, `lt_ice_max` |
 | `scripts/_helpers.py` | `set_land_transport_ice_bounds` (1110) | new ICE link bounds = total ICE bounds − existing ICE |
-| `scripts/add_existing_baseyear.py` | `add_existing_land_transport` (1136), call (1227) | ICE vintages by age in the base year |
-| `scripts/add_brownfield.py` | call (557) | ICE bounds again after the carry-over |
+| `scripts/add_existing_baseyear.py` | `add_existing_land_transport` (1136), call at the end of `main` (1292) | ICE vintages by age in the base year, added after the heating capacities |
+| `scripts/add_brownfield.py` | threshold exemption (147), call (565) | land-transport assets carried over at any size; ICE bounds again after the carry-over |
 | `scripts/solve_network.py` | `add_land_transport_share_constraints` (1060), `add_land_transport_ratio_constraints` (1084), calls (1532) | shares add up to one; charger, store, V2G tied to the BEV link |
 | `config/config.default.yaml` | `sector: land_transport_endogenous` (954) | options, default off |
 | `scripts/lib/validation/config/sector.py` | `_LandTransportEndogenousConfig` (378) | schema; `config/schema.default.json` regenerated |
@@ -318,8 +336,56 @@ Launch: `cluster/run_snakemake_lte_local.sh` (one SLURM allocation, local execut
    zero-emission bounds, charger/store/V2G ratios and FCEV premium went to the wrong nodes (GB4 was held at 64.5 %
    ICE in 2025 instead of 95 %). The demand itself was always right: each link takes its profile and peak by node
    name. Fixed in `ffe60df2` by reindexing every per-node series to `nodes`.
+3. Upstream `add_heating_capacities_installed_before_baseyear` removes **every** link whose name contains a heating
+   grouping year and whose capacity is below `existing_capacities: threshold_capacity` (10 MW): small vehicle
+   vintages such as `GB4 0AC land transport ICE-2019` were deleted after the bounds had counted them. The brownfield
+   threshold (same 10 MW) would likewise drop small cohorts between horizons. Fixed in `b538a6af`: the vintages are
+   added last, and land-transport assets are carried over at any size.
 
-<!-- RESULTS -->
+### 6.1 Results (after the fixes, job 12681965)
+
+All per-node checks pass: in 2025 the ICE share is exactly 95 % at every node, and the shares add up to one at every
+node, horizon and scenario.
+
+| EV share of distance driven | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
+|---|---|---|---|---|---|---|
+| paper slow path (`ui_slow`) | 5 % | 20 % | 45 % | 70 % | 85 % | 100 % |
+| paper fast path (`ui_fast`) | 5 % | 28 % | 61 % | 89 % | 100 % | 100 % |
+| `lte_regression` | 5 % | 19 % | 41 % | 70 % | 76 % | 78 % |
+| `lte_endogenous` | 5 % | 25 % | 49 % | 99 % | 100 % | 100 % |
+
+| Land-transport oil, TWh | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
+|---|---|---|---|---|---|---|
+| `ui_slow` | 3,097 | 2,608 | 1,793 | 978 | 489 | 0 |
+| `ui_fast` | 3,097 | 2,347 | 1,271 | 359 | 0 | 0 |
+| `lte_regression` | 3,097 | 2,632 | 1,922 | 978 | 775 | 709 |
+| `lte_endogenous` | 3,097 | 2,455 | 1,680 | 28 | 0 | 0 |
+
+| System cost (objective), bn€/yr | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
+|---|---|---|---|---|---|---|
+| `ui_slow` | 526.9 | 410.8 | 431.0 | 409.5 | 254.3 | 211.5 |
+| `ui_fast` | 526.9 | 402.0 | 387.0 | 355.0 | 241.5 | 238.6 |
+| `lte_regression` | 526.9 | 411.6 | 442.3 | 405.1 | 289.7 | 282.1 |
+| `lte_endogenous` | 531.8 | 425.0 | 443.5 | 358.2 | 279.6 | 266.4 |
+| `lte_endogenous` without chargers | 526.9 | 400.7 | 395.9 | 260.8 | 181.4 | 168.2 |
+
+![Results](figures/lte_results.png)
+
+*Figure 4. A, B: powertrain shares weighted by distance driven, with the ICE share of the paper's slow and fast
+paths. C: system cost per horizon; the old cases and `lte_regression` pay no charging infrastructure.*
+
+- **The mechanism reproduces the old model in 2025** (526.93 vs 526.90 bn€, identical fuel use).
+- **Free choice electrifies as fast as the fleet allows.** In 2030 and 2035 the BEV share is exactly 1 − the ICE
+  vehicles still in service (24.7 % of a possible 25.5 %; 48.5 % of 48.5 %): fleet turnover binds. That is slower
+  than the paper's fast path (28 %, 61 %), which ignores the vehicle stock, and faster from 2040 (99 % vs 89 %).
+  Fuel cells are never chosen.
+- **The slow path is not feasible with fleet turnover.** Pinned to 70 % in 2040, `lte_regression` must build 22 %
+  new ICE in 2040; those vehicles drive until 2055, so 2045 and 2050 cannot reach the path (76 %, 78 %) and burn
+  775 and 709 TWh of oil.
+- **Costs.** Without the charging infrastructure (which the old cases do not pay), `lte_endogenous` costs about as
+  much as `ui_fast` in 2030, 9 bn€ more in 2035 and much less from 2040 (261 vs 355 bn€ in 2040, 168 vs 239 in
+  2050). The 2045-2050 gap, with both systems fully electric, presumably comes from what the pathways built earlier
+  (liquid fuels and electrolysis); **not yet decomposed by technology**.
 
 ## 7. Points for review
 
@@ -328,8 +394,10 @@ Launch: `cluster/run_snakemake_lte_local.sh` (one SLURM allocation, local execut
    follows from PR #960's approach but locks in more ICE than five years of sales (about one third of the fleet)
    would. Options: spread the replacement over the first horizons, or let vehicles older than the lifetime retire
    gradually.
-2. **Vintages keep driving** (fixed profile, as PR #960); no early retirement. Alternative: `p_min_pu = 0` for
-   vintages (they may idle, but would then still count in the share constraint as capacity).
+2. **Vintages keep driving** (fixed profile, as PR #960); no early retirement. With an exogenous path this makes
+   late targets unreachable: `lte_regression` misses 100 % in 2050 because of the ICE built in 2040 (Section 6.1).
+   Alternatives: `p_min_pu = 0` for vintages (they may idle, but would then still count in the share constraint as
+   capacity), or early retirement at a cost.
 3. **Car ages for the whole fleet.** Trucks are 20 % of road energy and have a different age structure
    (`truck_ages.csv` exists). Splitting trucks would need a separate demand, which PyPSA-Eur does not have.
 4. **ACEA data end in 2022**; 2023-2024 registrations are missing from the age shares (they fall to the new 2025

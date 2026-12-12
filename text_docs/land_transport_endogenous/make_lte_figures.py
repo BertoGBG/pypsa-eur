@@ -212,25 +212,30 @@ def results():
         print("no", f, "- skipping results figure")
         return
     d = pd.read_csv(f)
-    fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.3), facecolor="white")
-    for ax, run in zip(axes[:2], ["lte_regression", "lte_endogenous"]):
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.6), facecolor="white")
+    for ax, run, title in zip(axes[:2], ["lte_regression", "lte_endogenous"],
+                              ["A  lte_regression (ZEV share pinned to the slow path)", "B  lte_endogenous (free from 2030)"]):
         x = d[d.run == run].set_index("year")
         bottom = np.zeros(len(x))
-        for col, c, lab in (("ICE existing", C_ICE_OLD, "ICE, built before this horizon"),
-                            ("ICE new", C_ICE, "ICE, built this horizon"),
+        for col, c, lab in (("ICE existing", C_ICE_OLD, "ICE built in earlier horizons"),
+                            ("ICE new", C_ICE, "ICE built this horizon"),
                             ("BEV", C_EV, "BEV"), ("FCEV", C_FC, "FCEV")):
             ax.bar(x.index, 100 * x[col], bottom=bottom, width=3.2, color=c, edgecolor="white", lw=1, label=lab)
             bottom += 100 * x[col].values
-        if "ZEV slow path" in x:
-            ax.plot(x.index, 100 * (1 - x["ZEV slow path"]), color=INK, lw=1, ls="--", marker="_", label="1 − slow ZEV path")
-        ax.set_title(run, fontsize=9, loc="left"); ax.set_ylim(0, 100); ax.set_ylabel("% of land transport (energy-weighted)")
-    axes[0].legend(frameon=False, fontsize=7, loc="lower left")
+        for col, ls, lab in (("ZEV slow path", "--", "paper slow path (ui_slow)"), ("ZEV fast path", ":", "paper fast path (ui_fast)")):
+            ax.plot(x.index, 100 * (1 - x[col]), color=INK, lw=1.2, ls=ls, marker="_", ms=10, label=f"ICE share, {lab}")
+        ax.set_title(title, fontsize=9, loc="left"); ax.set_ylim(0, 100); ax.set_ylabel("% of distance driven")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=7.5, loc="lower center", ncol=6, bbox_to_anchor=(0.36, -0.07))
     x = d.pivot(index="year", columns="run", values="objective bn")
-    for run, c in (("ui_slow", INK2), ("lte_regression", BLUE), ("lte_endogenous", GREEN)):
+    e = d[d.run == "lte_endogenous"].set_index("year")
+    for run, c, ls in (("ui_slow", INK2, "--"), ("ui_fast", INK2, ":"), ("lte_regression", BLUE, "-"), ("lte_endogenous", GREEN, "-")):
         if run in x:
-            axes[2].plot(x.index, x[run], marker="o", ms=3, color=c, label=run)
-    axes[2].set_title("system cost per horizon", fontsize=9, loc="left"); axes[2].set_ylabel("bn EUR/yr")
-    axes[2].legend(frameon=False, fontsize=7.5)
+            axes[2].plot(x.index, x[run], marker="o", ms=3, color=c, ls=ls, label=run)
+    axes[2].plot(e.index, e["objective bn"] - e["charger capex bn"], marker="o", ms=3, color=GREEN, ls="--",
+                 label="lte_endogenous without chargers")
+    axes[2].set_title("C  system cost per horizon (objective)", fontsize=9, loc="left"); axes[2].set_ylabel("bn EUR/yr")
+    axes[2].legend(frameon=False, fontsize=7)
     for a in axes:
         a.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
