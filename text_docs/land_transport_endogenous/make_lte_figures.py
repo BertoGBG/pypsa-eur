@@ -207,40 +207,42 @@ def time_averaging():
 
 # ---------------------------------------------------------------------------------------------------------------------
 def results():
-    f = OUT / "lte_results.csv"
+    """Test results with early retirement and the market cap (figures/lte_retire.csv, cluster/lte_retire.py)."""
+    f = OUT / "lte_retire.csv"
     if not f.exists():
         print("no", f, "- skipping results figure")
         return
     d = pd.read_csv(f)
+    fast = [5, 28, 61, 89, 100, 100]
+    slow = [5, 20, 45, 70, 85, 100]
     fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.6), facecolor="white")
-    for ax, run, title in zip(axes[:2], ["lte_regression", "lte_endogenous"],
-                              ["A  lte_regression (ZEV share pinned to the slow path)", "B  lte_endogenous (free from 2030)"]):
+    titles = {"lte_endogenous": "A  lte_endogenous (unlimited imports, free choice)",
+              "lte_early": "B  lte_early (independence 2036, free choice)",
+              "lte_regression": "C  lte_regression (slow path pinned)"}
+    for ax, run in zip(axes, ["lte_endogenous", "lte_early", "lte_regression"]):
         x = d[d.run == run].set_index("year")
-        bottom = np.zeros(len(x))
-        for col, c, lab in (("ICE existing", C_ICE_OLD, "ICE built in earlier horizons"),
-                            ("ICE new", C_ICE, "ICE built this horizon"),
-                            ("BEV", C_EV, "BEV"), ("FCEV", C_FC, "FCEV")):
-            ax.bar(x.index, 100 * x[col], bottom=bottom, width=3.2, color=c, edgecolor="white", lw=1, label=lab)
-            bottom += 100 * x[col].values
-        for col, ls, lab in (("ZEV slow path", "--", "paper slow path (ui_slow)"), ("ZEV fast path", ":", "paper fast path (ui_fast)")):
-            ax.plot(x.index, 100 * (1 - x[col]), color=INK, lw=1.2, ls=ls, marker="_", ms=10, label=f"ICE share, {lab}")
-        ax.set_title(title, fontsize=9, loc="left"); ax.set_ylim(0, 100); ax.set_ylabel("% of distance driven")
-    h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, fontsize=7.5, loc="lower center", ncol=6, bbox_to_anchor=(0.36, -0.07))
-    x = d.pivot(index="year", columns="run", values="objective bn")
-    e = d[d.run == "lte_endogenous"].set_index("year")
-    for run, c, ls in (("ui_slow", INK2, "--"), ("ui_fast", INK2, ":"), ("lte_regression", BLUE, "-"), ("lte_endogenous", GREEN, "-")):
-        if run in x:
-            axes[2].plot(x.index, x[run], marker="o", ms=3, color=c, ls=ls, label=run)
-    axes[2].plot(e.index, e["objective bn"] - e["charger capex bn"], marker="o", ms=3, color=GREEN, ls="--",
-                 label="lte_endogenous without chargers")
-    axes[2].set_title("C  system cost per horizon (objective)", fontsize=9, loc="left"); axes[2].set_ylabel("bn EUR/yr")
-    axes[2].legend(frameon=False, fontsize=7)
-    for a in axes:
-        a.spines[["top", "right"]].set_visible(False)
+        yrs = x.index.values
+        ax.bar(yrs, 100 * x["BEV"], width=3.2, color=C_EV, edgecolor="white", label="BEV")
+        ax.bar(yrs, 100 * x["FCEV"], bottom=100 * x["BEV"], width=3.2, color=C_FC, edgecolor="white", label="FCEV")
+        ax.bar(yrs, 100 * x["ICE"], bottom=100 * (x["BEV"] + x["FCEV"]), width=3.2, color=C_ICE, edgecolor="white", label="ICE")
+        if "retired early" in x:
+            r = x["retired early"].fillna(0)
+            ax.bar(yrs, 100 * r, bottom=100 * (1 - x["ICE"]) - 100 * r, width=3.2, color="none", edgecolor=ORANGE,
+                   hatch="///", lw=0, label="retired early this horizon")
+        H = [2025, 2030, 2035, 2040, 2045, 2050]
+        ax.plot(H, fast, color=INK, ls=":", lw=1.2, marker="_", ms=9, label="paper fast path (ZEV)")
+        ax.plot(H, slow, color=INK, ls="--", lw=1.0, marker="_", ms=9, label="paper slow path (ZEV)")
+        if run == "lte_regression":
+            ax.text(2050, 50, "2050\ninfeasible:\npinned 100 %\nvs market cap", ha="center", fontsize=7, color=ORANGE)
+        ax.set_title(titles[run], fontsize=9, loc="left")
+        ax.set_ylim(0, 100)
+        ax.set_xticks(H)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("% of distance driven")
+    h, l = axes[2].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=7.5, loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.08))
     fig.tight_layout()
     save(fig, "lte_results.png")
-
 
 # ---------------------------------------------------------------------------------------------------------------------
 def turnover():

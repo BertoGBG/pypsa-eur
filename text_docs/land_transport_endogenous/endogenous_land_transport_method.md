@@ -439,50 +439,60 @@ Launch: `cluster/run_snakemake_lte_local.sh` (one SLURM allocation, local execut
    threshold (same 10 MW) would likewise drop small cohorts between horizons. Fixed in `b538a6af`: the vintages are
    added last, and land-transport assets are carried over at any size.
 
-### 6.1 Results (job 12681965, before early retirement and the market cap: maximum age 15 years, vehicles drive until they retire)
+### 6.1 Results with early retirement and the market cap (job 12695516)
 
-All per-node checks pass: in 2025 the ICE share is exactly 95 % at every node, and the shares add up to one at every
-node, horizon and scenario.
-
-| EV share of distance driven | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
-|---|---|---|---|---|---|---|
-| paper slow path (`ui_slow`) | 5 % | 20 % | 45 % | 70 % | 85 % | 100 % |
-| paper fast path (`ui_fast`) | 5 % | 28 % | 61 % | 89 % | 100 % | 100 % |
-| `lte_regression` | 5 % | 19 % | 41 % | 70 % | 76 % | 78 % |
-| `lte_endogenous` | 5 % | 25 % | 49 % | 99 % | 100 % | 100 % |
-
-| Land-transport oil, TWh | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
-|---|---|---|---|---|---|---|
-| `ui_slow` | 3,097 | 2,608 | 1,793 | 978 | 489 | 0 |
-| `ui_fast` | 3,097 | 2,347 | 1,271 | 359 | 0 | 0 |
-| `lte_regression` | 3,097 | 2,632 | 1,922 | 978 | 775 | 709 |
-| `lte_endogenous` | 3,097 | 2,455 | 1,680 | 28 | 0 | 0 |
-
-| System cost (objective), bn€/yr | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
-|---|---|---|---|---|---|---|
-| `ui_slow` | 526.9 | 410.8 | 431.0 | 409.5 | 254.3 | 211.5 |
-| `ui_fast` | 526.9 | 402.0 | 387.0 | 355.0 | 241.5 | 238.6 |
-| `lte_regression` | 526.9 | 411.6 | 442.3 | 405.1 | 289.7 | 282.1 |
-| `lte_endogenous` | 531.8 | 425.0 | 443.5 | 358.2 | 279.6 | 266.4 |
-| `lte_endogenous` without chargers | 526.9 | 400.7 | 395.9 | 260.8 | 181.4 | 168.2 |
+Defaults: maximum age 20 years, market cap 17 million new vehicles per year (27.8 % of the fleet per horizon),
+early retirement at the remaining value. Three scenarios on the v10 basis (50 nodes, 336 h): `lte_endogenous`
+(unlimited imports, free choice), `lte_early` (independence 2036, the v10 `early_fast` case with endogenous land
+transport instead of the fast transport path) and `lte_regression` (zero-emission share pinned to the slow path).
+`lte_endogenous` and `lte_early` solve all six horizons; `lte_regression` is infeasible in 2050 (below).
 
 ![Results](figures/lte_results.png)
 
-*Figure 5. A, B: powertrain shares weighted by distance driven, with the ICE share of the paper's slow and fast
-paths. C: system cost per horizon; the old cases and `lte_regression` pay no charging infrastructure.*
+*Figure 5. Powertrain shares weighted by distance driven, with the zero-emission share of the paper's fast and slow
+paths; hatched: vehicles retired early in the horizon.*
 
-- **The mechanism reproduces the old model in 2025** (526.93 vs 526.90 bn€, identical fuel use).
-- **Free choice electrifies as fast as the fleet allows.** In 2030 and 2035 the BEV share is exactly 1 − the ICE
-  vehicles still in service (24.7 % of a possible 25.5 %; 48.5 % of 48.5 %): fleet turnover binds. That is slower
-  than the paper's fast path (28 %, 61 %), which ignores the vehicle stock, and faster from 2040 (99 % vs 89 %).
-  Fuel cells are never chosen.
-- **The slow path is not feasible with fleet turnover.** Pinned to 70 % in 2040, `lte_regression` must build 22 %
-  new ICE in 2040; those vehicles drive until 2055, so 2045 and 2050 cannot reach the path (76 %, 78 %) and burn
-  775 and 709 TWh of oil.
-- **Costs.** Without the charging infrastructure (which the old cases do not pay), `lte_endogenous` costs about as
-  much as `ui_fast` in 2030, 9 bn€ more in 2035 and much less from 2040 (261 vs 355 bn€ in 2040, 168 vs 239 in
-  2050). The 2045-2050 gap, with both systems fully electric, presumably comes from what the pathways built earlier
-  (liquid fuels and electrolysis); **not yet decomposed by technology**.
+| Zero-emission share | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
+|---|---|---|---|---|---|---|
+| paper slow path | 5 % | 20 % | 45 % | 70 % | 85 % | 100 % |
+| paper fast path | 5 % | 28 % | 61 % | 89 % | 100 % | 100 % |
+| `lte_endogenous` | 5 % | 37 % | 57 % | 81 % | 92 % | 100 % |
+| `lte_early` | 5 % | 44 % | 65 % | 89 % | 100 % | 100 % |
+| `lte_regression` | 5 % | 20 % | 45 % | 70 % | 85 % | infeasible |
+
+| New vehicles (share of fleet) / early retirement | 2030 | 2035 | 2040 | 2045 | 2050 |
+|---|---|---|---|---|---|
+| new vehicles, `lte_endogenous` and `lte_early` | 39.5 % | 20.5 % | 23.8 % | 16.1 % | 39.5 % |
+| market cap of the horizon | 27.8 % (raised to the 39.5 % reaching 20 y) | 27.8 % | 27.8 % | 27.8 % | 27.8 % (raised) |
+| retired early, `lte_endogenous` and `lte_early` | 0 | 0 | 0 | 0 | 0 |
+| retired early, `lte_regression` | 0.1 % | 5.0 % | 7.4 % | 7.9 % | — |
+| early-retirement cost, `lte_regression` (bn€/yr) | 0.8 | 46.5 | 77.2 | 88.8 | — |
+
+| Land-transport oil, TWh | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
+|---|---|---|---|---|---|---|
+| `lte_endogenous` | 3,097 | 2,063 | 1,393 | 618 | 255 | 0 |
+| `lte_early` | 3,097 | 1,821 | 1,151 | 376 | 13 | 0 |
+
+- **With free choice, early retirement is never used.** Scrapping a working car costs its annuity (about 3,450 €
+  per ICE car and year in 2030), more than the fuel and system savings of replacing it with a BEV. The fleet renews
+  as vehicles reach 20 years, and practically every replacement is a BEV. Even with independence by 2036
+  (`lte_early`) the model keeps the remaining ICE cars (35 % in 2035, 12 % in 2040) and supplies them with domestic
+  liquid fuels rather than scrapping them early.
+- **The pace is set by the age structure, not by the market cap.** In 2030 the 2005-09 cohort (40 % of the fleet in
+  the ACEA data processed as in PR #960) reaches 20 years; the cap is raised to that and the zero-emission share
+  jumps to 37-44 %. Afterwards renewal is 16-24 % per horizon, below the cap: the cap does not bind. The 2030 cohort
+  retires again in 2050 (39.5 % new vehicles).
+- **Independence pulls BEVs forward in 2030** (44 % vs 37 %): with unlimited imports the model still buys some new
+  ICE cars in 2030, with independence ahead it buys none.
+- **A pinned path is expensive:** to follow the slow path, `lte_regression` retires 5-8 % of the fleet early per
+  horizon, at 47-89 bn€/yr. In 2050 it is infeasible: the pinned 100 % needs every remaining ICE car retired, but the
+  2030 cohort reaching 20 years already fills the market cap of the horizon.
+- **System costs** of this test are not reported: in this run the objective contained the retirement term without
+  its constant part; fixed in `25327edc` (the retired capacity is now its own variable with a positive cost, so the
+  objective is again the total system cost).
+
+The earlier test (job 12681965: maximum age 15 years, no early retirement, no cap) reproduced the old exogenous
+model in 2025 (526.93 vs 526.90 bn€) and showed the turnover waves of Figure 3B.
 
 ## 7. Points for review
 
@@ -493,6 +503,12 @@ paths. C: system cost per horizon; the old cases and `lte_regression` pay no cha
 2. **Early-retirement cost.** Remaining value (annuity of the vehicle for the years it would still have driven) by
    default; a fixed value per vehicle (a flat scrappage incentive) is available. Both are a cost to society.
    Retired BEV cohorts keep their chargers, EV batteries and V2G (sunk).
+2b. **Early retirement is never chosen voluntarily** at the remaining value (Section 6.1); it matters only when a
+   target forces the pace. A lower cost (e.g. a flat incentive) would let the model scrap cars earlier.
+2c. **Charging peaks.** The charger is sized as in `add_EVs` (11 kW per car at full share) and may charge 80-95 % of
+   the cars at once (`bev_avail_mean`, `bev_avail_max`): about 29 times the average BEV demand. The brakes are the
+   EV battery store (50 % of the batteries, 80 % charged at 7 am) and the cost of the distribution grid. Standard
+   PyPSA-Eur behaviour, invisible at 336 h; to be checked in the first 3-hourly production run.
 3. **Car ages for the whole fleet.** Trucks are 20 % of road energy and have a different age structure
    (`truck_ages.csv` exists). Splitting trucks would need a separate demand, which PyPSA-Eur does not have.
 4. **ACEA data end in 2022**; 2023-2024 registrations are missing from the age shares (they fall to the new 2025
