@@ -19,8 +19,9 @@ Smart charging and V2G stay as in `add_EVs` (they carry no cost in the current m
 | BEV - ICE | +5,662 | -472 | -1,589 | -2,609 | -3,499 | -4,173 |
 | FCEV - ICE | +24,130 | +10,344 | +6,410 | +4,115 | +1,949 | 0 |
 
-The vehicle premium of a BEV is about zero from 2030 on; its premium is essentially the charging infrastructure.
-Trucks (Danish Energy Agency) are in the CSV; PyPSA-Eur's land transport is one demand at car efficiencies.
+**Decision (2026-12-12): BEV - ICE vehicle cost difference set to zero** (the difference is small from 2030 and the
+three cost the same in 2050); the BEV premium is the charging infrastructure only. FCEV keeps its vehicle premium from
+technology-data (zero in 2050). Trucks (Danish Energy Agency) are in the CSV.
 
 ## 2. Charging infrastructure heuristic (`charging_heuristic.py`)
 
@@ -50,7 +51,30 @@ discount rate (3 % for private chargers would give about 75 EUR/MWh at home, Lan
 technology-data says 30); the energy split shifts from home to public over time (home ~60 % in the 2020s, below 50 %
 after 2030, Lanz et al.).
 
-## 3. Hydrogen refuelling stations
+## 2b. Heavy vehicles and the whole land-transport demand
+
+PyPSA-Eur's land-transport demand is all road transport plus non-electric rail (`build_transport_demand.py`). Road
+energy by segment (energy_totals): cars and two-wheelers 62.6 %, vans 11.8 %, buses 5.2 %, **trucks 20.4 %**.
+
+Trucks: ICCT (2025), *Charging infrastructure needs for battery electric trucks in the EU by 2030*: 22-28 GW installed
+for 290,000-340,000 BETs; overnight charging 68 % of the power (70 % private depots), public CCS fast 14 %, MCS
+ultrafast 15 % (pp. 3, 22-23); overnight chargers 80 % 50/100 kW DC, 20 % 22 kW AC (p. 23); energy-based utilisation
+24 % overnight, 15 % public fast/ultrafast (pp. 20-21). Costs: Agora (2022) for 22 kW AC, 50/100 kW DC and 350 kW CCS;
+MCS from Ploetz et al. (2025, Fraunhofer ISI, EVS38, Table 1): 2030 hardware 303-437 + installation 85-108 kEUR/MW +
+900 kEUR grid connection per 8-MW station, about 500-660 EUR/kW (central 580), O&M 3 %/yr, 15 years.
+
+| Truck charging | Energy share | EUR/kW | kW per MWh/yr | EUR per MWh charged |
+|---|---|---|---|---|
+| Overnight (depot and public) | 79 % | 635 | 0.48 | 38 |
+| CCS 350 kW | 10 % | 543 | 0.76 | 47 |
+| MCS 750 kW | 11 % | 580 | 0.76 | 62 |
+| **Trucks** | | | **0.54** | **41** |
+
+**Whole land-transport demand** (cars, two-wheelers and vans as the car heuristic, buses as depot charging):
+**3.0 kW installed per MWh/yr of BEV electricity and about 97 EUR per MWh charged** (about 1.8 EUR per 100 km). Trucks
+and buses are cheap per MWh because their chargers are used far more intensively than home wallboxes.
+
+## 3. Hydrogen refuelling stations (shared by cars and trucks)
 
 Clean Hydrogen Partnership, SRIA KPIs (February 2022), "KPIs for hydrogen refuelling stations": CAPEX in kEUR per kg/day
 for 200-1,000 kg/d stations, 700 bar 2-6 / 1.5-4 / 1-3, 350 bar 0.8-3.5 / 0.65-2.5 / 0.5-2 (columns read as state of the
@@ -61,6 +85,5 @@ lifetime not given in the KPIs.
 
 ## Open
 
-- Trucks: megawatt charging (ICCT 2025, charging needs of battery-electric trucks in Europe) if trucks are separated.
 - NREL (2023) 2030 National Charging Network not reachable from here (cross-check of ports per EV).
 - Lanz et al. (2022) per-plug costs are in their Supplementary Data 2 (not read).

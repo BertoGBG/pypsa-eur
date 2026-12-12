@@ -84,3 +84,52 @@ print(f"capital cost {tot['cap'] * 1e9 / E:.0f} EUR per MWh/yr of charging; annu
       f"{tot['ann'] * 1e9 / E:.0f} EUR per MWh charged")
 for loc, sh, en, pts, kw, gw, cap, ann in rows:
     print(f"   {loc:18s} {ann * 1e9 / en:6.0f} EUR/MWh at this location")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Heavy vehicles (added 2026-12-12). PyPSA-Eur's land-transport demand is all road transport plus non-electric rail
+# (build_transport_demand.py: "total road" + "total rail" - "electricity rail"). Road energy by segment (energy_totals,
+# EU, TWh): passenger cars 2,297 + two-wheel 48, light-duty freight (vans) 441, other road passenger (buses) 196,
+# heavy-duty freight (trucks) 766, total road 3,747. Shares are taken as shares of the electricity charged (the
+# efficiency gain of electric drive is similar across segments; a simplification).
+SEG = {"cars and two-wheelers": (2297 + 48) / 3747, "vans": 441 / 3747, "buses": 196 / 3747, "trucks": 766 / 3747}
+
+# Trucks: ICCT (2025), Charging infrastructure needs for battery electric trucks in the EU by 2030 (EU-27, 2030):
+#  installed power 22-28 GW, of which overnight charging 15-19 GW (>2/3; p. 22) and public fast (150-350 kW) plus
+#  ultrafast MCS (750 kW) about 29 % (p. 22); MCS about 15 % of the power (p. 3); overnight chargers 80 % 50/100 kW DC,
+#  20 % 22 kW AC (p. 23); energy-based utilisation 24 % overnight (p. 20), 15 % public fast and ultrafast (p. 21).
+POWER_SHARE = {"overnight": 0.68, "CCS 350 kW": 0.14, "MCS 750 kW": 0.15}
+UTIL = {"overnight": 0.24, "CCS 350 kW": 0.15, "MCS 750 kW": 0.15}
+energy_w = {k: POWER_SHARE[k] * UTIL[k] for k in POWER_SHARE}
+truck_energy_share = {k: v / sum(energy_w.values()) for k, v in energy_w.items()}
+# cost per kW incl. grid connection: overnight = 20 % AC 22 kW (Agora 4.5 kEUR), 40 % DC 50 kW (40 kEUR), 40 % DC 100 kW
+# (60 kEUR, interpolated) [assumed 50/50 split of the 80 % DC]; CCS 350 kW = Agora 190 kEUR; MCS = Ploetz et al. (2025,
+# EVS38, Table 1) 2030: hardware 303-437 + installation 85-108 kEUR/MW + 900 kEUR grid per 8-MW station -> 501-658,
+# central 580 EUR/kW, O&M 3 % of capex per year.
+on_mix = {22: 0.2, 50: 0.4, 100: 0.4}
+on_kw = sum(k * s for k, s in on_mix.items())
+on_cost = 0.2 * 4500 + 0.4 * 40000 + 0.4 * cost_point(100)
+COST_KW = {"overnight": on_cost / on_kw, "CCS 350 kW": 190000 / 350, "MCS 750 kW": 580.0}
+OM = {"overnight": lambda kw: 600 / (on_kw * 8.76 * UTIL["overnight"]),   # EUR per MWh, 600 EUR/point/yr (NPM)
+      "CCS 350 kW": lambda kw: 600 / (350 * 8.76 * UTIL["CCS 350 kW"]),
+      "MCS 750 kW": lambda kw: 0.03 * COST_KW["MCS 750 kW"] / (8.76 * UTIL["MCS 750 kW"])}
+truck_kw, truck_ann = 0.0, 0.0
+print("\ntrucks:")
+for k in POWER_SHARE:
+    kw_per = 1 / (8.76 * UTIL[k])                       # kW installed per MWh/yr charged
+    ann = COST_KW[k] * kw_per * crf + OM[k](None)       # EUR per MWh charged
+    truck_kw += truck_energy_share[k] * kw_per; truck_ann += truck_energy_share[k] * ann
+    print(f"   {k:12s} energy {100 * truck_energy_share[k]:4.0f}%  {COST_KW[k]:5.0f} EUR/kW  {kw_per:.2f} kW per MWh/yr  {ann:5.1f} EUR/MWh")
+print(f"   trucks: {truck_kw:.2f} kW per MWh/yr, {truck_ann:.0f} EUR per MWh charged")
+
+# whole land-transport demand: cars, two-wheelers and vans as the car heuristic above [vans assumed like cars];
+# buses as truck overnight (depot) charging
+car_kw, car_ann = tot["gw"] * 1e3 / (E / 1e3), tot["ann"] * 1e9 / E
+bus_kw = 1 / (8.76 * UTIL["overnight"]); bus_ann = COST_KW["overnight"] * bus_kw * crf + OM["overnight"](None)
+mix = {"cars and two-wheelers": (car_kw, car_ann), "vans": (car_kw, car_ann), "buses": (bus_kw, bus_ann), "trucks": (truck_kw, truck_ann)}
+all_kw = sum(SEG[s] * mix[s][0] for s in SEG); all_ann = sum(SEG[s] * mix[s][1] for s in SEG)
+print("\nwhole land-transport demand (shares of road energy):")
+for s in SEG:
+    print(f"   {s:22s} {100 * SEG[s]:5.1f}%  {mix[s][0]:.2f} kW per MWh/yr  {mix[s][1]:5.0f} EUR/MWh")
+print(f"   ALL: {all_kw:.2f} kW per MWh/yr of BEV electricity, {all_ann:.0f} EUR per MWh charged "
+      f"({all_ann / 53.19:.2f} EUR per 100 km at the model's EV efficiency, 53.19 x 100 km/MWh)")
