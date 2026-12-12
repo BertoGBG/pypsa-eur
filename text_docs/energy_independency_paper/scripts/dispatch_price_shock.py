@@ -82,6 +82,48 @@ for _k, _L in LEVELS.items():
     CASES[f"v10_all_{_k}"] = {"gas": _L["gas"], "coal": _L["coal"], "oil primary": _L["oil"], **_bio(_L["bio"])}
 V10_CASES = ["model"] + [f"v10_{f}_{k}" for k in ("lo", "hi") for f in ("gas", "oil", "bio", "all")]
 
+# Paper v11 (2026-12-12): shock map for the response-surface fit dC ~ q'dp + 1/2 dp'H dp (writing/price_shocks/).
+# Shocks are relative to each network's own base price and apply to the whole supply (domestic and imported:
+# European producers could export, the world price is their opportunity cost). ("x", m): price x m (gas, oil).
+# Biomass ("x", m): the same increment on domestic and imported solid biomass, dp = (m - 1) x the import price,
+# so the import premium (transport cost and emissions of a low-density fuel) stays constant. ("+", d): price + d
+# EUR/MWh, used for the 2022 case at its real historical increments (gas +126, oil +14 EUR/MWh, World Bank Pink
+# Sheet annual averages 2022 vs 2018-2019, real 2025 EUR; biomass at base). Coal and lignite at base price.
+V11_SPEC = {
+    "model": {},
+    "v11_g15": {"gas": ("x", 1.5)}, "v11_o15": {"oil": ("x", 1.5)}, "v11_b15": {"bio": ("x", 1.5)},
+    "v11_g2": {"gas": ("x", 2.0)}, "v11_o2": {"oil": ("x", 2.0)}, "v11_b2": {"bio": ("x", 2.0)},
+    "v11_go2": {"gas": ("x", 2.0), "oil": ("x", 2.0)},
+    "v11_gb2": {"gas": ("x", 2.0), "bio": ("x", 2.0)},
+    "v11_ob2": {"oil": ("x", 2.0), "bio": ("x", 2.0)},
+    "v11_gob2": {"gas": ("x", 2.0), "oil": ("x", 2.0), "bio": ("x", 2.0)},
+    "v11_2022": {"gas": ("+", 126.0), "oil": ("+", 14.0)},
+}
+V11_CASES = list(V11_SPEC)
+for _c in V11_CASES:
+    CASES.setdefault(_c, {})
+
+
+def _shift(mc, rule):
+    kind, v = rule
+    return mc * v if kind == "x" else mc + v
+
+
+def apply_v11(n, spec):
+    """Apply a v11 shock relative to the network's own prices (see V11_SPEC)."""
+    for key, carrier in (("gas", "gas"), ("oil", "oil primary")):
+        if key in spec:
+            g = n.generators.index[n.generators.carrier == carrier]
+            n.generators.loc[g, "marginal_cost"] = _shift(n.generators.loc[g, "marginal_cost"], spec[key])
+    if "bio" in spec:
+        st = n.stores.index[n.stores.carrier.isin(STORE_FUELS)]
+        kind, v = spec["bio"]
+        p_imp = float(n.stores.loc[st, "marginal_cost"].mean()) if len(st) else 54.0
+        d = (v - 1.0) * p_imp if kind == "x" else v
+        g = n.generators.index[n.generators.carrier.isin(BIO_DOMESTIC)]
+        n.generators.loc[g, "marginal_cost"] = n.generators.loc[g, "marginal_cost"] + d
+        n.stores.loc[st, "marginal_cost"] = n.stores.loc[st, "marginal_cost"] + d
+
 
 CONFIGS = ("config/config.default.yaml", "config/config.ei_base.yaml",
            "config/config.weekend_batch_50_1095seg.yaml")  # same chain as the capacity runs
@@ -217,7 +259,7 @@ def main():
     ap.add_argument("--year", type=int, default=2035)
     ap.add_argument("--out", required=True)
     ap.add_argument("--cases", nargs="*", default=DEFAULT_CASES,
-                    help='case names, "grid" for the 8 gas x oil grid points, or "v10" for the paper v10 cases')
+                    help='case names, "grid" for the 8 gas x oil grid points, "v10" or "v11" for the paper cases')
     ap.add_argument("--save-dir", default=None, help="export each solved dispatch network here")
     ap.add_argument("runs", nargs="+")
     a = ap.parse_args()
@@ -225,6 +267,8 @@ def main():
         a.cases = [c for c in CASES if c.startswith("grid_")]
     elif a.cases == ["v10"]:
         a.cases = V10_CASES
+    elif a.cases == ["v11"]:
+        a.cases = V11_CASES
     opts = solver_options()
     mopts = model_options()
     print("model options", mopts, flush=True)
@@ -246,6 +290,8 @@ def main():
                                     & n.generators.bus.map(n.buses.unit).isin(NO_SLACK_UNITS)]
             n.remove("Generator", sl)
             prices = {}
+            if case in V11_SPEC:
+                apply_v11(n, V11_SPEC[case])
             for f in FUELS:
                 g = n.generators.index[n.generators.carrier == f]
                 if f in CASES[case]:
