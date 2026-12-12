@@ -1142,7 +1142,10 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
         return
     value = pd.Series(np.nan, index=old)
     if "lt_price" in links.columns:
-        age = current_horizon - links.loc[old, "build_year"]
+        # a cohort stands for the vehicles of the five build years up to its build_year
+        # (ACEA groups y // 5 * 5 + 4; model cohorts: sales since the previous horizon):
+        # its mean age is half a horizon more than current_horizon - build_year
+        age = current_horizon - links.loc[old, "build_year"] + years / 2.0
         residual = (1.0 - age / links.loc[old, "lt_value_life"]).clip(0.0, 1.0)
         value = links.loc[old, "lt_price"] * residual
     if "lt_retire_value" in links.columns:

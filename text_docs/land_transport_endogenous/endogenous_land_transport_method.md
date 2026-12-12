@@ -208,7 +208,8 @@ time. The rates are shares of the fleet, so they apply to the whole land-transpo
 
 **Cost of retiring a vehicle: its residual value, a cost to society.** A retired vehicle still had a value; the model
 pays it: purchase value of its powertrain (technology-data investment, e.g. 31,432 EUR for an ICE passenger car in
-2030) depreciated linearly to zero at `residual_value_life` = 23 years (the floor's turnover), times the number of
+2030) depreciated linearly to zero at `residual_value_life` = 23 years (the floor's turnover; a cohort's age is that of
+its mean build year, half a horizon before its label), times the number of
 cars per MW of the link, spread over the years of the horizon. Vehicles of 23 years or more are free to retire; a
 5-year-old car costs 78 % of its price. The LP retires the cheapest, i.e. the oldest, cohorts first: the floor is
 met with old, practically depreciated vehicles (normal scrappage, almost free), and renewal above the floor
