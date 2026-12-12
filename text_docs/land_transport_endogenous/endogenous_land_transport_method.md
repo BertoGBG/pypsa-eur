@@ -1,0 +1,358 @@
+# Endogenous land transport: method, code changes and tests
+
+Review document for the branch `endogenous_land_transport` (option `sector: land_transport_endogenous`, default
+`enable: false`). Draft, 12 December 2026. The branch is based on `energy_independency` (upstream master of
+November 2026 plus our CDR and industry-heat work); the land-transport changes are self-contained and can be
+ported to a clean upstream branch for a pull request, as for endogenous shipping (PR #2317).
+
+## 1. Summary
+
+Today PyPSA-Eur splits land transport between battery-electric (BEV), fuel-cell (FCEV) and combustion (ICE)
+vehicles with shares fixed in the configuration for each planning year. With this option the model chooses the
+shares, in the same spirit as endogenous shipping:
+
+- **Shares are decisions, fixed in every hour.** Each powertrain is a link that draws its share of the fuel the
+  whole fleet would need. A powertrain cannot be used more in some hours and less in others, and no extra vehicles
+  are built: the shares of a node add up to one.
+- **No vehicle costs.** ICE is the reference. BEV carries the cost of its charging infrastructure, FCEV the
+  hydrogen refuelling stations and (optionally) its vehicle premium over ICE from technology-data. The BEV-ICE
+  vehicle cost difference is set to zero by decision (it is small after 2030 and zero in 2050).
+- **Fleet turnover as in PyPSA-Eur PR #960.** Vehicles last 15 years; the existing ICE fleet enters as vintages by
+  age (ACEA, *Vehicles on European roads*, 2024); the brownfield step carries every vintage until it retires.
+  The share of a powertrain can therefore fall only as fast as its vehicles retire.
+- **Smart charging and V2G are kept**, sized with the BEV share exactly as `add_EVs` sizes them with the
+  exogenous electric share.
+- **Bounds on the zero-emission share** per year (`max_zero_emission_share`, `min_zero_emission_share`) act on
+  the total ICE capacity of each node, vintages included.
+
+![Concept](figures/lte_concept.png)
+
+*Figure 1. A: today, one fixed load per powertrain. B: with the option, per node; yellow and pink boxes carry the
+infrastructure cost; ICE vintages are fixed links that retire with their lifetime.*
+
+## 2. Design decisions (agreed 12 December 2026)
+
+| Topic | Decision | Why |
+|---|---|---|
+| Vehicle costs | none; ICE is the reference | avoid placeholder vehicle costs (the August 2026 design used them as marginal costs and was dropped) |
+| BEV-ICE vehicle difference | 0 | −0.5 k€/car in 2030 to −4.2 k€ in 2050 (technology-data, Fraunhofer ISE): small, and equal in 2050 |
+| FCEV premium | from technology-data, option `fcev_vehicle_premium` | +10.3 k€/car in 2030, 0 in 2050 |
+| Hourly behaviour | shares fixed in every snapshot | with no vehicle cost an hourly choice would build an unlimited fleet and use the cheapest car each hour |
+| Charging infrastructure | annual cost per MWh charged, on the BEV charger | literature-based heuristic for the whole land-transport demand, trucks included (Section 4.2) |
+| H2 stations | own link, shared by cars and trucks | capex, maintenance and compression electricity (Section 4.3) |
+| Smart charging, V2G | kept, sized with the BEV share | unchanged behaviour of `add_EVs` |
+| Fleet turnover | PR #960 approach | the only existing PyPSA-Eur design for a vehicle stock (not merged upstream; last commit April 2024) |
+
+## 3. Formulation
+
+### 3.1 Demand and powertrains
+
+The demand is unchanged: `p_set` of `build_transport_demand`, in 100 km driven per node and hour, for all road
+transport plus non-electric rail (road energy: cars and two-wheelers 62.6 %, vans 11.8 %, buses 5.2 %, trucks
+20.4 %). The fuel the whole fleet of node *i* would need with powertrain *k* is
+
+```
+F_k,i(t) = D_i(t) / η_k,i(t)                    [MWh per hour]
+```
+
+with the temperature-corrected efficiencies of PyPSA-Eur (`get_temp_efficency`; EV 53.19, FCEV 30.003, ICE 16.07
+×100 km/MWh; for BEV the charging demand is smoothed over three hours as in `add_EVs`).
+
+### 3.2 Shares fixed in every hour
+
+Each powertrain is a link from its energy carrier into the node's *land transport* bus with
+
+```
+p_min_pu = p_max_pu = F_k,i(t) / max_t F_k,i      efficiency = 0      p_nom_extendable = True
+```
+
+so it draws `p_k,i(t) = p_nom_k,i · F_k,i(t) / max F_k,i` in every snapshot: a fixed fraction of the full-fleet
+profile. That fraction is the share of the powertrain,
+
+```
+s_k,i = p_nom_k,i / max_t F_k,i                 (column lt_peak = max_t F_k,i)
+```
+
+and the shares of a node, new links and existing vintages, add up to one (constraint in `solve_network`):
+
+```
+Σ_k  p_nom_k,i / lt_peak_k,i  =  1 − Σ_vintages p_nom / lt_peak
+```
+
+The kilometres driven by powertrain *k* are `s_k,i · D_i(t)`; together they are exactly the demand, in every hour
+and at every node, whatever the shares. The land-transport bus has no load: all links into it have efficiency 0;
+it only groups the powertrains of a node.
+
+### 3.3 Why fuel profiles and not a demand bus in kilometres
+
+The first version had a load of driven distance `D(t)` on the land-transport bus and powertrain links that turned
+fuel into kilometres with efficiency `η_k(t)`, each drawing a fixed profile. Hour by hour this balances: the
+`η` in the profile cancels the `η` of the link. But PyPSA-Eur aggregates time after the components are added
+(fixed blocks such as 336 h, or tsam segmentation; our runs use 1,095 segments of on average 8 h) and averages each
+time series on its own over a block or segment. The kilometres delivered become
+`s · avg(D/η) · avg(η)`, which is not `s · avg(D)`. Example with two hours, D = (1, 1), η = (1, 2):
+avg(D/η) × avg(η) = 0.75 × 1.5 = 1.125, i.e. 12.5 % too many kilometres. With fixed profiles
+(`p_min_pu = p_max_pu`) the error cannot be absorbed and differs by powertrain and snapshot, so no share vector
+balances every snapshot: the model is infeasible.
+
+With fuel profiles there is one time series per link, `F_k(t)`, computed hourly before aggregation. After
+averaging each link draws `s · avg(F_k)`, exactly what the exogenous model does with its loads
+(`share · avg(F_k)`). The share constraint involves only capacities, not time series.
+
+![Time averaging](figures/lte_time_averaging.png)
+
+*Figure 2. Synthetic year with the PyPSA-Eur temperature correction, 336-h blocks as an example (shorter segments
+give smaller but still non-zero errors). A: with a km demand bus, the kilometres delivered after averaging differ
+from the demand by −0.37 % to +0.24 % depending on season and powertrain.
+B: small, but with fixed profiles and an exact balance any mismatch is infeasible (or needs a slack that hides it).*
+
+### 3.4 Costs
+
+ICE carries no cost. Relative to it:
+
+- **BEV: charging infrastructure** as capital cost of the BEV charger. The heuristic gives an annual cost per MWh
+  charged, `c = 97 €/MWh` (`charging_infrastructure_cost`, Section 4.2). The charger of node *i* is sized as in
+  `add_EVs` (`number_cars × bev_charge_rate` at full share), so its capital cost per MW is
+  `c · E_BEV,i / P_charger,i · nyears`, with `E_BEV,i` the BEV electricity per year at full share: at any share the
+  charger costs `c` per MWh of BEV electricity.
+- **FCEV:** the vehicle premium `max(capital_cost(FCEV car) − capital_cost(ICE car), 0)` per car and year
+  (technology-data rows *Hydrogen fuel cell (passenger cars)* and *Liquid fuels ICE (passenger cars)*, annuity
+  plus FOM), times the number of cars, per MW of FCEV link at full share; and the **refuelling station** link from
+  the H2 bus to a node's *H2 refuelling* bus: capital cost from `h2_station_capex` (€ per kg/day), annuity at
+  `discount_rate` over `h2_station_lifetime`, marginal cost `h2_station_maintenance` (€/kg), and
+  `h2_station_electricity` MWh_el per MWh_H2 drawn from the node (bus2).
+- **Smart charging and V2G** carry no cost, as in `add_EVs`.
+
+### 3.5 Charger, EV battery and V2G with the BEV share
+
+`add_EVs` sizes the charger, the EV battery store (`bev_dsm`) and V2G with the electric share. Here they are
+extendable and tied to the new BEV link of the same node by fixed ratios (column `lt_ratio`, constraint in
+`solve_network`):
+
+```
+p_nom(charger) = lt_ratio · p_nom(BEV),   lt_ratio = number_cars · bev_charge_rate / lt_peak(BEV)
+e_nom(EV battery store) = lt_ratio · p_nom(BEV),   lt_ratio = number_cars · bev_energy · bev_dsm_availability / lt_peak(BEV)
+p_nom(V2G) = lt_ratio · p_nom(BEV),   lt_ratio = number_cars · bev_charge_rate · bev_dsm_availability / lt_peak(BEV)
+```
+
+At a BEV share `s` this gives exactly the capacities of `add_EVs` at electric share `s`. Charger, store and V2G
+have the vehicle lifetime and retire with the BEV cohort they belong to.
+
+### 3.6 Fleet turnover (PR #960)
+
+- **Lifetime.** All powertrain links, chargers, EV battery stores and V2G have `vehicle_lifetime` (15 years, as
+  PR #960).
+- **Existing fleet.** In the base year `add_existing_land_transport` splits the base-year ICE capacity (the ICE
+  maximum allowed by the zero-emission bounds) by build year with the shares of `car_ages_file` (ACEA 2024, the
+  same report and processing as PR #960, Section 4.4), groups build years as the PR does (`y // 5 * 5 + 4`, capped
+  at the year before the base year) and adds each group as a fixed link (`p_nom_extendable = False`) with the
+  driving profile and lifetime. Groups older than the lifetime are left out; their share is covered by the new
+  ICE link of the base year.
+- **Carry-over.** `add_brownfield` copies the previous horizon's links (static data, the `lt_*` columns and the
+  time series) as fixed capacities and removes those with `build_year + lifetime ≤ year`. Vintages keep their
+  fixed profile: like in PR #960, existing vehicles keep driving and are not retired early.
+- **Zero-emission bounds.** `1 − zev_max ≤ Σ s_ICE,i ≤ 1 − zev_min` on the total ICE share of a node. Stored as
+  `lt_ice_min`, `lt_ice_max` on the new ICE link; `set_land_transport_ice_bounds` turns them into `p_nom_min`,
+  `p_nom_max` of the new link by subtracting the existing ICE capacity of the node, after every step that adds
+  vintages. If the vintages alone exceed the maximum, the new link gets zero and a warning is logged: the
+  zero-emission maximum is then not reached at that node.
+
+The consequence: the BEV + FCEV share can grow by at most the ICE share that retires between two horizons.
+
+## 4. Data and sources
+
+### 4.1 Vehicles (technology-data, branch `pypsa-eur_AA`)
+
+`technology_data_vehicles_2025_2050.csv` holds all vehicle, truck and charging rows 2025-2050. Passenger cars,
+€ per car (Fraunhofer ISE, lifetime 15 years):
+
+| | 2025 | 2030 | 2035 | 2040 | 2045 | 2050 |
+|---|---|---|---|---|---|---|
+| BEV | 36,226 | 30,961 | 30,626 | 30,292 | 29,959 | 29,624 |
+| FCEV | 54,694 | 41,776 | 38,625 | 37,016 | 35,407 | 33,797 |
+| ICE | 30,565 | 31,432 | 32,215 | 32,901 | 33,458 | 33,797 |
+| BEV − ICE (set to 0) | +5,662 | −472 | −1,589 | −2,609 | −3,499 | −4,173 |
+| FCEV − ICE (used) | +24,130 | +10,344 | +6,410 | +4,115 | +1,949 | 0 |
+
+### 4.2 Charging infrastructure (`charging_heuristic.py`)
+
+**Cars.** NOW GmbH / Reiner Lemoine Institut (2024), *Ladeinfrastruktur nach 2025/2030*, reference scenario for
+Germany 2030: energy by location (Table 06, p. 23), power mix by location (Table 03, p. 14), energy per public
+point and day (Table 07, p. 23). Costs per charge point including grid connection: Agora Verkehrswende (2022),
+Table 1 (2030 build-out); O&M NPM (2020); home wallbox from technology-data (1,264 €, 2030). Lifetime 15 years and
+7 % (Lanz et al. 2022, *Nat. Commun.* 13:5277).
+
+| Location | Energy share | kW per point | Annual cost, € per MWh charged |
+|---|---|---|---|
+| Home | 45.0 % | 11 | 95 |
+| Workplace | 12.7 % | 22 | 184 |
+| Customer car park | 3.7 % | 26 | 140 |
+| Kerbside | 15.8 % | 23 | 117 |
+| Urban fast hub | 7.5 % | 210 | 102 |
+| Motorway fast hub | 15.3 % | 265 | 128 |
+| **Cars** | | | **117** (3.9 kW per MWh/yr) |
+
+Checks against the study: 506,000 public points (study 520,000), 67,500 HPC points (68,000), 27.1 GW public power
+(23.3-32.4 GW), 2.0 kW public per BEV (1.8).
+
+**Trucks.** ICCT (2025), *Charging infrastructure needs for battery electric trucks in the EU by 2030*: overnight
+charging 68 % of the power, public CCS 14 %, MCS 15 % (pp. 3, 22-23); utilisation 24 % overnight, 15 % public
+(pp. 20-21). MCS cost from Plötz et al. (2025, Fraunhofer ISI, EVS38, Table 1): about 580 €/kW incl. grid
+connection.
+
+| Truck charging | Energy share | € per kW | € per MWh charged |
+|---|---|---|---|
+| Overnight (depot and public) | 79 % | 635 | 38 |
+| CCS 350 kW | 10 % | 543 | 47 |
+| MCS 750 kW | 11 % | 580 | 62 |
+| **Trucks** | | | **41** (0.54 kW per MWh/yr) |
+
+**Whole land-transport demand** (cars, two-wheelers and vans as cars; buses as depot charging; road-energy
+weights of Section 3.1): **3.0 kW installed per MWh/yr and 97 € per MWh charged** (1.8 € per 100 km).
+
+### 4.3 Hydrogen refuelling stations
+
+Clean Hydrogen Partnership, SRIA KPIs (2022), *KPIs for hydrogen refuelling stations*: 2030 capex 1-3 k€ per kg/day
+(700 bar, 200-1,000 kg/d stations), maintenance 0.3 €/kg. Defaults: `h2_station_capex` 2,000 € per kg/day
+(central value), `h2_station_maintenance` 0.3 €/kg, 15 years, 7 %. That is 1.44 M€ per MW of H2 throughput,
+158 k€/MW/yr, i.e. 23 €/MWh at 80 % utilisation plus 9 €/MWh maintenance. `h2_station_lifetime` (15 years) is not
+in the KPIs (assumption). `h2_station_electricity` = 0.09 MWh_el/MWh_H2, i.e. about 3 kWh per kg for compression
+and pre-cooling, is an **assumption** to be sourced.
+
+### 4.4 Existing fleet by age
+
+ACEA (February 2024), *Vehicles on European roads*, tables *Cars by age* (p. 11) and *Trucks by age* (p. 13), the
+report PR #960 downloads. `build_existing_vehicle_ages.py` reads the tables with PyMuPDF (PR #960 uses tabula,
+which needs Java) and applies the PR's processing: five-year totals spread over their years (`distirbute_cars`),
+shares of the total, missing countries filled with the mean, the ">10 years" class spread over earlier years
+(`distribute_older_ages`). Output `car_ages.csv` (29 countries) and `truck_ages.csv` (28), in the PR's format.
+Checked: Austria and Czechia equal the report, shares sum to one per country. The model uses `car_ages.csv` for the
+whole land-transport fleet (cars carry most of the demand); countries not in the report get the mean.
+
+## 5. Code changes
+
+![Code map](figures/lte_code_map.png)
+
+*Figure 3. Where the changes sit in the workflow and what each step writes or enforces.*
+
+| File | Function (line) | Change |
+|---|---|---|
+| `scripts/prepare_sector_network.py` | `add_land_transport` (3854) | with `enable: true` calls `_add_land_transport_endogenous` (3920) and returns; the exogenous path is untouched |
+| | `_land_transport_fixed_profile` (3987) | full-fleet fuel profile `F/max F` and its peak |
+| | `_set_lt_ratio` (4003) | writes the `lt_ratio` column |
+| | `_add_land_transport_endogenous` (4018) | buses, powertrain links, charger, EV battery store, V2G, H2 station, oil supply, columns `lt_peak`, `lt_ratio`, `lt_ice_min`, `lt_ice_max` |
+| `scripts/_helpers.py` | `set_land_transport_ice_bounds` (1110) | new ICE link bounds = total ICE bounds − existing ICE |
+| `scripts/add_existing_baseyear.py` | `add_existing_land_transport` (1136), call (1227) | ICE vintages by age in the base year |
+| `scripts/add_brownfield.py` | call (557) | ICE bounds again after the carry-over |
+| `scripts/solve_network.py` | `add_land_transport_share_constraints` (1060), `add_land_transport_ratio_constraints` (1084), calls (1532) | shares add up to one; charger, store, V2G tied to the BEV link |
+| `config/config.default.yaml` | `sector: land_transport_endogenous` (954) | options, default off |
+| `scripts/lib/validation/config/sector.py` | `_LandTransportEndogenousConfig` (378) | schema; `config/schema.default.json` regenerated |
+| `config/plotting.default.yaml`, `lib/validation/config/plotting.py` | | colours *land transport*, *land transport ICE*, *H2 refuelling* |
+
+### 5.1 Options
+
+| Option | Default | Meaning |
+|---|---|---|
+| `enable` | `false` | switch the endogenous formulation on |
+| `electric`, `fuel_cell`, `ice` | `true` | which powertrains the model may choose |
+| `max_zero_emission_share` | 2020: 0, 2025: 0.05, 2030+: 1 | upper bound on BEV + FCEV share |
+| `min_zero_emission_share` | 2025: 0.05, else 0 | lower bound on BEV + FCEV share |
+| `vehicle_lifetime` | 15 | years, vehicles and their charger, EV battery, V2G |
+| `car_ages_file` | `""` | age shares of the existing fleet (PR #960 format); empty = uniform over the lifetime |
+| `charging_infrastructure_cost` | 97.0 | € per MWh of BEV electricity per year |
+| `fcev_vehicle_premium` | `true` | FCEV − ICE vehicle cost from technology-data |
+| `h2_station_capex`, `_lifetime`, `_maintenance`, `_electricity` | 2000, 15, 0.3, 0.09 | € per kg/day, years, € per kg, MWh_el per MWh_H2 |
+| `discount_rate` | 0.07 | for the H2 station annuity |
+
+### 5.2 New columns
+
+| Column | On | Meaning | Used by |
+|---|---|---|---|
+| `lt_peak` | powertrain links (new and vintages) | capacity at a share of one, `max F` | share constraint |
+| `lt_lifetime` | powertrain links | vehicle lifetime (information) | — |
+| `lt_ratio` | charger, V2G links; EV battery stores | capacity per MW of BEV link | ratio constraint |
+| `lt_ice_min`, `lt_ice_max` | new ICE link | bounds on the total ICE capacity of the node | `set_land_transport_ice_bounds` |
+
+### 5.3 Key code
+
+Share constraint (`solve_network.py`):
+
+```python
+pt = n.links[n.links.lt_peak.notna() & (n.links.lt_peak > 0)]
+ext = pt[pt.p_nom_extendable]
+fixed = (pt.loc[~pt.p_nom_extendable, "p_nom"] / pt.loc[~pt.p_nom_extendable, "lt_peak"]).groupby(
+    pt.loc[~pt.p_nom_extendable, "bus1"]).sum()
+for bus, links in ext.groupby("bus1"):
+    lhs = sum(p_nom.loc[name] / links.at[name, "lt_peak"] for name in links.index)
+    n.model.add_constraints(lhs == 1.0 - float(fixed.get(bus, 0.0)), name=f"Link-lt_share-{bus}")
+```
+
+Powertrain link (`prepare_sector_network.py`, inside `_add_land_transport_endogenous`):
+
+```python
+profile, peak = _land_transport_fixed_profile(p_set, efficiency)   # F / max F, max F
+peak = peak.loc[nodes]
+n.add("Link", nodes + f" {name}", bus0=bus0, bus1=nodes + " land transport", carrier=carrier,
+      efficiency=0.0, p_min_pu=profile_nodes, p_max_pu=profile_nodes, p_nom_extendable=True,
+      lifetime=vehicle_lifetime, **kwargs)
+```
+
+## 6. Tests
+
+GenomeDK, 50 nodes, 1,095 time segments (tsam), myopic 2025-2050, based on the v10 slow reference case
+`ui_slow` of the energy-independence paper (`config/test_ei/scenarios_lte.yaml`):
+
+- **`lte_regression`**: the new mechanism with the zero-emission share pinned to the slow path
+  (min = max = 0.05, 0.2, 0.45, 0.7, 0.85, 1), no fuel cells, charging infrastructure cost 0. Should reproduce
+  `ui_slow` as far as fleet turnover allows.
+- **`lte_endogenous`**: free choice from 2030 (defaults).
+
+Launch: `cluster/run_snakemake_lte_local.sh` (one SLURM allocation, local execution). Checks:
+`cluster/lte_check.py` (system totals) and `cluster/lte_nodes.py` (shares, existing ICE and bounds per node).
+
+**Bugs found by the tests and fixed:**
+
+1. ICE vintages were added without the powertrain efficiency 0 (PyPSA default 1): the land-transport bus could not
+   balance and the 2025 solve was infeasible (fixed in `d6ba86ea`).
+2. Per-node peaks were written with `.values` in the order of `p_set`, which differs from `spatial.nodes`: the
+   zero-emission bounds, charger/store/V2G ratios and FCEV premium went to the wrong nodes (GB4 was held at 64.5 %
+   ICE in 2025 instead of 95 %). The demand itself was always right: each link takes its profile and peak by node
+   name. Fixed in `ffe60df2` by reindexing every per-node series to `nodes`.
+
+<!-- RESULTS -->
+
+## 7. Points for review
+
+1. **The 2025 ICE cohort.** In the base year every ICE car older than the lifetime (built before 2011: 48 % of
+   the fleet on average, 12-78 % by country, in the ACEA data) is replaced by the new ICE link of 2025, which then lasts until 2040. This
+   follows from PR #960's approach but locks in more ICE than five years of sales (about one third of the fleet)
+   would. Options: spread the replacement over the first horizons, or let vehicles older than the lifetime retire
+   gradually.
+2. **Vintages keep driving** (fixed profile, as PR #960); no early retirement. Alternative: `p_min_pu = 0` for
+   vintages (they may idle, but would then still count in the share constraint as capacity).
+3. **Car ages for the whole fleet.** Trucks are 20 % of road energy and have a different age structure
+   (`truck_ages.csv` exists). Splitting trucks would need a separate demand, which PyPSA-Eur does not have.
+4. **ACEA data end in 2022**; 2023-2024 registrations are missing from the age shares (they fall to the new 2025
+   link).
+5. **Charger lifetime** 15 years (Lanz et al.); technology-data says 30 for its charging rows.
+6. **`h2_station_electricity`** (0.09 MWh_el/MWh_H2) and `h2_station_lifetime` are assumptions.
+7. **Efficiency-0 links.** Statistics and energy balances show fuel consumption of the powertrain links with no
+   output; plots of the land-transport bus are empty by design.
+8. **Share constraint per node** is built in a Python loop (50 nodes: negligible; check at high resolution).
+9. **The number of cars** sizes chargers, EV batteries and V2G as in `add_EVs`, although the demand includes trucks
+   and buses (existing PyPSA-Eur simplification).
+10. **Cost data cache.** The cached technology-data costs used by the runs (`.snakemake/storage`) are older than
+    the local clone (89 rows missing; vehicle rows identical); refresh before production runs.
+
+## 8. Reproduce
+
+```bash
+# figures of this document
+/opt/anaconda3/bin/python text_docs/land_transport_endogenous/make_lte_figures.py
+# PDF
+/opt/anaconda3/bin/python text_docs/land_transport_endogenous/build_method_pdf.py
+# vehicle ages (ACEA PDF as input, not committed)
+python3 text_docs/land_transport_endogenous/build_existing_vehicle_ages.py ACEA-Report-Vehicles-on-European-roads.pdf text_docs/land_transport_endogenous
+# charging heuristic
+python3 text_docs/land_transport_endogenous/charging_heuristic.py
+```
