@@ -1,0 +1,22 @@
+# Paper v11 (2026-12-12): main capacity runs with endogenous land transport; 90 nodes, 336 h, weather 2013
+# (code test before the production runs). Scenarios from make_scenarios_v11.py.
+run:
+  name: "all"
+  scenarios:
+    enable: true
+    file: config/test_ei/scenarios_v11.yaml
+  shared_resources:
+    policy: base
+snapshots:
+  start: "2013-01-01 00:00"
+  end: "2013-12-31 23:00"
+atlite:
+  default_cutout: europe-2013-sarah3-era5
+clustering:
+  cluster_network:
+    n_clusters: 90
+  temporal:
+    averaging: 336h
+    segmentation: false
+solving:
+  mem_mb: 32000
