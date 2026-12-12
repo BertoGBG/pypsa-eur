@@ -4056,7 +4056,7 @@ def _add_land_transport_endogenous(
     the FCEV vehicle premium against ICE from technology-data. The BEV charger,
     EV battery (smart charging) and V2G keep the sizing of ``add_EVs`` per unit
     of BEV share: their capacities are tied to the BEV capacity by fixed ratios
-    (columns ``lt_ratio_base`` and ``lt_ratio``, enforced in solve_network).
+    (column ``lt_ratio``, enforced in solve_network).
     """
     cfg = options["land_transport_endogenous"]
     nodes = spatial.nodes
@@ -4105,6 +4105,9 @@ def _add_land_transport_endogenous(
         # fuel input of the full fleet, p_set / temperature-corrected efficiency;
         # the link draws share x this profile in every snapshot (no output)
         profile, peak = _land_transport_fixed_profile(p_set, efficiency)
+        # p_set / efficiency columns need not be in the order of `nodes`: every per-node
+        # series is reindexed to `nodes` before it is written with .values
+        peak = peak.loc[nodes]
         links = nodes + f" {name}"
         n.add(
             "Link",
@@ -4119,13 +4122,13 @@ def _add_land_transport_endogenous(
             lifetime=vehicle_lifetime,
             **kwargs,
         )
-        # capacity at a share of one and vehicle lifetime, for the retirement limit
-        # between horizons (add_brownfield.limit_land_transport_retirement)
+        # capacity at a share of one (share = p_nom / lt_peak, used by the share
+        # constraint in solve_network) and the vehicle lifetime
         df = n.static("Link")
         for col, default in (("lt_peak", np.nan), ("lt_lifetime", np.nan)):
             if col not in df.columns:
                 df[col] = default
-        df.loc[links, "lt_peak"] = peak.loc[nodes].values
+        df.loc[links, "lt_peak"] = peak.values
         df.loc[links, "lt_lifetime"] = float(cfg["vehicle_lifetime"])
         return links, peak
 
@@ -4274,7 +4277,7 @@ def _add_land_transport_endogenous(
                     "land_transport_endogenous: passenger car costs missing in technology-data, "
                     "FCEV vehicle premium set to zero."
                 )
-        _, fc_peak = _land_transport_fixed_profile(p_set, efficiency)
+        fc_peak = _land_transport_fixed_profile(p_set, efficiency)[1].loc[nodes]
         add_powertrain(
             "land transport fuel cell",
             "land transport fuel cell",
@@ -4321,8 +4324,7 @@ def _add_land_transport_endogenous(
             "ICE_lower_degree_factor",
             "ICE_upper_degree_factor",
         )
-        _, ice_peak = _land_transport_fixed_profile(p_set, efficiency)
-        ice, _ = add_powertrain(
+        ice, ice_peak = add_powertrain(
             "land transport ICE",
             "land transport ICE",
             oil_bus0,
