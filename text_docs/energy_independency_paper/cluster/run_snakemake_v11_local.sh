@@ -13,8 +13,8 @@ for r in ui_v11 early_v11 ind2040_v11 ind2045_v11 late_v11; do
   for y in 2025 2030 2035 2040 2045 2050; do T="$T results/$r/networks/solved_$y.nc"; done
   T="$T results/$r/csvs/costs.csv"
 done
-# 5 scenarios in parallel at most; Gurobi WLS allows 10 sessions
-$HOME/.pixi/bin/pixi run snakemake $T --cores 32 --resources mem_mb=175000 --rerun-incomplete --nolock --keep-going \
+# up to 4 solves in parallel (8 threads each); Gurobi WLS allows 10 sessions
+$HOME/.pixi/bin/pixi run snakemake $T --cores 32 --set-threads solve_network=8 --resources mem_mb=175000 --rerun-incomplete --nolock --keep-going \
   --storage-cached-http-skip-remote-checks \
   --configfile config/config.ei_base.yaml config/config.weekend_batch_50_1095seg.yaml config/test_ei/v11.yaml
 echo "Finished at $(date)"

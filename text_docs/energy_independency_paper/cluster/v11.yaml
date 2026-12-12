@@ -20,3 +20,6 @@ clustering:
     segmentation: false
 solving:
   mem_mb: 32000
+  solver_options:
+    gurobi-default:
+      threads: 8
