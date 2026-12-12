@@ -1149,11 +1149,11 @@ def add_land_transport_market_cap(n: pypsa.Network) -> None:
 def add_land_transport_retirement_cost(n: pypsa.Network) -> None:
     """
     Endogenous land transport: early retirement of existing vehicle cohorts costs
-    lt_retire_now per MW and year (set by set_land_transport_retirement). The cohort
-    capacity p_nom is a variable between 0 and its existing capacity p_nom_max, so
-    the cost lt_retire_now * (p_nom_max - p_nom) is added to the objective (the
-    constant part lt_retire_now * p_nom_max is left out of the optimisation and
-    added back when reporting).
+    lt_retire_now per MW and year (set by set_land_transport_retirement). Each
+    retirable cohort's capacity p_nom is a variable between 0 and its existing
+    capacity p_nom_max; the retired capacity is a non-negative variable,
+    retired = p_nom_max - p_nom, and lt_retire_now * retired is added to the
+    objective, so that the objective stays the total system cost.
     """
     pt = _land_transport_powertrains(n)
     if pt.empty or "lt_retire_now" not in pt.columns:
@@ -1162,8 +1162,13 @@ def add_land_transport_retirement_cost(n: pypsa.Network) -> None:
     if ret.empty:
         return
     p_nom = n.model["Link-p_nom"].loc[ret.index]
-    coeff = xr.DataArray(-ret.lt_retire_now.values, coords={p_nom.dims[0]: ret.index})
-    n.model.objective = n.model.objective.expression + (coeff * p_nom).sum()
+    dim = p_nom.dims[0]
+    idx = pd.Index(ret.index, name=dim)
+    retired = n.model.add_variables(lower=0, coords=[idx], name="Link-lt_retired")
+    cap = xr.DataArray(ret.p_nom_max.values, coords={dim: ret.index})
+    n.model.add_constraints(p_nom + retired == cap, name="Link-lt_retired_definition")
+    cost = xr.DataArray(ret.lt_retire_now.values, coords={dim: ret.index})
+    n.model.objective = n.model.objective.expression + (cost * retired).sum()
     logger.info(f"land transport: early-retirement cost on {len(ret)} cohorts")
 
 
