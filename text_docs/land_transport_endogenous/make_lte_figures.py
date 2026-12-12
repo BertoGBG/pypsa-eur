@@ -316,7 +316,7 @@ def turnover():
                 ax.text(xi, v + 1, f"{v:.0f}", ha="center", fontsize=7.5, color=ORANGE, weight="bold")
     ax.bar(x[0] - 0.2, m15[0], width=0.38, color="none", edgecolor="#555", hatch="///", lw=0)
     ax.axhline(CAP, color=BLUE, lw=1.6, ls="--")
-    ax.text(5.45, CAP + 1, "upper bound: 17 M new cars/yr", color=BLUE, fontsize=7.5, ha="right")
+    ax.text(5.45, CAP + 1, "17 M new cars/yr (2019 peak ≈ 16 M)", color=BLUE, fontsize=7.5, ha="right")
     ax.annotate("cars older than 15 y replaced\nat once in the base year", xy=(-0.2, m15[0]), xytext=(0.35, 50),
                 fontsize=7, color=INK2, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7))
     ax.set_xticks(x, [str(h) for h in H])
@@ -326,26 +326,28 @@ def turnover():
     ax.legend(frameon=False, fontsize=7.5, loc="upper right", bbox_to_anchor=(1.0, 0.86))
 
     ax = axes[2]
-    forced, early, zev = design(20)
-    ax.bar(x[1:], forced[1:], width=0.6, color="#4d4d4d", edgecolor="white", label="reaching 20 y (forced)")
-    ax.bar(x[1:], early[1:], bottom=forced[1:], width=0.6, color=ORANGE_PALE, edgecolor=ORANGE, hatch="//",
-           label="early retirement, paid (remaining value)")
-    upper = [max(CAP, f) for f in forced]
-    ax.step(np.r_[x[1:] - 0.5, x[-1] + 0.5], np.r_[upper[1:], upper[-1]], where="post", color=BLUE, lw=1.6, ls="--",
-            label="upper bound: max(17 M/yr, forced)")
+    FLOOR, CAPR = 4.4 * 5, 5.3 * 5                                  # % of the fleet per horizon (renewal_min, renewal_max)
+    ax.bar(x[1:], [FLOOR] * 5, width=0.6, color="#4d4d4d", edgecolor="white",
+           label="floor 4.4 %/yr: normal turnover, oldest first (≈ free)")
+    ax.bar(x[1:], [CAPR - FLOOR] * 5, bottom=[FLOOR] * 5, width=0.6, color=ORANGE_PALE, edgecolor=ORANGE, hatch="//",
+           label="faster renewal up to the cap 5.3 %/yr: residual value paid")
+    ax.axhline(CAPR, color=BLUE, lw=1.6, ls="--")
     ax2 = ax.twinx()
-    ax2.plot(x, zev, color=GREEN, marker="o", ms=4, lw=1.6, label="zero-emission share (all new ZEV)")
-    ax2.plot(x, [5, 28, 61, 89, 100, 100], color=GREEN, ls=":", lw=1.2, label="paper fast path")
+    zf = [min(100, 5 + FLOOR * k) for k in range(6)]
+    zc = [min(100, 5 + CAPR * k) for k in range(6)]
+    ax2.plot(x, zf, color=GREEN, marker="o", ms=4, lw=1.6, label="ZEV share at the floor (all new ZEV)")
+    ax2.plot(x, zc, color=GREEN, marker="o", ms=4, lw=1.0, ls="--", label="ZEV share at the cap")
+    ax2.plot(x, [5, 28, 61, 89, 100, 100], color=INK, ls=":", lw=1.2, label="paper fast path")
     ax2.set_ylim(0, 105)
     ax2.set_ylabel("zero-emission share, %", color=GREEN)
     ax2.spines[["top"]].set_visible(False)
     ax.set_xticks(x, [str(h) for h in H])
     ax.set_ylim(0, 62)
-    ax.set_ylabel("% of the fleet renewed")
-    ax.set_title("C  This branch: cars may retire early at a cost, between the\n    lower bound and the market cap (model renewing at the cap)", fontsize=9, loc="left")
+    ax.set_ylabel("% of the fleet renewed per horizon")
+    ax.set_title("C  This branch: renewal between a floor (normal turnover)\n    and a cap (vehicle market); no age waves", fontsize=9, loc="left")
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=6.8, loc="upper left")
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=6.6, loc="upper left")
     for a in axes:
         a.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
