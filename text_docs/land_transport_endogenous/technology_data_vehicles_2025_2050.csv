@@ -1,0 +1,751 @@
+year,technology,parameter,value,unit,source
+2025,BEV Bus city,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Bus city,Motor size,320.6897,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Bus city,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Bus city,efficiency,0.9204,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Bus city,investment,410283.72,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Coach,FOM,0.0001,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Coach,Motor size,298.2759,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Coach,efficiency,0.9094,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Coach,investment,511549.2018,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Semi-Trailer max 50 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Semi-Trailer max 50 tons,Motor size,468.9655,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Semi-Trailer max 50 tons,efficiency,1.4729,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Semi-Trailer max 50 tons,investment,311652.9356,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Solo max 26 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Solo max 26 tons,Motor size,353.4483,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Solo max 26 tons,efficiency,0.9226,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Solo max 26 tons,investment,394354.6796,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Trailer max 56 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Trailer max 56 tons,Motor size,587.931,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Trailer max 56 tons,efficiency,1.6303,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Trailer max 56 tons,investment,345677.9152,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,BEV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Battery electric (passenger cars),FOM,0.9,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Battery electric (passenger cars),efficiency,0.68,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Battery electric (passenger cars),investment,36226.3245,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Battery electric (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Battery electric (trucks),FOM,14.0,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Battery electric (trucks),investment,208422.0702,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Battery electric (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fast (purely) battery electric vehicles passenger cars,FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fast (purely) battery electric vehicles passenger cars,investment,663252.8034,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fast (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fuel cell vehicles passenger cars,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fuel cell vehicles passenger cars,investment,2515915.2209,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fuel cell vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fuel cell vehicles trucks,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fuel cell vehicles trucks,investment,2515915.2209,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure fuel cell vehicles trucks,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure slow (purely) battery electric vehicles passenger cars,FOM,1.8,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure slow (purely) battery electric vehicles passenger cars,investment,1415.7588,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Charging infrastructure slow (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Diesel Bus city,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Bus city,Motor size,250.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Bus city,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Bus city,efficiency,2.2786,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Bus city,investment,189551.0786,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Coach,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Coach,Motor size,350.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Coach,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Coach,efficiency,2.393,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Coach,investment,290816.5604,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Semi-Trailer max 50 tons,FOM,0.0005,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Semi-Trailer max 50 tons,Motor size,380.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Semi-Trailer max 50 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Semi-Trailer max 50 tons,efficiency,3.4385,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Semi-Trailer max 50 tons,investment,178556.7447,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Solo max 26 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Solo max 26 tons,Motor size,235.1724,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Solo max 26 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Solo max 26 tons,efficiency,2.3586,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Solo max 26 tons,investment,195445.2368,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Trailer max 56 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Trailer max 56 tons,Motor size,382.3529,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Trailer max 56 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Trailer max 56 tons,efficiency,3.4819,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Trailer max 56 tons,investment,223195.9309,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Diesel Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Bus city,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Bus city,Motor size,375.8621,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Bus city,VOM,0.1231,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Bus city,efficiency,1.6958,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Bus city,investment,447835.0362,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Coach,FOM,0.0001,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Coach,Motor size,375.8621,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Coach,efficiency,1.6864,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Coach,investment,821049.7758,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Semi-Trailer max 50 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Semi-Trailer max 50 tons,Motor size,492.2414,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Semi-Trailer max 50 tons,efficiency,2.6623,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Semi-Trailer max 50 tons,investment,321687.3022,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Solo max 26 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Solo max 26 tons,Motor size,363.7931,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Solo max 26 tons,efficiency,1.7934,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Solo max 26 tons,investment,348194.5972,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Trailer max 56 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Trailer max 56 tons,Motor size,363.7931,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Trailer max 56 tons,efficiency,2.9676,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Trailer max 56 tons,investment,375945.2913,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,FCV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2025,Hydrogen fuel cell (passenger cars),FOM,1.1,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Hydrogen fuel cell (passenger cars),efficiency,0.48,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Hydrogen fuel cell (passenger cars),investment,54694.0551,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Hydrogen fuel cell (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Hydrogen fuel cell (trucks),FOM,12.5,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Hydrogen fuel cell (trucks),efficiency,0.56,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Hydrogen fuel cell (trucks),investment,153760.7057,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Hydrogen fuel cell (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Liquid fuels ICE (passenger cars),FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Liquid fuels ICE (passenger cars),efficiency,0.215,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Liquid fuels ICE (passenger cars),investment,30564.5468,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Liquid fuels ICE (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Liquid fuels ICE (trucks),FOM,17.5,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Liquid fuels ICE (trucks),efficiency,0.373,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Liquid fuels ICE (trucks),investment,128930.862,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2025,Liquid fuels ICE (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,BEV Bus city,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Bus city,Motor size,346.5517,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Bus city,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Bus city,efficiency,0.8585,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Bus city,investment,279738.9,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Coach,Motor size,358.6207,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Coach,efficiency,0.8446,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Coach,investment,381004.3818,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Semi-Trailer max 50 tons,Motor size,555.1724,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Semi-Trailer max 50 tons,efficiency,1.3936,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Semi-Trailer max 50 tons,investment,190126.4629,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Solo max 26 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Solo max 26 tons,Motor size,382.7586,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Solo max 26 tons,efficiency,0.8755,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Solo max 26 tons,investment,355094.772,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Trailer max 56 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Trailer max 56 tons,Motor size,710.3448,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Trailer max 56 tons,efficiency,1.5446,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Trailer max 56 tons,investment,210883.6844,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,BEV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Battery electric (passenger cars),FOM,0.9,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Battery electric (passenger cars),efficiency,0.68,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Battery electric (passenger cars),investment,30960.6072,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Battery electric (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Battery electric (trucks),FOM,15.0,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Battery electric (trucks),investment,171500.4396,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Battery electric (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fast (purely) battery electric vehicles passenger cars,FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fast (purely) battery electric vehicles passenger cars,investment,564409.9584,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fast (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fuel cell vehicles passenger cars,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fuel cell vehicles passenger cars,investment,2247980.9894,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fuel cell vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fuel cell vehicles trucks,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fuel cell vehicles trucks,investment,2247980.9894,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure fuel cell vehicles trucks,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure slow (purely) battery electric vehicles passenger cars,FOM,1.8,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure slow (purely) battery electric vehicles passenger cars,investment,1263.6213,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Charging infrastructure slow (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Diesel Bus city,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Bus city,Motor size,250.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Bus city,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Bus city,efficiency,2.0824,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Bus city,investment,189551.0786,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Coach,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Coach,Motor size,350.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Coach,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Coach,efficiency,2.2009,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Coach,investment,290816.5604,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Semi-Trailer max 50 tons,FOM,0.0005,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Semi-Trailer max 50 tons,Motor size,380.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Semi-Trailer max 50 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Semi-Trailer max 50 tons,efficiency,3.2963,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Semi-Trailer max 50 tons,investment,178556.7447,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Solo max 26 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Solo max 26 tons,Motor size,254.1379,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Solo max 26 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Solo max 26 tons,efficiency,2.1867,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Solo max 26 tons,investment,195445.2368,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Trailer max 56 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Trailer max 56 tons,Motor size,382.3529,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Trailer max 56 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Trailer max 56 tons,efficiency,3.3031,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Trailer max 56 tons,investment,223195.9309,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Diesel Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Bus city,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Bus city,Motor size,390.6897,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Bus city,VOM,0.1231,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Bus city,efficiency,1.5899,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Bus city,investment,406190.1963,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Coach,Motor size,390.6897,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Coach,efficiency,1.5761,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Coach,investment,448667.4956,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Semi-Trailer max 50 tons,Motor size,513.7931,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Semi-Trailer max 50 tons,efficiency,2.548,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Semi-Trailer max 50 tons,investment,175787.9248,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Solo max 26 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Solo max 26 tons,Motor size,381.0345,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Solo max 26 tons,efficiency,1.7064,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Solo max 26 tons,investment,321868.6587,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Trailer max 56 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Trailer max 56 tons,Motor size,381.0345,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Trailer max 56 tons,efficiency,2.8363,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Trailer max 56 tons,investment,349619.3528,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,FCV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2030,Hydrogen fuel cell (passenger cars),FOM,1.1,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Hydrogen fuel cell (passenger cars),efficiency,0.48,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Hydrogen fuel cell (passenger cars),investment,41776.1995,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Hydrogen fuel cell (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Hydrogen fuel cell (trucks),FOM,13.1,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Hydrogen fuel cell (trucks),efficiency,0.56,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Hydrogen fuel cell (trucks),investment,146475.709,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Hydrogen fuel cell (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Liquid fuels ICE (passenger cars),FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Liquid fuels ICE (passenger cars),efficiency,0.215,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Liquid fuels ICE (passenger cars),investment,31432.1077,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Liquid fuels ICE (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Liquid fuels ICE (trucks),FOM,17.1,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Liquid fuels ICE (trucks),efficiency,0.373,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Liquid fuels ICE (trucks),investment,132416.1935,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2030,Liquid fuels ICE (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,BEV Bus city,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Bus city,Motor size,372.4138,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Bus city,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Bus city,efficiency,0.7965,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Bus city,investment,269706.8843,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Coach,Motor size,418.9655,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Coach,efficiency,0.7797,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Coach,investment,370972.3661,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Semi-Trailer max 50 tons,Motor size,641.3793,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Semi-Trailer max 50 tons,efficiency,1.3144,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Semi-Trailer max 50 tons,investment,190126.4629,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Solo max 26 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Solo max 26 tons,Motor size,412.069,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Solo max 26 tons,efficiency,0.8284,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Solo max 26 tons,investment,315834.8643,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Trailer max 56 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Trailer max 56 tons,Motor size,832.7586,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Trailer max 56 tons,efficiency,1.4589,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Trailer max 56 tons,investment,210883.6844,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,BEV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Battery electric (passenger cars),FOM,0.9,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Battery electric (passenger cars),efficiency,0.68,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Battery electric (passenger cars),investment,30626.1562,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Battery electric (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Battery electric (trucks),FOM,16.0,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Battery electric (trucks),investment,169362.9708,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Battery electric (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fast (purely) battery electric vehicles passenger cars,FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fast (purely) battery electric vehicles passenger cars,investment,564409.9584,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fast (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fuel cell vehicles passenger cars,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fuel cell vehicles passenger cars,investment,2248566.9073,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fuel cell vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fuel cell vehicles trucks,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fuel cell vehicles trucks,investment,2247980.9894,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure fuel cell vehicles trucks,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure slow (purely) battery electric vehicles passenger cars,FOM,1.8,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure slow (purely) battery electric vehicles passenger cars,investment,1263.6213,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Charging infrastructure slow (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Diesel Bus city,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Bus city,Motor size,250.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Bus city,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Bus city,efficiency,1.8862,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Bus city,investment,189551.0786,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Coach,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Coach,Motor size,350.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Coach,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Coach,efficiency,2.0089,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Coach,investment,290816.5604,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Semi-Trailer max 50 tons,FOM,0.0005,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Semi-Trailer max 50 tons,Motor size,380.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Semi-Trailer max 50 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Semi-Trailer max 50 tons,efficiency,3.1541,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Semi-Trailer max 50 tons,investment,178556.7447,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Solo max 26 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Solo max 26 tons,Motor size,273.1034,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Solo max 26 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Solo max 26 tons,efficiency,2.0148,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Solo max 26 tons,investment,195445.2368,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Trailer max 56 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Trailer max 56 tons,Motor size,382.3529,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Trailer max 56 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Trailer max 56 tons,efficiency,3.1242,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Trailer max 56 tons,investment,223195.9309,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Diesel Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Bus city,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Bus city,Motor size,405.5172,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Bus city,VOM,0.1231,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Bus city,efficiency,1.484,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Bus city,investment,364545.3565,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Coach,Motor size,405.5172,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Coach,efficiency,1.4658,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Coach,investment,448667.4956,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Semi-Trailer max 50 tons,Motor size,535.3448,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Semi-Trailer max 50 tons,efficiency,2.4337,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Semi-Trailer max 50 tons,investment,175787.9248,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Solo max 26 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Solo max 26 tons,Motor size,398.2759,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Solo max 26 tons,efficiency,1.6195,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Solo max 26 tons,investment,295542.7202,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Trailer max 56 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Trailer max 56 tons,Motor size,398.2759,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Trailer max 56 tons,efficiency,2.7049,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Trailer max 56 tons,investment,323293.4143,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,FCV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2035,Hydrogen fuel cell (passenger cars),FOM,1.1,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Hydrogen fuel cell (passenger cars),efficiency,0.48,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Hydrogen fuel cell (passenger cars),investment,38625.3189,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Hydrogen fuel cell (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Hydrogen fuel cell (trucks),FOM,13.0,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Hydrogen fuel cell (trucks),efficiency,0.56,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Hydrogen fuel cell (trucks),investment,147862.5491,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Hydrogen fuel cell (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Liquid fuels ICE (passenger cars),FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Liquid fuels ICE (passenger cars),efficiency,0.215,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Liquid fuels ICE (passenger cars),investment,32215.4272,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Liquid fuels ICE (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Liquid fuels ICE (trucks),FOM,16.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Liquid fuels ICE (trucks),efficiency,0.373,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Liquid fuels ICE (trucks),investment,135900.2677,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2035,Liquid fuels ICE (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,BEV Bus city,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Bus city,Motor size,398.2759,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Bus city,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Bus city,efficiency,0.7346,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Bus city,investment,259674.8686,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Coach,Motor size,479.3103,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Coach,efficiency,0.7149,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Coach,investment,360940.3504,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Semi-Trailer max 50 tons,Motor size,727.5862,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Semi-Trailer max 50 tons,efficiency,1.2352,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Semi-Trailer max 50 tons,investment,190126.4629,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Solo max 26 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Solo max 26 tons,Motor size,441.3793,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Solo max 26 tons,efficiency,0.7813,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Solo max 26 tons,investment,276574.9566,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Trailer max 56 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Trailer max 56 tons,Motor size,955.1724,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Trailer max 56 tons,efficiency,1.3732,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Trailer max 56 tons,investment,210883.6844,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,BEV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Battery electric (passenger cars),FOM,0.9,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Battery electric (passenger cars),efficiency,0.68,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Battery electric (passenger cars),investment,30291.7052,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Battery electric (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Battery electric (trucks),FOM,16.0,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Battery electric (trucks),investment,167225.502,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Battery electric (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fast (purely) battery electric vehicles passenger cars,FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fast (purely) battery electric vehicles passenger cars,investment,564409.9584,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fast (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fuel cell vehicles passenger cars,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fuel cell vehicles passenger cars,investment,2248566.9073,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fuel cell vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fuel cell vehicles trucks,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fuel cell vehicles trucks,investment,2247980.9894,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure fuel cell vehicles trucks,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure slow (purely) battery electric vehicles passenger cars,FOM,1.8,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure slow (purely) battery electric vehicles passenger cars,investment,1263.6213,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Charging infrastructure slow (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Diesel Bus city,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Bus city,Motor size,250.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Bus city,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Bus city,efficiency,1.6899,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Bus city,investment,189551.0786,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Coach,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Coach,Motor size,350.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Coach,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Coach,efficiency,1.8169,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Coach,investment,290816.5604,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Semi-Trailer max 50 tons,FOM,0.0005,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Semi-Trailer max 50 tons,Motor size,380.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Semi-Trailer max 50 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Semi-Trailer max 50 tons,efficiency,3.0119,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Semi-Trailer max 50 tons,investment,178556.7447,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Solo max 26 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Solo max 26 tons,Motor size,292.069,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Solo max 26 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Solo max 26 tons,efficiency,1.8429,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Solo max 26 tons,investment,195445.2368,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Trailer max 56 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Trailer max 56 tons,Motor size,382.3529,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Trailer max 56 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Trailer max 56 tons,efficiency,2.9453,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Trailer max 56 tons,investment,223195.9309,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Diesel Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Bus city,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Bus city,Motor size,420.3448,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Bus city,VOM,0.1231,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Bus city,efficiency,1.3781,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Bus city,investment,322900.5167,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Coach,Motor size,420.3448,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Coach,efficiency,1.3554,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Coach,investment,448667.4956,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Semi-Trailer max 50 tons,Motor size,556.8966,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Semi-Trailer max 50 tons,efficiency,2.3194,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Semi-Trailer max 50 tons,investment,175787.9248,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Solo max 26 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Solo max 26 tons,Motor size,415.5172,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Solo max 26 tons,efficiency,1.5325,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Solo max 26 tons,investment,269216.7817,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Trailer max 56 tons,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Trailer max 56 tons,Motor size,415.5172,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Trailer max 56 tons,efficiency,2.5736,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Trailer max 56 tons,investment,296967.4758,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,FCV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2040,Hydrogen fuel cell (passenger cars),FOM,1.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Hydrogen fuel cell (passenger cars),efficiency,0.48,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Hydrogen fuel cell (passenger cars),investment,37015.9307,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Hydrogen fuel cell (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Hydrogen fuel cell (trucks),FOM,12.7,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Hydrogen fuel cell (trucks),efficiency,0.56,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Hydrogen fuel cell (trucks),investment,151102.7004,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Hydrogen fuel cell (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Liquid fuels ICE (passenger cars),FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Liquid fuels ICE (passenger cars),efficiency,0.215,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Liquid fuels ICE (passenger cars),investment,32900.6745,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Liquid fuels ICE (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Liquid fuels ICE (trucks),FOM,16.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Liquid fuels ICE (trucks),efficiency,0.373,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Liquid fuels ICE (trucks),investment,139385.5992,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2040,Liquid fuels ICE (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,BEV Bus city,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Bus city,Motor size,424.1379,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Bus city,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Bus city,efficiency,0.6726,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Bus city,investment,249642.8528,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Coach,Motor size,539.6552,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Coach,efficiency,0.65,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Coach,investment,350908.3346,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Semi-Trailer max 50 tons,Motor size,813.7931,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Semi-Trailer max 50 tons,efficiency,1.156,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Semi-Trailer max 50 tons,investment,190126.4629,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Solo max 26 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Solo max 26 tons,Motor size,470.6897,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Solo max 26 tons,efficiency,0.7343,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Solo max 26 tons,investment,237315.0489,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Trailer max 56 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Trailer max 56 tons,Motor size,1077.5862,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Trailer max 56 tons,efficiency,1.2875,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Trailer max 56 tons,investment,210883.6844,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,BEV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Battery electric (passenger cars),FOM,0.9,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Battery electric (passenger cars),efficiency,0.68,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Battery electric (passenger cars),investment,29958.5115,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Battery electric (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Battery electric (trucks),FOM,16.0,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Battery electric (trucks),investment,164962.2997,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Battery electric (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fast (purely) battery electric vehicles passenger cars,FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fast (purely) battery electric vehicles passenger cars,investment,564409.9584,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fast (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fuel cell vehicles passenger cars,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fuel cell vehicles passenger cars,investment,2248566.9073,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fuel cell vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fuel cell vehicles trucks,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fuel cell vehicles trucks,investment,2247980.9894,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure fuel cell vehicles trucks,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure slow (purely) battery electric vehicles passenger cars,FOM,1.8,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure slow (purely) battery electric vehicles passenger cars,investment,1263.6213,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Charging infrastructure slow (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Diesel Bus city,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Bus city,Motor size,250.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Bus city,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Bus city,efficiency,1.4937,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Bus city,investment,189551.0786,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Coach,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Coach,Motor size,350.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Coach,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Coach,efficiency,1.6249,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Coach,investment,290816.5604,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Semi-Trailer max 50 tons,FOM,0.0005,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Semi-Trailer max 50 tons,Motor size,380.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Semi-Trailer max 50 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Semi-Trailer max 50 tons,efficiency,2.8697,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Semi-Trailer max 50 tons,investment,178556.7447,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Solo max 26 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Solo max 26 tons,Motor size,311.0345,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Solo max 26 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Solo max 26 tons,efficiency,1.671,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Solo max 26 tons,investment,195445.2368,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Trailer max 56 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Trailer max 56 tons,Motor size,382.3529,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Trailer max 56 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Trailer max 56 tons,efficiency,2.7665,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Trailer max 56 tons,investment,223195.9309,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Diesel Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Bus city,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Bus city,Motor size,435.1724,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Bus city,VOM,0.1231,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Bus city,efficiency,1.2722,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Bus city,investment,281255.6769,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Coach,Motor size,435.1724,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Coach,efficiency,1.2451,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Coach,investment,448667.4956,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Semi-Trailer max 50 tons,Motor size,578.4483,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Semi-Trailer max 50 tons,efficiency,2.2051,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Semi-Trailer max 50 tons,investment,175787.9248,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Solo max 26 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Solo max 26 tons,Motor size,432.7586,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Solo max 26 tons,efficiency,1.4456,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Solo max 26 tons,investment,242890.8432,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Trailer max 56 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Trailer max 56 tons,Motor size,432.7586,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Trailer max 56 tons,efficiency,2.4422,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Trailer max 56 tons,investment,270641.5373,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,FCV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2045,Hydrogen fuel cell (passenger cars),FOM,1.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Hydrogen fuel cell (passenger cars),efficiency,0.48,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Hydrogen fuel cell (passenger cars),investment,35406.5424,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Hydrogen fuel cell (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Hydrogen fuel cell (trucks),FOM,12.4,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Hydrogen fuel cell (trucks),efficiency,0.56,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Hydrogen fuel cell (trucks),investment,154575.4585,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Hydrogen fuel cell (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Liquid fuels ICE (passenger cars),FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Liquid fuels ICE (passenger cars),efficiency,0.215,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Liquid fuels ICE (passenger cars),investment,33457.6737,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Liquid fuels ICE (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Liquid fuels ICE (trucks),FOM,15.8,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Liquid fuels ICE (trucks),efficiency,0.373,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Liquid fuels ICE (trucks),investment,142869.6734,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2045,Liquid fuels ICE (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,BEV Bus city,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Bus city,Motor size,450.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Bus city,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Bus city,efficiency,0.6107,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Bus city,investment,239610.8371,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Coach,Motor size,600.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Coach,efficiency,0.5852,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Coach,investment,340876.3189,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Semi-Trailer max 50 tons,Motor size,900.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Semi-Trailer max 50 tons,efficiency,1.0768,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Semi-Trailer max 50 tons,investment,190126.4629,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Solo max 26 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Solo max 26 tons,Motor size,500.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Solo max 26 tons,efficiency,0.6872,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Solo max 26 tons,investment,198055.1412,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Trailer max 56 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Trailer max 56 tons,Motor size,1200.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Trailer max 56 tons,efficiency,1.2019,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Trailer max 56 tons,investment,210883.6844,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,BEV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Battery electric (passenger cars),FOM,0.9,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Battery electric (passenger cars),efficiency,0.68,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Battery electric (passenger cars),investment,29624.0605,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Battery electric (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Battery electric (trucks),FOM,16.0,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Battery electric (trucks),investment,162699.0974,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Battery electric (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fast (purely) battery electric vehicles passenger cars,FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fast (purely) battery electric vehicles passenger cars,investment,564409.9584,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fast (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fuel cell vehicles passenger cars,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fuel cell vehicles passenger cars,investment,2248566.9073,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fuel cell vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fuel cell vehicles trucks,FOM,2.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fuel cell vehicles trucks,investment,2247980.9894,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure fuel cell vehicles trucks,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure slow (purely) battery electric vehicles passenger cars,FOM,1.8,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure slow (purely) battery electric vehicles passenger cars,investment,1263.6213,EUR/Ladesï¿½ule,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Charging infrastructure slow (purely) battery electric vehicles passenger cars,lifetime,30.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Diesel Bus city,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Bus city,Motor size,250.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Bus city,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Bus city,efficiency,1.2975,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Bus city,investment,189551.0786,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Coach,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Coach,Motor size,350.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Coach,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Coach,efficiency,1.4329,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Coach,investment,290816.5604,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Semi-Trailer max 50 tons,FOM,0.0005,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Semi-Trailer max 50 tons,Motor size,380.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Semi-Trailer max 50 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Semi-Trailer max 50 tons,efficiency,2.7275,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Semi-Trailer max 50 tons,investment,178556.7447,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Solo max 26 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Solo max 26 tons,Motor size,330.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Solo max 26 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Solo max 26 tons,efficiency,1.4992,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Solo max 26 tons,investment,195445.2368,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Trailer max 56 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Trailer max 56 tons,Motor size,382.3529,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Trailer max 56 tons,VOM,0.1343,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Trailer max 56 tons,efficiency,2.5876,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Trailer max 56 tons,investment,223195.9309,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Diesel Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Bus city,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Bus city,Motor size,450.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Bus city,VOM,0.1231,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Bus city,efficiency,1.1664,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Bus city,investment,239610.8371,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Bus city,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Coach,FOM,0.0002,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Coach,Motor size,450.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Coach,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Coach,efficiency,1.1348,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Coach,investment,448667.4956,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Coach,lifetime,12.0,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Semi-Trailer max 50 tons,FOM,0.0004,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Semi-Trailer max 50 tons,Motor size,600.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Semi-Trailer max 50 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Semi-Trailer max 50 tons,efficiency,2.0908,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Semi-Trailer max 50 tons,investment,175787.9248,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Semi-Trailer max 50 tons,lifetime,10.5,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Solo max 26 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Solo max 26 tons,Motor size,450.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Solo max 26 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Solo max 26 tons,efficiency,1.3586,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Solo max 26 tons,investment,216564.9047,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Solo max 26 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Trailer max 56 tons,FOM,0.0003,%/year,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Trailer max 56 tons,Motor size,450.0,kW,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Trailer max 56 tons,VOM,0.1197,EUR/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Trailer max 56 tons,efficiency,2.3109,kWh/km,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Trailer max 56 tons,investment,244315.5988,EUR/vehicle,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,FCV Truck Trailer max 56 tons,lifetime,13.8,years,"Danish Energy Agency, inputs/data_sheets_for_commercial_frei"
+2050,Hydrogen fuel cell (passenger cars),FOM,1.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Hydrogen fuel cell (passenger cars),efficiency,0.48,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Hydrogen fuel cell (passenger cars),investment,33797.1541,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Hydrogen fuel cell (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Hydrogen fuel cell (trucks),FOM,12.2,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Hydrogen fuel cell (trucks),efficiency,0.56,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Hydrogen fuel cell (trucks),investment,158059.5327,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Hydrogen fuel cell (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Liquid fuels ICE (passenger cars),FOM,1.6,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Liquid fuels ICE (passenger cars),efficiency,0.215,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Liquid fuels ICE (passenger cars),investment,33797.1541,EUR/PKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Liquid fuels ICE (passenger cars),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Liquid fuels ICE (trucks),FOM,15.5,%,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Liquid fuels ICE (trucks),efficiency,0.373,per unit,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Liquid fuels ICE (trucks),investment,146355.0049,EUR/LKW,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
+2050,Liquid fuels ICE (trucks),lifetime,15.0,years,PATHS TO A CLIMATE-NEUTRAL ENERGY SYSTEM The German energy t
