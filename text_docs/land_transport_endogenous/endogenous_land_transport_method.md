@@ -102,26 +102,44 @@ it only groups the powertrains of a node.
 
 ### 3.3 Why fuel profiles and not a demand bus in kilometres
 
-The first version had a load of driven distance `D(t)` on the land-transport bus and powertrain links that turned
-fuel into kilometres with efficiency `η_k(t)`, each drawing a fixed profile. Hour by hour this balances: the
-`η` in the profile cancels the `η` of the link. But PyPSA-Eur aggregates time after the components are added
-(fixed blocks, or tsam segmentation; the test runs use 336-h averaging, 27 snapshots) and averages each
-time series on its own over a block or segment. The kilometres delivered become
-`s · avg(D/η) · avg(η)`, which is not `s · avg(D)`. Example with two hours, D = (1, 1), η = (1, 2):
-avg(D/η) × avg(η) = 0.75 × 1.5 = 1.125, i.e. 12.5 % too many kilometres. With fixed profiles
-(`p_min_pu = p_max_pu`) the error cannot be absorbed and differs by powertrain and snapshot, so no share vector
-balances every snapshot: the model is infeasible.
+In short: each car type is modelled as *a share of the fuel the whole fleet would need*, not as *a machine that
+turns fuel into kilometres*. The second would be more intuitive, but it breaks when PyPSA-Eur averages time.
 
-With fuel profiles there is one time series per link, `F_k(t)`, computed hourly before aggregation. After
-averaging each link draws `s · avg(F_k)`, exactly what the exogenous model does with its loads
-(`share · avg(F_k)`). The share constraint involves only capacities, not time series.
+**The intuitive version (not used).** Each node has a bus with the driving demand in kilometres, `D(t)`. Each car
+type is a link that turns fuel into kilometres with its efficiency `η(t)`, which changes with temperature (EVs use
+more energy in winter). To keep the shares fixed in every hour, each link draws fuel along a fixed profile,
+`share · D(t) / η(t)`. Hour by hour this works: fuel × efficiency = share × `D`, and the shares cover the demand.
+
+**What goes wrong.** PyPSA-Eur does not solve all 8,760 hours: after the network is built it averages every time
+series over blocks of hours (two weeks in the test runs, 3 hours in production), and it averages each series on its
+own. The demand, the fuel profile and the efficiency each get their own average, and average fuel × average
+efficiency is not the average demand. Two hours, one car type:
+
+| | Hour 1 | Hour 2 | Average |
+|---|---|---|---|
+| Demand (km) | 1 | 1 | 1 |
+| Efficiency (km per MWh) | 1 | 2 | 1.5 |
+| Fuel drawn (MWh) | 1 | 0.5 | 0.75 |
+| km delivered = fuel × efficiency | 1 | 1 | **0.75 × 1.5 = 1.125** |
+
+Hour by hour the demand is met; after averaging the link delivers 12.5 % too many kilometres. The fuel profile is
+fixed (`p_min_pu = p_max_pu`), so the model cannot correct it, and the error differs by car type and by block: no
+choice of shares balances every block, and the model is infeasible.
+
+**What this branch does.** There is no kilometre balance. Each car type draws its share of the fuel the whole fleet
+would need if it were all of that type, `share · D(t) / η(t)`, computed hour by hour before any averaging: one time
+series per link, which averaging treats exactly like any load. One constraint on the capacities says that the shares
+add up to one; it contains no time series, so averaging does not touch it. The kilometres are implicit: car type `k`
+drives `share_k · D(t)`, and together they always cover the demand. This is what today's exogenous PyPSA-Eur already
+does with its loads *land transport EV*, *land transport fuel cell* and *land transport oil* (fixed share ×
+`D / η`); the branch only turns the shares into decisions.
 
 ![Time averaging](figures/lte_time_averaging.png)
 
-*Figure 2. Synthetic year with the PyPSA-Eur temperature correction, 336-h blocks as in the test runs (shorter
-blocks or segments give smaller but still non-zero errors). A: with a km demand bus, the kilometres delivered after averaging differ
-from the demand by −0.37 % to +0.24 % depending on season and powertrain.
-B: small, but with fixed profiles and an exact balance any mismatch is infeasible (or needs a slack that hides it).*
+*Figure 2. The same effect over a synthetic year with the PyPSA-Eur temperature correction, averaged over two-week
+blocks. A: with a kilometre bus, the kilometres delivered differ from the demand by −0.37 % to +0.24 % depending on
+season and car type. B: small, but with fixed profiles and an exact balance any difference makes the model
+infeasible; with fuel profiles (this branch) the balance is exact by construction.*
 
 ### 3.4 Costs
 
