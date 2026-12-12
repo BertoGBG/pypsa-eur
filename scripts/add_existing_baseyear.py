@@ -1224,7 +1224,6 @@ def main(
     # define spatial resolution of carriers
     spatial = define_spatial(n.buses[n.buses.carrier == "AC"].index, options)
     add_build_year_to_new_assets(n, baseyear)
-    add_existing_land_transport(n, baseyear, options)
 
     grouping_years_power = params.existing_capacities["grouping_years_power"]
     grouping_years_heat = params.existing_capacities["grouping_years_heat"]
@@ -1286,3 +1285,8 @@ def main(
             costs=costs,
             industry=params.industry,
         )
+
+    # last: add_heating_capacities_installed_before_baseyear removes every link whose
+    # name contains a heating grouping year and whose p_nom is below the threshold,
+    # which would delete small vehicle vintages such as "... land transport ICE-2019"
+    add_existing_land_transport(n, baseyear, options)

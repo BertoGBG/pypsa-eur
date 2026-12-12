@@ -88,7 +88,7 @@ it only groups the powertrains of a node.
 The first version had a load of driven distance `D(t)` on the land-transport bus and powertrain links that turned
 fuel into kilometres with efficiency `η_k(t)`, each drawing a fixed profile. Hour by hour this balances: the
 `η` in the profile cancels the `η` of the link. But PyPSA-Eur aggregates time after the components are added
-(fixed blocks such as 336 h, or tsam segmentation; our runs use 1,095 segments of on average 8 h) and averages each
+(fixed blocks, or tsam segmentation; the test runs use 336-h averaging, 27 snapshots) and averages each
 time series on its own over a block or segment. The kilometres delivered become
 `s · avg(D/η) · avg(η)`, which is not `s · avg(D)`. Example with two hours, D = (1, 1), η = (1, 2):
 avg(D/η) × avg(η) = 0.75 × 1.5 = 1.125, i.e. 12.5 % too many kilometres. With fixed profiles
@@ -101,8 +101,8 @@ averaging each link draws `s · avg(F_k)`, exactly what the exogenous model does
 
 ![Time averaging](figures/lte_time_averaging.png)
 
-*Figure 2. Synthetic year with the PyPSA-Eur temperature correction, 336-h blocks as an example (shorter segments
-give smaller but still non-zero errors). A: with a km demand bus, the kilometres delivered after averaging differ
+*Figure 2. Synthetic year with the PyPSA-Eur temperature correction, 336-h blocks as in the test runs (shorter
+blocks or segments give smaller but still non-zero errors). A: with a km demand bus, the kilometres delivered after averaging differ
 from the demand by −0.37 % to +0.24 % depending on season and powertrain.
 B: small, but with fixed profiles and an exact balance any mismatch is infeasible (or needs a slack that hides it).*
 
@@ -299,7 +299,7 @@ n.add("Link", nodes + f" {name}", bus0=bus0, bus1=nodes + " land transport", car
 
 ## 6. Tests
 
-GenomeDK, 50 nodes, 1,095 time segments (tsam), myopic 2025-2050, based on the v10 slow reference case
+GenomeDK, 50 nodes, 336-h averaging (27 snapshots), myopic 2025-2050, based on the v10 slow reference case
 `ui_slow` of the energy-independence paper (`config/test_ei/scenarios_lte.yaml`):
 
 - **`lte_regression`**: the new mechanism with the zero-emission share pinned to the slow path
