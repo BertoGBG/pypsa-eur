@@ -30,7 +30,7 @@ import powerplantmatching as pm
 import pypsa
 import xarray as xr
 
-from scripts._helpers import nuclear_representation, set_land_transport_ice_bounds
+from scripts._helpers import nuclear_representation
 from scripts.build_energy_totals import cartesian
 from scripts.definitions.heat_system import HeatSystem
 from scripts.prepare_sector_network import cluster_heat_buses, define_spatial
@@ -1201,8 +1201,9 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
             lifetime=lifetime,
             **dyn,
         )
-        n.links.loc[names, "lt_peak"] = links.loc[ice, "lt_peak"].values
-    set_land_transport_ice_bounds(n)
+        for col in ("lt_peak", "lt_lifetime", "lt_cap_rate", "lt_retire_cost", "lt_retire_value"):
+            if col in links.columns:
+                n.links.loc[names, col] = links.loc[ice, col].values
     logger.info(
         f"Added the existing ICE fleet as {len(grouped.columns)} vintage groups "
         f"({'car ages from ' + fn if fn else 'uniform ages'}, lifetime {lifetime} years)"

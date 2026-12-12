@@ -7,7 +7,7 @@ cd /home/albal/workspace/pypsa-eur_AA/pypsa-eur
 export KMP_AFFINITY=disabled
 echo "Starting at $(date) on $(hostname), commit $(git log --oneline -1)"
 T=""
-for r in lte_regression lte_endogenous; do
+for r in lte_regression lte_endogenous lte_early; do
   for y in 2025 2030 2035 2040 2045 2050; do T="$T results/$r/networks/solved_$y.nc"; done
   T="$T results/$r/csvs/costs.csv"
 done

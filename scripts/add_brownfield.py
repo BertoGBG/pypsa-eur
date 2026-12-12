@@ -29,7 +29,7 @@ import xarray as xr
 from scripts._helpers import (
     get,
     get_snapshots,
-    set_land_transport_ice_bounds,
+    set_land_transport_retirement,
 )
 from scripts.add_electricity import flatten
 from scripts.add_existing_baseyear import add_build_year_to_new_assets
@@ -561,8 +561,10 @@ def main(
         h2_retrofit_capacity_per_ch4=params["h2_retrofit_capacity_per_ch4"],
         capacity_threshold=params["capacity_threshold"],
     )
-    # endogenous land transport: vintages carried over count towards the ICE bounds
-    set_land_transport_ice_bounds(n)
+    # endogenous land transport: existing cohorts may retire early, market cap of the horizon
+    set_land_transport_retirement(
+        n, current_horizon, horizons[horizons.index(current_horizon) - 1]
+    )
     update_transmission_limit(
         n, get(params.electricity["transmission_limit"], current_horizon)
     )

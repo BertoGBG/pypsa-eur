@@ -394,8 +394,20 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum).",
     )
     vehicle_lifetime: float = Field(
-        15,
-        description="Vehicle lifetime (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they retire (PyPSA-Eur PR #960), so a powertrain's share can only fall as its vehicles retire.",
+        20,
+        description="Maximum vehicle age (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they reach this age (PyPSA-Eur PR #960); with early_retirement they can also leave earlier.",
+    )
+    market_cap: float = Field(
+        17e6,
+        description="Maximum number of new vehicles per year in the whole model region (17 million: about the 2019 market peak of the model countries, Eurostat road_eqr_carpda). Per horizon, the new vehicles of a node may renew at most market_cap / total cars x years since the previous horizon of its fleet, or the vehicles reaching the maximum age if more; 0 disables the cap.",
+    )
+    early_retirement: bool = Field(
+        True,
+        description="Allow existing vehicles (from the second horizon on) to retire before the maximum age, paying early_retirement_cost; otherwise they drive until the maximum age.",
+    )
+    early_retirement_cost: str | float = Field(
+        "remaining_value",
+        description="Cost of retiring a vehicle early: 'remaining_value' pays the annuity of the vehicle (technology-data investment of its powertrain, discount_rate, technology-data lifetime) for every year it would still have driven in the horizon; a number is a fixed value per retired vehicle (e.g. a scrappage incentive), spread over the years of the horizon.",
     )
     car_ages_file: str = Field(
         "",
@@ -419,7 +431,7 @@ class _LandTransportEndogenousConfig(BaseModel):
     h2_station_electricity: float = Field(
         0.09, description="Electricity use of hydrogen refuelling (compression, cooling), MWh_el per MWh_H2."
     )
-    discount_rate: float = Field(0.07, description="Discount rate for the refuelling station annuity.")
+    discount_rate: float = Field(0.07, description="Discount rate for the refuelling station and the vehicle annuities.")
 
 
 class _CorridorConfig(BaseModel):

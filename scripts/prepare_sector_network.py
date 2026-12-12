@@ -37,7 +37,6 @@ from pypsa.geo import haversine_pts
 from scripts._helpers import (
     get,
     get_temporal_resolution,
-    set_land_transport_ice_bounds,
 )
 from scripts.add_electricity import calculate_annuity, flatten
 from scripts.build_co2_totals import build_co2_totals, build_eea_co2, build_eurostat_co2
@@ -4101,7 +4100,10 @@ def _add_land_transport_endogenous(
             options[upper_factor],
         )
 
-    def add_powertrain(name, carrier, bus0, efficiency, **kwargs):
+    market_cap = float(cfg.get("market_cap", 0) or 0)
+    retire_cost = cfg.get("early_retirement_cost", "remaining_value")
+
+    def add_powertrain(name, carrier, bus0, efficiency, car_tech=None, **kwargs):
         # fuel input of the full fleet, p_set / temperature-corrected efficiency;
         # the link draws share x this profile in every snapshot (no output)
         profile, peak = _land_transport_fixed_profile(p_set, efficiency)
@@ -4125,11 +4127,32 @@ def _add_land_transport_endogenous(
         # capacity at a share of one (share = p_nom / lt_peak, used by the share
         # constraint in solve_network) and the vehicle lifetime
         df = n.static("Link")
-        for col, default in (("lt_peak", np.nan), ("lt_lifetime", np.nan)):
+        for col in ("lt_peak", "lt_lifetime", "lt_cap_rate", "lt_retire_cost", "lt_retire_value"):
             if col not in df.columns:
-                df[col] = default
+                df[col] = np.nan
         df.loc[links, "lt_peak"] = peak.values
         df.loc[links, "lt_lifetime"] = float(cfg["vehicle_lifetime"])
+        # market cap: new vehicles per year as a share of the fleet (whole model region)
+        if market_cap > 0:
+            df.loc[links, "lt_cap_rate"] = market_cap / number_cars[nodes].sum()
+        # early retirement: cost per MW of the link (MW at a share of one = all cars of the
+        # node) and year, from the vehicle's annuity, or a fixed value per vehicle
+        if cfg.get("early_retirement", False) and car_tech is not None:
+            cars_per_mw = number_cars[nodes].values / peak.values
+            if car_tech not in costs.index:
+                logger.warning(
+                    f"land_transport_endogenous: '{car_tech}' missing in technology-data, "
+                    f"no early retirement for {name}."
+                )
+            elif retire_cost == "remaining_value":
+                annuity = costs.at[car_tech, "investment"] * calculate_annuity(
+                    costs.at[car_tech, "lifetime"], cfg["discount_rate"]
+                )
+                df.loc[links, "lt_retire_cost"] = annuity * cars_per_mw * nyears
+            else:
+                df.loc[links, "lt_retire_value"] = (
+                    float(retire_cost) * cars_per_mw * nyears
+                )
         return links, peak
 
     zev_enabled = cfg["electric"] or cfg["fuel_cell"]
@@ -4162,6 +4185,7 @@ def _add_land_transport_endogenous(
             "land transport EV",
             nodes + " EV battery",
             efficiency,
+            car_tech="Battery electric (passenger cars)",
         )
         # BEV electricity per year at a share of one, MWh/yr
         bev_energy = (
@@ -4283,6 +4307,7 @@ def _add_land_transport_endogenous(
             "land transport fuel cell",
             stations,
             efficiency,
+            car_tech="Hydrogen fuel cell (passenger cars)",
             capital_cost=(premium * number_cars[nodes] / fc_peak).values,
         )
 
@@ -4329,10 +4354,10 @@ def _add_land_transport_endogenous(
             "land transport ICE",
             oil_bus0,
             efficiency,
+            car_tech="Liquid fuels ICE (passenger cars)",
         )
-        # bounds on the TOTAL ICE capacity of each node (new + existing vintages);
-        # the new link's bounds are set by set_land_transport_ice_bounds, again after
-        # add_existing_baseyear / add_brownfield have added the vintages
+        # bounds on the TOTAL ICE capacity of each node (new + existing vintages),
+        # enforced in solve_network (add_land_transport_ice_constraints)
         df = n.static("Link")
         for col in ("lt_ice_min", "lt_ice_max"):
             if col not in df.columns:
@@ -4341,7 +4366,6 @@ def _add_land_transport_endogenous(
         df.loc[ice, "lt_ice_max"] = (
             ((1 - zev_min) * ice_peak).values if zev_enabled else np.inf
         )
-        set_land_transport_ice_bounds(n)
     elif zev_max < 1:
         raise ValueError(
             "land_transport_endogenous: max_zero_emission_share < 1 needs ice: true."

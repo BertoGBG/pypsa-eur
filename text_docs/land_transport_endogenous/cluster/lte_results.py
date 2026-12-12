@@ -13,7 +13,7 @@ import pypsa
 YEARS = [2025, 2030, 2035, 2040, 2045, 2050]
 SLOW = {2025: 0.05, 2030: 0.2, 2035: 0.45, 2040: 0.7, 2045: 0.85, 2050: 1.0}
 rows = []
-for run in ["ui_slow", "lte_regression", "lte_endogenous"]:
+for run in ["ui_slow", "early_fast", "lte_regression", "lte_endogenous", "lte_early"]:
     for y in YEARS:
         try:
             n = pypsa.Network(f"results/{run}/networks/solved_{y}.nc")
