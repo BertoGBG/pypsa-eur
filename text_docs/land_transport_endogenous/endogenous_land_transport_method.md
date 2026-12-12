@@ -228,6 +228,40 @@ connection.
 **Whole land-transport demand** (cars, two-wheelers and vans as cars; buses as depot charging; road-energy
 weights of Section 3.1): **3.0 kW installed per MWh/yr and 97 € per MWh charged** (1.8 € per 100 km).
 
+**Formula** (`charging_heuristic.py`). For each car charging location *l* with energy share `e_l` of the energy
+charged `E`:
+
+```
+points_home  = 0.6 × (BEV + PHEV fleet)                     [one wallbox per car with a home charger]
+points_l     = e_l · E / (kWh per point and day_l × 365)     [other locations, NOW/RLI Table 07]
+cost_l       = points_l · (capex_l · CRF + O&M_l) / (e_l · E) [€ per MWh charged at l]
+c_cars       = Σ_l e_l · cost_l                               (= 117 €/MWh)
+CRF          = r / (1 − (1 + r)^−n) = 0.110   (r = 7 %, n = 15 years)
+```
+
+with `capex_l` the Agora cost per point of the location's power mix (interpolated between the 11, 50, 150 and
+350 kW classes) and `O&M_l` 250 €/point/yr up to 22 kW, 600 €/point/yr above. Trucks per kW of charger:
+`cost = €/kW · kW per MWh/yr · CRF + O&M`, with `kW per MWh/yr = 1 / (8.76 · utilisation)` (= 41 €/MWh). The whole
+demand is the road-energy-weighted mean: cars, two-wheelers and vans at the car value, buses at depot charging,
+trucks at the truck value.
+
+**Why not the charger rows of technology-data.** technology-data's charging rows (Fraunhofer ISE 2020, *Wege zu
+einem klimaneutralen Energiesystem*, Anhang Table 8, p. 12; English appendix Table 13, p. 19) are costs per
+charging column (€/Ladesäule; 2030: slow 1,005 €, fast 448,894 €, hydrogen 1,787,894 €, in the study's money,
+× 1.258 in technology-data), with no power rating, number of points or energy delivered, so they cannot be
+turned into € per MWh without exactly the siting and utilisation assumptions above. The only footnote: no extra
+cost for hybrid drivetrains. The truck charger rows are not usable (slow: 0 / 93,459 / 0 / 1,451,905 / 0 ...;
+fast: all zero). The heuristic uses the slow row (the home wallbox) only.
+
+**Distribution grid: already in the model, no multiplier.** With PyPSA-Eur's `electricity_distribution_grid: true`
+(default, and in the test runs), the BEV charger draws from the node's low-voltage bus and V2G feeds into it; the
+low-voltage bus is supplied through the *electricity distribution grid* link (about 31,700 €/MW/yr in 2050),
+sized by its peak flow (1,397 GW in `lte_endogenous` 2050). Distribution reinforcement for charging is therefore
+paid endogenously, and smart charging and V2G reduce it. The 97 €/MWh covers the chargers and their grid
+connection (Agora costs include it); a multiplier for distribution expansion would count it twice. For a
+sensitivity on charging costs, change `charging_infrastructure_cost`. The H2 stations draw their electricity at the
+high-voltage node.
+
 ### 4.3 Hydrogen refuelling stations
 
 Clean Hydrogen Partnership, SRIA KPIs (2022), *KPIs for hydrogen refuelling stations*: 2030 capex 1-3 k€ per kg/day
