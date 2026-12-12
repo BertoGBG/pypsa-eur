@@ -1186,6 +1186,9 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
             for attr in ("efficiency", "p_min_pu", "p_max_pu")
             if not n.links_t[attr].empty and set(ice).issubset(n.links_t[attr].columns)
         }
+        # the powertrain links deliver nothing to the land transport bus (efficiency 0, see
+        # _add_land_transport_endogenous); without this the vintages get PyPSA's default efficiency 1
+        dyn.setdefault("efficiency", links.loc[ice, "efficiency"].values)
         n.add(
             "Link",
             names,
