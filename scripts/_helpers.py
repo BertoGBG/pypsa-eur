@@ -1109,19 +1109,20 @@ def nuclear_representation(config: dict) -> str:
 
 def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int) -> None:
     """
-    Endogenous land transport, after add_brownfield: fleet turnover of the horizon.
+    Endogenous land transport, after add_brownfield: fleet renewal of the horizon.
 
     - Existing vehicle cohorts (powertrain links with ``lt_peak`` built before the
-      current horizon, carried over as fixed capacities) become retirable if they
-      have a retirement cost: extendable between 0 and their capacity, without
-      capital cost (sunk). The cost of retiring them early is added to the objective
-      in solve_network (column ``lt_retire_now``, currency per MW and year):
-      ``lt_retire_cost`` (annuity of the vehicle) times the fraction of the horizon
-      the vehicles would still have driven, or ``lt_retire_value`` (fixed value per
-      vehicle) spread over the years of the horizon.
-    - New powertrain links of the horizon get the market cap of the horizon
-      (column ``lt_cap_share``: share of the fleet that may be renewed, i.e.
-      ``lt_cap_rate`` x years since the previous horizon), enforced in solve_network.
+      current horizon, carried over as fixed capacities) become retirable: extendable
+      between 0 and their capacity, without capital cost (sunk). Retiring them costs
+      their residual value (column ``lt_retire_now``, currency per MW and year, added
+      to the objective in solve_network): purchase value ``lt_price`` depreciated
+      linearly to zero at ``lt_value_life`` years of age, or a fixed value per vehicle
+      ``lt_retire_value``, spread over the years of the horizon. Old vehicles are
+      therefore the cheapest to retire, and fully depreciated ones are free.
+    - New powertrain links of the horizon get the renewal floor and cap of the horizon
+      (``lt_renew_min_share``, ``lt_renew_max_share``: share of the fleet renewed, i.e.
+      the yearly rates ``lt_renew_min``, ``lt_renew_max`` x years since the previous
+      horizon), enforced in solve_network.
     """
     if "lt_peak" not in n.links.columns:
         return
@@ -1130,28 +1131,31 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
     if pt.empty:
         return
     years = float(current_horizon - previous_horizon)
-    for col in ("lt_retire_now", "lt_cap_share"):
+    for col in ("lt_retire_now", "lt_renew_min_share", "lt_renew_max_share"):
         links[col] = np.nan
     old = pt[links.loc[pt, "build_year"] < current_horizon]
     new = pt[links.loc[pt, "build_year"] >= current_horizon]
-    links.loc[new, "lt_cap_share"] = links.loc[new, "lt_cap_rate"] * years
+    for rate, share in (("lt_renew_min", "lt_renew_min_share"), ("lt_renew_max", "lt_renew_max_share")):
+        if rate in links.columns:
+            links.loc[new, share] = links.loc[new, rate] * years
     if old.empty:
         return
-    remaining = (
-        (links.loc[old, "build_year"] + links.loc[old, "lifetime"] - current_horizon) / years
-    ).clip(0.0, 1.0)
-    cost = links.loc[old, "lt_retire_cost"] * remaining
+    value = pd.Series(np.nan, index=old)
+    if "lt_price" in links.columns:
+        age = current_horizon - links.loc[old, "build_year"]
+        residual = (1.0 - age / links.loc[old, "lt_value_life"]).clip(0.0, 1.0)
+        value = links.loc[old, "lt_price"] * residual
     if "lt_retire_value" in links.columns:
-        cost = cost.fillna(links.loc[old, "lt_retire_value"] / years)
-    retirable = cost.index[cost.notna()]
-    links.loc[retirable, "lt_retire_now"] = cost[retirable].values
+        value = value.fillna(links.loc[old, "lt_retire_value"])
+    retirable = value.index[value.notna()]
+    links.loc[retirable, "lt_retire_now"] = (value[retirable] / years).values
     links.loc[retirable, "p_nom_max"] = links.loc[retirable, "p_nom"].values
     links.loc[retirable, "p_nom_min"] = 0.0
     links.loc[retirable, "p_nom_extendable"] = True
     links.loc[retirable, "capital_cost"] = 0.0
     logger.info(
-        f"Land transport: {len(retirable)} existing vehicle cohorts may retire early; "
-        f"market cap over {years:.0f} years"
+        f"Land transport: {len(retirable)} existing vehicle cohorts retirable at their residual value; "
+        f"renewal over {years:.0f} years"
     )
 
 

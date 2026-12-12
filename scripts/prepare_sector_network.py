@@ -47,6 +47,17 @@ from scripts.definitions.heat_system import HeatSystem
 spatial = SimpleNamespace()
 logger = logging.getLogger(__name__)
 
+# columns of the endogenous land transport links (see _add_land_transport_endogenous)
+LT_COLUMNS = (
+    "lt_peak",
+    "lt_lifetime",
+    "lt_renew_min",
+    "lt_renew_max",
+    "lt_price",
+    "lt_value_life",
+    "lt_retire_value",
+)
+
 
 def define_spatial(nodes: pd.Index, options: dict) -> SimpleNamespace:
     """
@@ -4100,8 +4111,9 @@ def _add_land_transport_endogenous(
             options[upper_factor],
         )
 
-    market_cap = float(cfg.get("market_cap", 0) or 0)
-    retire_cost = cfg.get("early_retirement_cost", "remaining_value")
+    renew_min = float(cfg.get("renewal_min", 0) or 0)
+    renew_max = float(cfg.get("renewal_max", 0) or 0)
+    retire_cost = cfg.get("early_retirement_cost", "residual_value")
 
     def add_powertrain(name, carrier, bus0, efficiency, car_tech=None, **kwargs):
         # fuel input of the full fleet, p_set / temperature-corrected efficiency;
@@ -4127,16 +4139,18 @@ def _add_land_transport_endogenous(
         # capacity at a share of one (share = p_nom / lt_peak, used by the share
         # constraint in solve_network) and the vehicle lifetime
         df = n.static("Link")
-        for col in ("lt_peak", "lt_lifetime", "lt_cap_rate", "lt_retire_cost", "lt_retire_value"):
+        for col in LT_COLUMNS:
             if col not in df.columns:
                 df[col] = np.nan
         df.loc[links, "lt_peak"] = peak.values
         df.loc[links, "lt_lifetime"] = float(cfg["vehicle_lifetime"])
-        # market cap: new vehicles per year as a share of the fleet (whole model region)
-        if market_cap > 0:
-            df.loc[links, "lt_cap_rate"] = market_cap / number_cars[nodes].sum()
-        # early retirement: cost per MW of the link (MW at a share of one = all cars of the
-        # node) and year, from the vehicle's annuity, or a fixed value per vehicle
+        # fleet renewal per year as a share of the fleet: floor (normal turnover) and cap
+        if renew_min > 0:
+            df.loc[links, "lt_renew_min"] = renew_min
+        if renew_max > 0:
+            df.loc[links, "lt_renew_max"] = renew_max
+        # retiring a cohort: its value per MW of the link (MW at a share of one = all cars
+        # of the node), purchase price (depreciated later by age) or a fixed value per vehicle
         if cfg.get("early_retirement", False) and car_tech is not None:
             cars_per_mw = number_cars[nodes].values / peak.values
             if car_tech not in costs.index:
@@ -4144,11 +4158,11 @@ def _add_land_transport_endogenous(
                     f"land_transport_endogenous: '{car_tech}' missing in technology-data, "
                     f"no early retirement for {name}."
                 )
-            elif retire_cost == "remaining_value":
-                annuity = costs.at[car_tech, "investment"] * calculate_annuity(
-                    costs.at[car_tech, "lifetime"], cfg["discount_rate"]
+            elif retire_cost == "residual_value":
+                df.loc[links, "lt_price"] = (
+                    costs.at[car_tech, "investment"] * cars_per_mw * nyears
                 )
-                df.loc[links, "lt_retire_cost"] = annuity * cars_per_mw * nyears
+                df.loc[links, "lt_value_life"] = float(cfg["residual_value_life"])
             else:
                 df.loc[links, "lt_retire_value"] = (
                     float(retire_cost) * cars_per_mw * nyears

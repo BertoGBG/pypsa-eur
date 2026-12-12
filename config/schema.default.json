@@ -5420,18 +5420,23 @@
               "description": "Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum)."
             },
             "vehicle_lifetime": {
-              "default": 20,
-              "description": "Maximum vehicle age (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they reach this age (PyPSA-Eur PR #960); with early_retirement they can also leave earlier.",
+              "default": 25,
+              "description": "Maximum vehicle age (years): a backstop; vehicles, chargers, EV batteries and V2G leave the fleet at the latest at this age. Normal fleet turnover comes from renewal_min.",
               "type": "number"
             },
-            "market_cap": {
-              "default": 17000000.0,
-              "description": "Maximum number of new vehicles per year in the whole model region (17 million: about the 2019 market peak of the model countries, Eurostat road_eqr_carpda). Per horizon, the new vehicles of a node may renew at most market_cap / total cars x years since the previous horizon of its fleet, or the vehicles reaching the maximum age if more; 0 disables the cap.",
+            "renewal_min": {
+              "default": 0.044,
+              "description": "Minimum fleet renewal per year, share of the fleet (normal turnover): 4.4 %/yr, the road fleet of the model countries in 2023-2024 weighted by road energy (cars 4.4 %, vans 5.2-5.5 %, trucks 3.7-4.4 %; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot), about 13 million new cars per year and a 23-year turnover. The model retires existing vehicles to make room, the oldest first (cheapest residual value). 0 disables it.",
+              "type": "number"
+            },
+            "renewal_max": {
+              "default": 0.053,
+              "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 5.3 %/yr, the highest observed (cars 5.6 % in 2019, 16.2 million; vans 5.8 %; trucks 4.4 %), weighted by road energy. Never below the vehicles reaching the maximum age. 0 disables it.",
               "type": "number"
             },
             "early_retirement": {
               "default": true,
-              "description": "Allow existing vehicles (from the second horizon on) to retire before the maximum age, paying early_retirement_cost; otherwise they drive until the maximum age.",
+              "description": "Allow existing vehicles (from the second horizon on) to retire before the maximum age, paying early_retirement_cost; needed for renewal_min.",
               "type": "boolean"
             },
             "early_retirement_cost": {
@@ -5443,8 +5448,13 @@
                   "type": "number"
                 }
               ],
-              "default": "remaining_value",
-              "description": "Cost of retiring a vehicle early: 'remaining_value' pays the annuity of the vehicle (technology-data investment of its powertrain, discount_rate, technology-data lifetime) for every year it would still have driven in the horizon; a number is a fixed value per retired vehicle (e.g. a scrappage incentive), spread over the years of the horizon."
+              "default": "residual_value",
+              "description": "Cost of retiring a vehicle: 'residual_value' is its purchase value (technology-data investment of its powertrain) depreciated linearly to zero at residual_value_life years of age, so the oldest vehicles are retired first and fully depreciated ones are free; a number is a fixed value per retired vehicle (e.g. a scrappage incentive). Spread over the years of the horizon."
+            },
+            "residual_value_life": {
+              "default": 23,
+              "description": "Age (years) at which a vehicle has no residual value: 23, the turnover time implied by renewal_min (1 / 4.4 %/yr), consistent with the observed average car age of 12 years.",
+              "type": "number"
             },
             "car_ages_file": {
               "default": "",
@@ -9173,18 +9183,23 @@
           "description": "Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum)."
         },
         "vehicle_lifetime": {
-          "default": 20,
-          "description": "Maximum vehicle age (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they reach this age (PyPSA-Eur PR #960); with early_retirement they can also leave earlier.",
+          "default": 25,
+          "description": "Maximum vehicle age (years): a backstop; vehicles, chargers, EV batteries and V2G leave the fleet at the latest at this age. Normal fleet turnover comes from renewal_min.",
           "type": "number"
         },
-        "market_cap": {
-          "default": 17000000.0,
-          "description": "Maximum number of new vehicles per year in the whole model region (17 million: about the 2019 market peak of the model countries, Eurostat road_eqr_carpda). Per horizon, the new vehicles of a node may renew at most market_cap / total cars x years since the previous horizon of its fleet, or the vehicles reaching the maximum age if more; 0 disables the cap.",
+        "renewal_min": {
+          "default": 0.044,
+          "description": "Minimum fleet renewal per year, share of the fleet (normal turnover): 4.4 %/yr, the road fleet of the model countries in 2023-2024 weighted by road energy (cars 4.4 %, vans 5.2-5.5 %, trucks 3.7-4.4 %; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot), about 13 million new cars per year and a 23-year turnover. The model retires existing vehicles to make room, the oldest first (cheapest residual value). 0 disables it.",
+          "type": "number"
+        },
+        "renewal_max": {
+          "default": 0.053,
+          "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 5.3 %/yr, the highest observed (cars 5.6 % in 2019, 16.2 million; vans 5.8 %; trucks 4.4 %), weighted by road energy. Never below the vehicles reaching the maximum age. 0 disables it.",
           "type": "number"
         },
         "early_retirement": {
           "default": true,
-          "description": "Allow existing vehicles (from the second horizon on) to retire before the maximum age, paying early_retirement_cost; otherwise they drive until the maximum age.",
+          "description": "Allow existing vehicles (from the second horizon on) to retire before the maximum age, paying early_retirement_cost; needed for renewal_min.",
           "type": "boolean"
         },
         "early_retirement_cost": {
@@ -9196,8 +9211,13 @@
               "type": "number"
             }
           ],
-          "default": "remaining_value",
-          "description": "Cost of retiring a vehicle early: 'remaining_value' pays the annuity of the vehicle (technology-data investment of its powertrain, discount_rate, technology-data lifetime) for every year it would still have driven in the horizon; a number is a fixed value per retired vehicle (e.g. a scrappage incentive), spread over the years of the horizon."
+          "default": "residual_value",
+          "description": "Cost of retiring a vehicle: 'residual_value' is its purchase value (technology-data investment of its powertrain) depreciated linearly to zero at residual_value_life years of age, so the oldest vehicles are retired first and fully depreciated ones are free; a number is a fixed value per retired vehicle (e.g. a scrappage incentive). Spread over the years of the horizon."
+        },
+        "residual_value_life": {
+          "default": 23,
+          "description": "Age (years) at which a vehicle has no residual value: 23, the turnover time implied by renewal_min (1 / 4.4 %/yr), consistent with the observed average car age of 12 years.",
+          "type": "number"
         },
         "car_ages_file": {
           "default": "",
@@ -14060,18 +14080,23 @@
               "description": "Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum)."
             },
             "vehicle_lifetime": {
-              "default": 20,
-              "description": "Maximum vehicle age (years). Vehicles, chargers, EV batteries and V2G are carried over by add_brownfield until they reach this age (PyPSA-Eur PR #960); with early_retirement they can also leave earlier.",
+              "default": 25,
+              "description": "Maximum vehicle age (years): a backstop; vehicles, chargers, EV batteries and V2G leave the fleet at the latest at this age. Normal fleet turnover comes from renewal_min.",
               "type": "number"
             },
-            "market_cap": {
-              "default": 17000000.0,
-              "description": "Maximum number of new vehicles per year in the whole model region (17 million: about the 2019 market peak of the model countries, Eurostat road_eqr_carpda). Per horizon, the new vehicles of a node may renew at most market_cap / total cars x years since the previous horizon of its fleet, or the vehicles reaching the maximum age if more; 0 disables the cap.",
+            "renewal_min": {
+              "default": 0.044,
+              "description": "Minimum fleet renewal per year, share of the fleet (normal turnover): 4.4 %/yr, the road fleet of the model countries in 2023-2024 weighted by road energy (cars 4.4 %, vans 5.2-5.5 %, trucks 3.7-4.4 %; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot), about 13 million new cars per year and a 23-year turnover. The model retires existing vehicles to make room, the oldest first (cheapest residual value). 0 disables it.",
+              "type": "number"
+            },
+            "renewal_max": {
+              "default": 0.053,
+              "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 5.3 %/yr, the highest observed (cars 5.6 % in 2019, 16.2 million; vans 5.8 %; trucks 4.4 %), weighted by road energy. Never below the vehicles reaching the maximum age. 0 disables it.",
               "type": "number"
             },
             "early_retirement": {
               "default": true,
-              "description": "Allow existing vehicles (from the second horizon on) to retire before the maximum age, paying early_retirement_cost; otherwise they drive until the maximum age.",
+              "description": "Allow existing vehicles (from the second horizon on) to retire before the maximum age, paying early_retirement_cost; needed for renewal_min.",
               "type": "boolean"
             },
             "early_retirement_cost": {
@@ -14083,8 +14108,13 @@
                   "type": "number"
                 }
               ],
-              "default": "remaining_value",
-              "description": "Cost of retiring a vehicle early: 'remaining_value' pays the annuity of the vehicle (technology-data investment of its powertrain, discount_rate, technology-data lifetime) for every year it would still have driven in the horizon; a number is a fixed value per retired vehicle (e.g. a scrappage incentive), spread over the years of the horizon."
+              "default": "residual_value",
+              "description": "Cost of retiring a vehicle: 'residual_value' is its purchase value (technology-data investment of its powertrain) depreciated linearly to zero at residual_value_life years of age, so the oldest vehicles are retired first and fully depreciated ones are free; a number is a fixed value per retired vehicle (e.g. a scrappage incentive). Spread over the years of the horizon."
+            },
+            "residual_value_life": {
+              "default": 23,
+              "description": "Age (years) at which a vehicle has no residual value: 23, the turnover time implied by renewal_min (1 / 4.4 %/yr), consistent with the observed average car age of 12 years.",
+              "type": "number"
             },
             "car_ages_file": {
               "default": "",

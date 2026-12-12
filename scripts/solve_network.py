@@ -1120,36 +1120,55 @@ def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
     logger.info(f"land transport: combustion-vehicle bounds at {count} nodes")
 
 
-def add_land_transport_market_cap(n: pypsa.Network) -> None:
+def add_land_transport_renewal(n: pypsa.Network) -> None:
     """
-    Endogenous land transport: the new vehicles of a horizon may renew at most the
-    market cap (column lt_cap_share, set by set_land_transport_retirement) of each
-    node's fleet, or the vehicles that reached the maximum age if more (so the cap
-    never makes the model infeasible; it limits early replacement):
-    sum_new p_nom / lt_peak <= max(lt_cap_share, 1 - sum_existing p_nom_max / lt_peak).
+    Endogenous land transport: fleet renewal between a floor and a cap. The new
+    vehicles of a horizon (all powertrains of the horizon's build year) renew, as a
+    share of each node's fleet,
+      sum_new p_nom / lt_peak >= min(lt_renew_min_share, 1 - non-retirable cohorts)
+      sum_new p_nom / lt_peak <= max(lt_renew_max_share, cohorts that reached the maximum age)
+    (shares set by set_land_transport_retirement). The floor is the normal turnover of
+    the fleet: the model meets it by retiring cohorts, the oldest first since they are
+    the cheapest (residual value). The cap is the most the vehicle market delivers;
+    it is never below the vehicles that had to leave at the maximum age, so it cannot
+    make the model infeasible.
     """
     pt = _land_transport_powertrains(n)
-    if pt.empty or "lt_cap_share" not in pt.columns:
+    if pt.empty:
         return
-    new = pt[pt.lt_cap_share.notna() & pt.p_nom_extendable]
+    cols = [c for c in ("lt_renew_min_share", "lt_renew_max_share") if c in pt.columns]
+    if not cols:
+        return
+    new = pt[pt[cols].notna().any(axis=1) & pt.p_nom_extendable]
     if new.empty:
         return
     old = pt.drop(new.index)
     cap_old = old.p_nom_max.where(old.p_nom_extendable, old.p_nom)
     existing = (cap_old / old.lt_peak).groupby(old.bus1).sum()
+    fixed_old = old[~old.p_nom_extendable]
+    fixed = (fixed_old.p_nom / fixed_old.lt_peak).groupby(fixed_old.bus1).sum()
     p_nom = n.model["Link-p_nom"]
+    count = 0
     for bus, links in new.groupby("bus1"):
-        aged_out = max(0.0, 1.0 - float(existing.get(bus, 0.0)))
-        rhs = max(float(links.lt_cap_share.iloc[0]), aged_out)
         lhs = sum(p_nom.loc[name] / links.at[name, "lt_peak"] for name in links.index)
-        n.model.add_constraints(lhs <= rhs, name=f"Link-lt_market_cap-{bus}")
-    logger.info(f"land transport: market cap at {new.bus1.nunique()} nodes")
+        if "lt_renew_max_share" in links and links.lt_renew_max_share.notna().any():
+            aged_out = max(0.0, 1.0 - float(existing.get(bus, 0.0)))
+            rhs = max(float(links.lt_renew_max_share.dropna().iloc[0]), aged_out)
+            n.model.add_constraints(lhs <= rhs, name=f"Link-lt_renew_max-{bus}")
+        if "lt_renew_min_share" in links and links.lt_renew_min_share.notna().any():
+            rhs = min(
+                float(links.lt_renew_min_share.dropna().iloc[0]),
+                max(0.0, 1.0 - float(fixed.get(bus, 0.0))),
+            )
+            n.model.add_constraints(lhs >= rhs, name=f"Link-lt_renew_min-{bus}")
+        count += 1
+    logger.info(f"land transport: fleet renewal floor and cap at {count} nodes")
 
 
 def add_land_transport_retirement_cost(n: pypsa.Network) -> None:
     """
-    Endogenous land transport: early retirement of existing vehicle cohorts costs
-    lt_retire_now per MW and year (set by set_land_transport_retirement). Each
+    Endogenous land transport: retiring existing vehicle cohorts costs their residual
+    value, lt_retire_now per MW and year (set by set_land_transport_retirement). Each
     retirable cohort's capacity p_nom is a variable between 0 and its existing
     capacity p_nom_max; the retired capacity is a non-negative variable,
     retired = p_nom_max - p_nom, and lt_retire_now * retired is added to the
@@ -1169,7 +1188,7 @@ def add_land_transport_retirement_cost(n: pypsa.Network) -> None:
     n.model.add_constraints(p_nom + retired == cap, name="Link-lt_retired_definition")
     cost = xr.DataArray(ret.lt_retire_now.values, coords={dim: ret.index})
     n.model.objective = n.model.objective.expression + (cost * retired).sum()
-    logger.info(f"land transport: early-retirement cost on {len(ret)} cohorts")
+    logger.info(f"land transport: retirement cost (residual value) on {len(ret)} cohorts")
 
 
 def add_land_transport_ratio_constraints(n: pypsa.Network) -> None:
@@ -1625,7 +1644,7 @@ def extra_functionality(
     add_land_transport_share_constraints(n)
     add_land_transport_ratio_constraints(n)
     add_land_transport_ice_constraints(n)
-    add_land_transport_market_cap(n)
+    add_land_transport_renewal(n)
     add_land_transport_retirement_cost(n)
     add_lossy_bidirectional_link_constraints(n)
     add_pipe_retrofit_constraint(n)

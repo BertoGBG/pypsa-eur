@@ -972,10 +972,12 @@ sector:
       2040: 0
       2045: 0
       2050: 0
-    vehicle_lifetime: 20
-    market_cap: 17000000.0
+    vehicle_lifetime: 25
+    renewal_min: 0.044
+    renewal_max: 0.053
     early_retirement: true
-    early_retirement_cost: remaining_value
+    early_retirement_cost: residual_value
+    residual_value_life: 23
     car_ages_file: ""
     charging_infrastructure_cost: 97.0
     fcev_vehicle_premium: true

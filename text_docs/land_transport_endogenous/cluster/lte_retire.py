@@ -22,13 +22,14 @@ for run in sys.argv[2:]:
         for c, lab in (("land transport EV", "BEV"), ("land transport fuel cell", "FCEV"), ("land transport ICE", "ICE")):
             r[lab] = eu(share[pt.carrier == c])
         r["new (all types)"] = eu(share[cur])
-        if "lt_cap_share" in pt.columns and pt.lt_cap_share.notna().any():
-            r["cap"] = float(pt.loc[cur, "lt_cap_share"].dropna().iloc[0])
+        for col, lab in (("lt_renew_min_share", "floor"), ("lt_renew_max_share", "cap")):
+            if col in pt.columns and pt.loc[cur, col].notna().any():
+                r[lab] = float(pt.loc[cur, col].dropna().iloc[0])
         ret = pt[pt.get("lt_retire_now").notna()] if "lt_retire_now" in pt.columns else pt.iloc[:0]
         if len(ret):
             retired = (ret.p_nom_max - ret.p_nom_opt).clip(lower=0)
-            r["retired early"] = eu(retired / ret.lt_peak)
-            r["retired early ICE"] = eu((retired / ret.lt_peak)[ret.carrier == "land transport ICE"])
+            r["retired"] = eu(retired / ret.lt_peak)
+            r["retired ICE"] = eu((retired / ret.lt_peak)[ret.carrier == "land transport ICE"])
             r["retire cost bn"] = float((retired * ret.lt_retire_now).sum() / 1e9)
             r["max age reached"] = None
         r["objective bn"] = n.objective / 1e9

@@ -1201,7 +1201,7 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
             lifetime=lifetime,
             **dyn,
         )
-        for col in ("lt_peak", "lt_lifetime", "lt_cap_rate", "lt_retire_cost", "lt_retire_value"):
+        for col in ("lt_peak", "lt_lifetime", "lt_renew_min", "lt_renew_max", "lt_price", "lt_value_life", "lt_retire_value"):
             if col in links.columns:
                 n.links.loc[names, col] = links.loc[ice, col].values
     logger.info(
