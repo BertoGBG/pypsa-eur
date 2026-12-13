@@ -3,7 +3,9 @@ Results table for the endogenous land transport review document: per run and hor
 shares (weighted by distance driven), system cost, fuel use and charger capacity, plus per-node checks.
 Distance weights: the full-fleet ICE fuel of each node, sum_t F_ICE(t) * w(t) = lt_peak * sum_t p_max_pu(t) * w(t),
 is proportional to the distance driven up to the temperature dependence of the ICE efficiency.
-Usage (cluster, repo root): pixi run python text_docs/land_transport_endogenous/cluster/lte_results.py out.csv
+Usage (cluster, repo root): pixi run python text_docs/land_transport_endogenous/cluster/lte_results.py out.csv [runs...]
+2026-12-13: cohorts of all build years may be extendable (retirable); weights from the current ICE link; checks of the
+soft maximum age (new vehicles vs cap, overdue and early retirements, retirement cost) and of the fleet-wide chargers.
 """
 import sys
 
@@ -13,7 +15,8 @@ import pypsa
 YEARS = [2025, 2030, 2035, 2040, 2045, 2050]
 SLOW = {2025: 0.05, 2030: 0.2, 2035: 0.45, 2040: 0.7, 2045: 0.85, 2050: 1.0}
 rows = []
-for run in ["ui_slow", "early_fast", "lte_regression", "lte_endogenous", "lte_early"]:
+RUNS = sys.argv[2:] or ["lte_regression", "lte_endogenous", "lte_early"]
+for run in RUNS:
     for y in YEARS:
         try:
             n = pypsa.Network(f"results/{run}/networks/solved_{y}.nc")
@@ -30,15 +33,36 @@ for run in ["ui_slow", "early_fast", "lte_regression", "lte_endogenous", "lte_ea
         if "lt_peak" in L.columns and L.lt_peak.notna().any():
             pt = L[L.lt_peak.notna()].copy()
             pt["share"] = pt.p_nom_opt / pt.lt_peak
-            ice_new = pt[(pt.carrier == "land transport ICE") & pt.p_nom_extendable]
+            ice_new = pt[(pt.carrier == "land transport ICE") & (pt.build_year == y)]
             wt = (n.links_t.p_max_pu[ice_new.index].mul(w, axis=0).sum() * ice_new.lt_peak)
             wt.index = ice_new.bus1.values
             wt = wt / wt.sum()
             cat = pd.Series("BEV", index=pt.index)
             cat[pt.carrier == "land transport fuel cell"] = "FCEV"
-            cat[(pt.carrier == "land transport ICE") & pt.p_nom_extendable] = "ICE new"
-            cat[(pt.carrier == "land transport ICE") & ~pt.p_nom_extendable] = "ICE existing"
+            cat[(pt.carrier == "land transport ICE") & (pt.build_year == y)] = "ICE new"
+            cat[(pt.carrier == "land transport ICE") & (pt.build_year < y)] = "ICE existing"
+            wnode = wt.groupby(level=0).sum()
+            def eu(series):
+                return float((series.groupby(level=0).sum().reindex(wnode.index).fillna(0) * wnode).sum())
+            new = pt[pt.build_year == y]
+            r["new vehicles (share of fleet)"] = eu(new.share.groupby(new.bus1.values).sum())
+            old = pt[(pt.build_year < y) & pt.p_nom_extendable & pt.p_nom_max.notna()]
+            if len(old):
+                ret = (old.p_nom_max - old.p_nom_opt).clip(lower=0) / old.lt_peak
+                od = old.get("lt_overdue", pd.Series(0.0, index=old.index)).fillna(0) == 1
+                r["retired overdue"] = eu(ret[od].groupby(old.bus1[od].values).sum()) if od.any() else 0.0
+                r["retired early"] = eu(ret[~od].groupby(old.bus1[~od].values).sum()) if (~od).any() else 0.0
+                r["still overdue"] = eu((old.p_nom_opt / old.lt_peak)[od].groupby(old.bus1[od].values).sum()) if od.any() else 0.0
+                if "lt_retire_now" in old:
+                    r["retirement cost bn"] = float((old.lt_retire_now.fillna(0) * (old.p_nom_max - old.p_nom_opt).clip(lower=0)).sum() / 1e9)
+            if "lt_charger_full" in L.columns:
+                chf = ch[ch.lt_charger_full.notna()]
+                full = chf.groupby("bus1").lt_charger_full.first()
+                bev = pt[pt.carrier == "land transport EV"]
+                need = (bev.share.groupby(bev.bus0).sum() * full.reindex(bev.groupby("bus0").size().index)).sum()
+                r["chargers / required"] = float(ch.p_nom_opt.sum() / need) if need > 0 else float("nan")
             node = pt.groupby([pt.bus1, cat]).share.sum().unstack(fill_value=0.0)
+            wt = wnode
             for c in ["BEV", "FCEV", "ICE new", "ICE existing"]:
                 r[c] = float((node.get(c, 0.0) * wt.reindex(node.index)).sum()) if c in node else 0.0
             tot = node.sum(axis=1)
