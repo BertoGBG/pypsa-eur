@@ -45,7 +45,7 @@ def fig_cost(s, out):
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.1), facecolor="white", gridspec_kw={"width_ratios": [1.5, 1]})
     ax = axes[0]
     for r, (lab, col, ls) in RUNS.items():
-        if r == "ui_v11" or r not in extra:
+        if r in ("ui_v11", "ui_nobio_v11") or r not in extra:   # the variant without biomass imports: Supplemental Note S8
             continue
         ax.plot(extra.index, extra[r], color=col, ls=ls, marker="o", ms=3.5, lw=1.6, label=lab)
     ax.axhline(0, color=INK2, lw=0.6)
@@ -57,7 +57,7 @@ def fig_cost(s, out):
     ax = axes[1]
     cum = (extra * 5).sum()
     share = 100 * cum / (p["ui_v11"] * 5).sum()
-    order = [r for r in ["ui_nobio_v11", "late_v11", "ind2045_v11", "ind2040_v11", "early_v11", "perfuel_early_v11"] if r in cum]
+    order = [r for r in ["late_v11", "ind2045_v11", "ind2040_v11", "early_v11", "perfuel_early_v11"] if r in cum]
     y = np.arange(len(order))
     ax.barh(y, [cum[r] for r in order], color=[RUNS[r][1] for r in order], edgecolor="white")
     for yi, r in zip(y, order):
