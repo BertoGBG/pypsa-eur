@@ -12,6 +12,6 @@ for r in lte_regression lte_endogenous lte_early; do
   T="$T results/$r/csvs/costs.csv"
 done
 $HOME/.pixi/bin/pixi run snakemake $T --cores 16 --resources mem_mb=94000 --rerun-incomplete --nolock --keep-going \
-  --storage-cached-http-skip-remote-checks \
+  --storage-cached-http-skip-remote-checks ${FORCERUN:+--forcerun $FORCERUN} \
   --configfile config/config.ei_base.yaml config/config.weekend_batch_50_1095seg.yaml config/test_ei/lte.yaml
 echo "Finished at $(date)"

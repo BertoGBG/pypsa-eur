@@ -406,8 +406,8 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Optional minimum fleet renewal per year, share of the fleet. 0 (default): normal turnover comes from the maximum age; the cars leaving the fleet were 2.6-3.0 %/yr in 2020-2024 (Eurostat road_eqr_carpda and road_eqs_carage: new cars minus fleet growth).",
     )
     renewal_max: float = Field(
-        0.055,
-        description="Maximum fleet renewal per year, share of the fleet (vehicle market): 5.5 %/yr, half a point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
+        0.06,
+        description="Maximum fleet renewal per year, share of the fleet (vehicle market): 6 %/yr, one point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
     )
     early_retirement: bool = Field(
         True,

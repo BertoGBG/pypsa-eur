@@ -221,7 +221,7 @@ def components():
     ax.text(0.31, 0.093, "Constraints per node (solve_network, extra_functionality)", fontsize=7.4, weight="bold", va="top")
     ax.text(0.31, 0.072, "1  Σ cohorts p_nom / max F = 1  (shares add up to one)\n"
             "2  zero-emission min / max as bounds on the ICE share\n"
-            "3  new vehicles ≤ 5.5 %/yr × years  (market cap)\n"
+            "3  new vehicles ≤ 6 %/yr × years  (market cap)\n"
             "4  overdue cohorts (≥ 20 y) retire for free, up to the cap", fontsize=6.9, va="top", linespacing=1.35)
     ax.text(0.64, 0.072, "5  retired = p_nom_max − p_nom ≥ 0; residual value × retired in the objective\n"
             "6  Σ chargers (all build years) ≥ cars × 11 kW × BEV share (all cohorts)\n"
@@ -235,7 +235,7 @@ def code_map():
     fig, ax = new_ax(11.5, 7.2)
     steps = [
         ("config/config.default.yaml\nsector: land_transport_endogenous", "options: enable (false), electric, fuel_cell, ice, max/min_zero_emission_share, vehicle_lifetime (20),\n"
-         "max_age_extension (5), renewal_max (5.5 %/yr), early_retirement, residual_value_life (20), car_ages_file,\n"
+         "max_age_extension (5), renewal_max (6 %/yr), early_retirement, residual_value_life (20), car_ages_file,\n"
          "charging_infrastructure_cost (74 EUR/MWh), charger_lifetime (30), H2 station, discount_rate;  schema: sector.py", GREY_PALE),
         ("prepare_sector_network.py\nadd_land_transport()\n→ _add_land_transport_endogenous()", "per node: land transport bus; BEV / FCEV / ICE powertrain links (p_min_pu = p_max_pu = F_k / max F_k,\n"
          "efficiency 0, lifetime 20 + 5); BEV charger (capital cost, 30 y), EV battery store, V2G; H2 refuelling station.\n"
@@ -355,7 +355,7 @@ def turnover():
     grp = eu.groupby(lambda y: min(2025 - 5 * ((2025 - y) // 5), 2024)).sum()   # groups aligned with the horizons
     H = [2025, 2030, 2035, 2040, 2045, 2050]
     HS = H[1:] + [2055, 2060]
-    CAP = 5.5 * 5                                                   # % of the fleet per horizon (renewal_max 5.5 %/yr)
+    CAP = 6.0 * 5                                                   # % of the fleet per horizon (renewal_max 6 %/yr)
 
     def run(L, soft):
         """Cohorts reach the maximum age L; hard: all retire, the cap is raised; soft: they retire as far as the cap
@@ -401,7 +401,7 @@ def turnover():
             if v > CAP + 0.5:
                 ax.text(xi, v + 1, f"{v:.0f}", ha="center", fontsize=7.2, color=ORANGE, weight="bold")
     ax.axhline(CAP, color=BLUE, lw=1.6, ls="--")
-    ax.text(xs[-1] + 0.45, CAP + 1, "cap 5.5 %/yr (road fleet)", color=BLUE, fontsize=7.3, ha="right")
+    ax.text(xs[-1] + 0.45, CAP + 1, "cap 6 %/yr (road fleet record 5.0 %/yr)", color=BLUE, fontsize=7.3, ha="right")
     ax.set_xticks(xs, lab)
     ax.set_ylim(0, 62)
     ax.set_ylabel("% of the fleet renewed per horizon")
@@ -423,7 +423,7 @@ def turnover():
     ax.set_xticks(xs, lab)
     ax.set_ylim(0, 62)
     ax.set_ylabel("% of the fleet renewed per horizon")
-    ax.set_title("C  This branch: soft maximum age 20 y, cap 5.5 %/yr;\n    overdue vehicles leave first, as fast as the market allows", fontsize=9, loc="left")
+    ax.set_title("C  This branch: soft maximum age 20 y, cap 6 %/yr;\n    overdue vehicles leave first, as fast as the market allows", fontsize=9, loc="left")
     ax.legend(frameon=False, fontsize=6.8, loc="upper left")
     for a in axes:
         a.spines[["top", "right"]].set_visible(False)

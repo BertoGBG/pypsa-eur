@@ -5435,8 +5435,8 @@
               "type": "number"
             },
             "renewal_max": {
-              "default": 0.055,
-              "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 5.5 %/yr, half a point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
+              "default": 0.06,
+              "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 6 %/yr, one point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
               "type": "number"
             },
             "early_retirement": {
@@ -9208,8 +9208,8 @@
           "type": "number"
         },
         "renewal_max": {
-          "default": 0.055,
-          "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 5.5 %/yr, half a point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
+          "default": 0.06,
+          "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 6 %/yr, one point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
           "type": "number"
         },
         "early_retirement": {
@@ -14115,8 +14115,8 @@
               "type": "number"
             },
             "renewal_max": {
-              "default": 0.055,
-              "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 5.5 %/yr, half a point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
+              "default": 0.06,
+              "description": "Maximum fleet renewal per year, share of the fleet (vehicle market): 6 %/yr, one point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
               "type": "number"
             },
             "early_retirement": {

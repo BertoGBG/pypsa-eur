@@ -975,7 +975,7 @@ sector:
     vehicle_lifetime: 20
     max_age_extension: 5
     renewal_min: 0
-    renewal_max: 0.055
+    renewal_max: 0.06
     early_retirement: true
     early_retirement_cost: residual_value
     residual_value_life: 20

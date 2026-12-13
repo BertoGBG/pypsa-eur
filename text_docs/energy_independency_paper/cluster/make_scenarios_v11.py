@@ -4,7 +4,7 @@ Paper v11 (2026-12-12): the main capacity runs with endogenous land transport, w
 Decided with Marta (2026-12-12): the main reference is unlimited imports; compared with independence by 2036 (earliest),
 2040, 2045 and 2050. Land transport is no longer a policy choice: the model chooses BEV / FCEV / ICE
 (sector.land_transport_endogenous, defaults since 2026-12-13: soft maximum age 20 years with existing cars 20+ retired
-in 2025, market cap 5.5 %/yr, early retirement at the residual value, chargers with a 30-year lifetime sized for all
+in 2025, market cap 6 %/yr, early retirement at the residual value, chargers with a 30-year lifetime sized for all
 cohorts, ACEA fleet ages as in PR #960). The only exogenous pace constraint left is the
 hydrogen production ramp of the fast policy set (h2_production_growth_limit). The current-policy unlimited-import run
 (ui_slow, v10, 50 nodes, exogenous transport) is kept as a sensitivity and not rerun.
