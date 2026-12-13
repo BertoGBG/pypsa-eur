@@ -20,8 +20,8 @@ shares, in the same spirit as endogenous shipping:
 - **Fleet turnover with a soft maximum age of 20 years.** The existing fleet enters as vintages by age (ACEA,
   *Vehicles on European roads*, 2024, as in PyPSA-Eur PR #960), grouped by the horizon in which they reach 20 years;
   the cars already 20 or older in 2025 (25 % of the fleet) are replaced in the base year. A vehicle reaching 20
-  years retires for free, as fast as the vehicle market allows: at most **6 % of the fleet per year** is renewed
-  (the highest observed share of new cars is 5.4 %). Vehicles the market cannot replace yet drive on into the next
+  years retires for free, as fast as the vehicle market allows: at most **5.5 % of the fleet per year** is renewed
+  (the highest observed share of new vehicles in the road fleet is 5.0 %, 2019). Vehicles the market cannot replace yet drive on into the next
   horizon (at most 5 years). Younger vehicles may retire early at their **residual value** (purchase value
   depreciated linearly to zero at 20 years), a cost to society like a scrappage incentive (Section 3.6).
 - **Chargers are infrastructure.** They have their own lifetime (30 years, technology-data) and are sized for the
@@ -40,7 +40,7 @@ shares, in the same spirit as endogenous shipping:
 | Charging infrastructure **cost**, 74 €/MWh charged | heuristic (Section 4.2): NOW/RLI charger siting and power mix, Agora per-point costs, ICCT and Plötz for trucks; lifetime 30 years (technology-data); only the home wallbox cost is from technology-data | capital cost of the BEV charger link, scaled so the total is 74 € per MWh of BEV electricity whatever the charger size |
 | Charger **power** | `add_EVs` sizing (number of cars × 11 kW at full share); 3.25–3.33 kW per MWh/yr in the runs, within about 10 % of the heuristic's 3.0 | constraint: chargers of all build years ≥ number of cars × 11 kW × BEV share of all cohorts |
 | H2 refuelling stations | Clean Hydrogen Partnership KPIs (capex, maintenance); lifetime 30 years as technology-data; compression electricity assumed | own link between the H2 bus and the FCEV link |
-| Fleet turnover | existing fleet by age (ACEA, as PR #960); maximum age 20 years; market cap 6 %/yr from Eurostat stocks and registrations; residual value from technology-data vehicle prices | cohorts at 20 years retire for free up to the cap (soft maximum age); younger ones at their residual value |
+| Fleet turnover | existing fleet by age (ACEA, as PR #960); maximum age 20 years; market cap 5.5 %/yr from Eurostat stocks and registrations of cars, vans and trucks; residual value from technology-data vehicle prices | cohorts at 20 years retire for free up to the cap (soft maximum age); younger ones at their residual value |
 | Zero-emission bounds | config, per year | bounds on the total ICE share of each node |
 
 Figure 3 (Section 3.4) shows every PyPSA component of a node and where each cost enters. In short: BEV pays its
@@ -65,7 +65,7 @@ infrastructure cost; ICE vintages are the existing fleet, retired at the soft ma
 | Smart charging, V2G | kept, sized with the BEV share, retire with their cohort | unchanged behaviour of `add_EVs`; no batteries of scrapped cars left in the model |
 | Maximum age | 20 years for every vehicle (existing and new, all powertrains); soft: vehicles reaching it retire as far as the market cap allows, the rest at most 5 years later | a hard age limit drives sales in waves (Figure 4B); 20 years retire at the same horizon as 16-19 with 5-year steps, and a fleet of 20-year vehicles needs 5 %/yr of renewal, inside the market band |
 | Existing fleet | ACEA ages (PR #960), groups aligned with the horizons; cars 20 or older in 2025 replaced in the base year at the observed zero-emission share | with groups labelled by their last year as in the PR, the 2005-09 group (43 %, all older cars included) would leave together in 2030 |
-| Market cap | 6 %/yr of the fleet (≈ 16 M cars/yr) | above the highest observed share of new cars (5.4 %/yr, 2017-2019) and the 5 %/yr a 20-year fleet needs |
+| Market cap | 5.5 %/yr of the fleet | half a point above the highest observed share of new vehicles in the road fleet (5.0 %/yr in 2019: cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy), as much room as the 20-year age needs (5 %/yr) |
 | Renewal floor | none (`renewal_min: 0`) | the maximum age already gives the normal turnover; in the v11 runs a floor of 4.4 %/yr forced the scrapping of working 17-year-old BEVs in 2045-2050 (16-17 bn€/yr) |
 | Early retirement | at the residual value, linear to zero at 20 years | a cost to society like a scrappage incentive; the oldest vehicles are the cheapest to retire |
 
@@ -225,7 +225,7 @@ oldest group holds 25 % of the fleet. These cars are 20 or older and are replace
 maximum age, all vehicles reaching it must leave in that horizon, and new vehicles equal those leaving: 15 years
 (PR #960) gives waves of 45-57 % of the fleet; 20 years leaves one wave of 36 % in 2045, when the 2025 replacement
 cohort reaches 20 together with the youngest of today's cars. C: this branch: the vehicles reaching 20 retire for
-free up to the cap (30 % per horizon); in 2045 6 % of the fleet drives on and retires first in 2050. Yellow: room
+free up to the cap (27.5 % per horizon); in 2045 9 % of the fleet drives on, 2 % still in 2050. Yellow: room
 for early retirement of younger vehicles, at their residual value.*
 
 **Why a soft maximum age.** With no vehicle costs and no wear, the model buys new vehicles only when old ones are
@@ -234,7 +234,7 @@ vehicle market could never deliver. The soft limit keeps the age limit but never
 can deliver: vehicles at 20 years leave first, as fast as the cap allows, as in reality old cars stay on the road
 longer when new ones are scarce (2021-2022).
 
-**Fleet data** (Eurostat `road_eqs_carage` stock and `road_eqr_carpda` new cars, passenger cars, the 31 model
+**Fleet data, passenger cars** (Eurostat `road_eqs_carage` stock and `road_eqr_carpda` new cars, the 31 model
 countries that report every year; UK, Montenegro and Serbia have gaps):
 
 | Year | Fleet (M cars) | New cars (M) | New ÷ fleet | Cars leaving (M) = new − growth | Leaving ÷ fleet |
@@ -247,9 +247,20 @@ countries that report every year; UK, Montenegro and Serbia have gaps):
 | 2024 | 269.9 | 11.3 | 4.2 % | 7.1 | 2.6 % |
 
 The fleet grew by 18 % from 2013 to 2024 (1.5 %/yr); 2.6-3.6 % of the cars left each year (scrapped or exported),
-and new cars were 3.8-5.4 % of the fleet. The model works with shares of a fixed driving demand, so what matters is
-the share of new vehicles: the cap of 6 %/yr leaves some room above the highest observed 5.4 %. A fleet of 20-year
-vehicles needs 5 %/yr, so ageing alone stays below the cap in the long run. The rates are shares of the fleet and
+and new cars were 3.8-5.4 % of the fleet. Vans and trucks (Eurostat `road_eqr_lormot`, `road_eqs_lormot`, the 26-27
+countries reporting every year):
+
+| New vehicles ÷ fleet | 2017 | 2019 | 2020 | 2022 | 2024 |
+|---|---|---|---|---|---|
+| cars (62.6 % of road energy) | 5.5 % | 5.4 % | 4.1 % | 3.8 % | 4.2 % |
+| vans ≤ 3.5 t (11.8 %) | 5.6 % | 5.8 % | 4.7 % | 4.1 % | 5.2 % |
+| trucks > 3.5 t, buses as trucks (25.6 %) | 3.3 % | 3.6 % | 2.8 % | 2.7 % | 3.8 % |
+| **road fleet, energy-weighted** | 4.9 % | **5.0 %** | 3.9 % | 3.5 % | 4.2 % |
+
+The model works with shares of a fixed driving demand, so what matters is the share of new vehicles: the cap of
+5.5 %/yr leaves half a point above the highest observed 5.0 %. A fleet of 20-year vehicles needs 5 %/yr, so ageing
+alone stays just below the cap in the long run. (The vehicles leaving the fleet, new minus fleet growth, are too
+noisy for vans and trucks to use: national stock definitions change, e.g. trucks −12 % in 2024.) The rates are shares of the fleet and
 apply to the whole land-transport demand without counting vehicles: a new car is assumed to drive as much as the
 average car (in reality new cars drive more, so the real fleet renews its kilometres somewhat faster).
 
@@ -291,7 +302,7 @@ average car (in reality new cars drive more, so the real fleet renews its kilome
 - **Zero-emission bounds.** `1 − zev_max ≤ Σ s_ICE,i ≤ 1 − zev_min` on the total ICE capacity of a node (new link
   plus kept cohorts), a constraint in solve_network (`add_land_transport_ice_constraints`).
 
-The consequence: the fleet renews at 20-30 % per horizon (Figure 4C); the zero-emission share grows by at most the
+The consequence: the fleet renews at 20-27.5 % per horizon (Figure 4C); the zero-emission share grows by at most the
 new vehicles of each horizon, and faster than ageing only if the savings exceed the residual value of the younger
 vehicles retired.
 
@@ -432,7 +443,7 @@ the build years are grouped by the horizon in which they reach 20 years (Section
 | `vehicle_lifetime` | 20 | maximum age, years, of every vehicle (existing and new); soft: overdue vehicles retire for free up to the cap |
 | `max_age_extension` | 5 | years a vehicle may drive beyond the maximum age while the market cannot replace it; link lifetime = 25 (backstop) |
 | `renewal_min` | 0 | optional floor on fleet renewal per year (off: ageing gives the normal turnover) |
-| `renewal_max` | 0.06 | cap on fleet renewal per year (vehicle market) |
+| `renewal_max` | 0.055 | cap on fleet renewal per year (vehicle market, road fleet) |
 | `early_retirement` | `true` | vehicles younger than the maximum age may retire early at `early_retirement_cost` |
 | `early_retirement_cost` | `residual_value` | purchase value depreciated linearly to zero at `residual_value_life`; or a fixed value per vehicle |
 | `residual_value_life` | 20 | years to zero residual value (= maximum age) |
@@ -506,7 +517,7 @@ Launch: `cluster/run_snakemake_lte_local.sh` (one SLURM allocation, local execut
 `cluster/lte_check.py` (system totals), `cluster/lte_nodes.py` (shares, existing ICE and bounds per node),
 `cluster/lte_results.py` and `cluster/lte_retire.py` (shares, new vehicles and retirements per horizon).
 
-**Current design (soft maximum age 20 y, cap 6 %/yr, chargers 30 y): job 12729250, running since 13 December
+**Current design (soft maximum age 20 y, cap 5.5 %/yr, chargers 30 y): job 12729250, running since 13 December
 2026; results to be added here.**
 
 **Bugs found by the tests and fixed:**
@@ -594,13 +605,13 @@ model in 2025 (526.93 vs 526.90 bn€) and showed the turnover waves of Figure 4
    and for the existing fleet; the evidence on BEV lifetimes is mixed, so equal ages are the neutral choice
    (technology-data also gives all passenger cars the same lifetime). With 5-year horizons, 16-20 years retire at the
    same horizon.
-2. **Market cap from cars only.** 6 %/yr is set from passenger cars (Eurostat); vans and trucks (Eurostat
-   `road_eqr_lormot`, `road_eqs_lormot`) have not been recomputed with fleet totals, and buses are not in Eurostat.
-   The same European rate applies to every node (national rates differ).
+2. **Market cap for the whole road fleet.** 5.5 %/yr from cars, vans and trucks weighted by road energy; buses are
+   not in Eurostat and are assumed to renew like trucks. The same European rate applies to every node (national
+   rates differ).
 3. **Base-year replacement.** The 25 % of cars 20 or older in 2025 are replaced in the base year, mostly by
    combustion cars (pinned zero-emission share); in reality they were replaced gradually. This cohort reaches 20 in
-   2045 together with the youngest of today's cars: 36 % of the fleet is overdue, the cap takes 30 %, 6 % drives on
-   to 2050.
+   2045 together with the youngest of today's cars: 36 % of the fleet is overdue, the cap takes 27.5 %, 9 % drives
+   on to 2050 (2 % beyond).
 4. **Residual value.** Linear depreciation to zero at 20 years, from technology-data passenger-car prices for all
    vehicles (trucks priced as cars). Real used-car values fall faster in the first years; linear is a deliberate
    simplification (agreed 13 December 2026). A fixed value per vehicle (a flat scrappage incentive) is available.

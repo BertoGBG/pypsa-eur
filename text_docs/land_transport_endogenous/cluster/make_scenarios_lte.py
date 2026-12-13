@@ -4,7 +4,7 @@ imports, slow policies), written to config/test_ei/scenarios_lte.yaml:
   lte_regression  endogenous switched on, zero-emission share pinned to the slow path (min = max), no fuel cells, no
                   charging cost: should reproduce ui_slow (tests the share formulation, vintages and ratios)
   lte_endogenous  defaults: zero-emission share free between 0 and 1 from 2030; soft maximum age 20 years (vehicles
-                  reaching it retire for free as far as the market cap of 6 %/yr allows; existing cars 20+ retired in
+                  reaching it retire for free as far as the market cap of 5.5 %/yr allows; existing cars 20+ retired in
                   2025), early retirement at the residual value (linear to zero at 20 years), chargers sized for all
                   cohorts with a 30-year lifetime (74 EUR/MWh), fuel cells allowed with their premium
   lte_early       v10 early_fast (independence 2036) with endogenous land transport (defaults) instead of the fast
