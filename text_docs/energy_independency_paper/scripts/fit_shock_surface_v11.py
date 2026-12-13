@@ -38,9 +38,15 @@ def volumes(row):
     return np.array([float(row["gas_TWh"]), float(row["oil primary_TWh"]), bio])
 
 
+BIO_OFFSET = 54.01 - 17.34   # import minus domestic price of the model runs (transport cost and emissions)
+
+
 def prices(row):
-    return np.array([float(row["price_gas"]), float(row["price_oil primary"]),
-                     float(row["price_solid biomass import"])])
+    """Gas, oil and biomass prices; without biomass imports (ui_nobio) the biomass price is the domestic one plus the
+    constant import offset, so that increments equal those applied in the dispatch and the reference is 54 EUR/MWh."""
+    imp = row.get("price_solid biomass import", np.nan)
+    bio = float(imp) if pd.notna(imp) else float(row["price_solid biomass domestic"]) + BIO_OFFSET
+    return np.array([float(row["price_gas"]), float(row["price_oil primary"]), bio])
 
 
 def fit_one(df):
@@ -75,15 +81,16 @@ def fit_one(df):
     for i, f in enumerate(FUELS):
         out[f"q_{f}_TWh"] = q[i]
         out[f"p0_{f}"] = p0[i]
-        d2 = dp[SINGLE[f][1]][i] if SINGLE[f][1] in dp else np.nan
-        out[f"dC_{f}_x2_bn"] = dC.get(SINGLE[f][1], np.nan)
-        out[f"flexibility_{f}_x2"] = 1 - dC.get(SINGLE[f][1], np.nan) / (q[i] * d2 / 1e3) if q[i] > 0 else np.nan
+        for lev, c in (("x2", SINGLE[f][0]), ("x4", SINGLE[f][1])):
+            dd = dp[c][i] if c in dp else np.nan
+            out[f"dC_{f}_{lev}_bn"] = dC.get(c, np.nan)
+            out[f"flexibility_{f}_{lev}"] = 1 - dC.get(c, np.nan) / (q[i] * dd / 1e3) if q[i] > 0 else np.nan
         out[f"fit_resid_{f}_bn"] = resid[f]
     for (i, f), (j, g) in itertools.combinations(enumerate(FUELS), 2):
         out[f"H_{f}{g}"] = H[i, j]
     for i, f in enumerate(FUELS):
         out[f"H_{f}{f}"] = H[i, i]
-    out["H_max_eigenvalue"] = float(np.linalg.eigvalsh(H).max())
+    out["H_max_eigenvalue"] = float(np.linalg.eigvalsh(H).max()) if np.isfinite(H).all() else np.nan
     for c in ("v11_gob2", "v11_gob4", "v11_2022"):
         if c in dC:
             out[f"{c}_actual_bn"] = dC[c]

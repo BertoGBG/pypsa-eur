@@ -158,16 +158,18 @@ def system_cost(d):
     return b.capex_bn + b.opex_capacity_run_bn
 
 
-def fig_price_map(fit, hist, d, out):
+def fig_price_map(fit, hist, d, out, systems=None, years=None, name="shock_price_map.png"):
     """Gas price x oil price (EUR/MWh) per system and year, level curves of the extra cost of a one-year shock; solid:
     biomass at the model price, dashed: biomass doubled. Markers: model prices, solved cases, historical shocks."""
     sysc = system_cost(d)
-    nr = len(SYS)
-    fig, axes = plt.subplots(nr, 5, figsize=(15, 2.87 * nr), facecolor="white", sharex=True, sharey=True, squeeze=False)
+    systems = [x for x in (systems or list(SYS)) if x in SYS]
+    years = years or YEARS
+    nr, nc = len(systems), len(years)
+    fig, axes = plt.subplots(nr, nc, figsize=(3 * nc, 2.87 * nr + 0.4), facecolor="white", sharex=True, sharey=True, squeeze=False)
     G, O = np.meshgrid(np.linspace(15, 170, 156), np.linspace(30, 180, 151))
     levels = [-50, 0, 25, 50, 100, 200, 300, 400, 600, 800, 1000]
-    for i, s in enumerate(SYS):
-        for j, y in enumerate(YEARS):
+    for i, s in enumerate(systems):
+        for j, y in enumerate(years):
             ax = axes[i, j]
             r = fit[(fit.system == s) & (fit.year == y)]
             if r.empty:
@@ -208,7 +210,7 @@ def fig_price_map(fit, hist, d, out):
     fig.suptitle("Extra system cost of a one-year gas and oil price shock, bn€ (fitted surface, capacities fixed); "
                  "panel titles: annual system cost of the capacity run", x=0.01, ha="left", fontsize=10)
     fig.tight_layout(rect=(0, 0.06, 1, 0.97))
-    fig.savefig(os.path.join(out, "shock_price_map.png"), dpi=200, bbox_inches="tight")
+    fig.savefig(os.path.join(out, name), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -413,6 +415,7 @@ def main():
     fit = pd.read_csv(fit_csv)
     hist = pd.read_csv(hist_csv)
     fig_price_map(fit, hist, d, out)
+    fig_price_map(fit, hist, d, out, systems=["ui_v11", "early_v11"], years=[2035, 2040, 2050], name="shock_price_map_main.png")
     fig_ternary(fit, out)
     fig_hist(fit, hist, d, out)
     pb = payback(fit, d, hist)
