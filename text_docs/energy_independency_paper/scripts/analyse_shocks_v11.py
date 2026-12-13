@@ -8,11 +8,11 @@ Shocks apply to the whole supply (domestic gas and oil at the world price; bioma
 and imported), coal and lignite at base.
 
 Figures (out_dir):
-  shock_x2_by_fuel.png      cost of doubling each fuel price, per system and year (stacked) and the joint x2 run
-  shock_map_gas_oil.png     fitted extra cost over gas x oil price multipliers, with historical shocks (real 2025 EUR)
+  shock_price_map.png      fitted extra cost over gas x oil prices (EUR/MWh), biomass at base and doubled, historical shocks
+  shock_ternary.png         one doubling split between gas, oil and biomass, coloured by the extra cost
   shock_historical.png      historical shocks replayed on each system and year (fitted surface; 2022 also solved)
   shock_payback.png         independence premium vs avoided shock cost, break-even shock frequency
-Table: shock_summary_v11.csv
+Tables: shock_payback_v11.csv, shock_share_of_system_cost_v11.csv
 
 Usage: python3 analyse_shocks_v11.py <dispatch_dir> <fit_csv> <historical_csv> <out_dir>
 """
@@ -141,6 +141,132 @@ def fig_hist(fit, hist, d, out):
     plt.close(fig)
 
 
+
+def surf3(r, dg, do, db):
+    """Fitted extra cost (bn EUR) for price increments dg, do, db (EUR/MWh), arrays broadcast."""
+    return (r.q_g_TWh * dg + r.q_o_TWh * do + r.q_b_TWh * db) / 1e3 + 0.5 * (
+        r.H_gg * dg ** 2 + r.H_oo * do ** 2 + r.H_bb * db ** 2
+        + 2 * (r.H_go * dg * do + r.H_gb * dg * db + r.H_ob * do * db))
+
+
+def system_cost(d):
+    b = d[d.case == "model"].set_index(["run", "year"])
+    return b.capex_bn + b.opex_capacity_run_bn
+
+
+def fig_price_map(fit, hist, d, out):
+    """Gas price x oil price (EUR/MWh) per system and year, level curves of the extra cost of a one-year shock; solid:
+    biomass at the model price, dashed: biomass doubled. Markers: model prices, solved cases, historical shocks."""
+    sysc = system_cost(d)
+    fig, axes = plt.subplots(3, 5, figsize=(15, 8.6), facecolor="white", sharex=True, sharey=True)
+    G, O = np.meshgrid(np.linspace(15, 170, 156), np.linspace(30, 100, 71))
+    levels = [-50, 0, 25, 50, 100, 150, 200, 300, 400, 500]
+    for i, s in enumerate(SYS):
+        for j, y in enumerate(YEARS):
+            ax = axes[i, j]
+            r = fit[(fit.system == s) & (fit.year == y)]
+            if r.empty:
+                continue
+            r = r.iloc[0]
+            dg, do = G - r.p0_g, O - r.p0_o
+            Z = surf3(r, dg, do, 0.0)
+            Zb = surf3(r, dg, do, r.p0_b)
+            ax.contourf(G, O, Z, levels=levels, cmap="Blues", extend="both")
+            cl = ax.contour(G, O, Z, levels=levels[2:], colors=INK2, linewidths=0.6)
+            ax.clabel(cl, fmt="%d", fontsize=6)
+            if r.q_b_TWh > 0:
+                cb = ax.contour(G, O, Zb, levels=levels[2:], colors=FUEL["b"][1], linewidths=0.8, linestyles="--")
+                ax.clabel(cb, fmt="%d", fontsize=5.5, colors=FUEL["b"][1])
+            ax.plot([r.p0_g, 2 * r.p0_g, 2 * r.p0_g, r.p0_g, r.p0_g], [r.p0_o, r.p0_o, 2 * r.p0_o, 2 * r.p0_o, r.p0_o],
+                    color=INK, lw=0.8, ls=":")
+            ax.plot(r.p0_g, r.p0_o, "X", ms=7, color=INK, mec="white")
+            for _, h in hist.iterrows():
+                ax.plot(r.p0_g + h.gas_inc, r.p0_o + h.oil_inc, "o", ms=4.5, mfc="#eb6834", mec="white", mew=0.7)
+                if i == 0 and j == 0:
+                    ax.annotate(h.event.split(" ")[0], (r.p0_g + h.gas_inc, r.p0_o + h.oil_inc), xytext=(3, 2),
+                                textcoords="offset points", fontsize=6, color=INK)
+            ax.set_title(f"{y}: system {sysc[(s, y)]:.0f} bn€/yr", fontsize=8, loc="left")
+            if j == 0:
+                ax.set_ylabel(f"{SYS[s][0]}\noil price, €/MWh", color=SYS[s][1], fontsize=8.5)
+            if i == 2:
+                ax.set_xlabel("gas price, €/MWh", fontsize=8.5)
+    fig.suptitle("Extra system cost of a one-year price shock, bn€ (fitted surface; capacities fixed). Solid: biomass at the "
+                 "model price; dashed green: biomass doubled.\nX: model prices; dotted box: solved grid (x1.5, x2); "
+                 "orange: historical shocks (real 2025 €/MWh increments, top-left panel labelled)", x=0.01, ha="left", fontsize=9.5)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(os.path.join(out, "shock_price_map.png"), dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def fig_ternary(fit, out):
+    """Ternary of one doubling split between the fuels: a point (u_g, u_o, u_b), sum 1, raises each price by u_f times
+    its model price; colour: extra system cost (bn EUR). Corners: one fuel doubled; centre: each fuel x1.33."""
+    n = 60
+    pts = [(a / n, b / n, (n - a - b) / n) for a in range(n + 1) for b in range(n + 1 - a)]
+    U = np.array(pts)
+    X = U[:, 1] + 0.5 * U[:, 2]
+    Y = np.sqrt(3) / 2 * U[:, 2]
+    vals = {}
+    for s in SYS:
+        for y in YEARS:
+            r = fit[(fit.system == s) & (fit.year == y)]
+            if len(r):
+                r = r.iloc[0]
+                vals[(s, y)] = surf3(r, U[:, 0] * r.p0_g, U[:, 1] * r.p0_o, U[:, 2] * r.p0_b)
+    vmax = max(v.max() for v in vals.values())
+    levels = np.arange(0, np.ceil(vmax / 15) * 15 + 1, 15)
+    fig, axes = plt.subplots(3, 5, figsize=(14, 8.4), facecolor="white")
+    for i, s in enumerate(SYS):
+        for j, y in enumerate(YEARS):
+            ax = axes[i, j]
+            ax.set_aspect("equal")
+            ax.axis("off")
+            if (s, y) not in vals:
+                continue
+            v = vals[(s, y)]
+            cf = ax.tricontourf(X, Y, v, levels=levels, cmap="YlOrRd")
+            ax.tricontour(X, Y, v, levels=levels[::2], colors="white", linewidths=0.4)
+            ax.plot([0, 1, 0.5, 0], [0, 0, np.sqrt(3) / 2, 0], color=INK, lw=0.8)
+            k = int(np.argmax(v))
+            ax.plot(X[k], Y[k], "v", color=INK, ms=6)
+            ax.text(0.5, -0.17, f"worst {v.max():.0f}, best {v.min():.0f} bn€", ha="center", fontsize=7)
+            for (tx, ty, t, ha) in ((0.0, -0.06, "gas", "center"), (1.0, -0.06, "oil", "center"), (0.5, 0.9, "biomass", "center")):
+                ax.text(tx, ty, t, fontsize=6.8, ha=ha, va="top" if ty < 0 else "bottom", color=INK2)
+            if i == 0:
+                ax.set_title(str(y), fontsize=10, pad=16)
+            if j == 0:
+                ax.text(-0.25, 0.43, SYS[s][0], rotation=90, va="center", ha="center", fontsize=9, color=SYS[s][1], weight="bold")
+    cax = fig.add_axes([0.92, 0.15, 0.012, 0.7])
+    fig.colorbar(cf, cax=cax, label="extra system cost, bn€")
+    fig.suptitle("One price doubling split between gas, oil and solid biomass (corner: that fuel x2; centre: every fuel "
+                 "x1.33); triangle: worst mix", x=0.01, ha="left", fontsize=10)
+    fig.subplots_adjust(left=0.04, right=0.9, top=0.9, bottom=0.04, wspace=0.3, hspace=0.35)
+    fig.savefig(os.path.join(out, "shock_ternary.png"), dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def share_table(fit, d, out):
+    """Shock costs as a share of the annual system cost of the capacity run."""
+    sysc = system_cost(d)
+    rows = []
+    for s in SYS:
+        for y in YEARS:
+            dd = d[(d.run == s) & (d.year == y)].set_index("case")
+            if "model" not in dd.index:
+                continue
+            c0 = dd.at["model", "opex_bn"]
+            row = {"system": s, "year": y, "system_cost_bn": sysc[(s, y)]}
+            for c, lab in (("v11_g2", "gas x2"), ("v11_o2", "oil x2"), ("v11_b2", "biomass x2"), ("v11_gob2", "all x2"),
+                           ("v11_2022", "2022")):
+                if c in dd.index:
+                    row[f"{lab} bn"] = dd.at[c, "opex_bn"] - c0
+                    row[f"{lab} %"] = 100 * (dd.at[c, "opex_bn"] - c0) / sysc[(s, y)]
+            rows.append(row)
+    t = pd.DataFrame(rows)
+    t.to_csv(os.path.join(out, "shock_share_of_system_cost_v11.csv"), index=False)
+    return t
+
+
 def payback(fit, d, hist):
     """Independence premium (system cost of the capacity run, independent minus unlimited imports) and avoided cost
     of a shock year (shock cost unlimited minus independent), per year; break-even frequency = premium / avoided."""
@@ -216,14 +342,16 @@ def main():
     d = load(ddir)
     fit = pd.read_csv(fit_csv)
     hist = pd.read_csv(hist_csv)
-    fig_x2(fit, d, out)
-    fig_map(fit, hist, out)
+    fig_price_map(fit, hist, d, out)
+    fig_ternary(fit, out)
     fig_hist(fit, hist, d, out)
     pb = payback(fit, d, hist)
     pb.to_csv(os.path.join(out, "shock_payback_v11.csv"), index=False)
     fig_payback(pb, out)
     pd.set_option("display.width", 250)
     print(pb.round(1).to_string(index=False))
+    t = share_table(fit, d, out)
+    print(t[[c for c in t.columns if not c.endswith(' bn')]].round(1).to_string(index=False))
 
 
 if __name__ == "__main__":
