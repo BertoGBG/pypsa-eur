@@ -90,7 +90,7 @@ def concept():
     box(ax, 0.02, 0.30, 0.10, 0.06, "H2", fc="white", weight="bold")
     box(ax, 0.02, 0.10, 0.10, 0.06, "oil", fc="white", weight="bold")
     # BEV chain
-    box(ax, 0.17, 0.50, 0.14, 0.06, "BEV charger\ncost: charging infra.", fc=YELLOW_PALE, ec=YELLOW, fs=7.4)
+    box(ax, 0.17, 0.50, 0.14, 0.06, "BEV charger (30 y)\ncost: charging infra.", fc=YELLOW_PALE, ec=YELLOW, fs=7.4)
     box(ax, 0.36, 0.50, 0.12, 0.06, "EV battery\nbus", fc="white", fs=7.6)
     box(ax, 0.36, 0.57, 0.12, 0.05, "EV battery store\n(smart charging)", fc=YELLOW_PALE, ec=YELLOW, fs=7)
     box(ax, 0.17, 0.57, 0.14, 0.05, "V2G", fc=YELLOW_PALE, ec=YELLOW, fs=7.4)
@@ -111,7 +111,7 @@ def concept():
     box(ax, 0.55, 0.50, 0.17, 0.06, "land transport EV  (new)\nno cost", fc="white", ec=C_EV, lw=2.0, fs=7.6)
     box(ax, 0.55, 0.30, 0.17, 0.06, "land transport fuel cell  (new)\ncost: FCEV − ICE vehicle", fc="white", ec=C_FC, lw=2.0, fs=7.4)
     box(ax, 0.55, 0.15, 0.17, 0.06, "land transport ICE  (new)\nno cost, ZEV bounds", fc="white", ec=C_ICE, lw=2.0, fs=7.4)
-    box(ax, 0.55, 0.05, 0.17, 0.07, "ICE vintages (fixed p_nom)\nACEA ages, 15-yr life", fc=GREY_PALE, ec=C_ICE, lw=1.2, fs=7.4, ls="--")
+    box(ax, 0.55, 0.05, 0.17, 0.07, "ICE vintages (existing fleet)\nACEA ages, max. age 20 y (soft)", fc=GREY_PALE, ec=C_ICE, lw=1.2, fs=7.4, ls="--")
     arrow(ax, 0.48, 0.53, 0.55, 0.53); arrow(ax, 0.48, 0.33, 0.55, 0.33)
     arrow(ax, 0.48, 0.14, 0.55, 0.18); arrow(ax, 0.48, 0.12, 0.55, 0.09)
     # service bus
@@ -126,31 +126,130 @@ def concept():
             "Σ_k s_k = 1   (incl. vintages)\n"
             "1−zev_max ≤ Σ s_ICE ≤ 1−zev_min", fontsize=7.4, color=INK, va="top", family="DejaVu Sans Mono",
             linespacing=1.55)
-    label(ax, 0.33, 0.462, "charger, store, V2G sized with the BEV share: cap = lt_ratio · p_nom(BEV)", color="#8a6a00", fs=7.2)
+    label(ax, 0.33, 0.462, "chargers ≥ cars × 11 kW × BEV share (all cohorts); store, V2G = lt_ratio × their BEV cohort", color="#8a6a00", fs=7.0)
     save(fig, "lte_concept.png")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+def tag(ax, x, y, text, kind, w=0.19, fs=6.6):
+    """Cost tag under a component: capital (capital_cost), marginal (marginal_cost), objective (extra term in
+    solve_network), none (no cost on the component)."""
+    fc, ec = {"capital": (YELLOW_PALE, YELLOW), "marginal": (PINK_PALE, PINK), "objective": (ORANGE_PALE, ORANGE),
+              "none": (GREY_PALE, GREY)}[kind]
+    box(ax, x, y, w, 0.04, text, fc=fc, ec=ec, lw=0.9, fs=fs)
+
+
+def components():
+    """All PyPSA components of endogenous land transport at one node, and where each cost enters."""
+    fig, ax = new_ax(13.5, 9.0)
+    ax.text(0.01, 0.99, "Endogenous land transport: PyPSA components of one node (prepare_sector_network, "
+            "_add_land_transport_endogenous) and where the costs enter", fontsize=10.5, weight="bold", va="top")
+    for i, (k, t) in enumerate((("capital", "capital_cost (per MW and year)"), ("marginal", "marginal_cost (per MWh)"),
+                                ("objective", "extra objective term (solve_network)"), ("none", "no cost"))):
+        tag(ax, 0.01 + i * 0.2, 0.905, t, k, w=0.185, fs=7)
+    ax.text(0.82, 0.925, "bold box: Bus\n(Link), (Store): component type", fontsize=7, color=INK2, va="center")
+    yE, yH, yO = 0.77, 0.44, 0.22                     # rows: electricity, hydrogen, oil
+    T1, T2 = 0.058, 0.103                             # offsets of the first and second cost tag below a box
+    BW, BH = 0.12, 0.075
+    # energy buses of the rest of the model
+    for y, t in ((yE, "AC bus\n(low voltage, node)"), (yH, "H2 bus"), (yO, "oil bus\n(EU or regional)")):
+        box(ax, 0.01, y, BW, BH, t, weight="bold", fs=7.8)
+        ax.text(0.07, y - 0.022, "fuel price: rest of the model", fontsize=6.4, color=INK2, ha="center", style="italic")
+    box(ax, 0.01, 0.06, BW, 0.06, "co2 atmosphere", weight="bold", fs=7.4)
+    # infrastructure links
+    LX, LW = 0.165, 0.19
+    box(ax, LX, yE, LW, BH, "BEV charger (Link)\nAC → EV battery, η 0.9\np_max_pu: plugged-in share", fs=7)
+    tag(ax, LX, yE - T1, "74 €/MWh × E_BEV / P_full;  life 30 y", "capital")
+    yV = yE - 0.165
+    box(ax, LX, yV, LW, 0.065, "V2G (Link)\nEV battery → AC, η 0.9", fs=7)
+    tag(ax, LX, yV - 0.05, "none (as add_EVs)", "none")
+    box(ax, LX, yH, LW, BH + 0.01, "H2 refuelling (Link)\nH2 → H2 refuelling (bus1)\nAC −0.09 per MWh H2 (bus2)", fs=7)
+    tag(ax, LX, yH - T1 + 0.005, "station capex, annuity;  life 30 y", "capital")
+    tag(ax, LX, yH - T2 + 0.005, "maintenance 0.3 €/kg ≈ 9 €/MWh", "marginal")
+    box(ax, LX, yO, LW, BH + 0.01, "land transport oil (Link)\noil → land transport oil (bus1)\nCO2 → co2 atmosphere (bus2)", fs=7)
+    tag(ax, LX, yO - T1 + 0.005, "none (upstream PyPSA-Eur)", "none")
+    arrow(ax, 0.13, yE + 0.035, LX, yE + 0.035)
+    arrow(ax, LX, yV + 0.03, 0.10, yE - 0.03, rad=-0.2)
+    arrow(ax, 0.13, yH + 0.04, LX, yH + 0.04)
+    arrow(ax, 0.045, yE - 0.03, 0.045, yH + 0.085, ls="--", color=GREY)
+    label(ax, 0.045, yH + 0.15, "electricity\n(bus2)", fs=6.4)
+    arrow(ax, 0.13, yO + 0.04, LX, yO + 0.04)
+    arrow(ax, LX + 0.02, yO - 0.06, 0.10, 0.125, color=GREY)
+    # intermediate buses
+    MX, MW = 0.39, 0.12
+    box(ax, MX, yE, MW, BH, "EV battery bus", weight="bold", fs=7.6)
+    yS = yE - 0.16
+    box(ax, MX, yS, MW, 0.075, "EV battery (Store)\ne_min_pu: SOC at 7 am\nsmart charging", fs=6.8)
+    tag(ax, MX, yS - T1 + 0.005, "none (as add_EVs)", "none", w=MW)
+    box(ax, MX, yH, MW, BH, "H2 refuelling bus", weight="bold", fs=7.6)
+    box(ax, MX, yO, MW, BH, "land transport\noil bus", weight="bold", fs=7.6)
+    arrow(ax, LX + LW, yE + 0.035, MX, yE + 0.035)
+    arrow(ax, MX + 0.02, yE, LX + LW, yV + 0.04, rad=-0.1)
+    ax.plot([MX + MW / 2, MX + MW / 2], [yE, yS + 0.075], color=INK2, lw=1)
+    arrow(ax, LX + LW, yH + 0.04, MX, yH + 0.04)
+    arrow(ax, LX + LW, yO + 0.04, MX, yO + 0.04)
+    # powertrain links, one per cohort
+    PX, PW = 0.555, 0.22
+
+    def stack(y, title, body, color):
+        for k in (2, 1):
+            box(ax, PX + 0.008 * k, y + 0.012 * k, PW, 0.08, "", fc="white", ec=color, lw=1.0)
+        box(ax, PX, y, PW, 0.08, title + "\n" + body, fc="white", ec=color, lw=2.0, fs=6.9)
+
+    stack(yE, "land transport EV-<build year> (Link), one per cohort",
+          "EV battery → land transport, efficiency 0\np_min_pu = p_max_pu = F_EV(t) / max F_EV", C_EV)
+    tag(ax, PX, yE - T1, "vehicle: none (BEV price = ICE price)", "none", w=PW)
+    tag(ax, PX, yE - T2, "retired before 20 y: residual value", "objective", w=PW)
+    stack(yH, "land transport fuel cell-<build year> (Link)",
+          "H2 refuelling → land transport, efficiency 0\np_min_pu = p_max_pu = F_FC(t) / max F_FC", C_FC)
+    tag(ax, PX, yH - T1, "FCEV − ICE vehicle premium (tech-data)", "capital", w=PW)
+    tag(ax, PX, yH - T2, "retired before 20 y: residual value", "objective", w=PW)
+    stack(yO, "land transport ICE-<build year> (Link), incl. existing\nfleet groups 2010, 2015, 2020, 2024 (ACEA ages)",
+          "land transport oil → land transport, efficiency 0, profile", C_ICE)
+    tag(ax, PX, yO - T1, "vehicle: none (reference)", "none", w=PW)
+    tag(ax, PX, yO - T2, "retired before 20 y: residual value", "objective", w=PW)
+    arrow(ax, MX + MW, yE + 0.04, PX, yE + 0.04)
+    arrow(ax, MX + MW, yH + 0.04, PX, yH + 0.04)
+    arrow(ax, MX + MW, yO + 0.04, PX, yO + 0.04)
+    # land transport bus
+    box(ax, 0.83, 0.42, 0.16, 0.17, "land transport bus\n(carrier 'land transport')\nno load: every link into\nit has efficiency 0;\nit groups the cohorts\nof the node",
+        weight="bold", fs=7.2)
+    for y in (yE + 0.04, yH + 0.04, yO + 0.04):
+        arrow(ax, PX + PW + 0.018, y, 0.83, 0.505, color=GREY, lw=0.9)
+    # constraints
+    box(ax, 0.30, 0.005, 0.69, 0.095, "", fc=GREEN_PALE, ec=GREEN)
+    ax.text(0.31, 0.093, "Constraints per node (solve_network, extra_functionality)", fontsize=7.4, weight="bold", va="top")
+    ax.text(0.31, 0.072, "1  Σ cohorts p_nom / max F = 1  (shares add up to one)\n"
+            "2  zero-emission min / max as bounds on the ICE share\n"
+            "3  new vehicles ≤ 6 %/yr × years  (market cap)\n"
+            "4  overdue cohorts (≥ 20 y) retire for free, up to the cap", fontsize=6.9, va="top", linespacing=1.35)
+    ax.text(0.64, 0.072, "5  retired = p_nom_max − p_nom ≥ 0; residual value × retired in the objective\n"
+            "6  Σ chargers (all build years) ≥ cars × 11 kW × BEV share (all cohorts)\n"
+            "7  EV battery store, V2G = lt_ratio × p_nom of their BEV cohort\n"
+            "     (they retire with it; chargers stay, 30 y)", fontsize=6.9, va="top", linespacing=1.35)
+    save(fig, "lte_components.png")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
 def code_map():
     fig, ax = new_ax(11.5, 7.2)
     steps = [
-        ("config/config.default.yaml\nsector: land_transport_endogenous", "options: enable (false), electric, fuel_cell, ice, max/min_zero_emission_share,\n"
-         "vehicle_lifetime (15), car_ages_file, charging_infrastructure_cost (97 EUR/MWh), fcev_vehicle_premium,\n"
-         "h2_station_capex/lifetime/maintenance/electricity, discount_rate;  schema: lib/validation/config/sector.py", GREY_PALE),
+        ("config/config.default.yaml\nsector: land_transport_endogenous", "options: enable (false), electric, fuel_cell, ice, max/min_zero_emission_share, vehicle_lifetime (20),\n"
+         "max_age_extension (5), renewal_max (6 %/yr), early_retirement, residual_value_life (20), car_ages_file,\n"
+         "charging_infrastructure_cost (74 EUR/MWh), charger_lifetime (30), H2 station, discount_rate;  schema: sector.py", GREY_PALE),
         ("prepare_sector_network.py\nadd_land_transport()\n→ _add_land_transport_endogenous()", "per node: land transport bus; BEV / FCEV / ICE powertrain links (p_min_pu = p_max_pu = F_k / max F_k,\n"
-         "efficiency 0, lifetime 15); BEV charger (capital cost), EV battery store, V2G; H2 refuelling station.\n"
-         "writes columns  lt_peak (all powertrains), lt_ratio (charger, store, V2G), lt_ice_min / lt_ice_max (ICE)", GREEN_PALE),
-        ("add_existing_baseyear.py\nadd_existing_land_transport()", "base year only: existing ICE fleet as vintage links by build year (car_ages.csv from the ACEA report,\n"
-         "grouped as in PR #960: y // 5 * 5 + 4), fixed p_nom, same driving profile, 15-year lifetime", BLUE_PALE),
-        ("add_brownfield.py  (standard)\n+ set_land_transport_ice_bounds()", "previous horizon's links copied as fixed capacities (incl. lt_* columns and time series);\n"
-         "retired when build_year + lifetime ≤ year → the fleet turns over with the vehicle lifetime", BLUE_PALE),
-        ("_helpers.py\nset_land_transport_ice_bounds()", "new ICE link: p_nom_min / p_nom_max = lt_ice_min / lt_ice_max − existing ICE p_nom at the node;\n"
-         "called after prepare, add_existing_baseyear and add_brownfield", ORANGE_PALE),
-        ("solve_network.py  extra_functionality\nadd_land_transport_share_constraints()\nadd_land_transport_ratio_constraints()",
-         "Σ_k p_nom_k / lt_peak_k = 1 − Σ_vintages p_nom / lt_peak   per node\n"
-         "p_nom(charger), e_nom(EV battery), p_nom(V2G) = lt_ratio · p_nom(new BEV)   (BEV found via its EV battery bus)", YELLOW_PALE),
+         "efficiency 0, lifetime 20 + 5); BEV charger (capital cost, 30 y), EV battery store, V2G; H2 refuelling station.\n"
+         "columns lt_peak, lt_max_age, lt_renew_max, lt_price, lt_value_life, lt_ratio, lt_charger_full, lt_ice_min/max", GREEN_PALE),
+        ("add_existing_baseyear.py\nadd_existing_land_transport()", "base year only: existing ICE fleet as vintage links (car_ages.csv, ACEA), groups aligned with the horizons\n"
+         "(2006-10 → 2010, ..., 2021-24 → 2024); cars 20 y or older (2005 and before) retired in the base year", BLUE_PALE),
+        ("add_brownfield.py\n+ set_land_transport_retirement()", "previous horizon's links copied as fixed capacities, removed at build_year + lifetime (backstop);\n"
+         "then existing cohorts retirable: overdue (≥ 20 y) for free, younger at their residual value (lt_retire_now);\n"
+         "EV batteries and V2G of retirable BEV cohorts retirable with them; market cap of the horizon (lt_renew_max_share)", BLUE_PALE),
+        ("solve_network.py  extra_functionality\nshare, ice, renewal,\nretirement_cost, ratio", "Σ shares = 1;  ICE bounds;  new ≤ cap;  overdue retire up to the cap (soft maximum age);\n"
+         "retired = p_nom_max − p_nom with lt_retire_now × retired in the objective;\n"
+         "Σ chargers ≥ cars × 11 kW × BEV share of all cohorts;  EV battery, V2G = lt_ratio × their BEV cohort", YELLOW_PALE),
     ]
-    h, gap, y = 0.13, 0.025, 0.97
+    h, gap, y = 0.155, 0.03, 0.97
     for i, (title, body, fc) in enumerate(steps):
         y0 = y - h
         box(ax, 0.01, y0, 0.29, h, title, fc=fc, ec=INK2, fs=8, weight="bold")
@@ -159,7 +258,7 @@ def code_map():
             arrow(ax, 0.155, y0, 0.155, y0 - gap)
         y = y0 - gap
     ax.text(0.01, 0.015, "Data (text_docs/land_transport_endogenous/): build_existing_vehicle_ages.py (ACEA PDF → car_ages.csv, "
-            "truck_ages.csv), charging_heuristic.py (→ 97 EUR/MWh, 3.0 kW per MWh/yr), technology_data_vehicles_2025_2050.csv",
+            "truck_ages.csv), charging_heuristic.py (→ 74 EUR/MWh at 30 y, 3.0 kW per MWh/yr), technology_data_vehicles_2025_2050.csv",
             fontsize=7.4, color=INK2)
     save(fig, "lte_code_map.png")
 
@@ -246,108 +345,86 @@ def results():
 
 # ---------------------------------------------------------------------------------------------------------------------
 def turnover():
-    """Fleet turnover: lower bound (maximum age), upper bound (market cap), peaks, and early retirement at a cost."""
+    """Fleet turnover: fleet groups of 2025, waves of a hard maximum age, and this branch's soft maximum age."""
     d = pd.read_csv(HERE / "car_ages.csv", index_col=0)
     sh = d.iloc[:, :-2]
     sh.columns = sh.columns.astype(int)
     sh = sh.div(sh.sum(axis=1), axis=0)
     w = d["Total"] / d["Total"].sum()
-    eu = sh.mul(w, axis=0).sum()                                   # ACEA, PR #960 processing, fleet-weighted
-    grp = eu.groupby(lambda y: min(y // 5 * 5 + 4, 2024)).sum()   # model build-year groups
+    eu = sh.mul(w, axis=0).sum().sort_index() * 100                # ACEA, PR #960 processing, fleet-weighted, %
+    grp = eu.groupby(lambda y: min(2025 - 5 * ((2025 - y) // 5), 2024)).sum()   # groups aligned with the horizons
     H = [2025, 2030, 2035, 2040, 2045, 2050]
-    CAP = 17e6 / 305.5e6 * 5 * 100                                 # % of the fleet per 5-year horizon
+    HS = H[1:] + [2055, 2060]
+    CAP = 6.0 * 5                                                   # % of the fleet per horizon (renewal_max 6 %/yr)
 
-    def mustrun(L):                                                # no early retirement: new = aged out
-        g = grp * 95.0
-        g[2024] += 5.0                                             # BEVs of 2025 (all young)
-        drop = g[[b for b in g.index if b + L <= 2025]].sum()
-        g = g[[b for b in g.index if b + L > 2025]]
-        coh, rows = {2025: drop}, [drop]
-        for t in H[1:]:
-            f = g[[b for b in g.index if b + L <= t]].sum() + sum(v for h, v in coh.items() if h + L <= t)
-            g = g[[b for b in g.index if b + L > t]]
-            coh = {h: v for h, v in coh.items() if h + L > t}
-            coh[t] = f
-            rows.append(f)
-        return rows
-
-    def design(L=20):                                              # early retirement at a cost, cap = max(cap, aged out)
-        ice = grp * 95.0
-        bev = pd.Series({2024: 5.0})
-        coh = {}                                                   # model-built ZEV cohorts
-        forced_l, early_l, zev_l = [0.0], [0.0], [5.0]
-        for t in H[1:]:
-            f_ice = ice[[b for b in ice.index if b + L <= t]].sum()
-            f_bev = bev[[b for b in bev.index if b + L <= t]].sum() + sum(v for h, v in coh.items() if h + L <= t)
-            ice = ice[[b for b in ice.index if b + L > t]]
-            bev = bev[[b for b in bev.index if b + L > t]]
-            coh = {h: v for h, v in coh.items() if h + L > t}
-            forced = f_ice + f_bev
-            upper = max(CAP, forced)
-            early = min(upper - forced, ice.sum())
-            left = early
-            for b in sorted(ice.index):                            # oldest combustion cars first
-                take = min(ice[b], left)
-                ice[b] -= take
+    def run(L, soft):
+        """Cohorts reach the maximum age L; hard: all retire, the cap is raised; soft: they retire as far as the cap
+        allows, the rest drives on. New vehicles replace exactly what retires (the floor is 0)."""
+        co = {b: v * 0.95 for b, v in grp.items() if b + L > 2025}
+        co[2024] = co.get(2024, 0) + 5.0                            # BEVs of 2025
+        co[2025] = 100 - sum(co.values())                           # replaces the cars at or over L in 2025
+        ret, late = [co[2025]], [0.0]
+        for t in HS:
+            due = sum(v for b, v in co.items() if b + L <= t)
+            r = min(due, CAP) if soft else due
+            left = r
+            for b in sorted(co):                                    # overdue, then oldest first
+                take = min(co[b], left)
+                co[b] -= take
                 left -= take
-            coh[t] = forced + early                                # all new vehicles zero-emission
-            forced_l.append(forced)
-            early_l.append(early)
-            zev_l.append(100.0 - ice.sum())
-        return forced_l, early_l, zev_l
+            ret.append(r)
+            late.append(due - r)
+            co[t] = r
+        return ret, late
 
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 3.9), facecolor="white", gridspec_kw={"width_ratios": [0.75, 1.25, 1.25]})
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 3.9), facecolor="white", gridspec_kw={"width_ratios": [0.8, 1.2, 1.3]})
     ax = axes[0]
-    labels = ["2005-09", "2010-14", "2015-19", "2020-22"]
-    ax.bar(labels, 100 * grp.values, color=C_ICE_OLD, edgecolor="white")
-    for i, v in enumerate(100 * grp.values):
+    labels = ["≤2005", "2006-10", "2011-15", "2016-20", "2021-24"]
+    vals = grp.values
+    ax.bar(labels, vals, color=[ORANGE] + [C_ICE_OLD] * 4, edgecolor="white")
+    for i, v in enumerate(vals):
         ax.text(i, v + 0.8, f"{v:.0f}%", ha="center", fontsize=8)
-    ax.set_title("A  Fleet in 2025 by build year\n    (ACEA 2024, PR #960 processing)", fontsize=9, loc="left")
+    ax.text(0, vals[0] + 5, "20 y or older:\nretired in 2025", ha="center", fontsize=7, color=ORANGE)
+    ax.set_title("A  Fleet in 2025 by build year, groups aligned\n    with the horizons (ACEA 2024, PR #960 processing)", fontsize=9, loc="left")
     ax.set_ylabel("% of the fleet")
-    ax.set_ylim(0, 50)
+    ax.set_ylim(0, 40)
+    ax.tick_params(axis="x", labelsize=7.5)
 
     ax = axes[1]
-    x = np.arange(len(H))
-    m15, m20 = mustrun(15), mustrun(20)
-    for off, vals, c, lab in ((-0.2, m15, "#9a9a9a", "maximum age 15 y (PR #960)"), (0.2, m20, "#4d4d4d", "maximum age 20 y")):
-        bars = ax.bar(x + off, vals, width=0.38, color=c, edgecolor="white", label=lab)
-        for xi, v in zip(x + off, vals):
+    xs = np.arange(len(H) + 2)
+    lab = [str(h) for h in [2025] + HS]
+    h15, _ = run(15, False)
+    h20, _ = run(20, False)
+    for off, vals, c, lb in ((-0.2, h15, "#9a9a9a", "maximum age 15 y (PR #960)"), (0.2, h20, "#4d4d4d", "maximum age 20 y")):
+        ax.bar(xs + off, vals, width=0.38, color=c, edgecolor="white", label=lb)
+        for xi, v in zip(xs + off, vals):
             if v > CAP + 0.5:
-                ax.text(xi, v + 1, f"{v:.0f}", ha="center", fontsize=7.5, color=ORANGE, weight="bold")
-    ax.bar(x[0] - 0.2, m15[0], width=0.38, color="none", edgecolor="#555", hatch="///", lw=0)
+                ax.text(xi, v + 1, f"{v:.0f}", ha="center", fontsize=7.2, color=ORANGE, weight="bold")
     ax.axhline(CAP, color=BLUE, lw=1.6, ls="--")
-    ax.text(5.45, CAP + 1, "17 M new cars/yr (2019 peak ≈ 16 M)", color=BLUE, fontsize=7.5, ha="right")
-    ax.annotate("cars older than 15 y replaced\nat once in the base year", xy=(-0.2, m15[0]), xytext=(0.35, 50),
-                fontsize=7, color=INK2, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.7))
-    ax.set_xticks(x, [str(h) for h in H])
-    ax.set_ylim(0, 62)
-    ax.set_ylabel("% of the fleet retired (= new vehicles)")
-    ax.set_title("B  Without early retirement: new vehicles = cars reaching the\n    maximum age (lower bound); peaks above the market (orange)", fontsize=9, loc="left")
-    ax.legend(frameon=False, fontsize=7.5, loc="upper right", bbox_to_anchor=(1.0, 0.86))
-
-    ax = axes[2]
-    FLOOR, CAPR = 4.4 * 5, 5.3 * 5                                  # % of the fleet per horizon (renewal_min, renewal_max)
-    ax.bar(x[1:], [FLOOR] * 5, width=0.6, color="#4d4d4d", edgecolor="white",
-           label="floor 4.4 %/yr: normal turnover, oldest first (≈ free)")
-    ax.bar(x[1:], [CAPR - FLOOR] * 5, bottom=[FLOOR] * 5, width=0.6, color=ORANGE_PALE, edgecolor=ORANGE, hatch="//",
-           label="faster renewal up to the cap 5.3 %/yr: residual value paid")
-    ax.axhline(CAPR, color=BLUE, lw=1.6, ls="--")
-    ax2 = ax.twinx()
-    zf = [min(100, 5 + FLOOR * k) for k in range(6)]
-    zc = [min(100, 5 + CAPR * k) for k in range(6)]
-    ax2.plot(x, zf, color=GREEN, marker="o", ms=4, lw=1.6, label="ZEV share at the floor (all new ZEV)")
-    ax2.plot(x, zc, color=GREEN, marker="o", ms=4, lw=1.0, ls="--", label="ZEV share at the cap")
-    ax2.plot(x, [5, 28, 61, 89, 100, 100], color=INK, ls=":", lw=1.2, label="paper fast path")
-    ax2.set_ylim(0, 105)
-    ax2.set_ylabel("zero-emission share, %", color=GREEN)
-    ax2.spines[["top"]].set_visible(False)
-    ax.set_xticks(x, [str(h) for h in H])
+    ax.text(xs[-1] + 0.45, CAP + 1, "cap 6 %/yr ≈ 16 M cars/yr", color=BLUE, fontsize=7.3, ha="right")
+    ax.set_xticks(xs, lab)
     ax.set_ylim(0, 62)
     ax.set_ylabel("% of the fleet renewed per horizon")
-    ax.set_title("C  This branch: renewal between a floor (normal turnover)\n    and a cap (vehicle market); no age waves", fontsize=9, loc="left")
-    h1, l1 = ax.get_legend_handles_labels()
-    h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=6.6, loc="upper left")
+    ax.set_title("B  Hard maximum age: every vehicle reaching it\n    must go; waves above the market (orange)", fontsize=9, loc="left")
+    ax.legend(frameon=False, fontsize=7.3, loc="upper left")
+
+    ax = axes[2]
+    r20, late20 = run(20, True)
+    ax.bar(xs, r20, width=0.6, color="#4d4d4d", edgecolor="white", label="overdue vehicles retired (free) = new vehicles")
+    ax.bar(xs, late20, bottom=r20, width=0.6, color="white", edgecolor=ORANGE, hatch="///",
+           label="overdue, driving on into the next horizon")
+    room = [max(CAP - r, 0) if i > 0 else 0 for i, r in enumerate(r20)]
+    ax.bar(xs, room, bottom=r20, width=0.6, color=YELLOW_PALE, edgecolor=YELLOW, lw=0.6, alpha=0.8,
+           label="room for early retirement (residual value)")
+    ax.axhline(CAP, color=BLUE, lw=1.6, ls="--")
+    for xi, v in zip(xs, late20):
+        if v > 0.5:
+            ax.text(xi, CAP + v + 1, f"+{v:.0f}", ha="center", fontsize=7.2, color=ORANGE)
+    ax.set_xticks(xs, lab)
+    ax.set_ylim(0, 62)
+    ax.set_ylabel("% of the fleet renewed per horizon")
+    ax.set_title("C  This branch: soft maximum age 20 y, cap 6 %/yr;\n    overdue vehicles leave first, as fast as the market allows", fontsize=9, loc="left")
+    ax.legend(frameon=False, fontsize=6.8, loc="upper left")
     for a in axes:
         a.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
@@ -355,6 +432,7 @@ def turnover():
 
 
 if __name__ == "__main__":
+    components()
     concept()
     code_map()
     time_averaging()
