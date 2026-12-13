@@ -91,12 +91,14 @@ V10_CASES = ["model"] + [f"v10_{f}_{k}" for k in ("lo", "hi") for f in ("gas", "
 # Sheet annual averages 2022 vs 2018-2019, real 2025 EUR; biomass at base). Coal and lignite at base price.
 V11_SPEC = {
     "model": {},
-    "v11_g15": {"gas": ("x", 1.5)}, "v11_o15": {"oil": ("x", 1.5)}, "v11_b15": {"bio": ("x", 1.5)},
+    # 2026-12-13: x2 and x4 for every fuel (wider range for the slopes), pairs and triple at x4, triple at x2
     "v11_g2": {"gas": ("x", 2.0)}, "v11_o2": {"oil": ("x", 2.0)}, "v11_b2": {"bio": ("x", 2.0)},
-    "v11_go2": {"gas": ("x", 2.0), "oil": ("x", 2.0)},
-    "v11_gb2": {"gas": ("x", 2.0), "bio": ("x", 2.0)},
-    "v11_ob2": {"oil": ("x", 2.0), "bio": ("x", 2.0)},
+    "v11_g4": {"gas": ("x", 4.0)}, "v11_o4": {"oil": ("x", 4.0)}, "v11_b4": {"bio": ("x", 4.0)},
+    "v11_go4": {"gas": ("x", 4.0), "oil": ("x", 4.0)},
+    "v11_gb4": {"gas": ("x", 4.0), "bio": ("x", 4.0)},
+    "v11_ob4": {"oil": ("x", 4.0), "bio": ("x", 4.0)},
     "v11_gob2": {"gas": ("x", 2.0), "oil": ("x", 2.0), "bio": ("x", 2.0)},
+    "v11_gob4": {"gas": ("x", 4.0), "oil": ("x", 4.0), "bio": ("x", 4.0)},
     "v11_2022": {"gas": ("+", 126.0), "oil": ("+", 14.0)},
 }
 V11_CASES = list(V11_SPEC)

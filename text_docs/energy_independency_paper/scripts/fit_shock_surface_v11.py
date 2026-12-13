@@ -8,9 +8,9 @@ For each system and year, with dp = price increases (EUR/MWh) of gas, oil and so
 
 - q: fuel volumes of the base dispatch (whole supply, domestic and imported; for biomass domestic + imports, which
   receive the same increment). Exact gradient of the LP cost (envelope theorem).
-- H (symmetric, 3x3) = dq/dp: own terms from the x1.5 and x2 single-fuel runs (least squares on two points, the
-  residual is a check of the quadratic), cross terms from the x2 pairs: H_fg = (dC_fg - dC_f - dC_g) / (dp_f dp_g).
-- Validation: the triple x2 run and the 2022 run (gas +126, oil +14 EUR/MWh) against the fit; concavity check
+- H (symmetric, 3x3) = dq/dp: own terms from the x2 and x4 single-fuel runs (least squares on two points, the
+  residual is a check of the quadratic), cross terms from the x4 pairs: H_fg = (dC_fg - dC_f - dC_g) / (dp_f dp_g).
+- Validation: the triple x2 and x4 runs and the 2022 run (gas +126, oil +14 EUR/MWh) against the fit; concavity check
   (eigenvalues of H <= 0).
 - Directions of a "x2" shock: (a) ternary: shares u (sum 1) of one doubling, dp_f = u_f * base_f; (b) sphere:
   dp_f / base_f = u_f with |u| = 1, u >= 0. Worst and best mix by grid search on the fitted surface.
@@ -28,8 +28,9 @@ import numpy as np
 import pandas as pd
 
 FUELS = ["g", "o", "b"]
-SINGLE = {"g": ("v11_g15", "v11_g2"), "o": ("v11_o15", "v11_o2"), "b": ("v11_b15", "v11_b2")}
-PAIRS = {("g", "o"): "v11_go2", ("g", "b"): "v11_gb2", ("o", "b"): "v11_ob2"}
+# 2026-12-13: singles at x2 and x4, pairs at x4 (the second element of SINGLE is the level of the pairs)
+SINGLE = {"g": ("v11_g2", "v11_g4"), "o": ("v11_o2", "v11_o4"), "b": ("v11_b2", "v11_b4")}
+PAIRS = {("g", "o"): "v11_go4", ("g", "b"): "v11_gb4", ("o", "b"): "v11_ob4"}
 
 
 def volumes(row):
@@ -83,7 +84,7 @@ def fit_one(df):
     for i, f in enumerate(FUELS):
         out[f"H_{f}{f}"] = H[i, i]
     out["H_max_eigenvalue"] = float(np.linalg.eigvalsh(H).max())
-    for c in ("v11_gob2", "v11_2022"):
+    for c in ("v11_gob2", "v11_gob4", "v11_2022"):
         if c in dC:
             out[f"{c}_actual_bn"] = dC[c]
             out[f"{c}_fit_bn"] = surf(dp[c])
@@ -133,7 +134,7 @@ def main():
     res.to_csv(out_csv, index=False)
     pd.set_option("display.width", 250)
     show = ["system", "year", "q_g_TWh", "q_o_TWh", "q_b_TWh", "dC_g_x2_bn", "dC_o_x2_bn", "dC_b_x2_bn",
-            "H_go", "H_max_eigenvalue", "v11_gob2_actual_bn", "v11_gob2_fit_bn", "v11_2022_actual_bn", "v11_2022_fit_bn",
+            "H_go", "H_max_eigenvalue", "v11_gob2_actual_bn", "v11_gob2_fit_bn", "v11_gob4_actual_bn", "v11_gob4_fit_bn", "v11_2022_actual_bn", "v11_2022_fit_bn",
             "ternary_worst_mix_g_o_b", "ternary_worst_bn", "ternary_best_mix_g_o_b", "ternary_best_bn"]
     print(res[[c for c in show if c in res]].round(3).to_string(index=False))
     print("wrote", out_csv)

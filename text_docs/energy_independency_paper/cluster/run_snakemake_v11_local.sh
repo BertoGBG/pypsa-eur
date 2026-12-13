@@ -10,7 +10,7 @@ export KMP_AFFINITY=disabled
 cp text_docs/energy_independency_paper/cluster/v11.yaml config/test_ei/v11.yaml
 echo "Starting at $(date) on $(hostname), commit $(git log --oneline -1)"
 T=""
-for r in ui_v11 ui_nobio_v11 early_v11 ind2040_v11 ind2045_v11 late_v11; do
+for r in ${V11_RUNS:-ui_v11 ui_nobio_v11 early_v11 ind2040_v11 ind2045_v11 late_v11}; do
   for y in 2025 2030 2035 2040 2045 2050; do T="$T results/$r/networks/solved_$y.nc"; done
   T="$T results/$r/csvs/costs.csv"
 done

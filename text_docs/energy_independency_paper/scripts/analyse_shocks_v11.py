@@ -29,7 +29,8 @@ INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 FUEL = {"g": ("gas", "#e05b09"), "o": ("oil", "#555555"), "b": ("solid biomass", "#6b8e23")}   # paper_style colours
 SYS_ALL = {"ui_v11": ("unlimited imports", "#2a78d6"),
            "ui_nobio_v11": ("unlimited fossil imports, no biomass imports", "#17a2b8"),
-           "late_v11": ("independent from 2050", "#b3529f"), "early_v11": ("independent from 2036", "#008300")}
+           "late_v11": ("independent from 2050", "#b3529f"), "early_v11": ("independent from 2036", "#008300"),
+           "perfuel_early_v11": ("independent from 2036, same pace per fuel", "#7fbf3f")}
 SYS = dict(SYS_ALL)   # restricted in main() to the systems with dispatch results
 YEARS = [2030, 2035, 2040, 2045, 2050]
 
@@ -163,8 +164,8 @@ def fig_price_map(fit, hist, d, out):
     sysc = system_cost(d)
     nr = len(SYS)
     fig, axes = plt.subplots(nr, 5, figsize=(15, 2.87 * nr), facecolor="white", sharex=True, sharey=True, squeeze=False)
-    G, O = np.meshgrid(np.linspace(15, 170, 156), np.linspace(30, 100, 71))
-    levels = [-50, 0, 25, 50, 100, 150, 200, 300, 400, 500]
+    G, O = np.meshgrid(np.linspace(15, 170, 156), np.linspace(30, 180, 151))
+    levels = [-50, 0, 25, 50, 100, 200, 300, 400, 600, 800, 1000]
     for i, s in enumerate(SYS):
         for j, y in enumerate(YEARS):
             ax = axes[i, j]
@@ -181,7 +182,7 @@ def fig_price_map(fit, hist, d, out):
             if r.q_b_TWh > 0:
                 cb = ax.contour(G, O, Zb, levels=levels[2:], colors=FUEL["b"][1], linewidths=0.8, linestyles="--")
                 ax.clabel(cb, fmt="%d", fontsize=5.5, colors=FUEL["b"][1])
-            ax.plot([r.p0_g, 2 * r.p0_g, 2 * r.p0_g, r.p0_g, r.p0_g], [r.p0_o, r.p0_o, 2 * r.p0_o, 2 * r.p0_o, r.p0_o],
+            ax.plot([r.p0_g, 4 * r.p0_g, 4 * r.p0_g, r.p0_g, r.p0_g], [r.p0_o, r.p0_o, 4 * r.p0_o, 4 * r.p0_o, r.p0_o],
                     color=INK, lw=0.8, ls=":")
             ax.plot(r.p0_g, r.p0_o, "X", ms=7, color=INK, mec="white")
             for _, h in hist.iterrows():
@@ -199,7 +200,7 @@ def fig_price_map(fit, hist, d, out):
         Line2D([], [], marker="X", ls="none", ms=8, color=INK, mec="white", label="model prices of the system and year"),
         Line2D([], [], marker="o", ls="none", ms=6, mfc="#eb6834", mec="white",
                label="historical shocks: model prices + real 2025 €/MWh increments (labelled top left)"),
-        Line2D([], [], color=INK, lw=0.8, ls=":", label="solved grid (each fuel x1.5 and x2); outside it the surface is extrapolated"),
+        Line2D([], [], color=INK, lw=0.8, ls=":", label="solved range (each fuel x2 and x4); outside it the surface is extrapolated"),
         Line2D([], [], color=INK2, lw=0.8, label="extra cost, bn€: biomass at the model price"),
         Line2D([], [], color=FUEL["b"][1], lw=0.9, ls="--", label="extra cost, bn€: biomass price doubled"),
     ]
@@ -322,6 +323,7 @@ def share_table(fit, d, out):
             c0 = dd.at["model", "opex_bn"]
             row = {"system": s, "year": y, "system_cost_bn": sysc[(s, y)]}
             for c, lab in (("v11_g2", "gas x2"), ("v11_o2", "oil x2"), ("v11_b2", "biomass x2"), ("v11_gob2", "all x2"),
+                           ("v11_g4", "gas x4"), ("v11_o4", "oil x4"), ("v11_b4", "biomass x4"), ("v11_gob4", "all x4"),
                            ("v11_2022", "2022")):
                 if c in dd.index:
                     row[f"{lab} bn"] = dd.at[c, "opex_bn"] - c0
