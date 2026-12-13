@@ -27,8 +27,10 @@ import pandas as pd
 plt.rcParams.update({"font.family": ["Helvetica", "DejaVu Sans"], "font.size": 9})
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 FUEL = {"g": ("gas", "#e05b09"), "o": ("oil", "#555555"), "b": ("solid biomass", "#6b8e23")}   # paper_style colours
-SYS = {"ui_v11": ("unlimited imports", "#2a78d6"), "late_v11": ("independent from 2050", "#b3529f"),
-       "early_v11": ("independent from 2036", "#008300")}
+SYS_ALL = {"ui_v11": ("unlimited imports", "#2a78d6"),
+           "ui_nobio_v11": ("unlimited fossil imports, no biomass imports", "#17a2b8"),
+           "late_v11": ("independent from 2050", "#b3529f"), "early_v11": ("independent from 2036", "#008300")}
+SYS = dict(SYS_ALL)   # restricted in main() to the systems with dispatch results
 YEARS = [2030, 2035, 2040, 2045, 2050]
 
 
@@ -114,7 +116,7 @@ def fig_map(fit, hist, out, years=(2035, 2045)):
 def fig_hist(fit, hist, d, out):
     ev = list(hist.event)
     fig, axes = plt.subplots(1, len(YEARS), figsize=(14, 3.9), sharey=True, facecolor="white")
-    w = 0.26
+    w = 0.8 / len(SYS)
     for ax, y in zip(axes, YEARS):
         x = np.arange(len(ev))
         for k, s in enumerate(SYS):
@@ -123,11 +125,12 @@ def fig_hist(fit, hist, d, out):
                 continue
             r = r.iloc[0]
             v = [r[f"hist_{e}_bn"] for e in ev]
-            ax.bar(x + (k - 1) * w, v, width=w, color=SYS[s][1], edgecolor="white", lw=0.8, label=SYS[s][0] if y == YEARS[0] else None)
+            off = (k - (len(SYS) - 1) / 2) * w
+            ax.bar(x + off, v, width=w, color=SYS[s][1], edgecolor="white", lw=0.8, label=SYS[s][0] if y == YEARS[0] else None)
             a = d[(d.run == s) & (d.year == y) & (d.case == "v11_2022")]
             b = d[(d.run == s) & (d.year == y) & (d.case == "model")]
             if len(a) and len(b):
-                ax.plot(ev.index("2022 Ukraine") + (k - 1) * w, a.opex_bn.iloc[0] - b.opex_bn.iloc[0], "_", ms=9, mew=2, color=INK,
+                ax.plot(ev.index("2022 Ukraine") + off, a.opex_bn.iloc[0] - b.opex_bn.iloc[0], "_", ms=9, mew=2, color=INK,
                         label="2022 solved" if (y == YEARS[0] and k == 0) else None)
         ax.set_xticks(x, [e.split(" ")[0] for e in ev], rotation=45, fontsize=7.5)
         ax.set_title(str(y), fontsize=10, loc="left")
@@ -158,7 +161,8 @@ def fig_price_map(fit, hist, d, out):
     """Gas price x oil price (EUR/MWh) per system and year, level curves of the extra cost of a one-year shock; solid:
     biomass at the model price, dashed: biomass doubled. Markers: model prices, solved cases, historical shocks."""
     sysc = system_cost(d)
-    fig, axes = plt.subplots(3, 5, figsize=(15, 8.6), facecolor="white", sharex=True, sharey=True)
+    nr = len(SYS)
+    fig, axes = plt.subplots(nr, 5, figsize=(15, 2.87 * nr), facecolor="white", sharex=True, sharey=True, squeeze=False)
     G, O = np.meshgrid(np.linspace(15, 170, 156), np.linspace(30, 100, 71))
     levels = [-50, 0, 25, 50, 100, 150, 200, 300, 400, 500]
     for i, s in enumerate(SYS):
@@ -188,7 +192,7 @@ def fig_price_map(fit, hist, d, out):
             ax.set_title(f"{y}: system {sysc[(s, y)]:.0f} bn€/yr", fontsize=8, loc="left")
             if j == 0:
                 ax.set_ylabel(f"{SYS[s][0]}\noil price, €/MWh", color=SYS[s][1], fontsize=8.5)
-            if i == 2:
+            if i == nr - 1:
                 ax.set_xlabel("gas price, €/MWh", fontsize=8.5)
     from matplotlib.lines import Line2D
     handles = [
@@ -224,7 +228,7 @@ def fig_ternary(fit, out):
                 vals[(s, y)] = surf3(r, U[:, 0] * r.p0_g, U[:, 1] * r.p0_o, U[:, 2] * r.p0_b)
     vmax = max(v.max() for v in vals.values())
     levels = np.arange(0, np.ceil(vmax / 15) * 15 + 1, 15)
-    fig, axes = plt.subplots(3, 5, figsize=(14, 8.4), facecolor="white")
+    fig, axes = plt.subplots(len(SYS), 5, figsize=(14, 2.8 * len(SYS)), facecolor="white", squeeze=False)
     for i, s in enumerate(SYS):
         for j, y in enumerate(YEARS):
             ax = axes[i, j]
@@ -349,6 +353,9 @@ def main():
     ddir, fit_csv, hist_csv, out = sys.argv[1:5]
     os.makedirs(out, exist_ok=True)
     d = load(ddir)
+    for s in list(SYS):
+        if s not in set(d.run):
+            SYS.pop(s)
     fit = pd.read_csv(fit_csv)
     hist = pd.read_csv(hist_csv)
     fig_price_map(fit, hist, d, out)

@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Price-shock map for paper v11 (array job): one task per system x year, 12 cases each (--cases v11:
 # base, each fuel x1.5 and x2, pairs and triple at x2, and the 2022 case; see V11_SPEC in dispatch_price_shock.py).
-# Systems: early_v11 (independent by 2036), late_v11 (by 2050), ui_v11 (unlimited imports); years 2030-2050.
-# Usage (repo root): sbatch --array=0-14%10 --partition=short --account=albal --time=12:00:00 \
+# Systems: early_v11 (independent by 2036), late_v11 (by 2050), ui_v11 (unlimited imports), ui_nobio_v11 (unlimited
+# fossil imports, no solid biomass imports, as default PyPSA-Eur); years 2030-2050.
+# Usage (repo root): sbatch --array=0-19%10 --partition=short --account=albal --time=12:00:00 \
 #        --cpus-per-task=8 --mem=48G -J dispatch-v11 -o log_snakemake/dispatch-v11-%A_%a.out \
 #        text_docs/energy_independency_paper/cluster/run_dispatch_v11.sh
 # Task i -> system i/5, year i%5 (%10 keeps the Gurobi licence within its 10 sessions).
 set -o pipefail
 cd /home/albal/workspace/pypsa-eur_AA/pypsa-eur
 export KMP_AFFINITY=disabled
-SC=(${DISPATCH_SC:-early_v11 late_v11 ui_v11})
+SC=(${DISPATCH_SC:-early_v11 late_v11 ui_v11 ui_nobio_v11})
 YR=(2030 2035 2040 2045 2050)
 i=${SLURM_ARRAY_TASK_ID:-0}
 s=${SC[$((i / 5))]}
