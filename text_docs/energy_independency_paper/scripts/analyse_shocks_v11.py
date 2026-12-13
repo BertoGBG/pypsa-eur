@@ -190,10 +190,19 @@ def fig_price_map(fit, hist, d, out):
                 ax.set_ylabel(f"{SYS[s][0]}\noil price, €/MWh", color=SYS[s][1], fontsize=8.5)
             if i == 2:
                 ax.set_xlabel("gas price, €/MWh", fontsize=8.5)
-    fig.suptitle("Extra system cost of a one-year price shock, bn€ (fitted surface; capacities fixed). Solid: biomass at the "
-                 "model price; dashed green: biomass doubled.\nX: model prices; dotted box: solved grid (x1.5, x2); "
-                 "orange: historical shocks (real 2025 €/MWh increments, top-left panel labelled)", x=0.01, ha="left", fontsize=9.5)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    from matplotlib.lines import Line2D
+    handles = [
+        Line2D([], [], marker="X", ls="none", ms=8, color=INK, mec="white", label="model prices of the system and year"),
+        Line2D([], [], marker="o", ls="none", ms=6, mfc="#eb6834", mec="white",
+               label="historical shocks: model prices + real 2025 €/MWh increments (labelled top left)"),
+        Line2D([], [], color=INK, lw=0.8, ls=":", label="solved grid (each fuel x1.5 and x2); outside it the surface is extrapolated"),
+        Line2D([], [], color=INK2, lw=0.8, label="extra cost, bn€: biomass at the model price"),
+        Line2D([], [], color=FUEL["b"][1], lw=0.9, ls="--", label="extra cost, bn€: biomass price doubled"),
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.01))
+    fig.suptitle("Extra system cost of a one-year gas and oil price shock, bn€ (fitted surface, capacities fixed); "
+                 "panel titles: annual system cost of the capacity run", x=0.01, ha="left", fontsize=10)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.97))
     fig.savefig(os.path.join(out, "shock_price_map.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
