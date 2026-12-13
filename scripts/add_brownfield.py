@@ -148,7 +148,7 @@ def add_brownfield(
         # and V2G are carried over at any size (a small node's cohort would otherwise
         # vanish from the fleet and be replaced by new vehicles); only zeros are dropped
         lt = pd.Series(False, index=c.static.index)
-        for col in ("lt_peak", "lt_ratio"):
+        for col in ("lt_peak", "lt_ratio", "lt_charger_full"):
             if col in c.static.columns:
                 lt |= c.static[col].notna()
         threshold = pd.Series(capacity_threshold, index=c.static.index).where(~lt, 1e-6)

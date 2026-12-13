@@ -1142,11 +1142,16 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
     the base year) is split by build year: from ``car_ages_file`` (shares per
     country and build year, the format of PR #960's car_ages.csv, i.e. the last two
     columns "Total" and "Average age" are ignored) or, without it, uniformly over
-    the vehicle lifetime. Build years are grouped in five-year intervals as in the
-    PR (year // 5 * 5 + 4, here capped at baseyear - 1). Each vintage is a fixed
-    link with the driving profile of the new ICE link and the vehicle lifetime;
-    vintages older than the lifetime are left out. add_brownfield carries the
-    vintages forward until they retire.
+    the maximum age. Build years are grouped in five-year intervals aligned with the
+    planning horizons and labelled by their last year (for base year 2025:
+    2006-2010 -> 2010, ..., 2021-2024 -> 2024), so that all vehicles of a group
+    reach the maximum age ``vehicle_lifetime`` in the same horizon. Vehicles at or
+    beyond the maximum age in the base year (2005 and older, where the ACEA data
+    also put all older cars) are left out: they are replaced in the base year by
+    the new links, at the base year's zero-emission share. Each vintage is a fixed
+    link with the driving profile of the new ICE link; add_brownfield carries the
+    vintages forward and set_land_transport_retirement retires them (soft maximum
+    age).
     """
     cfg = options.get("land_transport_endogenous", {})
     if not cfg.get("enable", False) or not cfg.get("ice", True):
@@ -1160,6 +1165,7 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
     if ice.empty:
         return
     lifetime = int(cfg["vehicle_lifetime"])
+    link_lifetime = lifetime + float(cfg.get("max_age_extension", 0) or 0)
     total = links.loc[ice, "lt_ice_max"].where(
         np.isfinite(links.loc[ice, "lt_ice_max"]), links.loc[ice, "lt_peak"]
     )
@@ -1174,7 +1180,7 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
         shares.index = ice
     else:
         shares = pd.DataFrame(1.0 / len(years), index=ice, columns=years)
-    group = {y: min(y // 5 * 5 + 4, baseyear - 1) for y in shares.columns}
+    group = {y: min(baseyear - 5 * ((baseyear - y) // 5), baseyear - 1) for y in shares.columns}
     grouped = shares.T.groupby(group).sum().T
     for build_year in grouped.columns:
         if build_year + lifetime <= baseyear:
@@ -1198,14 +1204,19 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
             p_nom=(total * grouped[build_year]).values,
             p_nom_extendable=False,
             build_year=build_year,
-            lifetime=lifetime,
+            lifetime=link_lifetime,
             **dyn,
         )
-        for col in ("lt_peak", "lt_lifetime", "lt_renew_min", "lt_renew_max", "lt_price", "lt_value_life", "lt_retire_value"):
+        for col in ("lt_peak", "lt_lifetime", "lt_max_age", "lt_renew_min", "lt_renew_max", "lt_price", "lt_value_life", "lt_retire_value"):
             if col in links.columns:
                 n.links.loc[names, col] = links.loc[ice, col].values
+    retired = grouped.columns[grouped.columns + lifetime <= baseyear]
     logger.info(
-        f"Added the existing ICE fleet as {len(grouped.columns)} vintage groups "
+        f"Existing ICE fleet: {float(grouped[retired].sum(axis=1).mean()):.1%} (mean over nodes) at or beyond "
+        f"the maximum age {lifetime} y retired in the base year {baseyear}"
+    )
+    logger.info(
+        f"Added the existing ICE fleet as {len(grouped.columns) - len(retired)} vintage groups "
         f"({'car ages from ' + fn if fn else 'uniform ages'}, lifetime {lifetime} years)"
     )
 

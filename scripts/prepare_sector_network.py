@@ -53,6 +53,7 @@ LT_COLUMNS = (
     "lt_lifetime",
     "lt_renew_min",
     "lt_renew_max",
+    "lt_max_age",
     "lt_price",
     "lt_value_life",
     "lt_retire_value",
@@ -4014,10 +4015,11 @@ def _set_lt_ratio(
     n: pypsa.Network, component: str, names: pd.Index, ratio: pd.Series
 ) -> None:
     """
-    Tie the capacity of ``names`` (charger, EV battery, V2G of a node) to the
-    capacity of the new BEV link of the same node by a fixed ratio; the BEV link
-    is found through the node's EV battery bus (enforced by
-    add_land_transport_ratio_constraints in solve_network).
+    Tie the capacity of ``names`` (EV battery store, V2G of a node) to the
+    capacity of the BEV link of the same node and build year by a fixed ratio; the
+    BEV link is found through the node's EV battery bus (enforced by
+    add_land_transport_ratio_constraints in solve_network), so they retire with
+    their cohort.
     """
     df = n.static(component)
     if "lt_ratio" not in df.columns:
@@ -4050,12 +4052,15 @@ def _add_land_transport_endogenous(
     so its capacity is its share of the fleet and the shares are the same in every
     snapshot. The shares of a node add up to one (constraint in solve_network): the
     model cannot switch vehicle type from hour to hour and builds no extra
-    vehicles. Fleet turnover follows the
-    approach of PyPSA-Eur PR #960: vehicles (and their chargers, EV batteries and
-    V2G) have a lifetime of ``vehicle_lifetime`` years, the existing fleet is
-    added as vintages by age in add_existing_baseyear, and add_brownfield carries
-    the vintages forward with their fixed driving profile until they retire, so
-    a powertrain's share can only fall as its vehicles retire. The total
+    vehicles. Fleet turnover: the existing fleet is added as vintages by age in
+    add_existing_baseyear (PyPSA-Eur PR #960's car ages) and add_brownfield carries
+    the cohorts forward with their fixed driving profile. A cohort reaching the
+    maximum age ``vehicle_lifetime`` must retire, at no cost, as far as the vehicle
+    market (``renewal_max``) allows; the rest drives on for at most
+    ``max_age_extension`` years (soft maximum age). Younger cohorts may retire early
+    at their residual value (linear to zero at ``residual_value_life``). EV batteries and V2G retire with
+    their cohort; chargers are infrastructure with their own lifetime, sized for the
+    BEV share of all cohorts together (solve_network). The total
     zero-emission share is further bounded by ``max_zero_emission_share`` and
     ``min_zero_emission_share``, imposed on the total ICE capacity of each node.
 
@@ -4074,6 +4079,10 @@ def _add_land_transport_endogenous(
     weights = n.snapshot_weightings.generators
     sns = n.snapshots
     vehicle_lifetime = float(cfg["vehicle_lifetime"])
+    # the links live up to max_age_extension years beyond the maximum age, so that vehicles
+    # the market could not replace yet stay in the fleet (soft maximum age, see
+    # set_land_transport_retirement and add_land_transport_renewal)
+    link_lifetime = vehicle_lifetime + float(cfg.get("max_age_extension", 0) or 0)
     zev_max = float(get(cfg["max_zero_emission_share"], investment_year))
     zev_min = float(get(cfg["min_zero_emission_share"], investment_year))
     if not 0 <= zev_min <= zev_max <= 1:
@@ -4133,7 +4142,7 @@ def _add_land_transport_endogenous(
             p_min_pu=profile.loc[sns, nodes].set_axis(links, axis=1),
             p_max_pu=profile.loc[sns, nodes].set_axis(links, axis=1),
             p_nom_extendable=True,
-            lifetime=vehicle_lifetime,
+            lifetime=link_lifetime,
             **kwargs,
         )
         # capacity at a share of one (share = p_nom / lt_peak, used by the share
@@ -4143,7 +4152,8 @@ def _add_land_transport_endogenous(
             if col not in df.columns:
                 df[col] = np.nan
         df.loc[links, "lt_peak"] = peak.values
-        df.loc[links, "lt_lifetime"] = float(cfg["vehicle_lifetime"])
+        df.loc[links, "lt_lifetime"] = link_lifetime
+        df.loc[links, "lt_max_age"] = vehicle_lifetime
         # fleet renewal per year as a share of the fleet: floor (normal turnover) and cap
         if renew_min > 0:
             df.loc[links, "lt_renew_min"] = renew_min
@@ -4210,6 +4220,15 @@ def _add_land_transport_endogenous(
         charger_cost = (
             cfg["charging_infrastructure_cost"] * bev_energy / charger_full * nyears
         )
+        # chargers are infrastructure: own lifetime (technology-data, 30 years), sized for the
+        # BEV share of all cohorts together (add_land_transport_charger_constraints), so that
+        # replacing old BEVs by new ones reuses the existing chargers
+        charger_tech = "Charging infrastructure slow (purely) battery electric vehicles passenger cars"
+        charger_lifetime = (
+            float(costs.at[charger_tech, "lifetime"])
+            if charger_tech in costs.index
+            else float(cfg["charger_lifetime"])
+        )
         chargers = nodes + " BEV charger"
         n.add(
             "Link",
@@ -4221,9 +4240,12 @@ def _add_land_transport_endogenous(
             p_max_pu=avail_profile.loc[sns, nodes].set_axis(chargers, axis=1),
             efficiency=options["bev_charge_efficiency"],
             capital_cost=charger_cost.values,
-            lifetime=vehicle_lifetime,
+            lifetime=charger_lifetime,
         )
-        _set_lt_ratio(n, "Link", chargers, charger_full / bev_peak)
+        df = n.static("Link")
+        if "lt_charger_full" not in df.columns:
+            df["lt_charger_full"] = np.nan
+        df.loc[chargers, "lt_charger_full"] = charger_full.values
         if options["bev_dsm"]:
             battery_full = (
                 number_cars[nodes]
@@ -4242,7 +4264,7 @@ def _add_land_transport_endogenous(
                 e_min_pu=dsm_profile.loc[sns, nodes].set_axis(
                     nodes + " EV battery", axis=1
                 ),
-                lifetime=vehicle_lifetime,
+                lifetime=link_lifetime,
             )
             _set_lt_ratio(n, "Store", nodes + " EV battery", battery_full / bev_peak)
             if options["v2g"]:
@@ -4256,7 +4278,7 @@ def _add_land_transport_endogenous(
                     p_nom_extendable=True,
                     p_max_pu=avail_profile.loc[sns, nodes].set_axis(v2g, axis=1),
                     efficiency=options["bev_charge_efficiency"],
-                    lifetime=vehicle_lifetime,
+                    lifetime=link_lifetime,
                 )
                 _set_lt_ratio(
                     n,

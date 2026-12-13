@@ -1117,8 +1117,14 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
       their residual value (column ``lt_retire_now``, currency per MW and year, added
       to the objective in solve_network): purchase value ``lt_price`` depreciated
       linearly to zero at ``lt_value_life`` years of age, or a fixed value per vehicle
-      ``lt_retire_value``, spread over the years of the horizon. Old vehicles are
-      therefore the cheapest to retire, and fully depreciated ones are free.
+      ``lt_retire_value``, spread over the years of the horizon.
+    - Cohorts at or beyond the maximum age ``lt_max_age`` are overdue (``lt_overdue`` =
+      1): retiring them is free, and solve_network makes them retire as far as the
+      vehicle market allows (soft maximum age); the link lifetime (maximum age plus
+      ``max_age_extension``) is only a backstop.
+    - The EV battery stores and V2G links of a retirable BEV cohort (same EV battery bus
+      and build year, column ``lt_ratio``) become retirable too; solve_network keeps
+      them proportional to their cohort.
     - New powertrain links of the horizon get the renewal floor and cap of the horizon
       (``lt_renew_min_share``, ``lt_renew_max_share``: share of the fleet renewed, i.e.
       the yearly rates ``lt_renew_min``, ``lt_renew_max`` x years since the previous
@@ -1131,7 +1137,7 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
     if pt.empty:
         return
     years = float(current_horizon - previous_horizon)
-    for col in ("lt_retire_now", "lt_renew_min_share", "lt_renew_max_share"):
+    for col in ("lt_retire_now", "lt_renew_min_share", "lt_renew_max_share", "lt_overdue"):
         links[col] = np.nan
     old = pt[links.loc[pt, "build_year"] < current_horizon]
     new = pt[links.loc[pt, "build_year"] >= current_horizon]
@@ -1140,25 +1146,48 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
             links.loc[new, share] = links.loc[new, rate] * years
     if old.empty:
         return
+    # a cohort stands for the vehicles of the five build years up to its build_year
+    # (existing fleet grouped by horizon, model cohorts: sales since the previous
+    # horizon): its mean age is half a horizon more than current_horizon - build_year
+    age = current_horizon - links.loc[old, "build_year"] + years / 2.0
     value = pd.Series(np.nan, index=old)
-    if "lt_price" in links.columns:
-        # a cohort stands for the vehicles of the five build years up to its build_year
-        # (ACEA groups y // 5 * 5 + 4; model cohorts: sales since the previous horizon):
-        # its mean age is half a horizon more than current_horizon - build_year
-        age = current_horizon - links.loc[old, "build_year"] + years / 2.0
+    if "lt_price" in links.columns and "lt_value_life" in links.columns:
         residual = (1.0 - age / links.loc[old, "lt_value_life"]).clip(0.0, 1.0)
         value = links.loc[old, "lt_price"] * residual
     if "lt_retire_value" in links.columns:
         value = value.fillna(links.loc[old, "lt_retire_value"])
+    overdue = pd.Series(False, index=old)
+    if "lt_max_age" in links.columns:
+        overdue = (links.loc[old, "build_year"] + links.loc[old, "lt_max_age"]) <= current_horizon
+        value[overdue] = 0.0
+    links.loc[old, "lt_overdue"] = overdue.astype(float).values
     retirable = value.index[value.notna()]
     links.loc[retirable, "lt_retire_now"] = (value[retirable] / years).values
     links.loc[retirable, "p_nom_max"] = links.loc[retirable, "p_nom"].values
     links.loc[retirable, "p_nom_min"] = 0.0
     links.loc[retirable, "p_nom_extendable"] = True
     links.loc[retirable, "capital_cost"] = 0.0
+    # EV batteries and V2G of retirable BEV cohorts retire with them
+    bev = links.loc[retirable]
+    bev = bev[bev.carrier == "land transport EV"]
+    keys = set(zip(bev.bus0, bev.build_year))
+    n_dsm = 0
+    for c, attr, bus_col in (("Store", "e", "bus"), ("Link", "p", "bus0")):
+        df = n.static(c)
+        if "lt_ratio" not in df.columns or not keys:
+            continue
+        cand = df.index[df.lt_ratio.notna() & ~df[f"{attr}_nom_extendable"] & (df.build_year < current_horizon)]
+        sel = [i for i in cand if (df.at[i, bus_col], df.at[i, "build_year"]) in keys]
+        if not sel:
+            continue
+        df.loc[sel, f"{attr}_nom_max"] = df.loc[sel, f"{attr}_nom"].values
+        df.loc[sel, f"{attr}_nom_min"] = 0.0
+        df.loc[sel, f"{attr}_nom_extendable"] = True
+        df.loc[sel, "capital_cost"] = 0.0
+        n_dsm += len(sel)
     logger.info(
-        f"Land transport: {len(retirable)} existing vehicle cohorts retirable at their residual value; "
-        f"renewal over {years:.0f} years"
+        f"Land transport: {len(retirable)} existing vehicle cohorts retirable ({int(overdue.sum())} overdue, free), "
+        f"{n_dsm} EV batteries / V2G retiring with them; renewal over {years:.0f} years"
     )
 
 

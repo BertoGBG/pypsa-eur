@@ -19,15 +19,15 @@ Charger costs (2030, real 2021 EUR, per charge point incl. grid connection): Ago
 DC 50 kW 40, DC 150 kW 80, DC 350 kW 190 kEUR; O&M (NPM 2020): 250 EUR/point/yr up to 22 kW, 600 EUR/point/yr 50-350 kW.
 Home wallbox: technology-data "Charging infrastructure slow (purely) battery electric vehicles passenger cars", 2030,
 1,263.6 EUR per point, FOM 1.8 %/yr (Fraunhofer ISE).
-Lifetime of chargers: 15 years (Lanz et al. 2022, Nat. Commun. 13:5277, Methods); discount rate 7 % (commercial sites,
-same source).
+Lifetime of chargers: 30 years (technology-data, all charging rows; Lanz et al. 2022 use 15); discount rate 7 % (commercial sites,
+Lanz et al. 2022, Nat. Commun. 13:5277, Methods).
 ASSUMPTIONS marked "assumed" below are not from the sources and are the main levers of a sensitivity.
 Usage: python3 charging_heuristic.py
 """
 E = 37.8e6  # MWh charged per year
 FLEET_BEV, FLEET_PHEV = 13.4e6, 3.2e6
 HOME_SHARE_CARS = 0.60  # share of E-Pkw with a home charger (50-70 % in the study; reference assumed 60 %)
-r, n = 0.07, 15
+r, n = 0.07, 30
 crf = r / (1 - (1 + r) ** -n)
 
 # cost per point (EUR) for a power class, interpolated linearly in kW between the Agora classes

@@ -972,17 +972,19 @@ sector:
       2040: 0
       2045: 0
       2050: 0
-    vehicle_lifetime: 25
-    renewal_min: 0.044
-    renewal_max: 0.053
+    vehicle_lifetime: 20
+    max_age_extension: 5
+    renewal_min: 0
+    renewal_max: 0.06
     early_retirement: true
     early_retirement_cost: residual_value
-    residual_value_life: 23
+    residual_value_life: 20
     car_ages_file: ""
-    charging_infrastructure_cost: 97.0
+    charging_infrastructure_cost: 74.0
+    charger_lifetime: 30
     fcev_vehicle_premium: true
     h2_station_capex: 2000.0
-    h2_station_lifetime: 15
+    h2_station_lifetime: 30
     h2_station_maintenance: 0.3
     h2_station_electricity: 0.09
     discount_rate: 0.07

@@ -394,36 +394,44 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum).",
     )
     vehicle_lifetime: float = Field(
-        25,
-        description="Maximum vehicle age (years): a backstop; vehicles, chargers, EV batteries and V2G leave the fleet at the latest at this age. Normal fleet turnover comes from renewal_min.",
+        20,
+        description="Maximum vehicle age (years), for the existing fleet and new vehicles of every powertrain. Vehicles at or beyond it retire at no cost, as fast as the vehicle market (renewal_max) allows (soft maximum age); in the base year the existing vehicles at or beyond it are retired and replaced by the base year's new vehicles. EV batteries and V2G retire with their vehicles.",
+    )
+    max_age_extension: float = Field(
+        5,
+        description="Years a vehicle may drive beyond vehicle_lifetime when the vehicle market cannot replace all vehicles reaching it (soft maximum age); the link lifetime is vehicle_lifetime + max_age_extension, a backstop.",
     )
     renewal_min: float = Field(
-        0.044,
-        description="Minimum fleet renewal per year, share of the fleet (normal turnover): 4.4 %/yr, the road fleet of the model countries in 2023-2024 weighted by road energy (cars 4.4 %, vans 5.2-5.5 %, trucks 3.7-4.4 %; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot), about 13 million new cars per year and a 23-year turnover. The model retires existing vehicles to make room, the oldest first (cheapest residual value). 0 disables it.",
+        0,
+        description="Optional minimum fleet renewal per year, share of the fleet. 0 (default): normal turnover comes from the maximum age; the cars leaving the fleet were 2.6-3.0 %/yr in 2020-2024 (Eurostat road_eqr_carpda and road_eqs_carage: new cars minus fleet growth).",
     )
     renewal_max: float = Field(
-        0.053,
-        description="Maximum fleet renewal per year, share of the fleet (vehicle market): 5.3 %/yr, the highest observed (cars 5.6 % in 2019, 16.2 million; vans 5.8 %; trucks 4.4 %), weighted by road energy. Never below the vehicles reaching the maximum age. 0 disables it.",
+        0.06,
+        description="Maximum fleet renewal per year, share of the fleet (vehicle market): 6 %/yr, above the highest observed share of new cars (5.4 %/yr in 2017-2019, Eurostat road_eqr_carpda and road_eqs_carage) and the 5 %/yr a fleet with a 20-year maximum age needs. Never below the vehicles removed by the backstop lifetime. 0 disables it.",
     )
     early_retirement: bool = Field(
         True,
-        description="Allow existing vehicles (from the second horizon on) to retire before the maximum age, paying early_retirement_cost; needed for renewal_min.",
+        description="Allow existing vehicles below the maximum age to retire early, paying early_retirement_cost (vehicles at or beyond the maximum age always retire for free).",
     )
     early_retirement_cost: str | float = Field(
         "residual_value",
-        description="Cost of retiring a vehicle: 'residual_value' is its purchase value (technology-data investment of its powertrain) depreciated linearly to zero at residual_value_life years of age, so the oldest vehicles are retired first and fully depreciated ones are free; a number is a fixed value per retired vehicle (e.g. a scrappage incentive). Spread over the years of the horizon.",
+        description="Cost of retiring a vehicle early: 'residual_value' is its purchase value (technology-data investment of its powertrain) depreciated linearly to zero at residual_value_life years of age, so the oldest vehicles are retired first; a number is a fixed value per retired vehicle (e.g. a scrappage incentive). Spread over the years of the horizon.",
     )
     residual_value_life: float = Field(
-        23,
-        description="Age (years) at which a vehicle has no residual value: 23, the turnover time implied by renewal_min (1 / 4.4 %/yr), consistent with the observed average car age of 12 years.",
+        20,
+        description="Age (years) at which a vehicle has no residual value (linear depreciation); equal to the maximum age.",
     )
     car_ages_file: str = Field(
         "",
         description="Optional CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv); empty: uniform ages over the vehicle lifetime.",
     )
     charging_infrastructure_cost: float = Field(
-        97.0,
-        description="Annualised cost of the charging infrastructure incl. O&M, currency per MWh/yr of BEV electricity, charged to the BEV charger (heuristic in text_docs/land_transport_endogenous).",
+        74.0,
+        description="Annualised cost of the charging infrastructure incl. O&M, currency per MWh/yr of BEV electricity, charged to the BEV charger (heuristic in text_docs/land_transport_endogenous; 74 at a 30-year charger lifetime and 7 %).",
+    )
+    charger_lifetime: float = Field(
+        30,
+        description="Charger lifetime (years) if technology-data has no 'Charging infrastructure slow (purely) battery electric vehicles passenger cars' row (technology-data: 30). Chargers are sized for the BEVs of all cohorts together, so replacing BEVs reuses them.",
     )
     fcev_vehicle_premium: bool = Field(
         True,
@@ -432,7 +440,7 @@ class _LandTransportEndogenousConfig(BaseModel):
     h2_station_capex: float = Field(
         2000.0, description="Hydrogen refuelling station investment, currency per kg/day of capacity."
     )
-    h2_station_lifetime: float = Field(15, description="Hydrogen refuelling station lifetime (years).")
+    h2_station_lifetime: float = Field(30, description="Hydrogen refuelling station lifetime (years); 30 as the technology-data refuelling rows.")
     h2_station_maintenance: float = Field(
         0.3, description="Hydrogen refuelling station maintenance, currency per kg dispensed."
     )
