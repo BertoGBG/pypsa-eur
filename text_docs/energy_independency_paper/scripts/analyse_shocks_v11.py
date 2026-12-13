@@ -211,14 +211,56 @@ def fig_price_map(fit, hist, d, out):
     plt.close(fig)
 
 
+TRI = {"g": np.array([0.0, 0.0]), "o": np.array([1.0, 0.0]), "b": np.array([0.5, np.sqrt(3) / 2])}
+
+
+def tri_xy(ug, uo, ub):
+    """Barycentric (gas, oil, biomass shares) to plot coordinates."""
+    return ug * TRI["g"][0] + uo * TRI["o"][0] + ub * TRI["b"][0], ug * TRI["g"][1] + uo * TRI["o"][1] + ub * TRI["b"][1]
+
+
+def tri_frame(ax, key=False):
+    """Triangle, 20 % gridlines of each fuel (in its colour), corner labels; with key=True also edge scales and titles."""
+    ax.set_aspect("equal")
+    ax.axis("off")
+    for f, other in (("g", ("o", "b")), ("o", ("b", "g")), ("b", ("g", "o"))):
+        for v in (0.2, 0.4, 0.6, 0.8):
+            p1 = v * TRI[f] + (1 - v) * TRI[other[0]]
+            p2 = v * TRI[f] + (1 - v) * TRI[other[1]]
+            ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color=FUEL[f][1], lw=0.5 if key else 0.35, alpha=0.55, zorder=3)
+    ax.plot([0, 1, 0.5, 0], [0, 0, np.sqrt(3) / 2, 0], color=INK, lw=0.9, zorder=4)
+    fs = 9 if key else 6.8
+    ax.text(-0.03, -0.03, "gas ×2", color=FUEL["g"][1], fontsize=fs, ha="right", va="top", weight="bold")
+    ax.text(1.03, -0.03, "oil ×2", color=FUEL["o"][1], fontsize=fs, ha="left", va="top", weight="bold")
+    ax.text(0.5, np.sqrt(3) / 2 + 0.03, "biomass ×2", color=FUEL["b"][1], fontsize=fs, ha="center", va="bottom", weight="bold")
+    if not key:
+        return
+    for v in (0.2, 0.4, 0.6, 0.8):
+        x, y = v * TRI["g"] + (1 - v) * TRI["o"]                 # gas share on the bottom edge
+        ax.text(x, y - 0.035, f"{v:.0%}", color=FUEL["g"][1], fontsize=7, ha="center", va="top")
+        x, y = v * TRI["o"] + (1 - v) * TRI["b"]                 # oil share on the right edge
+        ax.text(x + 0.03, y, f"{v:.0%}", color=FUEL["o"][1], fontsize=7, ha="left", va="center")
+        x, y = v * TRI["b"] + (1 - v) * TRI["g"]                 # biomass share on the left edge
+        ax.text(x - 0.03, y, f"{v:.0%}", color=FUEL["b"][1], fontsize=7, ha="right", va="center")
+    ax.text(0.5, -0.13, "← share of the shock on gas", color=FUEL["g"][1], fontsize=8, ha="center", va="top")
+    ax.text(0.93, 0.54, "← share on oil", color=FUEL["o"][1], fontsize=8, rotation=-60, ha="center", va="center")
+    ax.text(0.07, 0.54, "share on biomass →", color=FUEL["b"][1], fontsize=8, rotation=60, ha="center", va="center")
+    for (u, t, dx, dy) in (((1 / 3, 1 / 3, 1 / 3), "centre: every fuel ×1.33", 0.0, -0.06),
+                           ((0.5, 0.5, 0.0), "gas ×1.5 and oil ×1.5", 0.0, 0.05)):
+        x, y = tri_xy(*u)
+        ax.plot(x, y, "o", ms=5, mfc="white", mec=INK, zorder=5)
+        ax.text(x + dx, y + dy, t, fontsize=7, ha="center", va="center", color=INK, zorder=6,
+                bbox=dict(fc="white", ec="none", pad=1.2))
+
+
 def fig_ternary(fit, out):
-    """Ternary of one doubling split between the fuels: a point (u_g, u_o, u_b), sum 1, raises each price by u_f times
-    its model price; colour: extra system cost (bn EUR). Corners: one fuel doubled; centre: each fuel x1.33."""
+    """Ternary of one price doubling split between the fuels: a point (u_g, u_o, u_b), sum 1, raises each price by u_f
+    times its model price; colour: extra system cost (bn EUR). Corners: one fuel doubled; centre: each fuel x1.33.
+    Left: a key explaining how to read the triangle."""
     n = 60
     pts = [(a / n, b / n, (n - a - b) / n) for a in range(n + 1) for b in range(n + 1 - a)]
     U = np.array(pts)
-    X = U[:, 1] + 0.5 * U[:, 2]
-    Y = np.sqrt(3) / 2 * U[:, 2]
+    X, Y = tri_xy(U[:, 0], U[:, 1], U[:, 2])
     vals = {}
     for s in SYS:
         for y in YEARS:
@@ -228,32 +270,42 @@ def fig_ternary(fit, out):
                 vals[(s, y)] = surf3(r, U[:, 0] * r.p0_g, U[:, 1] * r.p0_o, U[:, 2] * r.p0_b)
     vmax = max(v.max() for v in vals.values())
     levels = np.arange(0, np.ceil(vmax / 15) * 15 + 1, 15)
-    fig, axes = plt.subplots(len(SYS), 5, figsize=(14, 2.8 * len(SYS)), facecolor="white", squeeze=False)
+    nr = len(SYS)
+    fig = plt.figure(figsize=(17, 2.9 * nr + 0.6), facecolor="white")
+    gs = fig.add_gridspec(nr, 7, width_ratios=[1.9, 0.25, 1, 1, 1, 1, 1], wspace=0.35, hspace=0.45)
+    kax = fig.add_subplot(gs[:, 0])
+    tri_frame(kax, key=True)
+    kax.set_xlim(-0.25, 1.25)
+    kax.set_ylim(-0.3, 1.05)
+    kax.set_title("How to read the triangles", fontsize=10, loc="left")
+    kax.text(-0.22, -0.3, "Each point is one price doubling shared between\nthe fuels: the shares (read along the edges in the\n"
+             "fuel's colour, gridlines every 20 %) add up to 100 %.\nA fuel with share u rises to (1 + u) × its model price.\n"
+             "Corner: that fuel alone doubles. Colour: extra\nsystem cost of the shock year; ▼ worst mix.",
+             fontsize=7.6, va="top", color=INK)
+    cf = None
     for i, s in enumerate(SYS):
         for j, y in enumerate(YEARS):
-            ax = axes[i, j]
-            ax.set_aspect("equal")
-            ax.axis("off")
+            ax = fig.add_subplot(gs[i, j + 2])
+            tri_frame(ax)
+            ax.set_xlim(-0.12, 1.12)
+            ax.set_ylim(-0.22, 1.0)
             if (s, y) not in vals:
                 continue
             v = vals[(s, y)]
-            cf = ax.tricontourf(X, Y, v, levels=levels, cmap="YlOrRd")
-            ax.tricontour(X, Y, v, levels=levels[::2], colors="white", linewidths=0.4)
-            ax.plot([0, 1, 0.5, 0], [0, 0, np.sqrt(3) / 2, 0], color=INK, lw=0.8)
+            cf = ax.tricontourf(X, Y, v, levels=levels, cmap="YlOrRd", zorder=1)
             k = int(np.argmax(v))
-            ax.plot(X[k], Y[k], "v", color=INK, ms=6)
+            ax.plot(X[k], Y[k], "v", color=INK, ms=6, zorder=6)
             ax.text(0.5, -0.17, f"worst {v.max():.0f}, best {v.min():.0f} bn€", ha="center", fontsize=7)
-            for (tx, ty, t, ha) in ((0.0, -0.06, "gas", "center"), (1.0, -0.06, "oil", "center"), (0.5, 0.9, "biomass", "center")):
-                ax.text(tx, ty, t, fontsize=6.8, ha=ha, va="top" if ty < 0 else "bottom", color=INK2)
             if i == 0:
-                ax.set_title(str(y), fontsize=10, pad=16)
+                ax.set_title(str(y), fontsize=10, pad=14)
             if j == 0:
-                ax.text(-0.25, 0.43, SYS[s][0], rotation=90, va="center", ha="center", fontsize=9, color=SYS[s][1], weight="bold")
-    cax = fig.add_axes([0.92, 0.15, 0.012, 0.7])
-    fig.colorbar(cf, cax=cax, label="extra system cost, bn€")
-    fig.suptitle("One price doubling split between gas, oil and solid biomass (corner: that fuel x2; centre: every fuel "
-                 "x1.33); triangle: worst mix", x=0.01, ha="left", fontsize=10)
-    fig.subplots_adjust(left=0.04, right=0.9, top=0.9, bottom=0.04, wspace=0.3, hspace=0.35)
+                ax.text(-0.3, 0.43, SYS[s][0], rotation=90, va="center", ha="center", fontsize=8.5, color=SYS[s][1], weight="bold",
+                        wrap=True)
+    cax = fig.add_axes([0.915, 0.18, 0.01, 0.64])
+    fig.colorbar(cf, cax=cax, label="extra system cost of the shock year, bn€")
+    fig.suptitle("One price doubling shared between gas, oil and solid biomass: extra system cost by system and year "
+                 "(fitted surface, capacities fixed)", x=0.01, ha="left", fontsize=10.5)
+    fig.subplots_adjust(left=0.02, right=0.9, top=0.9, bottom=0.04)
     fig.savefig(os.path.join(out, "shock_ternary.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
