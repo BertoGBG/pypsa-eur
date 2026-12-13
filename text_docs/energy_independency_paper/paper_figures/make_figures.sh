@@ -29,6 +29,7 @@ else
   echo "-- balance maps not found in $D/maps/common_{2035,2050}: Fig. 7 and Fig. S7 skipped (see README.md)"
 fi
 run $S/build_lulucf_figure.py $D/lulucf/EEA_TP2026_Fig3-2_LULUCF_EU27_MtCO2e.csv "$O"   # Fig. S1 lulucf_correction_eea2026.png
+run $S/plot_land_transport_corridor.py $D "$O/si_land_transport_corridor.png"  # Fig. S5 (Note S9) si_land_transport_corridor.png
 run $S/shock_by_sector_v10.py $D "$O"                                   # Fig. S5 si_shock_by_sector.png
 run $S/plot_system_v10.py $D "$O/si_system_full.png" main2045 full      # Fig. S6 si_system_full.png
 run $S/plot_line_loading_v10.py $D "$O"                                 # Fig. S8 si_line_loading_v10.png

@@ -24,7 +24,8 @@ The figures written by `make_figures.sh` are identical, pixel by pixel, to those
 | Fig. 7 | `main_fig7_maps.png` | `compose_2050_maps_grid.py` | balance maps `maps/common_<year>/<run>_<carrier>.pdf` (see below) |
 | Fig. S1 | `lulucf_correction_eea2026.png` | `build_lulucf_figure.py` | `lulucf/EEA_TP2026_Fig3-2_LULUCF_EU27_MtCO2e.csv` (EEA, Trends and projections in Europe 2026, Fig. 3.2) |
 | Figs. S2-S4 | `method_fig4_growth_crcf.png`, `method_fig6_credit_waterfall.png`, `affo_seasonal_map.png`, `method_fig10_node_potential.png` | CO2-removal package, `scripts/afforestation/` (Zenodo, doi:10.5281/zenodo.23954311) | the package's own inputs |
-| Fig. S5 | `si_shock_by_sector.png` | `shock_by_sector_v10.py` | `v10/final_demand_v10_all.csv`, `dispatch_v10/<run>_<year>.csv` |
+| Fig. S5 (Note S9) | `si_land_transport_corridor.png` | `plot_land_transport_corridor.py` | `land_transport/car_ages.csv` (ACEA 2024 ages, PR #960 processing; copy of `text_docs/land_transport_endogenous/car_ages.csv`) |
+| Fig. S6 (was S5) | `si_shock_by_sector.png` | `shock_by_sector_v10.py` | `v10/final_demand_v10_all.csv`, `dispatch_v10/<run>_<year>.csv` |
 | Fig. S6 | `si_system_full.png` | `plot_system_v10.py ... main2045 full` | as Fig. 4 |
 | Fig. S7 | `si_maps_reference.png` | `compose_2050_maps_grid.py` | balance maps (see below) |
 | Fig. S8 | `si_line_loading_v10.png` | `plot_line_loading_v10.py` | `v10/line_loading_v10.csv`, `v10/line_loading_summary_v10.csv` |
