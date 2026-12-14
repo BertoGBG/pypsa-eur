@@ -216,7 +216,7 @@ val_rows = []  # per category, for the text (2026-12-06)
 # (electrolysis and hydrogen pipelines by build year), "cdr" (removals), "storage" (geological storage by origin).
 # LAYOUT "full": every row (Supplemental Note S12); "lasting": the rows that independence changes (main Fig. 4).
 LAYOUT = sys.argv[4] if len(sys.argv) > 4 else "full"
-ROWS = {"full": list(range(8)) + ["liquids", "cdr", "storage"],
+ROWS = {"full": [0, 8, 3, 4, 5, 6, 7, "liquids", "cdr", "storage"],  # heat rows merged (2026-12-14)
         # main figure (2026-12-14): electricity generation added, electrolysis by build year dropped
         "lasting": [0, 8, 3, 4, 5, 6, 7, "cdr", "storage"]}[LAYOUT]
 RI = {r: k for k, r in enumerate(ROWS)}
