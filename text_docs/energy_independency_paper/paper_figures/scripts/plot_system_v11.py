@@ -93,7 +93,10 @@ COL = dict(CAT)
 # (rural, urban decentral, urban central heat), so they are one panel; industrial heat above 100 C is the other
 PANELS = ["Electricity\ngeneration", "Low-temperature heat\n(buildings, agriculture,\nindustry <100 °C)",
           "Industrial heat\nabove 100 °C", "Steel", "Other industrial\nprocesses (cement,\nammonia, chemicals)",
-          "Land transport", "Shipping", "Aviation"]
+          "Land transport", "Shipping", "Aviation",
+          # 2026-12-14: heat supplied, low-temperature heat buses (buildings, agriculture, industry <100 C) plus the
+          # industrial heat bands above 100 C; separate buses, so nothing is counted twice with the industry rows
+          "Heat supply\n(buildings, agriculture,\nindustry)"]
 
 
 def val(run, year, sector, inp, default=0.0):
@@ -190,7 +193,16 @@ def final_energy(run, year, secs):
             "solid biomass and biogas": (g("solid biomass") + g("biogas"), g("solid biomass") * d_bio)}
 
 
+def merge(*parts):
+    out = {}
+    for part in parts:
+        for c, (v, im) in part.items():
+            t, i = out.get(c, (0.0, 0.0)); out[c] = (t + v, i + im)
+    return out
+
+
 def panel(run, year, j):
+    if j == 8: return merge(supply(run, year, "Heat for buildings"), supply(run, year, "Industrial process heat"))
     if j == 0: return supply(run, year, "Electricity")
     if j == 1: return supply(run, year, "Heat for buildings")
     if j == 2: return supply(run, year, "Industrial process heat")
@@ -204,9 +216,9 @@ val_rows = []  # per category, for the text (2026-12-06)
 # (electrolysis and hydrogen pipelines by build year), "cdr" (removals), "storage" (geological storage by origin).
 # LAYOUT "full": every row (Supplemental Note S12); "lasting": the rows that independence changes (main Fig. 4).
 LAYOUT = sys.argv[4] if len(sys.argv) > 4 else "full"
-ROWS = {"full": list(range(len(PANELS))) + ["liquids", "cdr", "storage"],
+ROWS = {"full": list(range(8)) + ["liquids", "cdr", "storage"],
         # main figure (2026-12-14): electricity generation added, electrolysis by build year dropped
-        "lasting": [0, 3, 4, 5, 6, 7, "cdr", "storage"]}[LAYOUT]
+        "lasting": [0, 8, 3, 4, 5, 6, 7, "cdr", "storage"]}[LAYOUT]
 RI = {r: k for k, r in enumerate(ROWS)}
 used_cats = set()
 fig, axes = plt.subplots(len(ROWS), len(SCEN), figsize=(13.2, 1.75 * len(ROWS) + 0.6), sharex=True, sharey="row")
