@@ -1092,9 +1092,16 @@ def _land_transport_powertrains(n: pypsa.Network) -> pd.DataFrame:
 def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
     """
     Endogenous land transport: the zero-emission share bounds as bounds on the
-    total combustion-vehicle capacity of each node (new link plus existing,
-    possibly retiring cohorts): lt_ice_min <= sum p_nom(ICE) <= lt_ice_max, with
-    the bounds of the current horizon's new ICE link.
+    total combustion-vehicle capacity (new link plus existing, possibly retiring
+    cohorts): lt_ice_min <= sum p_nom(ICE) <= lt_ice_max, with the bounds of the
+    current horizon's new ICE link (lt_ice_* = (1 - zero-emission share) x the ICE
+    capacity that would serve the whole demand).
+
+    sector.land_transport_endogenous.zero_emission_share_scope:
+      node   - per node (default);
+      europe - for Europe as a whole, a fleet average: the bounds summed over all
+               nodes, so they are weighted by each node's demand. The first planning
+               horizon keeps the per-node bounds, so that all runs share the base year.
     """
     pt = _land_transport_powertrains(n)
     if pt.empty or "lt_ice_min" not in pt.columns:
@@ -1104,12 +1111,25 @@ def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
         return
     current = ice[ice.build_year == ice.build_year.max()]
     current = current[current.lt_ice_min.notna()]
+    if current.empty:
+        return
+    cfg = n.config["sector"].get("land_transport_endogenous", {})
+    year = int(current.build_year.max())
+    horizons = n.config.get("scenario", {}).get("planning_horizons", [year])
+    horizons = horizons if isinstance(horizons, list) else [horizons]
+    europe = cfg.get("zero_emission_share_scope", "node") == "europe" and year > int(min(horizons))
     p_nom = n.model["Link-p_nom"]
-    count = 0
+    terms, lo, hi, count = [], 0.0, 0.0, 0
     for bus, row in current.set_index("bus1").iterrows():
         links = ice[ice.bus1 == bus]
         ext = links.index[links.p_nom_extendable]
         fixed = float(links.loc[~links.p_nom_extendable, "p_nom"].sum())
+        if europe:
+            if not ext.empty:
+                terms.append(p_nom.loc[ext].sum())
+            lo += float(row.lt_ice_min) - fixed
+            hi += float(row.lt_ice_max) - fixed
+            continue
         if ext.empty:
             continue
         lhs = p_nom.loc[ext].sum()
@@ -1117,7 +1137,15 @@ def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
         if np.isfinite(row.lt_ice_max):
             n.model.add_constraints(lhs <= float(row.lt_ice_max) - fixed, name=f"Link-lt_ice_max-{bus}")
         count += 1
-    logger.info(f"land transport: combustion-vehicle bounds at {count} nodes")
+    if europe:
+        if terms:
+            lhs = sum(terms)
+            n.model.add_constraints(lhs >= lo, name="Link-lt_ice_min-Europe")
+            if np.isfinite(hi):
+                n.model.add_constraints(lhs <= hi, name="Link-lt_ice_max-Europe")
+        logger.info(f"land transport: combustion-vehicle bounds for Europe as a whole ({len(current)} nodes, fleet average)")
+    else:
+        logger.info(f"land transport: combustion-vehicle bounds at {count} nodes")
 
 
 def add_land_transport_renewal(n: pypsa.Network) -> None:

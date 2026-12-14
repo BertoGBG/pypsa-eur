@@ -997,6 +997,7 @@ sector:
       2040: 0
       2045: 0
       2050: 0
+    zero_emission_share_scope: node
     vehicle_lifetime: 20
     max_age_extension: 5
     renewal_min: 0

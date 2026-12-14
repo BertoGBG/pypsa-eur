@@ -393,6 +393,10 @@ class _LandTransportEndogenousConfig(BaseModel):
         default_factory=lambda: {2020: 0, 2025: 0.05, 2030: 0, 2035: 0, 2040: 0, 2045: 0, 2050: 0},
         description="Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum).",
     )
+    zero_emission_share_scope: Literal["node", "europe"] = Field(
+        "node",
+        description="Where min_zero_emission_share and max_zero_emission_share apply: per node, or for Europe as a whole (a fleet average, weighted by each node's demand; the first planning horizon keeps the per-node bounds so that all runs share the base year).",
+    )
     vehicle_lifetime: float = Field(
         20,
         description="Maximum vehicle age (years), for the existing fleet and new vehicles of every powertrain. Vehicles at or beyond it retire at no cost, as fast as the vehicle market (renewal_max) allows (soft maximum age); in the base year the existing vehicles at or beyond it are retired and replaced by the base year's new vehicles. EV batteries and V2G retire with their vehicles.",

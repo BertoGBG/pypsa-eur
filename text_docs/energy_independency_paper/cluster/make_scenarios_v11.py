@@ -48,7 +48,7 @@ out["perfuel_early_v11"] = pf
 # 2026-12-14: unlimited imports with current policies (ui_current_policies): the reference ui_v11 with the same
 # endogenous options (industry heat, steel and cement routes, shipping fuels), plus the EU sector mandates in force
 # (Supplemental Note on the current-policy scenario). Used ONLY in this scenario:
-# - land transport: zero-emission share of the fleet pinned (min = max) at the path of the car CO2 standards in force
+# - land transport: zero-emission share of the European fleet pinned (min = max, fleet average) at the path of the car CO2 standards in force
 #   (zero-emission sales ~15 % in 2024, 55 % in 2030, 100 % from 2035), from a cohort model with the ACEA fleet ages
 #   and the 20-year maximum age of the model: 5/15/33/57/84 %, and 100 % in 2050 like all other runs (the law alone
 #   gives 96 %: the last combustion cars, sold 2031-35, retire early at their residual value); BEV vs FCEV endogenous;
@@ -60,6 +60,9 @@ cp = copy.deepcopy(out["ui_v11"])
 lte = cp.setdefault("sector", {}).setdefault("land_transport_endogenous", {})
 lte["min_zero_emission_share"] = dict(ZEV_CURRENT_LAW)
 lte["max_zero_emission_share"] = dict(ZEV_CURRENT_LAW)
+# for Europe as a whole, a fleet average like the CO2 standards (2026-12-14: the per-node pin was infeasible in 2045 in
+# Slovenia, whose old fleet retires in waves); 2025 stays per node as in all runs
+lte["zero_emission_share_scope"] = "europe"
 defaults = yaml.safe_load(open("config/config.default.yaml"))["policy_mandates"]
 cp["policy_mandates"] = {"enable": True} | {k: {**v, 2025: 0.0} for k, v in defaults.items() if k.endswith("_share")}
 out["ui_current_policies"] = cp
