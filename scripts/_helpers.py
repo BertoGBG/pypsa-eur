@@ -1112,7 +1112,8 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
     Endogenous land transport, after add_brownfield: fleet renewal of the horizon.
 
     - Existing vehicle cohorts (powertrain links with ``lt_peak`` built before the
-      current horizon, carried over as fixed capacities) become retirable: extendable
+      current horizon, carried over as fixed capacities) whose youngest vehicles have
+      reached the minimum retirement age ``lt_min_age`` become retirable: extendable
       between 0 and their capacity, without capital cost (sunk). Retiring them costs
       their residual value (column ``lt_retire_now``, currency per MW and year, added
       to the objective in solve_network): purchase value ``lt_price`` depreciated
@@ -1156,6 +1157,10 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
         value = links.loc[old, "lt_price"] * residual
     if "lt_retire_value" in links.columns:
         value = value.fillna(links.loc[old, "lt_retire_value"])
+    # cohorts whose youngest vehicles are below the minimum retirement age stay in the fleet (not retirable)
+    if "lt_min_age" in links.columns:
+        min_age = links.loc[old, "lt_min_age"].fillna(0.0)
+        value[(current_horizon - links.loc[old, "build_year"]) < min_age] = np.nan
     overdue = pd.Series(False, index=old)
     if "lt_max_age" in links.columns:
         overdue = (links.loc[old, "build_year"] + links.loc[old, "lt_max_age"]) <= current_horizon

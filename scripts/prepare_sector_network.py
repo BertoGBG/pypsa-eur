@@ -54,6 +54,7 @@ LT_COLUMNS = (
     "lt_renew_min",
     "lt_renew_max",
     "lt_max_age",
+    "lt_min_age",
     "lt_price",
     "lt_value_life",
     "lt_retire_value",
@@ -4154,6 +4155,8 @@ def _add_land_transport_endogenous(
         df.loc[links, "lt_peak"] = peak.values
         df.loc[links, "lt_lifetime"] = link_lifetime
         df.loc[links, "lt_max_age"] = vehicle_lifetime
+        # youngest age at which a vehicle may be retired before the maximum age (e.g. scrappage schemes: 10 years)
+        df.loc[links, "lt_min_age"] = float(cfg.get("min_retirement_age", 0) or 0)
         # fleet renewal per year as a share of the fleet: floor (normal turnover) and cap
         if renew_min > 0:
             df.loc[links, "lt_renew_min"] = renew_min

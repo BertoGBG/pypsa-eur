@@ -407,19 +407,23 @@ class _LandTransportEndogenousConfig(BaseModel):
     )
     vehicle_lifetime: float = Field(
         20,
-        description="Maximum vehicle age (years), for the existing fleet and new vehicles of every powertrain. Vehicles at or beyond it retire at no cost, as fast as the vehicle market (renewal_max) allows (soft maximum age); in the base year the existing vehicles at or beyond it are retired and replaced by the base year's new vehicles. EV batteries and V2G retire with their vehicles.",
+        description="Maximum vehicle age (years), for the existing fleet and new vehicles of every powertrain: vehicles leave the fleet at this age (link lifetime); in the base year the existing vehicles at or beyond it are replaced by the base year's new vehicles. EV batteries and V2G retire with their vehicles.",
+    )
+    min_retirement_age: float = Field(
+        10,
+        description="Youngest age (years) at which a vehicle may be retired before vehicle_lifetime, at its residual value (zero from residual_value_life on): the minimum age of the scrapped car in most European scrappage schemes. Together with vehicle_lifetime it bounds the fleet renewal of each horizon; the model chooses how many vehicles to replace in between.",
     )
     max_age_extension: float = Field(
-        5,
-        description="Years a vehicle may drive beyond vehicle_lifetime when the vehicle market cannot replace all vehicles reaching it (soft maximum age); the link lifetime is vehicle_lifetime + max_age_extension, a backstop.",
+        0,
+        description="Years a vehicle may drive beyond vehicle_lifetime (soft maximum age, with soft_max_age). 0 (default): vehicles leave at vehicle_lifetime.",
     )
     renewal_min: float = Field(
-        0.05,
-        description="Planned fleet renewal per year, share of the fleet (as the registration rates of Zeyen et al. 2025): 5 %/yr, a 20-year vehicle life, within the observed 3.5-5.0 %/yr (2013-2024); the oldest and cheapest vehicles retire first (residual value). 0: renewal only from the maximum age.",
+        0,
+        description="Optional planned fleet renewal per year, share of the fleet. 0 (default): no planned renewal; the renewal follows from the retirement ages.",
     )
     renewal_max: float = Field(
-        0.06,
-        description="Maximum fleet renewal per year, share of the fleet (vehicle market): 6 %/yr, one point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
+        0,
+        description="Optional cap on the fleet renewal per year, share of the fleet (vehicle market; the highest observed share of new vehicles in the road fleet is 5.0 %/yr, 2019). Never below the vehicles removed by vehicle_lifetime. 0 (default): no cap; the minimum retirement age bounds the renewal.",
     )
     soft_max_age: bool = Field(
         False,
