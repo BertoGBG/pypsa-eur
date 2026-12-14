@@ -411,7 +411,7 @@ class _LandTransportEndogenousConfig(BaseModel):
     )
     min_retirement_age: float = Field(
         10,
-        description="Youngest age (years) at which a vehicle may be retired before vehicle_lifetime, at its residual value (zero from residual_value_life on): the minimum age of the scrapped car in most European scrappage schemes. Together with vehicle_lifetime it bounds the fleet renewal of each horizon; the model chooses how many vehicles to replace in between.",
+        description="Youngest age (years) at which a vehicle may be retired before vehicle_lifetime, at its residual value: the minimum age of the scrapped car in most European scrappage schemes. Together with vehicle_lifetime it bounds the fleet renewal of each horizon; the model chooses how many vehicles to replace in between.",
     )
     max_age_extension: float = Field(
         0,
@@ -438,8 +438,8 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Cost of retiring a vehicle early: 'residual_value' is its purchase value (technology-data investment of its powertrain) depreciated linearly to zero at residual_value_life years of age, so the oldest vehicles are retired first; a number is a fixed value per retired vehicle (e.g. a scrappage incentive). Spread over the years of the horizon.",
     )
     residual_value_life: float = Field(
-        15,
-        description="Age (years) at which a vehicle has no residual value (linear depreciation): 15 years, the economic life of a car; scrapping older vehicles is free. Distinct from vehicle_lifetime (physical service life, 20 years), which sets the base-year replacement and the backstop lifetime.",
+        20,
+        description="Age (years) at which a vehicle has no residual value (linear depreciation), equal to vehicle_lifetime: every vehicle retired before it leaves the fleet costs its residual value (a scrappage incentive).",
     )
     car_ages_file: str = Field(
         "",

@@ -1018,7 +1018,7 @@ sector:
     soft_max_age: false
     early_retirement: true
     early_retirement_cost: residual_value
-    residual_value_life: 15
+    residual_value_life: 20
     car_ages_file: ""
     charging_infrastructure_cost: 74.0
     charger_lifetime: 30
