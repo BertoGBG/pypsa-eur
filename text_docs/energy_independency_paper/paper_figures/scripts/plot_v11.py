@@ -76,6 +76,53 @@ def fig_cost(s, out):
     return extra, t
 
 
+FIG2 = [  # (run, label, colour, line style); ui_slow: v10 placeholder until the v11 current-policy run exists
+    ("ui_v11", "Unlimited imports (reference)", "#2a78d6", "-"),
+    ("ui_slow", "Unlimited imports, land transport\nat current policy (v10 placeholder)", "#7f7f7f", "--"),
+    ("late_v11", "Independent by 2050", "#b3529f", "-"),
+    ("ind2045_v11", "Independent by 2045", "#e69f00", "-"),
+    ("ind2040_v11", "Independent by 2040", "#8c564b", "-"),
+    ("early_v11", "Independent by 2036", "#008300", "-"),
+]
+
+
+def fig_cost_abs(s, d, out):
+    """Fig. 2 (2026-12-14): total system cost, absolute. Left: cumulative 2025-2050 (each horizon for five years,
+    undiscounted); right: per planning horizon."""
+    v10 = os.path.join(d, "..", "v10", "summary_v10_ui_slow.csv")
+    s = pd.concat([s, pd.read_csv(v10)]) if os.path.exists(v10) else s
+    p = s.pivot_table(index="year", columns="run", values="system_cost_bn")
+    runs = [r for r in FIG2 if r[0] in p]
+    cum = (p * 5).sum() / 1e3   # trillion EUR
+    ref = cum["ui_v11"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.3), facecolor="white", gridspec_kw={"width_ratios": [1, 1.35]})
+    ax = axes[0]
+    y = np.arange(len(runs))
+    for yi, (r, lab, col, ls) in zip(y, runs):
+        ax.barh(yi, cum[r], color="white" if ls == "--" else col, edgecolor=col, hatch="///" if ls == "--" else None, lw=1.2)
+        txt = f"{cum[r]:.1f}" + (" (reference)" if r == "ui_v11" else ("" if r == "ui_slow" else f"  (+{100 * (cum[r] / ref - 1):.1f}%)"))
+        ax.text(cum[r] + 0.3, yi, txt, va="center", fontsize=6.8)
+    ax.set_yticks(y, [lab for _, lab, _, _ in runs], fontsize=6.8)
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(cum[[r for r, *_ in runs]]) * 1.45)
+    ax.set_xlabel("total system cost 2025–2050, trillion €")
+    ax.set_title("a  Cumulative", fontsize=9, loc="left", weight="bold")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax = axes[1]
+    for r, lab, col, ls in runs:
+        ax.plot(p.index, p[r], color=col, ls=ls, marker="o", ms=3.2, lw=1.5, label=lab.replace("\n", " "))
+    ax.set_xticks(YEARS)
+    ax.set_ylabel("total system cost, bn€/yr")
+    ax.set_title("b  Per planning horizon", fontsize=9, loc="left", weight="bold")
+    style(ax)
+    h, l = ax.get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=6.6, bbox_to_anchor=(0.55, -0.02))
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
+    fig.savefig(os.path.join(out, "main_fig2_cost.png"), dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return cum
+
+
 def fig_transport(lte, out):
     lte = lte.copy()
     lte["ZEV"] = 100 * (lte["BEV"] + lte["FCEV"])
@@ -141,6 +188,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     s = load_summary(d)
     extra, t = fig_cost(s, out)
+    print(fig_cost_abs(s, d, out).round(2).to_string())
     fig_transport(pd.read_csv(os.path.join(d, "lte_results_v11.csv")), out)
     fig_prices(s, out)
     print(extra.round(1).to_string())
