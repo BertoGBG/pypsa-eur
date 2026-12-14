@@ -96,7 +96,7 @@ PANELS = ["Electricity\ngeneration", "Low-temperature heat\n(buildings, agricult
           "Land transport", "Shipping", "Aviation",
           # 2026-12-14: heat supplied, low-temperature heat buses (buildings, agriculture, industry <100 C) plus the
           # industrial heat bands above 100 C; separate buses, so nothing is counted twice with the industry rows
-          "Heat supply\n(buildings, agriculture,\nindustry)"]
+          "Heat supply\n(buildings and\nindustry)"]
 
 
 def val(run, year, sector, inp, default=0.0):
