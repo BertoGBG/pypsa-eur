@@ -1011,10 +1011,10 @@ sector:
       2045: 1.0
       2050: 1.0
     vehicle_lifetime: 20
-    min_retirement_age: 10
+    min_retirement_age: 0
     max_age_extension: 0
     renewal_min: 0
-    renewal_max: 0
+    renewal_max: 0.067
     soft_max_age: false
     early_retirement: true
     early_retirement_cost: residual_value

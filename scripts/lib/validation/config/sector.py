@@ -410,8 +410,8 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Maximum vehicle age (years), for the existing fleet and new vehicles of every powertrain: vehicles leave the fleet at this age (link lifetime); in the base year the existing vehicles at or beyond it are replaced by the base year's new vehicles. EV batteries and V2G retire with their vehicles.",
     )
     min_retirement_age: float = Field(
-        10,
-        description="Youngest age (years) at which a vehicle may be retired before vehicle_lifetime, at its residual value: the minimum age of the scrapped car in most European scrappage schemes. Together with vehicle_lifetime it bounds the fleet renewal of each horizon; the model chooses how many vehicles to replace in between.",
+        0,
+        description="Optional youngest age (years) at which a vehicle may be retired before vehicle_lifetime. 0 (default): any age, at its residual value, so the oldest vehicles are retired first.",
     )
     max_age_extension: float = Field(
         0,
@@ -422,8 +422,8 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Optional planned fleet renewal per year, share of the fleet. 0 (default): no planned renewal; the renewal follows from the retirement ages.",
     )
     renewal_max: float = Field(
-        0,
-        description="Optional cap on the fleet renewal per year, share of the fleet (vehicle market; the highest observed share of new vehicles in the road fleet is 5.0 %/yr, 2019). Never below the vehicles removed by vehicle_lifetime. 0 (default): no cap; the minimum retirement age bounds the renewal.",
+        0.067,
+        description="Maximum fleet renewal per year, share of each region's fleet (capacity of the vehicle market): 6.7 %/yr, about 20 million new cars a year for the about 300 million cars of the model countries, a quarter above the highest observed share of new cars in the fleet (5.4 %/yr, about 16 million; Eurostat road_eqr_carpda, road_eqs_carage). Never below the vehicles reaching vehicle_lifetime. 0 disables it.",
     )
     soft_max_age: bool = Field(
         False,
