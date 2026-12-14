@@ -997,11 +997,24 @@ sector:
       2040: 0
       2045: 0
       2050: 0
-    zero_emission_share_scope: node
+    zero_emission_share_scope: europe
+    min_zero_emission_sales_share:
+      2030: 0.42
+      2035: 0.82
+      2040: 1.0
+      2045: 1.0
+      2050: 1.0
+    max_zero_emission_sales_share:
+      2030: 1.0
+      2035: 1.0
+      2040: 1.0
+      2045: 1.0
+      2050: 1.0
     vehicle_lifetime: 20
     max_age_extension: 5
-    renewal_min: 0
+    renewal_min: 0.05
     renewal_max: 0.06
+    soft_max_age: false
     early_retirement: true
     early_retirement_cost: residual_value
     residual_value_life: 20

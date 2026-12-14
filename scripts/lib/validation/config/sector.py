@@ -394,8 +394,16 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum).",
     )
     zero_emission_share_scope: Literal["node", "europe"] = Field(
-        "node",
+        "europe",
         description="Where min_zero_emission_share and max_zero_emission_share apply: per node, or for Europe as a whole (a fleet average, weighted by each node's demand; the first planning horizon keeps the per-node bounds so that all runs share the base year).",
+    )
+    min_zero_emission_sales_share: dict[int, float] = Field(
+        default_factory=lambda: {2030: 0.42, 2035: 0.82, 2040: 1.0, 2045: 1.0, 2050: 1.0},
+        description="Minimum share of battery-electric plus fuel-cell vehicles among the vehicles bought in each horizon (the sales of the five years up to it), for Europe as a whole and weighted by demand: the EU CO2 standards for cars and vans (Regulation (EU) 2023/851), -55 % in 2030 (about 55 % zero-emission sales, 15 % in 2024, so 42 % on average in 2026-2030) and -100 % from 2035 (82 % in 2031-2035). Not applied in the first planning horizon.",
+    )
+    max_zero_emission_sales_share: dict[int, float] = Field(
+        default_factory=lambda: {2030: 1.0, 2035: 1.0, 2040: 1.0, 2045: 1.0, 2050: 1.0},
+        description="Maximum share of zero-emission vehicles among the vehicles bought in each horizon, Europe-wide; equal to the minimum it pins the sales to a path (e.g. the market following the standards exactly).",
     )
     vehicle_lifetime: float = Field(
         20,
@@ -406,12 +414,16 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Years a vehicle may drive beyond vehicle_lifetime when the vehicle market cannot replace all vehicles reaching it (soft maximum age); the link lifetime is vehicle_lifetime + max_age_extension, a backstop.",
     )
     renewal_min: float = Field(
-        0,
-        description="Optional minimum fleet renewal per year, share of the fleet. 0 (default): normal turnover comes from the maximum age; the cars leaving the fleet were 2.6-3.0 %/yr in 2020-2024 (Eurostat road_eqr_carpda and road_eqs_carage: new cars minus fleet growth).",
+        0.05,
+        description="Planned fleet renewal per year, share of the fleet (as the registration rates of Zeyen et al. 2025): 5 %/yr, a 20-year vehicle life, within the observed 3.5-5.0 %/yr (2013-2024); the oldest and cheapest vehicles retire first (residual value). 0: renewal only from the maximum age.",
     )
     renewal_max: float = Field(
         0.06,
         description="Maximum fleet renewal per year, share of the fleet (vehicle market): 6 %/yr, one point above the highest observed share of new vehicles in the road fleet, 5.0 %/yr in 2019 (cars 5.4 %, vans 5.8 %, trucks 3.6 %, weighted by road energy, buses as trucks; Eurostat road_eqr_carpda, road_eqs_carage, road_eqr_lormot, road_eqs_lormot). Never below the vehicles removed by the backstop lifetime. 0 disables it.",
+    )
+    soft_max_age: bool = Field(
+        False,
+        description="Force the vehicles past vehicle_lifetime to retire as far as renewal_max allows (soft maximum age). Off by default: the planned renewal (renewal_min) sets the turnover; vehicles past the maximum age retire for free.",
     )
     early_retirement: bool = Field(
         True,
