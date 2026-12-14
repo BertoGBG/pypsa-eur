@@ -205,7 +205,8 @@ val_rows = []  # per category, for the text (2026-12-06)
 # LAYOUT "full": every row (Supplemental Note S12); "lasting": the rows that independence changes (main Fig. 4).
 LAYOUT = sys.argv[4] if len(sys.argv) > 4 else "full"
 ROWS = {"full": list(range(len(PANELS))) + ["liquids", "cdr", "storage"],
-        "lasting": [3, 4, 5, 6, 7, "ely", "cdr", "storage"]}[LAYOUT]  # pipelines dropped (same picture as electrolysis)
+        # main figure (2026-12-14): electricity generation added, electrolysis by build year dropped
+        "lasting": [0, 3, 4, 5, 6, 7, "cdr", "storage"]}[LAYOUT]
 RI = {r: k for k, r in enumerate(ROWS)}
 used_cats = set()
 fig, axes = plt.subplots(len(ROWS), len(SCEN), figsize=(13.2, 1.75 * len(ROWS) + 0.6), sharex=True, sharey="row")
