@@ -5,7 +5,7 @@
 set -o pipefail
 cd /home/albal/workspace/pypsa-eur_AA/pypsa-eur
 export KMP_AFFINITY=disabled
-S=text_docs/energy_independency_paper/scripts; O=text_docs/v10_extract; mkdir -p $O
+S=text_docs/energy_independency_paper/scripts; O=${OUT:-text_docs/v10_extract}; mkdir -p $O   # v12: OUT=text_docs/v12_extract TAG=v12
 NAMES=${@:-"ui_fast ui_slow early_fast early_slow late_fast late_slow perfuel_early cdroff_early cdroff_late s400_early s400_late grid15_early"}
 R=""; for n in $NAMES; do R="$R results/$n"; done
 TAG=${TAG:-v10}
