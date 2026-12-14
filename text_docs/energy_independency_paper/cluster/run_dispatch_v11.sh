@@ -7,6 +7,7 @@
 # Usage (repo root): sbatch --array=0-24%10 --partition=short --account=albal --time=12:00:00 \
 #        --cpus-per-task=8 --mem=48G -J dispatch-v11 -o log_snakemake/dispatch-v11-%A_%a.out \
 #        text_docs/energy_independency_paper/cluster/run_dispatch_v11.sh
+# v12: DISPATCH_SC="ui_v12 ui_current_policies late_v12 ind2045_v12 ind2040_v12 early_v12" DISPATCH_OUT=text_docs/dispatch_v12 --array=0-29%10
 # Task i -> system i/5, year i%5 (%10 keeps the Gurobi licence within its 10 sessions).
 set -o pipefail
 cd /home/albal/workspace/pypsa-eur_AA/pypsa-eur
@@ -16,8 +17,9 @@ YR=(2030 2035 2040 2045 2050)
 i=${SLURM_ARRAY_TASK_ID:-0}
 s=${SC[$((i / 5))]}
 y=${YR[$((i % 5))]}
-mkdir -p text_docs/dispatch_v11
+OUT=${DISPATCH_OUT:-text_docs/dispatch_v11}   # v12 (2026-12-14): DISPATCH_OUT=text_docs/dispatch_v12
+mkdir -p $OUT
 echo "Start $s $y $(date) on $(hostname), commit $(git log --oneline -1)"
 $HOME/.pixi/bin/pixi run python text_docs/energy_independency_paper/scripts/dispatch_price_shock.py \
-  --year $y --cases v11 --out text_docs/dispatch_v11/${s}_${y}.csv results/$s
+  --year $y --cases v11 --out $OUT/${s}_${y}.csv results/$s
 echo "End $(date)"
