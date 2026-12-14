@@ -183,6 +183,31 @@ h2_production_growth_carriers:
 - H2 Electrolysis
 - SMR CC
 
+# docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#policy_mandates_cf
+policy_mandates:
+  enable: false
+  aviation_sustainable_share:
+    2025: 0.02
+    2030: 0.06
+    2035: 0.2
+    2040: 0.34
+    2045: 0.42
+    2050: 0.7
+  shipping_non_fossil_share:
+    2025: 0.025
+    2030: 0.075
+    2035: 0.18
+    2040: 0.39
+    2045: 0.77
+    2050: 1.0
+  industry_rfnbo_share:
+    2025: 0.0
+    2030: 0.42
+    2035: 0.6
+    2040: 0.6
+    2045: 0.6
+    2050: 0.6
+
 # docs in https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf
 electricity:
   voltages:

@@ -1515,6 +1515,121 @@ def add_h2_production_growth_constraint(n: pypsa.Network, sns: pd.DatetimeIndex)
     )
 
 
+def add_policy_mandates(n: pypsa.Network, sns: pd.DatetimeIndex, planning_horizons: str | None) -> None:
+    """
+    Sector mandates of EU law as minimum production of non-fossil fuels (config ``policy_mandates``;
+    used only by the current-policy scenario). Annual energies of the horizon (snapshot-weighted):
+
+      B_L  non-fossil liquids: output of Fischer-Tropsch, biomass to liquid, electrobiofuels
+           (crop biofuels, "unsustainable bioliquids", do not count)
+      B_G  non-fossil methane: output of biogas upgrading and methanation (Sabatier)
+      B_M  non-fossil methanol: output of methanolisation and biomass-to-methanol (not grey methanol)
+      E    electrolytic hydrogen: output of H2 Electrolysis
+      H_syn  hydrogen into Fischer-Tropsch, methanolisation, methanation and electrobiofuels
+      H_ind  hydrogen used by industry: direct reduction of iron, process heat, Haber-Bosch, and the
+             "H2 for industry" load if positive
+      K, S kerosene and shipping demand (loads)
+
+    One constraint per sector (aviation A_av >= s_av K; shipping A_sh >= s_sh S; industry
+    A_ind >= q H_ind) with claims on the pools (A_av + A_sh^L <= B_L, A_sh^G <= B_G,
+    A_sh^M <= B_M, A_ind + H_syn <= E) is projected exactly, by eliminating the claims, onto
+
+      (1) E >= q H_ind + H_syn                (RED III industrial RFNBO quota; e-fuels electrolytic)
+      (2) B_L >= s_av K                       (ReFuelEU Aviation, liquids only)
+      (3) B_L + B_G + B_M >= s_av K + s_sh S  (ReFuelEU + FuelEU Maritime)
+
+    Where the fuels are burnt does not matter: CO2 is counted at combustion in every sector.
+    """
+    cfg = n.config.get("policy_mandates", {}) or {}
+    if not cfg.get("enable", False) or planning_horizons is None:
+        return
+    if n._multi_invest:
+        logger.warning("policy_mandates | not implemented for perfect foresight. Skipped.")
+        return
+    year = int(planning_horizons)
+
+    def share(key):
+        d = cfg.get(key) or {}
+        return float(get(d, year)) if d else 0.0
+
+    s_av, s_sh, q = (share(k) for k in ("aviation_sustainable_share", "shipping_non_fossil_share", "industry_rfnbo_share"))
+    if s_av <= 0 and s_sh <= 0 and q <= 0:
+        logger.info(f"policy_mandates {year} | no mandate in this horizon.")
+        return
+
+    w = n.snapshot_weightings.loc[sns, "generators"]
+    p = n.model["Link-p"]
+    dim = [d for d in p.dims if d != "snapshot"][0]
+
+    def flow(carriers, port=0):
+        """Snapshot-weighted energy at a port of all links of the carriers (positive), or None."""
+        idx = n.links.index[n.links.carrier.isin(carriers)].intersection(pd.Index(p.coords[dim].values))
+        if idx.empty:
+            return None
+        if port == 0:
+            eff = pd.DataFrame(1.0, index=sns, columns=idx)
+        else:
+            attr = "efficiency" if port == 1 else f"efficiency{port}"
+            try:
+                eff = n.get_switchable_as_dense("Link", attr, sns)[idx]
+            except (KeyError, AttributeError):
+                eff = pd.DataFrame([n.links.loc[idx, attr].values] * len(sns), index=sns, columns=idx)
+            eff = eff.abs()
+        coeff = xr.DataArray(eff.mul(w, axis=0).values, coords={"snapshot": sns, dim: list(idx)}, dims=["snapshot", dim])
+        return (p.loc[sns, idx] * coeff).sum()
+
+    def total(*terms):
+        terms = [t for t in terms if t is not None]
+        return sum(terms) if terms else None
+
+    def load(carriers):
+        idx = n.loads.index[n.loads.carrier.isin(carriers)]
+        if idx.empty:
+            return 0.0
+        return float(n.get_switchable_as_dense("Load", "p_set", sns)[idx].mul(w, axis=0).sum().sum())
+
+    B_L = total(flow(["Fischer-Tropsch"], 1), flow(["biomass to liquid", "biomass to liquid CC"], 1), flow(["electrobiofuels"], 1))
+    B_G = total(flow(["biogas to gas", "biogas to gas CC", "BioSNG", "BioSNG CC", "Sabatier"], 1))
+    B_M = total(flow(["methanolisation", "biomass-to-methanol", "biomass-to-methanol CC"], 1))
+    E = flow(["H2 Electrolysis"], 1)
+    H_syn = total(flow(["Fischer-Tropsch", "methanolisation", "Sabatier"], 0), flow(["electrobiofuels"], 2))
+    H_ind = total(
+        flow(["H2 DRI", "heat500+ industry hydrogen", "heat200-500 industry hydrogen", "heat100-200 industry hydrogen"], 0),
+        flow(["Haber-Bosch"], 2),
+    )
+    # the "H2 for industry" load is net negative in some data (a correction of the industry demand, not hydrogen use)
+    h2_load = max(0.0, load(["H2 for industry"]))
+    K = load(["kerosene for aviation"])
+    S = load(["shipping"])
+
+    m = n.model
+    # (1) hydrogen: industrial RFNBO quota, and all hydrogen of synthetic fuels from electrolysis
+    if E is not None:
+        rhs = total(q * H_ind if (q > 0 and H_ind is not None) else None, H_syn)
+        if rhs is not None:
+            m.add_constraints(E - rhs >= q * h2_load, name="policy_mandate-hydrogen")
+        elif q * h2_load > 0:
+            m.add_constraints(E >= q * h2_load, name="policy_mandate-hydrogen")
+    else:
+        logger.warning("policy_mandates | no electrolysis in the network: hydrogen mandate skipped.")
+    # (2) aviation: non-fossil liquids
+    if s_av > 0 and K > 0:
+        if B_L is None:
+            logger.warning("policy_mandates | no non-fossil liquid fuel producers: aviation mandate skipped.")
+        else:
+            m.add_constraints(B_L >= s_av * K, name="policy_mandate-aviation")
+    # (3) aviation + shipping: all non-fossil fuels ships can burn
+    green = total(B_L, B_G, B_M)
+    if s_sh > 0 and S > 0 and green is not None:
+        m.add_constraints(green >= s_av * K + s_sh * S, name="policy_mandate-aviation_shipping")
+    logger.info(
+        f"policy_mandates {year} | (1) electrolysis >= {q:.0%} x industrial H2 + H2 of synthetic fuels; "
+        f"(2) non-fossil liquids >= {s_av * K / 1e6:.0f} TWh ({s_av:.0%} of {K / 1e6:.0f} TWh kerosene); "
+        f"(3) non-fossil liquids + methane + methanol >= {(s_av * K + s_sh * S) / 1e6:.0f} TWh "
+        f"(+ {s_sh:.1%} of {S / 1e6:.0f} TWh shipping)."
+    )
+
+
 def add_like_for_like_constraint(n: pypsa.Network, sns: pd.DatetimeIndex) -> None:
     """
     Like-for-like constraint G - D <= E (see add_like_for_like in
@@ -1696,6 +1811,7 @@ def extra_functionality(
     add_like_for_like_constraint(n, snapshots)
     add_fossil_import_cap_constraint(n, snapshots)
     add_h2_production_growth_constraint(n, snapshots)
+    add_policy_mandates(n, snapshots, planning_horizons)
 
     egs = config["sector"]["enhanced_geothermal"]
     if egs["enable"] and egs["flexible"]:

@@ -43,6 +43,29 @@ from scripts.lib.validation.config.transmission_projects import (
 )
 
 
+class _PolicyMandatesConfig(BaseModel):
+    """Configuration for `policy_mandates`: sector mandates of EU law as minimum production of non-fossil fuels (current-policy scenario only)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enable: bool = Field(
+        False,
+        description="Impose the sector mandates of EU law as three annual constraints on the production of non-fossil fuels and electrolytic hydrogen (add_policy_mandates in solve_network): (1) electrolytic hydrogen >= industry_rfnbo_share x industrial hydrogen use + hydrogen into synthetic fuels; (2) non-fossil liquids >= aviation_sustainable_share x kerosene demand; (3) non-fossil liquids + methane + methanol >= aviation_sustainable_share x kerosene demand + shipping_non_fossil_share x shipping demand. Meant for the current-policy scenario only. Myopic/overnight only.",
+    )
+    aviation_sustainable_share: dict[int, float] = Field(
+        {2025: 0.02, 2030: 0.06, 2035: 0.2, 2040: 0.34, 2045: 0.42, 2050: 0.7},
+        description="ReFuelEU Aviation (EU 2023/2405) minimum share of sustainable aviation fuel in the kerosene demand, met by Fischer-Tropsch, biomass to liquid and electrobiofuels (not crop biofuels). The synthetic sub-quota is not modelled.",
+    )
+    shipping_non_fossil_share: dict[int, float] = Field(
+        {2025: 0.025, 2030: 0.075, 2035: 0.18, 2040: 0.39, 2045: 0.77, 2050: 1.0},
+        description="FuelEU Maritime (EU 2023/1805) as a minimum non-fossil share of the shipping demand: r x 91.16 / (91.16 - 18) for the greenhouse-gas intensity cuts r = 2, 6, 14.5, 31, 62, 80 %, with fossil fuel at the reference intensity and non-fossil fuel at 18 gCO2e/MJ. Met by non-fossil liquids, methane (biogas upgrading, methanation) and methanol (methanolisation, biomass-to-methanol), together with the aviation share.",
+    )
+    industry_rfnbo_share: dict[int, float] = Field(
+        {2025: 0.0, 2030: 0.42, 2035: 0.6, 2040: 0.6, 2045: 0.6, 2050: 0.6},
+        description="RED III (EU 2023/2413, Art. 22a) minimum share of renewable hydrogen of non-biological origin in the hydrogen used by industry (direct reduction of iron, process heat, ammonia), met by electrolysis on top of the hydrogen of all synthetic fuels.",
+    )
+
+
 class LoggingConfig(ConfigModel):
     """Configuration for top level `logging` settings."""
 
@@ -217,6 +240,10 @@ class ConfigSchema(BaseModel):
     h2_production_growth_carriers: list[str] = Field(
         ["H2 Electrolysis", "SMR CC"],
         description="Technologies whose new hydrogen output capacity counts against h2_production_growth_limit.",
+    )
+    policy_mandates: _PolicyMandatesConfig = Field(
+        default_factory=_PolicyMandatesConfig,
+        description="Sector mandates of EU law (ReFuelEU Aviation, FuelEU Maritime, RED III industrial RFNBO quota) as annual book-and-claim balances.",
     )
     electricity: ElectricityConfig = Field(
         default_factory=ElectricityConfig,

@@ -3,7 +3,7 @@
 # base, each fuel x1.5 and x2, pairs and triple at x2, and the 2022 case; see V11_SPEC in dispatch_price_shock.py).
 # Systems: early_v11 (independent by 2036), late_v11 (by 2050), ui_v11 (unlimited imports), ui_nobio_v11 (unlimited
 # fossil imports, no solid biomass imports, as default PyPSA-Eur), perfuel_early_v11 (by 2036, same pace per fuel);
-# years 2030-2050. Cases (2026-12-13): each fuel x2 and x4, pairs at x4, all three at x2 and x4, 2022.
+# years 2030-2050. ui_current_policies (2026-12-14): DISPATCH_SC=ui_current_policies with --array=0-4. Cases (2026-12-13): each fuel x2 and x4, pairs at x4, all three at x2 and x4, 2022.
 # Usage (repo root): sbatch --array=0-24%10 --partition=short --account=albal --time=12:00:00 \
 #        --cpus-per-task=8 --mem=48G -J dispatch-v11 -o log_snakemake/dispatch-v11-%A_%a.out \
 #        text_docs/energy_independency_paper/cluster/run_dispatch_v11.sh
