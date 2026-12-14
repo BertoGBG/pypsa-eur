@@ -1,9 +1,9 @@
 """
 Supplemental figure: fleet renewal of the endogenous land transport (2026-12-14 design: Zeyen et al. 2025 / PyPSA-Eur
-PR #960, adjusted): vehicles leave at 20 years, may be scrapped from 10 years (paid, residual value zero at 15).
+PR #960, adjusted): vehicles leave at 20 years, may be scrapped from 10 years at their residual value (zero at 20).
 
-(a) Share of the fleet in each five-year horizon that must leave (reaching 20 years), may leave for free (15-19) and may
-    leave at its residual value (10-14), if only the vehicles reaching 20 are replaced; in 2025 the vehicles of 20 years
+(a) Share of the fleet in each five-year horizon that must leave (reaching 20 years) and may leave at its residual value
+    (10-19 years), if only the vehicles reaching 20 are replaced; in 2025 the vehicles of 20 years
     or more are replaced. Grey band: observed share of new vehicles in the road fleet, 3.5-5.0 %/yr (Eurostat,
     2013-2024, road-energy weighted).
 (b) Zero-emission share of the fleet: the EU CO2 standards as the zero-emission share of the new vehicles (42 % of the
@@ -80,8 +80,7 @@ def main():
     ax.bar(BASE, replaced, width=3.2, color="white", edgecolor=ICE, hatch="////", lw=0.8, label="vehicles 20 years or older, replaced in 2025")
     due, free, paid = band[:, 0], band[:, 1], band[:, 2]
     ax.bar(H, due, width=3.2, color=ICE, edgecolor="white", label="reaching 20 years: must leave")
-    ax.bar(H, free, bottom=due, width=3.2, color="#9cc3f0", edgecolor="white", label="15-19 years: may leave, free")
-    ax.bar(H, paid, bottom=due + free, width=3.2, color="#dbe9fb", edgecolor=CAPC, lw=0.5, label="10-14 years: may leave at residual value")
+    ax.bar(H, free + paid, bottom=due, width=3.2, color="#dbe9fb", edgecolor=CAPC, lw=0.5, label="10-19 years: may leave at residual value")
     ax.set_xlim(2022.5, 2052.5)
     ax.set_xticks(x)
     ax.set_ylabel("share of the fleet (%)")
