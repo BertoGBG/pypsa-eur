@@ -434,8 +434,8 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Cost of retiring a vehicle early: 'residual_value' is its purchase value (technology-data investment of its powertrain) depreciated linearly to zero at residual_value_life years of age, so the oldest vehicles are retired first; a number is a fixed value per retired vehicle (e.g. a scrappage incentive). Spread over the years of the horizon.",
     )
     residual_value_life: float = Field(
-        20,
-        description="Age (years) at which a vehicle has no residual value (linear depreciation); equal to the maximum age.",
+        15,
+        description="Age (years) at which a vehicle has no residual value (linear depreciation): 15 years, the economic life of a car; scrapping older vehicles is free. Distinct from vehicle_lifetime (physical service life, 20 years), which sets the base-year replacement and the backstop lifetime.",
     )
     car_ages_file: str = Field(
         "",
