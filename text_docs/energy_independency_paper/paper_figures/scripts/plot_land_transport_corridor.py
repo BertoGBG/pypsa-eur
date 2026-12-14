@@ -1,13 +1,14 @@
 """
-Supplemental figure: the fleet-renewal corridor of endogenous land transport (2026-12-13).
+Supplemental figure: fleet renewal of the endogenous land transport (2026-12-14 design: Zeyen et al. 2025 / PyPSA-Eur
+PR #960, adjusted).
 
-(a) Share of the fleet renewed in each five-year horizon: the lower bound is the vehicles reaching the maximum age of
-    20 years (they must be replaced, as far as the market allows), the upper bound the market cap of 6 %/yr
-    (30 % per horizon); between them the model may retire younger vehicles early at their residual value.
-    Grey band: observed share of new vehicles in the road fleet, 3.5-5.0 %/yr (Eurostat, 2013-2024, road-energy
-    weighted).
-(b) Zero-emission share of the fleet that the corridor allows: from buying only combustion vehicles (lower edge) to
-    buying only zero-emission vehicles at the cap (upper edge), with the policy paths of the previous runs.
+(a) Share of the fleet renewed in each five-year horizon: planned renewal of 5 %/yr (25 % per horizon, the oldest and
+    cheapest vehicles first); early retirement at the residual value up to the cap of 6 %/yr (30 % per horizon); in
+    2025 the vehicles of 20 years or more are replaced. Grey band: observed share of new vehicles in the road fleet,
+    3.5-5.0 %/yr (Eurostat, 2013-2024, road-energy weighted).
+(b) Zero-emission share of the fleet: the EU CO2 standards as the zero-emission share of the new vehicles (42 % of the
+    2026-30 sales, 82 % of 2031-35, 100 % after) at the planned renewal, the lowest path allowed in all runs and the
+    path of the current-policy run; all new vehicles zero-emission at the planned renewal and at the cap.
 
 Input: ../data/land_transport/car_ages.csv (ACEA 2024 age shares processed as in PyPSA-Eur PR #960; 29 countries)
 Usage: python3 plot_land_transport_corridor.py <data_dir> <out_png>
@@ -39,81 +40,71 @@ def fleet_2025(data_dir):
     return co, rest
 
 
-def path(co0, mode):
-    """mode: 'ageing' (replace only the vehicles reaching the maximum age, new = ZEV), 'cap' (renew at the cap,
-    new = ZEV, overdue then oldest combustion vehicles first), 'ice' (replace the vehicles reaching the age with
-    combustion vehicles)."""
+LAW = {2030: 0.42, 2035: 0.82, 2040: 1.0, 2045: 1.0, 2050: 1.0}   # zero-emission share of new vehicles (EU CO2 standards)
+PLANNED = 0.05
+
+
+def path(co0, rate, sales):
+    """Renew rate x 5 years of the fleet in each horizon, the oldest vehicles first (combustion before zero-emission of
+    the same age); the new vehicles are zero-emission at the share sales[t]. Returns the zero-emission share."""
     co = dict(co0)
-    cap = CAP_YR * 5 * 100
-    due_l, new_l, late_l, zev_l = [], [], [], []
+    zev_l = []
     for t in H:
-        due = sum(v for (b, k), v in co.items() if b + MAX_AGE <= t)
-        new = cap if mode == "cap" else min(due, cap)
-        order = sorted(co, key=lambda c: (c[0] + MAX_AGE > t, c[1] == "zev", c[0]))   # overdue, then ICE, oldest
+        new = rate * 5 * 100
         left = new
-        for c in order:
+        for c in sorted(co, key=lambda c: (c[0], c[1] == "zev")):
             take = min(co[c], left)
             co[c] -= take
             left -= take
-        co[(t, "ice" if mode == "ice" else "zev")] = new
-        due_l.append(due)
-        new_l.append(new)
-        late_l.append(max(due - new, 0))
+        co[(t, "zev")] = co.get((t, "zev"), 0.0) + new * sales[t]
+        co[(t, "ice")] = co.get((t, "ice"), 0.0) + new * (1 - sales[t])
         zev_l.append(sum(v for (b, k), v in co.items() if k == "zev"))
-    return np.array(due_l), np.array(new_l), np.array(late_l), np.array(zev_l)
+    return np.array(zev_l)
 
 
 def main():
     data_dir, out = sys.argv[1:3]
     co, replaced = fleet_2025(data_dir)
-    due, new_a, late, zev_a = path(co, "ageing")
-    _, _, _, zev_c = path(co, "cap")
-    _, _, _, zev_i = path(co, "ice")
-    cap = CAP_YR * 5 * 100
+    allz = {t: 1.0 for t in H}
+    zev_law = path(co, PLANNED, LAW)
+    zev_planned = path(co, PLANNED, allz)
+    zev_cap = path(co, CAP_YR, allz)
+    planned, cap = PLANNED * 5 * 100, CAP_YR * 5 * 100
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6), facecolor="white")
 
     ax = axes[0]
     x = np.array([BASE] + H)
     ax.axhspan(3.5 * 5, 5.0 * 5, color="#e4e3df", zorder=0, label="observed renewal of the road fleet, 3.5-5.0 %/yr")
     ax.bar(BASE, replaced, width=3.2, color="white", edgecolor=ICE, hatch="////", lw=0.8, label="vehicles 20 years or older, replaced in 2025")
-    ax.bar(H, new_a, width=3.2, color=ICE, edgecolor="white", label="lower bound: vehicles reaching 20 years")
-    ax.bar(H, np.maximum(cap - new_a, 0), bottom=new_a, width=3.2, color="#cde2fb", edgecolor=CAPC, lw=0.6,
-           label="early retirement at residual value")
-    keep = late > 0.05
-    ax.bar(np.array(H)[keep], late[keep], bottom=cap, width=3.2, color="white", edgecolor="#eb6834", hatch="////", lw=0.8,
-           label="due, deferred to the next horizon")
-    ax.plot([2022.5, 2052.5], [cap, cap], color=CAPC, lw=1.4, ls="--")
-    ax.text(2022.8, cap + 0.8, "upper bound: 6 %/yr", color=CAPC, fontsize=6.8, ha="left", va="bottom")
+    ax.bar(H, [planned] * len(H), width=3.2, color=ICE, edgecolor="white", label="planned renewal, 5 %/yr (oldest first)")
+    ax.bar(H, [cap - planned] * len(H), bottom=planned, width=3.2, color="#cde2fb", edgecolor=CAPC, lw=0.6,
+           label="early retirement at residual value, up to 6 %/yr")
     ax.set_xlim(2022.5, 2052.5)
     ax.set_ylim(0, 36)
     ax.set_xticks(x)
     ax.set_ylabel("share of the fleet renewed\nin the horizon (%)")
     ax.legend(frameon=False, fontsize=6.4, loc="upper left", bbox_to_anchor=(-0.02, -0.12))
-    ax.set_title("a  Renewal corridor", fontsize=9, loc="left", weight="bold")
+    ax.set_title("a  Fleet renewal", fontsize=9, loc="left", weight="bold")
 
     ax = axes[1]
     xs = np.array([BASE] + H)
-    up = np.r_[ZEV0, zev_c]
-    lo = np.r_[ZEV0, zev_i]
-    ag = np.r_[ZEV0, zev_a]
+    up, mid, lo = (np.r_[ZEV0, z] for z in (zev_cap, zev_planned, zev_law))
     ax.fill_between(xs, lo, up, color="#cde2fb", lw=0)
-    ax.plot(xs, up, color=ZEV, lw=1.6, label="all new vehicles zero-emission, renewal at the cap")
-    ax.plot(xs, ag, color=ZEV, lw=1.2, ls="--", label="all new vehicles zero-emission, ageing only")
-    ax.plot(xs, lo, color=ICE, lw=1.2, label="all new vehicles combustion")
-    ax.plot(xs, [5, 28, 61, 89, 100, 100], color=INK, lw=0.9, ls=":", marker="o", ms=2.5, label="previous fast policy path")
-    ax.plot(xs, [5, 20, 45, 70, 85, 100], color=INK2, lw=0.9, ls="-.", marker="o", ms=2.5, label="previous slow policy path")
+    ax.plot(xs, up, color=ZEV, lw=1.6, label="all new vehicles zero-emission, renewal 6 %/yr")
+    ax.plot(xs, mid, color=ZEV, lw=1.2, ls="--", label="all new vehicles zero-emission, renewal 5 %/yr")
+    ax.plot(xs, lo, color=ICE, lw=1.4, label="EU CO$_2$ standards on new vehicles, renewal 5 %/yr\n(floor in all runs; path of the current-policy run)")
     ax.set_xticks(xs)
     ax.set_xlim(2024, 2051)
     ax.set_ylim(0, 104)
     ax.set_ylabel("zero-emission share of the fleet (%)")
     ax.legend(frameon=False, fontsize=6.4, loc="upper left", bbox_to_anchor=(-0.02, -0.12))
-    ax.set_title("b  Fleet composition the corridor allows", fontsize=9, loc="left", weight="bold")
+    ax.set_title("b  Zero-emission share of the fleet", fontsize=9, loc="left", weight="bold")
     for a in axes:
         a.spines[["top", "right"]].set_visible(False)
     fig.tight_layout(w_pad=1.5)
     fig.savefig(out, dpi=300, bbox_inches="tight")
-    print("wrote", out, "| ageing", np.round(new_a, 1), "late", np.round(late, 1), "| zev cap", np.round(zev_c, 0),
-          "ageing", np.round(zev_a, 0), "ice", np.round(zev_i, 0))
+    print("wrote", out, "| replaced 2025", round(replaced, 1), "| zev law", np.round(zev_law, 0), "planned", np.round(zev_planned, 0),
+          "cap", np.round(zev_cap, 0))
 
 
 if __name__ == "__main__":
