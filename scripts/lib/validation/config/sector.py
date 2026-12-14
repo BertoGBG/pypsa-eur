@@ -423,7 +423,7 @@ class _LandTransportEndogenousConfig(BaseModel):
     )
     renewal_max: float = Field(
         0.067,
-        description="Maximum fleet renewal per year, share of each region's fleet (capacity of the vehicle market): 6.7 %/yr, about 20 million new cars a year for the about 300 million cars of the model countries, a quarter above the highest observed share of new cars in the fleet (5.4 %/yr, about 16 million; Eurostat road_eqr_carpda, road_eqs_carage). Never below the vehicles reaching vehicle_lifetime. 0 disables it.",
+        description="Maximum fleet renewal per year, share of each region's fleet (capacity of the vehicle market): 6.7 %/yr, about 20 million new cars a year for the about 300 million cars of the model countries, about a quarter above the highest observed share of new cars in the car fleet (5.5 %/yr in 2013-2024, about 16 million; Eurostat road_eqr_carpda, road_eqs_carage). Never below the vehicles reaching vehicle_lifetime. 0 disables it.",
     )
     soft_max_age: bool = Field(
         False,
