@@ -35,8 +35,10 @@ SYS_ALL = {"ui_v12": ("unlimited imports (reference)", "#2a78d6"),
            "cp_ind2045_v12": ("current policies, independent from 2045", "#d4a017")}
 SYS = dict(SYS_ALL)   # restricted in main() to the systems with dispatch results
 YEARS = [2030, 2035, 2040, 2045, 2050]
-# main payback figure: earliest independence with the endogenous transition and under current policies, and the latest
-PAYBACK_SYS = ("early_v12", "cp_ind2045_v12", "late_v12")
+# main payback figure (2026-12-15 storyline): independence by 2036 and by 2045 on the least-cost path, vs the reference
+PAYBACK_SYS = ("early_v12", "ind2045_v12")
+# the four systems of Figures 3-5 of the paper, in this order
+MAIN_SYS = ["ui_v12", "ui_current_policies", "early_v12", "ind2045_v12"]
 
 
 def load(ddir):
@@ -162,18 +164,20 @@ def system_cost(d):
     return b.capex_bn + b.opex_capacity_run_bn
 
 
-def fig_price_map(fit, hist, d, out, systems=None, years=None, name="shock_price_map.png"):
+def fig_price_map(fit, hist, d, out, systems=None, years=None, name="shock_price_map.png", transpose=False):
     """Gas price x oil price (EUR/MWh) per system and year, level curves of the extra cost of a one-year shock; solid:
     biomass at the model price, dashed: biomass doubled. Markers: model prices, solved cases, historical shocks."""
     sysc = system_cost(d)
     systems = [x for x in (systems or list(SYS)) if x in SYS]
     years = years or YEARS
-    nr, nc = len(systems), len(years)
-    fig, axes = plt.subplots(nr, nc, figsize=(3 * nc, 2.87 * nr + 0.4), facecolor="white", sharex=True, sharey=True, squeeze=False)
+    nr, nc = (len(years), len(systems)) if transpose else (len(systems), len(years))
+    fsz = (2.45 * nc, 2.3 * nr + 0.55) if transpose else (3 * nc, 2.87 * nr + 0.4)
+    fig, axes = plt.subplots(nr, nc, figsize=fsz, facecolor="white", sharex=True, sharey=True, squeeze=False)
     G, O = np.meshgrid(np.linspace(15, 170, 156), np.linspace(30, 180, 151))
     levels = [-50, 0, 25, 50, 100, 200, 300, 400, 600, 800, 1000]
-    for i, s in enumerate(systems):
-        for j, y in enumerate(years):
+    for i0, s in enumerate(systems):
+        for j0, y in enumerate(years):
+            i, j = (j0, i0) if transpose else (i0, j0)
             ax = axes[i, j]
             r = fit[(fit.system == s) & (fit.year == y)]
             if r.empty:
@@ -184,7 +188,7 @@ def fig_price_map(fit, hist, d, out, systems=None, years=None, name="shock_price
             Zb = surf3(r, dg, do, r.p0_b)
             ax.contourf(G, O, Z, levels=levels, cmap="Blues", extend="both")
             cl = ax.contour(G, O, Z, levels=levels[2:], colors=INK2, linewidths=0.6)
-            ax.clabel(cl, fmt="%d", fontsize=6)
+            ax.clabel(cl, fmt="%d", fontsize=7 if transpose else 6)
             if r.q_b_TWh > 0:
                 cb = ax.contour(G, O, Zb, levels=levels[2:], colors=FUEL["b"][1], linewidths=0.8, linestyles="--")
                 ax.clabel(cb, fmt="%d", fontsize=5.5, colors=FUEL["b"][1])
@@ -196,8 +200,19 @@ def fig_price_map(fit, hist, d, out, systems=None, years=None, name="shock_price
                 if i == 0 and j == 0:
                     ax.annotate(h.event.split(" ")[0], (r.p0_g + h.gas_inc, r.p0_o + h.oil_inc), xytext=(3, 2),
                                 textcoords="offset points", fontsize=6, color=INK)
-            ax.set_title(f"{y}: system {sysc[(s, y)]:.0f} bn€/yr", fontsize=8, loc="left")
-            if j == 0:
+            if transpose:
+                ttl = f"system {sysc[(s, y)]:.0f} bn€/yr"
+                if i == 0:
+                    ttl = SYS[s][0].replace(" (reference)", "\n(reference)").replace(", current", ",\ncurrent").replace("independent from", "independent\nfrom") + "\n\n" + ttl
+                    ax.set_title(ttl, fontsize=8, loc="left")
+                    ax.title.set_color(INK)
+                else:
+                    ax.set_title(ttl, fontsize=8, loc="left")
+                if j == 0:
+                    ax.set_ylabel(f"{y}\noil price, €/MWh", fontsize=8.5)
+            else:
+                ax.set_title(f"{y}: system {sysc[(s, y)]:.0f} bn€/yr", fontsize=8, loc="left")
+            if j == 0 and not transpose:
                 ax.set_ylabel(f"{SYS[s][0]}\noil price, €/MWh", color=SYS[s][1], fontsize=8.5)
             if i == nr - 1:
                 ax.set_xlabel("gas price, €/MWh", fontsize=8.5)
@@ -210,7 +225,12 @@ def fig_price_map(fit, hist, d, out, systems=None, years=None, name="shock_price
         Line2D([], [], color=INK2, lw=0.8, label="extra cost, bn€: biomass at the model price"),
         Line2D([], [], color=FUEL["b"][1], lw=0.9, ls="--", label="extra cost, bn€: biomass price doubled"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.01))
+    fig.legend(handles=handles, loc="lower center", ncol=2 if transpose else 3, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.01))
+    if transpose:
+        fig.tight_layout(rect=(0, 0.09, 1, 1))
+        fig.savefig(os.path.join(out, name), dpi=200, bbox_inches="tight")
+        plt.close(fig)
+        return
     fig.suptitle("Extra system cost of a one-year gas and oil price shock, bn€ (fitted surface, capacities fixed); "
                  "panel titles: annual system cost of the capacity run", x=0.01, ha="left", fontsize=10)
     fig.tight_layout(rect=(0, 0.06, 1, 0.97))
@@ -373,7 +393,7 @@ def payback(fit, d, hist):
 
 
 def fig_payback(pb, out):
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.0), facecolor="white")
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.7), facecolor="white")
     ax = axes[0]
     for s in PAYBACK_SYS:
         p = pb[(pb.system == s) & (pb.premium_bn > 1)].set_index("year")
@@ -385,7 +405,7 @@ def fig_payback(pb, out):
     ax.set_ylabel("bn€ per year")
     ax.set_xticks(YEARS)
     ax.set_title("Independence premium (system cost vs its reference)\nand the shock cost it avoids", fontsize=9.5, loc="left")
-    ax.legend(frameon=False, fontsize=7, loc="upper right")
+    ax.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
     style(ax)
     ax = axes[1]
     for s in PAYBACK_SYS:
@@ -403,7 +423,7 @@ def fig_payback(pb, out):
     ax.set_xticks(YEARS)
     ax.set_ylabel("break-even shock years per year (premium / avoided)")
     ax.set_title("Shock frequency at which independence pays for itself\n(below the orange line: history repays it)", fontsize=9.5, loc="left")
-    ax.legend(frameon=False, fontsize=7, loc="upper right")
+    ax.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
     style(ax)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "shock_payback.png"), dpi=200, bbox_inches="tight")
@@ -420,7 +440,7 @@ def main():
     fit = pd.read_csv(fit_csv)
     hist = pd.read_csv(hist_csv)
     fig_price_map(fit, hist, d, out)
-    fig_price_map(fit, hist, d, out, systems=["ui_v12", "early_v12"], years=[2035, 2040, 2050], name="shock_price_map_main.png")
+    fig_price_map(fit, hist, d, out, systems=MAIN_SYS, years=[2035, 2045, 2050], name="shock_price_map_main.png", transpose=True)
     fig_ternary(fit, out)
     fig_hist(fit, hist, d, out)
     pb = payback(fit, d, hist)

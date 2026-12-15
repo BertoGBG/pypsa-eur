@@ -79,9 +79,9 @@ def fig_transport(lte, out):
     lte = lte.copy()
     lte["ZEV"] = 100 * (lte["BEV"] + lte["FCEV"])
     runs = [("ui_v12", "Unlimited imports (reference)", "#2a78d6", "-"),
-            ("ui_current_policies", "Current policies", "#17a2b8", "--"),
-            ("ind2040_v12", "Independent by 2040", "#8c564b", "-"),
-            ("early_v12", "Independent by 2036", "#008300", "-")]
+            ("ui_current_policies", "Unlimited imports, current policies", "#17a2b8", "--"),
+            ("early_v12", "Independent by 2036", "#008300", "-"),
+            ("ind2045_v12", "Independent by 2045", "#e69f00", "-")]   # the four systems of Figures 3-6
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.1), facecolor="white")
     ax = axes[0]
     for r, lab, col, ls in runs:
@@ -91,27 +91,29 @@ def fig_transport(lte, out):
     ax.set_ylim(0, 104)
     ax.set_ylabel("zero-emission share of the fleet, %")
     ax.set_title("a  Zero-emission vehicles", fontsize=9, loc="left", weight="bold")
-    ax.legend(frameon=False, fontsize=6.6, loc="lower right")
+    ax.legend(frameon=False, fontsize=6.6, loc="upper left")
     style(ax)
     ax = axes[1]
     x = np.arange(len(YEARS[1:]))
-    sel = [runs[0], runs[1], runs[3]]
-    w = 0.27
+    sel = runs
+    w = 0.2
     for k, (r, lab, col, ls) in enumerate(sel):
         d = lte[lte.run == r].set_index("year").reindex(YEARS[1:])
         new = 100 * d["new vehicles (share of fleet)"].fillna(0)
         early = 100 * d["retired early"].fillna(0)
-        ax.bar(x + (k - 1) * w, new - early, width=w, color=col, alpha=0.85, edgecolor="white",
-               label=f"{lab}: vehicles reaching 20 years")
-        ax.bar(x + (k - 1) * w, early, bottom=new - early, width=w, color="white", edgecolor=col, hatch="////",
-               label="early scrapping (residual value)" if k == len(sel) - 1 else None)
+        ax.bar(x + (k - 1.5) * w, new - early, width=w, color=col, alpha=0.85, edgecolor="white")
+        ax.bar(x + (k - 1.5) * w, early, bottom=new - early, width=w, color="white", edgecolor=col, hatch="////")
     ax.axhline(33.5, color=INK2, ls="--", lw=0.9)
-    ax.text(x[-1] + 0.45, 34.2, "market cap 6.7 %/yr (~20 million cars)", fontsize=6.3, ha="right", color=INK2)
+    ax.text(x[0] - 0.45, 34.2, "market cap 6.7 %/yr (~20 million cars)", fontsize=6.3, ha="left", color=INK2)
     ax.set_xticks(x, YEARS[1:])
-    ax.set_ylim(0, 44)
+    ax.set_ylim(0, 50)
     ax.set_ylabel("new vehicles in the horizon, % of fleet")
     ax.set_title("b  Fleet renewal", fontsize=9, loc="left", weight="bold")
-    ax.legend(frameon=False, fontsize=6.0, loc="upper left")
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor="#9a9a9a", edgecolor="white", label="vehicles reaching 20 years"),
+                       Patch(facecolor="white", edgecolor="#6b6b6b", hatch="////", label="early scrapping at residual value")],
+              frameon=False, fontsize=6.6, loc="upper left", ncol=2, title="colours as in a", title_fontsize=6.3,
+              alignment="left")
     style(ax)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "main_fig6_transport.png"), dpi=300, bbox_inches="tight")
