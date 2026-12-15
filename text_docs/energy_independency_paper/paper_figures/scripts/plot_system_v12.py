@@ -76,7 +76,8 @@ SCEN = {"fast": [("ui_fast", "Unlimited imports"), ("early_fast", "Early indepen
         "v11": [("ui_v11", "Unlimited imports (reference)"), ("early_v11", "Independent by 2036"),
                 ("ind2045_v11", "Independent by 2045")],
         "v12": [("ui_v12", "Unlimited imports (reference)"), ("ui_current_policies", "Unlimited imports,\ncurrent policies"),
-                ("early_v12", "Independent by 2036")]}[WHICH]
+                ("early_v12", "Independent by 2036"),
+                ("cp_ind2045_v12", "Current policies,\nindependent by 2045")]}[WHICH]
 CAT = [  # category, colour: official PyPSA-Eur tech_colors (config/plotting.default.yaml) since 2026-12-08
     ("wind", "#235ebc"), ("solar", "#f9d002"), ("hydro", "#298c81"), ("nuclear", "#ff8c00"),
     ("electricity", "#110d63"), ("hydrogen", "#bf13a0"),
@@ -223,7 +224,7 @@ ROWS = {"full": [0, 8, 3, 4, 5, 6, 7, "liquids", "cdr", "storage"],  # heat rows
         "lasting": [0, 8, 3, 4, 5, 6, 7, "cdr", "storage"]}[LAYOUT]
 RI = {r: k for k, r in enumerate(ROWS)}
 used_cats = set()
-fig, axes = plt.subplots(len(ROWS), len(SCEN), figsize=(13.2, 1.75 * len(ROWS) + 0.6), sharex=True, sharey="row")
+fig, axes = plt.subplots(len(ROWS), len(SCEN), figsize=(3.6 * len(SCEN) + 2.4, 1.75 * len(ROWS) + 0.6), sharex=True, sharey="row")
 for i, (run, rlab) in enumerate(SCEN):
     for j, plab in enumerate(PANELS):
         if j not in RI: continue
