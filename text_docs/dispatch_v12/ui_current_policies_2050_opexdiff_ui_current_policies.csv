@@ -1,0 +1,144 @@
+carrier,capacity_run,dispatch,diff
+solid biomass import,25.693,25.71,0.017
+load,0.0,0.013,0.013
+oil primary,4.917,4.914,-0.003
+biogas,17.291,17.289,-0.002
+biomass-to-methanol,0.328,0.33,0.002
+unsustainable bioliquids,0.0,0.002,0.001
+BEV charger,0.015,0.017,0.001
+electricity distribution grid,0.217,0.218,0.001
+uranium,3.095,3.096,0.001
+urban central water pits charger,0.007,0.008,0.001
+gas,11.668,11.668,0.001
+solid biomass transport,0.0,0.001,0.001
+rural ground heat pump,-0.027,-0.026,0.0
+urban central water pits discharger,0.003,0.003,0.0
+urban central air heat pump,-0.032,-0.032,0.0
+solar-hsat,0.005,0.005,0.0
+urban decentral air heat pump,-0.028,-0.027,0.0
+H2 pipeline,0.033,0.033,0.0
+gas pipeline,0.003,0.003,0.0
+Solar,0.099,0.099,0.0
+nuclear,0.628,0.628,0.0
+urban decentral biomass boiler,0.432,0.432,0.0
+urban central solid biomass CHP,0.538,0.538,0.0
+Onshore Wind,0.131,0.132,0.0
+gas pipeline new,0.002,0.002,0.0
+electrobiofuels,1.852,1.852,0.0
+solar rooftop,0.063,0.063,-0.0
+DC,0.006,0.006,0.0
+co2 perennials,1.893,1.893,-0.0
+biogas to gas,0.903,0.903,-0.0
+co2 rock weathering,8.57,8.57,0.0
+V2G,0.0,0.0,0.0
+urban central gas CHP,0.241,0.241,0.0
+Offshore Wind (AC),0.006,0.006,0.0
+urban central resistive heater,0.002,0.002,0.0
+heat500+ industry hydrogen,0.438,0.438,-0.0
+CO2 pipeline,0.003,0.003,0.0
+H2 Electrolysis,0.036,0.036,0.0
+urban central solid biomass CHP CC,0.046,0.046,0.0
+heat200-500 industry solid biomass CC,1.403,1.403,-0.0
+heat500+ industry gas,0.014,0.014,0.0
+rural heat vent,0.0,0.0,-0.0
+heat200-500 industry solid biomass,0.087,0.087,0.0
+rural air heat pump,-0.0,-0.0,-0.0
+Pumped Hydro Storage,0.0,0.0,0.0
+rural resistive heater,0.0,0.0,0.0
+urban central heat vent,0.0,0.0,-0.0
+urban central water pits,-0.0,-0.0,0.0
+urban central gas boiler,0.003,0.003,0.0
+urban decentral resistive heater,0.0,0.0,0.0
+solid biomass,17.784,17.784,-0.0
+biomass to liquid,0.0,0.0,0.0
+Offshore Wind (DC),0.009,0.009,-0.0
+Run of River,0.002,0.002,-0.0
+co2 afforestation,0.0,0.0,0.0
+Reservoir & Dam,0.004,0.004,-0.0
+heat500+ industry gas CC,0.006,0.006,-0.0
+BOF,0.109,0.109,0.0
+EAF,0.001,0.001,0.0
+SMR,0.0,0.0,0.0
+rural biomass boiler,0.057,0.057,-0.0
+CH4 liquefaction,0.005,0.005,-0.0
+Open-Cycle Gas,0.0,0.0,0.0
+urban decentral gas boiler,0.001,0.001,0.0
+shipping methanol,0.0,0.0,0.0
+shipping LNG,0.005,0.005,-0.0
+urban decentral heat vent,0.0,0.0,0.0
+H2 turbine,0.0,0.0,0.0
+OCGT methanol,0.0,0.0,0.0
+coal,0.026,0.026,0.0
+oil refining,0.001,0.001,-0.0
+DRI,6.206,6.206,0.0
+geothermal,0.0,0.0,-0.0
+Combined-Cycle Gas,0.0,0.0,0.0
+co2 sequestered,7.525,7.525,-0.0
+rural gas boiler,0.0,0.0,0.0
+urban central gas CHP CC,0.0,0.0,0.0
+cement heat biomass,0.001,0.001,-0.0
+cement heat gas,0.0,0.0,0.0
+Fischer-Tropsch,0.0,0.0,0.0
+co2 biochar,0.0,0.0,-0.0
+cement emission CC,0.003,0.003,-0.0
+lignite,0.0,0.0,0.0
+solid biomass for industry CC,0.004,0.004,-0.0
+co2,0.001,0.001,0.0
+urban decentral water tanks charger,0.0,0.0,0.0
+rural water tanks charger,0.0,0.0,0.0
+grey methanol,0.0,0.0,0.0
+DAC,0.0,0.0,0.0
+gas for industry CC,0.0,0.0,-0.0
+gas DRI,0.0,0.0,0.0
+solid biomass for industry,0.0,0.0,0.0
+heat200-500 industry hydrogen,0.0,0.0,0.0
+H2 DRI,0.001,0.001,-0.0
+gas for industry,0.0,0.0,0.0
+urban decentral water tanks discharger,0.0,0.0,0.0
+rural water tanks discharger,0.0,0.0,0.0
+urban central water tanks charger,0.0,0.0,0.0
+shipping oil,0.0,0.0,0.0
+process emissions CC,0.001,0.001,-0.0
+steel emission CC,0.0,0.0,-0.0
+cement emission,0.0,0.0,0.0
+steel emission,0.0,0.0,0.0
+battery charger,0.0,0.0,0.0
+battery discharger,0.0,0.0,0.0
+heat100-200 industry solid biomass,0.0,0.0,-0.0
+Haber-Bosch,0.002,0.002,0.0
+heat100-200 industry heat pump,1.956,1.956,0.0
+H2 refuelling,0.0,0.0,0.0
+process emissions,0.0,0.0,0.0
+home battery charger,0.0,0.0,0.0
+home battery discharger,0.0,0.0,0.0
+urban central water tanks discharger,0.0,0.0,0.0
+heat100-200 industry electric boiler,0.0,0.0,0.0
+1G land,0.0,0.0,0.0
+cement finishing,0.005,0.005,0.0
+SMR CC,0.0,0.0,0.0
+ammonia cracker,0.0,0.0,0.0
+heat100-200 industry solid biomass CC,0.0,0.0,-0.0
+heat200-500 industry gas,0.0,0.0,0.0
+heat100-200 industry gas CC,0.0,0.0,-0.0
+Sabatier,0.0,0.0,0.0
+H2 Fuel Cell,0.0,0.0,0.0
+Offshore Wind (Floating),0.0,0.0,-0.0
+cement kiln,0.005,0.005,0.0
+methanolisation,0.0,0.0,0.0
+heat200-500 industry gas CC,0.0,0.0,0.0
+heat100-200 industry gas,0.0,0.0,0.0
+urban central solar thermal,0.0,0.0,-0.0
+urban decentral solar thermal,0.0,0.0,-0.0
+kerosene for aviation,0.007,0.007,-0.0
+rural solar thermal,0.0,0.0,-0.0
+agriculture machinery oil,0.001,0.001,-0.0
+naphtha for industry,0.002,0.002,-0.0
+land transport oil,0.001,0.001,-0.0
+urban central water tanks,-0.0,-0.0,0.0
+biochar heat,0.0,0.0,0.0
+rural water tanks,-0.0,-0.0,-0.0
+urban decentral water tanks,-0.0,-0.0,-0.0
+industry methanol,0.0,0.0,-0.0
+land transport EV,0.023,0.023,0.0
+land transport fuel cell,0.0,0.0,0.0
+land transport ICE,0.005,0.005,0.0

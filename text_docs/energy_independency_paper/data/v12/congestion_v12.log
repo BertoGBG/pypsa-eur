@@ -1,0 +1,68 @@
+ WARN Encountered 1 warning while parsing the manifest:
+  ⚠ the top-level `[exclude-newer]` table of per-package cutoffs is deprecated
+  │ in favor of the `exemptions` of `[workspace.exclude-newer]`
+    ╭─[/home/albal/workspace/pypsa-eur_AA/pypsa-eur/pixi.toml:14:1]
+ 13 │     
+ 14 │ ╭─▶ [exclude-newer]
+ 15 │ │   linopy = "0d"
+ 16 │ │   pypsa = "0d"
+ 17 │ │   atlite = "0d"
+ 18 │ ├─▶ powerplantmatching = "0d"
+    · ╰──── replace this with `[workspace.exclude-newer.exemptions]`
+ 19 │     
+    ╰────
+  help: move the entries to the `exemptions` of `[workspace.exclude-newer]`
+        instead, e.g. replace the current `exclude-newer` of `[workspace]`
+        with
+        
+        [workspace.exclude-newer]
+        cutoff = "7days"
+        exemptions = { linopy = "*", pypsa = "*", atlite = "*",
+        powerplantmatching = "*" }
+        
+        An exemption allows the matching releases regardless of their upload
+        time. Narrow `"*"` down to the releases you vetted, e.g. `"1.2.3"`.
+
+ WARN cache for Repodata at /home/albal/.cache/rattler/cache/repodata is on a network/parallel filesystem (NFS/SMB/FUSE/BeeGFS/Lustre/GPFS/CephFS), redirected to /tmp/13068729/pixi-cache-albal/repodata for this run. Set [cache.repodata] in config.toml or PIXI_CACHE_DIR to override, or [cache.netfs-redirect] = "never" to keep the original path.
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2030 electricity {'transmitted_TWh': np.float64(1913.652), 'energy_at_limit_TWh': np.float64(151.41), 'share_energy_at_limit': np.float64(0.079), 'share_time_at_limit_capkm': np.float64(0.014), 'share_time_near_limit_capkm': np.float64(0.022), 'congestion_rent_bn': np.float64(8.27)}
+ui_v12 2030 gas pipelines {'transmitted_TWh': np.float64(2039.295), 'energy_at_limit_TWh': np.float64(1663.111), 'share_energy_at_limit': np.float64(0.816), 'share_time_at_limit_capkm': np.float64(0.162), 'share_time_near_limit_capkm': np.float64(0.169), 'congestion_rent_bn': np.float64(0.943)}
+ui_v12 2030 H2 pipelines {'transmitted_TWh': np.float64(7.75), 'energy_at_limit_TWh': np.float64(7.311), 'share_energy_at_limit': np.float64(0.943), 'share_time_at_limit_capkm': np.float64(0.393), 'share_time_near_limit_capkm': np.float64(0.413), 'congestion_rent_bn': np.float64(0.009)}
+ui_v12 2030 CO2 pipelines {'transmitted_TWh': np.float64(0.002), 'energy_at_limit_TWh': np.float64(0.0), 'share_energy_at_limit': np.float64(0.0), 'share_time_at_limit_capkm': np.float64(0.0), 'share_time_near_limit_capkm': np.float64(0.001), 'congestion_rent_bn': np.float64(0.0)}
+Traceback (most recent call last):
+  File "/home/albal/workspace/pypsa-eur_AA/pypsa-eur/text_docs/energy_independency_paper/scripts/grid_congestion.py", line 136, in <module>
+    main()
+    ~~~~^^
+  File "/home/albal/workspace/pypsa-eur_AA/pypsa-eur/text_docs/energy_independency_paper/scripts/grid_congestion.py", line 130, in main
+    pd.DataFrame(rows).to_csv(f"{out_dir}/grid_congestion.csv", index=False)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/albal/workspace/pypsa-eur_AA/pypsa-eur/.pixi/envs/default/lib/python3.13/site-packages/pandas/core/generic.py", line 3988, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        path_or_buf,
+        ^^^^^^^^^^^^
+    ...<14 lines>...
+        storage_options=storage_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/albal/workspace/pypsa-eur_AA/pypsa-eur/.pixi/envs/default/lib/python3.13/site-packages/pandas/io/formats/format.py", line 1025, in to_csv
+    csv_formatter.save()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/albal/workspace/pypsa-eur_AA/pypsa-eur/.pixi/envs/default/lib/python3.13/site-packages/pandas/io/formats/csvs.py", line 251, in save
+    with get_handle(
+         ~~~~~~~~~~^
+        self.filepath_or_buffer,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        storage_options=self.storage_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as handles:
+    ^
+  File "/home/albal/workspace/pypsa-eur_AA/pypsa-eur/.pixi/envs/default/lib/python3.13/site-packages/pandas/io/common.py", line 793, in get_handle
+    check_parent_directory(str(handle))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/albal/workspace/pypsa-eur_AA/pypsa-eur/.pixi/envs/default/lib/python3.13/site-packages/pandas/io/common.py", line 652, in check_parent_directory
+    raise OSError(rf"Cannot save file into a non-existent directory: '{parent}'")
+OSError: Cannot save file into a non-existent directory: 'text_docs/v12_extract/congestion_v12'

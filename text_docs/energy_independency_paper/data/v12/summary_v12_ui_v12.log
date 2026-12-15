@@ -1,0 +1,45 @@
+ WARN Encountered 1 warning while parsing the manifest:
+  ⚠ the top-level `[exclude-newer]` table of per-package cutoffs is deprecated
+  │ in favor of the `exemptions` of `[workspace.exclude-newer]`
+    ╭─[/home/albal/workspace/pypsa-eur_AA/pypsa-eur/pixi.toml:14:1]
+ 13 │     
+ 14 │ ╭─▶ [exclude-newer]
+ 15 │ │   linopy = "0d"
+ 16 │ │   pypsa = "0d"
+ 17 │ │   atlite = "0d"
+ 18 │ ├─▶ powerplantmatching = "0d"
+    · ╰──── replace this with `[workspace.exclude-newer.exemptions]`
+ 19 │     
+    ╰────
+  help: move the entries to the `exemptions` of `[workspace.exclude-newer]`
+        instead, e.g. replace the current `exclude-newer` of `[workspace]`
+        with
+        
+        [workspace.exclude-newer]
+        cutoff = "7days"
+        exemptions = { linopy = "*", pypsa = "*", atlite = "*",
+        powerplantmatching = "*" }
+        
+        An exemption allows the matching releases regardless of their upload
+        time. Narrow `"*"` down to the releases you vetted, e.g. `"1.2.3"`.
+
+ WARN cache for Repodata at /home/albal/.cache/rattler/cache/repodata is on a network/parallel filesystem (NFS/SMB/FUSE/BeeGFS/Lustre/GPFS/CephFS), redirected to /tmp/13068729/pixi-cache-albal/repodata for this run. Set [cache.repodata] in config.toml or PIXI_CACHE_DIR to override, or [cache.netfs-redirect] = "never" to keep the original path.
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2025 cost 1040.8 bn, CO2 price 0, fossil 2834 Mt
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2030 cost 944.8 bn, CO2 price 31, fossil 1908 Mt
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2035 cost 943.8 bn, CO2 price 240, fossil 1143 Mt
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2040 cost 1000.9 bn, CO2 price 342, fossil 552 Mt
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2045 cost 927.1 bn, CO2 price 323, fossil 387 Mt
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2050 cost 946.8 bn, CO2 price 397, fossil 132 Mt
+wrote text_docs/v12_extract/summary_v12_ui_v12.csv

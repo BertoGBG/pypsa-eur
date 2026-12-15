@@ -1,0 +1,207 @@
+ WARN Encountered 1 warning while parsing the manifest:
+  ⚠ the top-level `[exclude-newer]` table of per-package cutoffs is deprecated
+  │ in favor of the `exemptions` of `[workspace.exclude-newer]`
+    ╭─[/home/albal/workspace/pypsa-eur_AA/pypsa-eur/pixi.toml:14:1]
+ 13 │     
+ 14 │ ╭─▶ [exclude-newer]
+ 15 │ │   linopy = "0d"
+ 16 │ │   pypsa = "0d"
+ 17 │ │   atlite = "0d"
+ 18 │ ├─▶ powerplantmatching = "0d"
+    · ╰──── replace this with `[workspace.exclude-newer.exemptions]`
+ 19 │     
+    ╰────
+  help: move the entries to the `exemptions` of `[workspace.exclude-newer]`
+        instead, e.g. replace the current `exclude-newer` of `[workspace]`
+        with
+        
+        [workspace.exclude-newer]
+        cutoff = "7days"
+        exemptions = { linopy = "*", pypsa = "*", atlite = "*",
+        powerplantmatching = "*" }
+        
+        An exemption allows the matching releases regardless of their upload
+        time. Narrow `"*"` down to the releases you vetted, e.g. `"1.2.3"`.
+
+ WARN cache for Repodata at /home/albal/.cache/rattler/cache/repodata is on a network/parallel filesystem (NFS/SMB/FUSE/BeeGFS/Lustre/GPFS/CephFS), redirected to /tmp/13068729/pixi-cache-albal/repodata for this run. Set [cache.repodata] in config.toml or PIXI_CACHE_DIR to override, or [cache.netfs-redirect] = "never" to keep the original path.
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+early_v12 2025 ammonia output 11.6 Mt NH3, energy cost 599 EUR/t NH3, internal 0.0
+early_v12 2025 steel output 74.5 Mt steel, energy cost 430 EUR/t steel, internal 0.0
+early_v12 2025 cement output 170.8 Mt cement, energy cost 55 EUR/t cement, internal 0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+early_v12 2030 ammonia output 11.6 Mt NH3, energy cost 562 EUR/t NH3, internal 0.0
+early_v12 2030 steel output 67.8 Mt steel, energy cost 521 EUR/t steel, internal 0.0
+early_v12 2030 cement output 170.8 Mt cement, energy cost 60 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+early_v12 2035 ammonia output 11.6 Mt NH3, energy cost 1104 EUR/t NH3, internal 0.0
+early_v12 2035 steel output 61.0 Mt steel, energy cost 611 EUR/t steel, internal 0.0
+early_v12 2035 cement output 170.8 Mt cement, energy cost 108 EUR/t cement, internal 0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+early_v12 2040 ammonia output 11.6 Mt NH3, energy cost 544 EUR/t NH3, internal 0.0
+early_v12 2040 steel output 54.2 Mt steel, energy cost 685 EUR/t steel, internal 0.0
+early_v12 2040 cement output 170.8 Mt cement, energy cost 119 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+early_v12 2045 ammonia output 11.6 Mt NH3, energy cost 534 EUR/t NH3, internal 0.0
+early_v12 2045 steel output 47.4 Mt steel, energy cost 786 EUR/t steel, internal 0.0
+early_v12 2045 cement output 170.8 Mt cement, energy cost 134 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+early_v12 2050 ammonia output 11.6 Mt NH3, energy cost 470 EUR/t NH3, internal 0.0
+early_v12 2050 steel output 40.7 Mt steel, energy cost 662 EUR/t steel, internal -0.0
+early_v12 2050 cement output 170.8 Mt cement, energy cost 199 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2040_v12 2025 ammonia output 11.6 Mt NH3, energy cost 599 EUR/t NH3, internal 0.0
+ind2040_v12 2025 steel output 74.5 Mt steel, energy cost 430 EUR/t steel, internal 0.0
+ind2040_v12 2025 cement output 170.8 Mt cement, energy cost 55 EUR/t cement, internal 0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2040_v12 2030 ammonia output 11.6 Mt NH3, energy cost 521 EUR/t NH3, internal 0.0
+ind2040_v12 2030 steel output 67.8 Mt steel, energy cost 484 EUR/t steel, internal 0.0
+ind2040_v12 2030 cement output 170.8 Mt cement, energy cost 60 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2040_v12 2035 ammonia output 11.6 Mt NH3, energy cost 639 EUR/t NH3, internal 0.0
+ind2040_v12 2035 steel output 61.0 Mt steel, energy cost 846 EUR/t steel, internal -0.0
+ind2040_v12 2035 cement output 170.8 Mt cement, energy cost 144 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2040_v12 2040 ammonia output 11.6 Mt NH3, energy cost 731 EUR/t NH3, internal 0.0
+ind2040_v12 2040 steel output 54.2 Mt steel, energy cost 683 EUR/t steel, internal 0.0
+ind2040_v12 2040 cement output 170.8 Mt cement, energy cost 143 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2040_v12 2045 ammonia output 11.6 Mt NH3, energy cost 545 EUR/t NH3, internal 0.0
+ind2040_v12 2045 steel output 47.4 Mt steel, energy cost 694 EUR/t steel, internal 0.0
+ind2040_v12 2045 cement output 170.8 Mt cement, energy cost 119 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2040_v12 2050 ammonia output 11.6 Mt NH3, energy cost 467 EUR/t NH3, internal 0.0
+ind2040_v12 2050 steel output 40.7 Mt steel, energy cost 664 EUR/t steel, internal -0.0
+ind2040_v12 2050 cement output 170.8 Mt cement, energy cost 197 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2045_v12 2025 ammonia output 11.6 Mt NH3, energy cost 599 EUR/t NH3, internal 0.0
+ind2045_v12 2025 steel output 74.5 Mt steel, energy cost 430 EUR/t steel, internal 0.0
+ind2045_v12 2025 cement output 170.8 Mt cement, energy cost 55 EUR/t cement, internal 0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2045_v12 2030 ammonia output 11.6 Mt NH3, energy cost 529 EUR/t NH3, internal 0.0
+ind2045_v12 2030 steel output 67.8 Mt steel, energy cost 484 EUR/t steel, internal 0.0
+ind2045_v12 2030 cement output 170.8 Mt cement, energy cost 60 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2045_v12 2035 ammonia output 11.6 Mt NH3, energy cost 639 EUR/t NH3, internal 0.0
+ind2045_v12 2035 steel output 61.0 Mt steel, energy cost 846 EUR/t steel, internal -0.0
+ind2045_v12 2035 cement output 170.8 Mt cement, energy cost 144 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2045_v12 2040 ammonia output 11.6 Mt NH3, energy cost 562 EUR/t NH3, internal 0.0
+ind2045_v12 2040 steel output 54.2 Mt steel, energy cost 780 EUR/t steel, internal -0.0
+ind2045_v12 2040 cement output 170.8 Mt cement, energy cost 157 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2045_v12 2045 ammonia output 11.6 Mt NH3, energy cost 523 EUR/t NH3, internal 0.0
+ind2045_v12 2045 steel output 47.4 Mt steel, energy cost 666 EUR/t steel, internal 0.0
+ind2045_v12 2045 cement output 170.8 Mt cement, energy cost 131 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ind2045_v12 2050 ammonia output 11.6 Mt NH3, energy cost 438 EUR/t NH3, internal 0.0
+ind2045_v12 2050 steel output 40.7 Mt steel, energy cost 667 EUR/t steel, internal -0.0
+ind2045_v12 2050 cement output 170.8 Mt cement, energy cost 208 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+late_v12 2025 ammonia output 11.6 Mt NH3, energy cost 599 EUR/t NH3, internal 0.0
+late_v12 2025 steel output 74.5 Mt steel, energy cost 430 EUR/t steel, internal 0.0
+late_v12 2025 cement output 170.8 Mt cement, energy cost 55 EUR/t cement, internal 0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+late_v12 2030 ammonia output 11.6 Mt NH3, energy cost 531 EUR/t NH3, internal 0.0
+late_v12 2030 steel output 67.8 Mt steel, energy cost 484 EUR/t steel, internal 0.0
+late_v12 2030 cement output 170.8 Mt cement, energy cost 60 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+late_v12 2035 ammonia output 11.6 Mt NH3, energy cost 639 EUR/t NH3, internal 0.0
+late_v12 2035 steel output 61.0 Mt steel, energy cost 846 EUR/t steel, internal -0.0
+late_v12 2035 cement output 170.8 Mt cement, energy cost 144 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+late_v12 2040 ammonia output 11.6 Mt NH3, energy cost 556 EUR/t NH3, internal 0.0
+late_v12 2040 steel output 54.2 Mt steel, energy cost 692 EUR/t steel, internal -0.0
+late_v12 2040 cement output 170.8 Mt cement, energy cost 175 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+late_v12 2045 ammonia output 11.6 Mt NH3, energy cost 533 EUR/t NH3, internal 0.0
+late_v12 2045 steel output 47.4 Mt steel, energy cost 675 EUR/t steel, internal -0.0
+late_v12 2045 cement output 170.8 Mt cement, energy cost 159 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+late_v12 2050 ammonia output 11.6 Mt NH3, energy cost 434 EUR/t NH3, internal 0.0
+late_v12 2050 steel output 40.7 Mt steel, energy cost 667 EUR/t steel, internal -0.0
+late_v12 2050 cement output 170.8 Mt cement, energy cost 211 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_current_policies 2025 ammonia output 11.6 Mt NH3, energy cost 591 EUR/t NH3, internal 0.0
+ui_current_policies 2025 steel output 74.5 Mt steel, energy cost 430 EUR/t steel, internal 0.0
+ui_current_policies 2025 cement output 170.8 Mt cement, energy cost 53 EUR/t cement, internal 0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_current_policies 2030 ammonia output 11.6 Mt NH3, energy cost 471 EUR/t NH3, internal 0.0
+ui_current_policies 2030 steel output 67.8 Mt steel, energy cost 490 EUR/t steel, internal 0.0
+ui_current_policies 2030 cement output 170.8 Mt cement, energy cost 62 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_current_policies 2035 ammonia output 11.6 Mt NH3, energy cost 624 EUR/t NH3, internal 0.0
+ui_current_policies 2035 steel output 61.0 Mt steel, energy cost 740 EUR/t steel, internal -0.0
+ui_current_policies 2035 cement output 170.8 Mt cement, energy cost 157 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_current_policies 2040 ammonia output 11.6 Mt NH3, energy cost 702 EUR/t NH3, internal 0.0
+ui_current_policies 2040 steel output 54.2 Mt steel, energy cost 722 EUR/t steel, internal -0.0
+ui_current_policies 2040 cement output 170.8 Mt cement, energy cost 214 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_current_policies 2045 ammonia output 11.6 Mt NH3, energy cost 545 EUR/t NH3, internal 0.0
+ui_current_policies 2045 steel output 47.4 Mt steel, energy cost 649 EUR/t steel, internal -0.0
+ui_current_policies 2045 cement output 170.8 Mt cement, energy cost 146 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_current_policies 2050 ammonia output 11.6 Mt NH3, energy cost 431 EUR/t NH3, internal 0.0
+ui_current_policies 2050 steel output 40.7 Mt steel, energy cost 660 EUR/t steel, internal -0.0
+ui_current_policies 2050 cement output 170.8 Mt cement, energy cost 170 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2025 ammonia output 11.6 Mt NH3, energy cost 591 EUR/t NH3, internal 0.0
+ui_v12 2025 steel output 74.5 Mt steel, energy cost 430 EUR/t steel, internal 0.0
+ui_v12 2025 cement output 170.8 Mt cement, energy cost 53 EUR/t cement, internal 0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2030 ammonia output 11.6 Mt NH3, energy cost 529 EUR/t NH3, internal 0.0
+ui_v12 2030 steel output 67.8 Mt steel, energy cost 485 EUR/t steel, internal 0.0
+ui_v12 2030 cement output 170.8 Mt cement, energy cost 60 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2035 ammonia output 11.6 Mt NH3, energy cost 640 EUR/t NH3, internal 0.0
+ui_v12 2035 steel output 61.0 Mt steel, energy cost 846 EUR/t steel, internal -0.0
+ui_v12 2035 cement output 170.8 Mt cement, energy cost 144 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2040 ammonia output 11.6 Mt NH3, energy cost 556 EUR/t NH3, internal 0.0
+ui_v12 2040 steel output 54.2 Mt steel, energy cost 696 EUR/t steel, internal -0.0
+ui_v12 2040 cement output 170.8 Mt cement, energy cost 175 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2045 ammonia output 11.6 Mt NH3, energy cost 532 EUR/t NH3, internal 0.0
+ui_v12 2045 steel output 47.4 Mt steel, energy cost 677 EUR/t steel, internal -0.0
+ui_v12 2045 cement output 170.8 Mt cement, energy cost 159 EUR/t cement, internal -0.0
+INFO:pypsa.network.io:New version 1.4.0 available! (Current: 1.2.4)
+INFO:pypsa.network.io:Imported network 'Unnamed Network' has buses, carriers, generators, global_constraints, lines, links, loads, storage_units, stores, sub_networks
+ui_v12 2050 ammonia output 11.6 Mt NH3, energy cost 417 EUR/t NH3, internal 0.0
+ui_v12 2050 steel output 40.7 Mt steel, energy cost 663 EUR/t steel, internal -0.0
+ui_v12 2050 cement output 170.8 Mt cement, energy cost 187 EUR/t cement, internal -0.0
+wrote text_docs/v12_extract/industry_energy_cost_v12.csv
