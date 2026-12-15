@@ -35,6 +35,8 @@ SYS_ALL = {"ui_v12": ("unlimited imports (reference)", "#2a78d6"),
            "cp_ind2045_v12": ("current policies, independent from 2045", "#d4a017")}
 SYS = dict(SYS_ALL)   # restricted in main() to the systems with dispatch results
 YEARS = [2030, 2035, 2040, 2045, 2050]
+# main payback figure: earliest independence with the endogenous transition and under current policies, and the latest
+PAYBACK_SYS = ("early_v12", "cp_ind2045_v12", "late_v12")
 
 
 def load(ddir):
@@ -373,8 +375,8 @@ def payback(fit, d, hist):
 def fig_payback(pb, out):
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.0), facecolor="white")
     ax = axes[0]
-    for s in ("early_v12", "ind2040_v12", "ind2045_v12", "late_v12"):
-        p = pb[pb.system == s].set_index("year")
+    for s in PAYBACK_SYS:
+        p = pb[(pb.system == s) & (pb.premium_bn > 1)].set_index("year")
         ax.plot(p.index, p.premium_bn, "-o", color=SYS[s][1], lw=2, ms=5, label=f"premium, {SYS[s][0]}")
         if "avoided v11_2022" in p:
             ax.plot(p.index, p["avoided v11_2022"], "--s", color=SYS[s][1], lw=1.3, ms=4, mfc="white", label=f"avoided cost of a 2022 shock year")
@@ -382,12 +384,12 @@ def fig_payback(pb, out):
     ax.axhline(0, color=INK2, lw=0.6)
     ax.set_ylabel("bn€ per year")
     ax.set_xticks(YEARS)
-    ax.set_title("Independence premium (system cost vs unlimited imports)\nand the shock cost it avoids", fontsize=9.5, loc="left")
+    ax.set_title("Independence premium (system cost vs its reference)\nand the shock cost it avoids", fontsize=9.5, loc="left")
     ax.legend(frameon=False, fontsize=7, loc="upper right")
     style(ax)
     ax = axes[1]
-    for s in ("early_v12", "ind2040_v12", "ind2045_v12", "late_v12"):
-        p = pb[pb.system == s].set_index("year")
+    for s in PAYBACK_SYS:
+        p = pb[(pb.system == s) & (pb.premium_bn > 1)].set_index("year")
         for col, ls, lab in (("avoided v11_2022", "--", "2022-type"), ("avoided gas+oil x2", ":", "gas and oil x2")):
             if col not in p:
                 continue
