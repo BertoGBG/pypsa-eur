@@ -26,6 +26,7 @@ import pandas as pd
 
 plt.rcParams.update({"font.family": ["Helvetica", "DejaVu Sans"], "font.size": 9})
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
+HORMUZ = "#b2182b"   # marker of the 2026 Hormuz crisis on the shock maps
 FUEL = {"g": ("gas", "#e05b09"), "o": ("oil", "#555555"), "b": ("solid biomass", "#6b8e23")}   # paper_style colours
 SYS_ALL = {"ui_v12": ("unlimited imports (reference)", "#2a78d6"),
            "ui_current_policies": ("unlimited imports, current policies", "#17a2b8"),
@@ -143,10 +144,11 @@ def fig_hist(fit, hist, d, out):
         ax.set_title(str(y), fontsize=10, loc="left")
         style(ax)
     axes[0].set_ylabel("extra system cost in the shock year, bn€")
-    axes[0].legend(frameon=False, fontsize=7.5, loc="upper left")
+    hh, ll = axes[0].get_legend_handles_labels()
+    fig.legend(hh, ll, frameon=False, fontsize=7.5, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.01))
     fig.suptitle("Historical gas and oil shocks replayed on each system (real 2025 €/MWh increments, one year, capacities fixed)",
                  x=0.01, ha="left", fontsize=10.5)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     fig.savefig(os.path.join(out, "shock_historical.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
@@ -196,10 +198,13 @@ def fig_price_map(fit, hist, d, out, systems=None, years=None, name="shock_price
                     color=INK, lw=0.8, ls=":")
             ax.plot(r.p0_g, r.p0_o, "X", ms=7, color=INK, mec="white")
             for _, h in hist.iterrows():
-                ax.plot(r.p0_g + h.gas_inc, r.p0_o + h.oil_inc, "o", ms=4.5, mfc="#eb6834", mec="white", mew=0.7)
+                now = h.event.startswith("2026")   # the current crisis (Hormuz), January-November average: own marker
+                ax.plot(r.p0_g + h.gas_inc, r.p0_o + h.oil_inc, "D" if now else "o", ms=5 if now else 4.5,
+                        mfc=HORMUZ if now else "#eb6834", mec="white", mew=0.7, zorder=6 if now else 5)
                 if i == 0 and j == 0:
-                    ax.annotate(h.event.split(" ")[0], (r.p0_g + h.gas_inc, r.p0_o + h.oil_inc), xytext=(3, 2),
-                                textcoords="offset points", fontsize=6, color=INK)
+                    ax.annotate(h.event if now else h.event.split(" ")[0], (r.p0_g + h.gas_inc, r.p0_o + h.oil_inc),
+                                xytext=(6, -4) if now else (3, 2), textcoords="offset points", fontsize=6,
+                                color=HORMUZ if now else INK, weight="bold" if now else "normal")
             if transpose:
                 ttl = f"system {sysc[(s, y)]:.0f} bn€/yr"
                 if i == 0:
@@ -221,6 +226,8 @@ def fig_price_map(fit, hist, d, out, systems=None, years=None, name="shock_price
         Line2D([], [], marker="X", ls="none", ms=8, color=INK, mec="white", label="model prices of the system and year"),
         Line2D([], [], marker="o", ls="none", ms=6, mfc="#eb6834", mec="white",
                label="historical shocks: model prices + real 2025 €/MWh increments (labelled top left)"),
+        Line2D([], [], marker="D", ls="none", ms=5.5, mfc=HORMUZ, mec="white",
+               label="2026 Hormuz: January-November average, same method"),
         Line2D([], [], color=INK, lw=0.8, ls=":", label="solved range (each fuel x2 and x4); outside it the surface is extrapolated"),
         Line2D([], [], color=INK2, lw=0.8, label="extra cost, bn€: biomass at the model price"),
         Line2D([], [], color=FUEL["b"][1], lw=0.9, ls="--", label="extra cost, bn€: biomass price doubled"),
