@@ -30,7 +30,9 @@ FUEL = {"g": ("gas", "#e05b09"), "o": ("oil", "#555555"), "b": ("solid biomass",
 SYS_ALL = {"ui_v12": ("unlimited imports (reference)", "#2a78d6"),
            "ui_current_policies": ("unlimited imports, current policies", "#17a2b8"),
            "late_v12": ("independent from 2050", "#b3529f"), "ind2045_v12": ("independent from 2045", "#e69f00"),
-           "ind2040_v12": ("independent from 2040", "#8c564b"), "early_v12": ("independent from 2036", "#008300")}
+           "ind2040_v12": ("independent from 2040", "#8c564b"), "early_v12": ("independent from 2036", "#008300"),
+           "ui_v12_ltcp": ("unlimited imports, land transport at current policies", "#7f7f7f"),
+           "cp_ind2045_v12": ("current policies, independent from 2045", "#d4a017")}
 SYS = dict(SYS_ALL)   # restricted in main() to the systems with dispatch results
 YEARS = [2030, 2035, 2040, 2045, 2050]
 
@@ -342,24 +344,25 @@ def payback(fit, d, hist):
     b = d[d.case == "model"].set_index(["run", "year"])
     sysc = (b.capex_bn + b.opex_capacity_run_bn)
     rows = []
-    for s in ("early_v12", "ind2040_v12", "ind2045_v12", "late_v12"):
+    for s in ("early_v12", "ind2040_v12", "ind2045_v12", "late_v12", "cp_ind2045_v12"):
+        ref = "ui_current_policies" if s.startswith("cp_") else "ui_v12"   # each independence case vs its own reference
         for y in YEARS:
-            if (s, y) not in sysc.index or ("ui_v12", y) not in sysc.index:
+            if (s, y) not in sysc.index or (ref, y) not in sysc.index:
                 continue
-            prem = sysc[(s, y)] - sysc[("ui_v12", y)]
+            prem = sysc[(s, y)] - sysc[(ref, y)]
             fi = fit[(fit.system == s) & (fit.year == y)]
-            fu = fit[(fit.system == "ui_v12") & (fit.year == y)]
+            fu = fit[(fit.system == ref) & (fit.year == y)]
             if fi.empty or fu.empty:
                 continue
             fi, fu = fi.iloc[0], fu.iloc[0]
-            row = {"system": s, "year": y, "system_cost_bn": sysc[(s, y)], "system_cost_ui_bn": sysc[("ui_v12", y)], "premium_bn": prem}
+            row = {"system": s, "reference": ref, "year": y, "system_cost_bn": sysc[(s, y)], "system_cost_ui_bn": sysc[(ref, y)], "premium_bn": prem}
             for lab, col in (("gas x2", "dC_g_x2_bn"), ("oil x2", "dC_o_x2_bn"), ("biomass x2", "dC_b_x2_bn")):
                 row[f"avoided {lab}"] = fu[col] - fi[col]
             for c in ("v11_gob2", "v11_2022"):
-                a_u = d[(d.run == "ui_v12") & (d.year == y) & (d.case == c)]
+                a_u = d[(d.run == ref) & (d.year == y) & (d.case == c)]
                 a_i = d[(d.run == s) & (d.year == y) & (d.case == c)]
                 if len(a_u) and len(a_i):
-                    row[f"avoided {c}"] = (a_u.opex_bn.iloc[0] - b.at[("ui_v12", y), "opex_bn"]) - (a_i.opex_bn.iloc[0] - b.at[(s, y), "opex_bn"])
+                    row[f"avoided {c}"] = (a_u.opex_bn.iloc[0] - b.at[(ref, y), "opex_bn"]) - (a_i.opex_bn.iloc[0] - b.at[(s, y), "opex_bn"])
             row["avoided gas+oil x2"] = (fu.dC_g_x2_bn + fu.dC_o_x2_bn) - (fi.dC_g_x2_bn + fi.dC_o_x2_bn)
             for e in hist.event:
                 row[f"avoided {e}"] = fu[f"hist_{e}_bn"] - fi[f"hist_{e}_bn"]
