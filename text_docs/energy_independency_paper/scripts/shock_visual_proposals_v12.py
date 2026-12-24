@@ -134,24 +134,51 @@ def xy(sg, so, sb):
     return sg * T["g"] + so * T["o"] + sb * T["b"]
 
 
-fig = plt.figure(figsize=(9.0, 7.0), facecolor="white")
+fig = plt.figure(figsize=(11.0, 7.6), facecolor="white")
 header(fig, "P2  Where the exposure comes from, and how it moves",
        "Each point: the cost of doubling gas, oil and biomass prices, split by fuel (position) and its total, % of the "
        "system cost (size); arrows run 2030 to 2050.\nAll pathways leave the oil corner; independence moves "
        "earlier and ends further from the biomass corner, where the reference's imported biomass takes it.", y=1.03)
-ax = fig.add_axes([0.02, 0.02, 0.96, 0.86])
+ax = fig.add_axes([0.0, 0.0, 1.0, 0.88])
 ax.set_aspect("equal")
 ax.axis("off")
-for f, others in (("g", ("o", "b")), ("o", ("b", "g")), ("b", ("g", "o"))):
-    for v in (0.2, 0.4, 0.6, 0.8):
-        p1, p2 = v * T[f] + (1 - v) * T[others[0]], v * T[f] + (1 - v) * T[others[1]]
-        ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color=GRID, lw=0.8, zorder=1)
-ax.plot([0, 1, 0.5, 0], [0, 0, np.sqrt(3) / 2, 0], color=MUTED, lw=1.0, zorder=1)
-for k, (dx, dy, ha) in {"g": (-0.03, -0.04, "right"), "o": (0.03, -0.04, "left"), "b": (0, 0.03, "center")}.items():
-    ax.text(T[k][0] + dx, T[k][1] + dy, f"{FUEL[k][0]}", color=FUEL[k][1], fontsize=10, fontweight="bold", ha=ha)
-for v in (0.2, 0.4, 0.6, 0.8):                          # share scales on the edges
-    x, y = v * T["o"] + (1 - v) * T["g"]
-    ax.text(x, y - 0.03, f"{v:.0%}", fontsize=6.5, color=FUEL["o"][1], ha="center", va="top")
+# Scales: each fuel is read on its own edge, 100 % at its corner and 0 % at the corner before it; its gridlines (in
+# its colour) run parallel to the edge opposite its corner, so a point's share of the fuel is read where its gridline
+# meets the scale.  Oil: bottom edge, gas corner 0 % -> oil corner 100 %.  Biomass: right edge, oil corner 0 % ->
+# biomass corner 100 %.  Gas: left edge, biomass corner 0 % -> gas corner 100 %.
+THIRD = {"o": "b", "b": "g", "g": "o"}                 # the corner that is not on the scale edge of the fuel
+START = {"o": "g", "b": "o", "g": "b"}                 # the 0 % end of the scale edge of the fuel
+for f in "gob":
+    for v in np.arange(0.1, 1.0, 0.1):
+        p1, p2 = v * T[f] + (1 - v) * T[START[f]], v * T[f] + (1 - v) * T[THIRD[f]]
+        major = abs(v * 10 % 2) < 1e-6
+        ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color=FUEL[f][1], lw=0.7 if major else 0.45,
+                alpha=0.30 if major else 0.14, zorder=1)
+ax.plot([0, 1, 0.5, 0], [0, 0, np.sqrt(3) / 2, 0], color=MUTED, lw=1.1, zorder=1)
+for f in "gob":
+    for v in np.arange(0.0, 1.01, 0.2):
+        P = v * T[f] + (1 - v) * T[START[f]]
+        Q = v * T[f] + (1 - v) * T[THIRD[f]]
+        d = P - Q
+        n_ = np.linalg.norm(d)
+        d = d / n_ if n_ > 1e-9 else (T[START[f]] - T[THIRD[f]]) / np.linalg.norm(T[START[f]] - T[THIRD[f]])
+        ax.plot([P[0], P[0] + 0.022 * d[0]], [P[1], P[1] + 0.022 * d[1]], color=FUEL[f][1], lw=0.9, zorder=2)
+        ax.text(P[0] + 0.05 * d[0], P[1] + 0.05 * d[1], f"{v:.0%}", fontsize=7, color=FUEL[f][1], ha="center",
+                va="center", fontweight="bold" if v in (0.0, 1.0) else "normal")
+SQ = np.sqrt(3) / 2
+for f, (mid, rot, txt) in {"o": ((0.5, -0.115), 0, "oil share  \u2192"),
+                            "b": ((0.86, 0.47), -60, "\u2190  biomass share"),
+                            "g": ((0.14, 0.47), 60, "\u2190  gas share")}.items():
+    ax.text(*mid, txt, rotation=rot, color=FUEL[f][1], fontsize=9, fontweight="bold", ha="center", va="center",
+            rotation_mode="anchor")
+for k, (dx, dy, ha, va) in {"g": (-0.07, -0.02, "right", "top"), "o": (0.07, -0.02, "left", "top"),
+                            "b": (0, 0.07, "center", "bottom")}.items():
+    ax.text(T[k][0] + dx, T[k][1] + dy, f"{FUEL[k][0]} corner", color=FUEL[k][1], fontsize=9, ha=ha, va=va)
+ax.text(0.26, 0.10, "How to read: each fuel has its own scale (same colour),\n100 % at its corner, 0 % on the edge "
+        "opposite it;\nfollow the gridlines of that colour to the scale.", fontsize=7.4, color=INK2, ha="center",
+        va="center", style="italic", zorder=6, bbox=dict(fc="white", ec="none", pad=2.5, alpha=0.92))
+ax.set_xlim(-0.2, 1.62)
+ax.set_ylim(-0.17, 0.98)
 all_paths = [(r, lab, c, ":") for r, lab, c in CONTEXT] + PATHS      # context drawn first, underneath
 from matplotlib.patches import FancyArrowPatch  # noqa: E402
 for r, lab, c, ls in all_paths:
@@ -171,15 +198,20 @@ for r, lab, c, ls in all_paths:
             m = 0.55 * pts[i] + 0.45 * pts[i + 1]
             ax.add_patch(FancyArrowPatch(m - 0.001 * (pts[i + 1] - pts[i]), m + 0.001 * (pts[i + 1] - pts[i]),
                                          arrowstyle="-|>", mutation_scale=9, color=c, lw=0, zorder=z + 2))
-for txt, (px, py), ha in (("2030: all pathways", (0.70, 0.075), "left"),
-                          ("2050: reference and\ncurrent policies", (0.41, 0.745), "right"),
-                          ("2050: independent\npathways", (0.53, 0.64), "left")):
-    ax.text(px, py, txt, fontsize=7.4, color=INK2, ha=ha, va="center", style="italic")
+def _pt(r, y):
+    d = fit.loc[(r, y), ["dC_g_x2_bn", "dC_o_x2_bn", "dC_b_x2_bn"]].clip(lower=0).values
+    return xy(*(d / d.sum()))
+
+
+for (r, y), txt, off in ((("ui_v12", 2030), "2030", (14, -14)), (("ui_v12", 2050), "2050", (-4, 12)),
+                         (("ind2045_v12", 2050), "2050", (12, 4))):
+    ax.annotate(txt, _pt(r, y), xytext=off, textcoords="offset points", fontsize=7.6, color=INK2, style="italic",
+                ha="center", va="center", zorder=7, bbox=dict(fc="white", ec="none", pad=1.2, alpha=0.9))
 h = [Line2D([], [], color=c, ls=ls, lw=1.8, label=lab) for _, lab, c, ls in PATHS]
 h += [Line2D([], [], color=c, lw=0.9, alpha=0.5, label=lab) for _, lab, c in CONTEXT]
 h += [Line2D([], [], ls="none", marker="o", ms=np.sqrt(14 * v), color="#bdbcb7", mec="white",
              label=f"doubling all three prices: {v}% of the system cost") for v in (5, 15, 30)]
-ax.legend(handles=h, loc="upper left", frameon=False, fontsize=7.8, bbox_to_anchor=(-0.02, 1.0), labelspacing=1.0)
+ax.legend(handles=h, loc="upper right", frameon=False, fontsize=7.8, bbox_to_anchor=(1.0, 0.98), labelspacing=1.0)
 save(fig, "P2_exposure_trajectory_triangle", pdf)
 
 # ---------------------------------------------------------------- P2b exposure stack per pathway
