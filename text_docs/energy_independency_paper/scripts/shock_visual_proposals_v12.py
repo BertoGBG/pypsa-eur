@@ -266,13 +266,21 @@ save(fig, "P3_stress_curves_gas", pdf)
 
 # ---------------------------------------------------------------- P4 history replayed
 events = list(hist.event)
+
+
+def hist_cost(r, y, e):
+    """Cost of a historical shock, bn EUR: the solved 2022 shock where available (the fit misses the fuel switching of
+    the current-policy system in 2045), else the fitted surface."""
+    if e.startswith("2022") and not np.isnan(fit.loc[(r, y), "v11_2022_actual_bn"]):
+        return fit.loc[(r, y), "v11_2022_actual_bn"]
+    return fit.loc[(r, y), f"hist_{e}_bn"]
 fig, axes = plt.subplots(1, 4, figsize=(12.5, 3.9), sharey=True, facecolor="white")
 header(fig, "P4  If history repeated: every past shock on every pathway",
        "Extra system cost of each historical shock (real 2025 increments of gas and oil, fitted surface), % of the annual "
-       "system cost. Darker = more exposed.", y=1.10)
+       "system cost; 2022: solved. Darker = more exposed.", y=1.10)
 vmax = 36
 for ax, (r, lab, c, ls) in zip(axes, PATHS):
-    M = np.array([[100 * fit.loc[(r, y), f"hist_{e}_bn"] / sysc[(r, y)] for y in YEARS] for e in events])
+    M = np.array([[100 * hist_cost(r, y, e) / sysc[(r, y)] for y in YEARS] for e in events])
     ax.imshow(M, cmap="Blues", vmin=0, vmax=vmax, aspect="auto")
     for i in range(len(events)):
         for j in range(len(YEARS)):
@@ -292,11 +300,11 @@ save(fig, "P4_history_replayed_heatmap", pdf)
 # ---------------------------------------------------------------- P4b benefit: avoided cost against the reference
 fig, axes = plt.subplots(1, 3, figsize=(11.0, 3.9), sharey=True, facecolor="white")
 header(fig, "P4b  What each pathway saves when history repeats",
-       "Shock cost of the reference minus that of the pathway, bn EUR per shock year (fitted surface). Blue: the pathway "
-       "loses less than the reference; red: more.", y=1.10)
+       "Shock cost of the reference minus that of the pathway, bn EUR per shock year (fitted surface; 2022: solved). Blue: "
+       "the pathway loses less than the reference; red: more.", y=1.10)
 lim = 70
 for ax, (r, lab, c, ls) in zip(axes, PATHS[1:]):
-    M = np.array([[fit.loc[("ui_v12", y), f"hist_{e}_bn"] - fit.loc[(r, y), f"hist_{e}_bn"] for y in YEARS] for e in events])
+    M = np.array([[hist_cost("ui_v12", y, e) - hist_cost(r, y, e) for y in YEARS] for e in events])
     ax.imshow(M, cmap="RdBu", vmin=-lim, vmax=lim, aspect="auto")
     for i in range(len(events)):
         for j in range(len(YEARS)):
