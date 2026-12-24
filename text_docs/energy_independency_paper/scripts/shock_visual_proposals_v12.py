@@ -63,7 +63,12 @@ def style(ax, grid="y"):
     ax.set_axisbelow(True)
 
 
+PAPER = os.environ.get("PAPER") == "1"     # paper mode: no review header (title and message go in the caption)
+
+
 def header(fig, title, message, y=0.995):
+    if PAPER:
+        return
     fig.text(0.01, y, title, fontsize=12, fontweight="bold", color=INK, va="top", ha="left")
     fig.text(0.01, y - 0.045, message, fontsize=9, color=INK2, va="top", ha="left")
 
@@ -361,6 +366,58 @@ ax.legend(handles=h, frameon=False, fontsize=7.8, loc="upper left")
 ax.set_xlim(-0.6, len(Y5) - 0.4)
 fig.tight_layout()
 save(fig, "P5_payback_shocks_per_decade", pdf)
+
+# ---------------------------------------------------------------- P6 calm year vs shock year, against current policies
+summ = pd.read_csv("data/v12/summary_v12.csv").pivot_table(index="year", columns="run", values="system_cost_bn")
+P6 = [("ui_v12", "Unlimited imports (reference)", "#2a78d6"), ("early_v12", "Independent by 2036", "#008300"),
+      ("ind2040_v12", "Independent by 2040", "#8c564b"), ("ind2045_v12", "Independent by 2045", "#e69f00")]
+Y6 = [2035, 2040, 2045, 2050]
+CP = "ui_current_policies"
+
+
+def total(r, y, case):
+    base = summ.loc[y, r]
+    if case == "calm":
+        return base
+    if case == "hormuz":
+        return base + fit.loc[(r, y), "hist_2026 Hormuz_bn"]
+    return base + fit.loc[(r, y), "v11_2022_actual_bn"]
+
+
+fig, ax = plt.subplots(figsize=(10.5, 4.6), facecolor="white")
+header(fig, "P6  Cheaper than current policies in calm years and in shock years",
+       "Annual system cost minus that of current policies, bn EUR, in a calm year (open circle), a year with a Hormuz-type "
+       "shock (small diamond) and with a 2022-type shock (filled triangle), each system hit by the same shock.\nBelow zero: "
+       "cheaper than current policies. 2022-type shock solved, Hormuz-type fitted.", y=1.12)
+w = 0.18
+for k, (r, lab, c) in enumerate(P6):
+    for j, y in enumerate(Y6):
+        x = j + (k - 1.5) * w
+        v = {case: total(r, y, case) - total(CP, y, case) for case in ("calm", "hormuz", "2022")}
+        ax.plot([x, x], [v["calm"], v["2022"]], color=c, lw=1.6, alpha=0.8, zorder=2)
+        ax.scatter([x], [v["calm"]], s=46, facecolor="white", edgecolor=c, lw=1.6, zorder=4)
+        ax.scatter([x], [v["hormuz"]], s=26, marker="D", color=c, edgecolor="white", lw=0.6, zorder=4)
+        ax.scatter([x], [v["2022"]], s=60, marker="^" if v["2022"] >= v["calm"] else "v", color=c, edgecolor="white",
+                   lw=0.6, zorder=5)
+        if r == "ind2045_v12" or (r == "early_v12" and y == 2035):
+            ax.annotate(f"{v['2022']:+.0f}", (x, v["2022"]), xytext=(9, 0), textcoords="offset points", fontsize=7,
+                        color=c, va="center", fontweight="bold")
+ax.axhline(0, color=INK, lw=1.0, zorder=1)
+ax.text(len(Y6) - 0.55, 3, "current policies", fontsize=7.6, color=INK, ha="right", va="bottom")
+ax.axhspan(-200, 0, color="#eef5ea", zorder=0)
+ax.text(-0.45, -95, "cheaper than current policies", fontsize=7.6, color="#4f7a3a", style="italic", va="center")
+ax.set_xticks(range(len(Y6)), Y6)
+ax.set_xlim(-0.5, len(Y6) - 0.5)
+ax.set_ylim(-105, 110)
+ax.set_ylabel("bn EUR per year, relative to current policies")
+style(ax)
+h = [Line2D([], [], color=c, lw=1.6, marker="o", mfc="white", mec=c, ms=6, label=lab) for _, lab, c in P6]
+h += [Line2D([], [], ls="none", marker="o", mfc="white", mec=INK2, ms=6, label="calm year"),
+      Line2D([], [], ls="none", marker="D", color=INK2, ms=4.5, label="Hormuz-type shock year"),
+      Line2D([], [], ls="none", marker="^", color=INK2, ms=7, label="2022-type shock year")]
+fig.legend(handles=h, loc="lower center", ncol=4, frameon=False, fontsize=7.8, bbox_to_anchor=(0.5, -0.12))
+fig.tight_layout(rect=(0, 0.04, 1, 1))
+save(fig, "P6_calm_vs_shock_year", pdf)
 
 pdf.close()
 print("wrote", OUT)

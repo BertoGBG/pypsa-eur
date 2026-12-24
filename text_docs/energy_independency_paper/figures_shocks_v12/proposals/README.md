@@ -14,6 +14,7 @@ All in one file for review: `shock_visual_proposals.pdf`. Pathways and colours a
 | `P3_stress_curves_gas.png` | Cost grows with the size of the gas shock, less without imports; history (2021, 2022, Hormuz) marked | curves of extra cost vs gas price increase, per year; extrapolated part faded |
 | `P4_history_replayed_heatmap.png` | If history repeated: every past shock on every pathway | heatmap: shock x year, % of system cost, per pathway |
 | `P4b_history_benefit_heatmap.png` | What each pathway saves (or loses) against the reference when history repeats | diverging heatmap, bn EUR per shock year: blue = less exposed, red = more |
+| `P6_calm_vs_shock_year.png` | Independence by 2045 is cheaper than current policies in calm and in shock years; the reference loses its lead in shock years | annual cost minus current policies in a calm, Hormuz-type and 2022-type year (used as Fig. 3 of the v13 draft) |
 | `P5_payback_shocks_per_decade.png` | How often a 2022-type shock would have to recur to repay independence, against 1.2 per decade in history | bars, log scale, shocks per decade to break even |
 
 ## My recommendation for Figure 3
@@ -34,3 +35,7 @@ All in one file for review: `shock_visual_proposals.pdf`. Pathways and colours a
 - P5 leaves out the years in which independence costs less than 5 bn EUR (2030: the cap barely binds), where a
   break-even frequency is not meaningful.
 - Values are whole-supply (European production priced at the shocked price), the main metric of the paper.
+
+## Used in the v13 draft (24 Dec 2026)
+
+Fig. 3 = P6, Fig. 4 = P2b, Fig. 5 = P4b (rendered without headers: `PAPER=1 python3 scripts/shock_visual_proposals_v12.py <dir>`); P0-P5 in Note S16. Fig. 2 of v13: `paper_figures/scripts/plot_v13.py`.
