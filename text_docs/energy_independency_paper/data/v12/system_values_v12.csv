@@ -1574,3 +1574,528 @@ early_v12,Heat supply (buildings and industry),2035,other,0.0,0.0
 early_v12,Heat supply (buildings and industry),2040,other,0.1,0.0
 early_v12,Heat supply (buildings and industry),2045,other,0.3,0.0
 early_v12,Heat supply (buildings and industry),2050,other,15.5,0.0
+ind2045_v12,Electricity generation,2030,wind,1075.2,0.0
+ind2045_v12,Electricity generation,2035,wind,1804.7,0.0
+ind2045_v12,Electricity generation,2040,wind,2481.6,0.0
+ind2045_v12,Electricity generation,2045,wind,2890.9,0.0
+ind2045_v12,Electricity generation,2050,wind,3103.0,0.0
+ind2045_v12,Electricity generation,2030,solar,1158.7,0.0
+ind2045_v12,Electricity generation,2035,solar,1863.9,0.0
+ind2045_v12,Electricity generation,2040,solar,2647.4,0.0
+ind2045_v12,Electricity generation,2045,solar,3052.0,0.0
+ind2045_v12,Electricity generation,2050,solar,3597.7,0.0
+ind2045_v12,Electricity generation,2030,hydro,552.9,0.0
+ind2045_v12,Electricity generation,2035,hydro,552.3,0.0
+ind2045_v12,Electricity generation,2040,hydro,552.9,0.0
+ind2045_v12,Electricity generation,2045,hydro,549.8,0.0
+ind2045_v12,Electricity generation,2050,hydro,551.4,0.0
+ind2045_v12,Electricity generation,2030,nuclear,946.4,0.0
+ind2045_v12,Electricity generation,2035,nuclear,644.4,0.0
+ind2045_v12,Electricity generation,2040,nuclear,546.2,0.0
+ind2045_v12,Electricity generation,2045,nuclear,299.4,0.0
+ind2045_v12,Electricity generation,2050,nuclear,133.7,0.0
+ind2045_v12,Electricity generation,2030,electricity,0.0,0.0
+ind2045_v12,Electricity generation,2035,electricity,0.0,0.0
+ind2045_v12,Electricity generation,2040,electricity,0.0,0.0
+ind2045_v12,Electricity generation,2045,electricity,0.0,0.0
+ind2045_v12,Electricity generation,2050,electricity,0.0,0.0
+ind2045_v12,Electricity generation,2030,hydrogen,0.0,0.0
+ind2045_v12,Electricity generation,2035,hydrogen,0.0,0.0
+ind2045_v12,Electricity generation,2040,hydrogen,0.0,0.0
+ind2045_v12,Electricity generation,2045,hydrogen,0.0,0.0
+ind2045_v12,Electricity generation,2050,hydrogen,0.0,0.0
+ind2045_v12,Electricity generation,2030,fossil gas,111.4,60.1
+ind2045_v12,Electricity generation,2035,fossil gas,104.6,35.1
+ind2045_v12,Electricity generation,2040,fossil gas,41.2,0.0
+ind2045_v12,Electricity generation,2045,fossil gas,29.8,0.0
+ind2045_v12,Electricity generation,2050,fossil gas,21.0,0.0
+ind2045_v12,Electricity generation,2030,biomethane and synthetic methane,5.7,0.0
+ind2045_v12,Electricity generation,2035,biomethane and synthetic methane,5.3,0.0
+ind2045_v12,Electricity generation,2040,biomethane and synthetic methane,6.8,0.0
+ind2045_v12,Electricity generation,2045,biomethane and synthetic methane,7.7,0.0
+ind2045_v12,Electricity generation,2050,biomethane and synthetic methane,7.9,0.0
+ind2045_v12,Electricity generation,2030,fossil oil,0.0,0.0
+ind2045_v12,Electricity generation,2035,fossil oil,0.0,0.0
+ind2045_v12,Electricity generation,2040,fossil oil,0.0,0.0
+ind2045_v12,Electricity generation,2045,fossil oil,0.0,0.0
+ind2045_v12,Electricity generation,2050,fossil oil,0.0,0.0
+ind2045_v12,Electricity generation,2030,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Electricity generation,2035,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Electricity generation,2040,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Electricity generation,2045,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Electricity generation,2050,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Electricity generation,2030,methanol,0.0,0.0
+ind2045_v12,Electricity generation,2035,methanol,0.0,0.0
+ind2045_v12,Electricity generation,2040,methanol,0.0,0.0
+ind2045_v12,Electricity generation,2045,methanol,0.0,0.0
+ind2045_v12,Electricity generation,2050,methanol,0.0,0.0
+ind2045_v12,Electricity generation,2030,hard coal,146.8,75.9
+ind2045_v12,Electricity generation,2035,hard coal,0.4,0.0
+ind2045_v12,Electricity generation,2040,hard coal,1.5,0.0
+ind2045_v12,Electricity generation,2045,hard coal,1.9,0.0
+ind2045_v12,Electricity generation,2050,hard coal,0.0,0.0
+ind2045_v12,Electricity generation,2030,lignite,118.0,0.0
+ind2045_v12,Electricity generation,2035,lignite,0.0,0.0
+ind2045_v12,Electricity generation,2040,lignite,0.0,0.0
+ind2045_v12,Electricity generation,2045,lignite,0.9,0.0
+ind2045_v12,Electricity generation,2050,lignite,0.0,0.0
+ind2045_v12,Electricity generation,2030,solid biomass and biogas,65.9,0.1
+ind2045_v12,Electricity generation,2035,solid biomass and biogas,98.2,4.9
+ind2045_v12,Electricity generation,2040,solid biomass and biogas,110.1,11.0
+ind2045_v12,Electricity generation,2045,solid biomass and biogas,80.5,0.0
+ind2045_v12,Electricity generation,2050,solid biomass and biogas,59.8,0.0
+ind2045_v12,Electricity generation,2030,other,8.1,0.0
+ind2045_v12,Electricity generation,2035,other,8.1,0.0
+ind2045_v12,Electricity generation,2040,other,8.1,0.0
+ind2045_v12,Electricity generation,2045,other,8.1,0.0
+ind2045_v12,Electricity generation,2050,other,8.1,0.0
+ind2045_v12,Steel,2030,wind,0.0,0.0
+ind2045_v12,Steel,2035,wind,0.0,0.0
+ind2045_v12,Steel,2040,wind,0.0,0.0
+ind2045_v12,Steel,2045,wind,0.0,0.0
+ind2045_v12,Steel,2050,wind,0.0,0.0
+ind2045_v12,Steel,2030,solar,0.0,0.0
+ind2045_v12,Steel,2035,solar,0.0,0.0
+ind2045_v12,Steel,2040,solar,0.0,0.0
+ind2045_v12,Steel,2045,solar,0.0,0.0
+ind2045_v12,Steel,2050,solar,0.0,0.0
+ind2045_v12,Steel,2030,hydro,0.0,0.0
+ind2045_v12,Steel,2035,hydro,0.0,0.0
+ind2045_v12,Steel,2040,hydro,0.0,0.0
+ind2045_v12,Steel,2045,hydro,0.0,0.0
+ind2045_v12,Steel,2050,hydro,0.0,0.0
+ind2045_v12,Steel,2030,nuclear,0.0,0.0
+ind2045_v12,Steel,2035,nuclear,0.0,0.0
+ind2045_v12,Steel,2040,nuclear,0.0,0.0
+ind2045_v12,Steel,2045,nuclear,0.0,0.0
+ind2045_v12,Steel,2050,nuclear,0.0,0.0
+ind2045_v12,Steel,2030,electricity,0.0,0.0
+ind2045_v12,Steel,2035,electricity,6.7,0.1
+ind2045_v12,Steel,2040,electricity,42.6,0.1
+ind2045_v12,Steel,2045,electricity,32.5,0.0
+ind2045_v12,Steel,2050,electricity,66.8,0.0
+ind2045_v12,Steel,2030,hydrogen,0.0,0.0
+ind2045_v12,Steel,2035,hydrogen,8.1,0.0
+ind2045_v12,Steel,2040,hydrogen,49.8,0.0
+ind2045_v12,Steel,2045,hydrogen,39.8,0.0
+ind2045_v12,Steel,2050,hydrogen,84.0,0.0
+ind2045_v12,Steel,2030,fossil gas,0.0,0.0
+ind2045_v12,Steel,2035,fossil gas,0.3,0.1
+ind2045_v12,Steel,2040,fossil gas,4.4,0.0
+ind2045_v12,Steel,2045,fossil gas,1.2,0.0
+ind2045_v12,Steel,2050,fossil gas,0.0,0.0
+ind2045_v12,Steel,2030,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Steel,2035,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Steel,2040,biomethane and synthetic methane,0.7,0.0
+ind2045_v12,Steel,2045,biomethane and synthetic methane,0.3,0.0
+ind2045_v12,Steel,2050,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Steel,2030,fossil oil,0.0,0.0
+ind2045_v12,Steel,2035,fossil oil,0.0,0.0
+ind2045_v12,Steel,2040,fossil oil,0.0,0.0
+ind2045_v12,Steel,2045,fossil oil,0.0,0.0
+ind2045_v12,Steel,2050,fossil oil,0.0,0.0
+ind2045_v12,Steel,2030,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Steel,2035,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Steel,2040,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Steel,2045,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Steel,2050,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Steel,2030,methanol,0.0,0.0
+ind2045_v12,Steel,2035,methanol,0.0,0.0
+ind2045_v12,Steel,2040,methanol,0.0,0.0
+ind2045_v12,Steel,2045,methanol,0.0,0.0
+ind2045_v12,Steel,2050,methanol,0.0,0.0
+ind2045_v12,Steel,2030,hard coal,361.7,186.9
+ind2045_v12,Steel,2035,hard coal,304.2,0.0
+ind2045_v12,Steel,2040,hard coal,153.1,0.0
+ind2045_v12,Steel,2045,hard coal,149.2,0.0
+ind2045_v12,Steel,2050,hard coal,3.6,0.0
+ind2045_v12,Steel,2030,lignite,0.0,0.0
+ind2045_v12,Steel,2035,lignite,0.0,0.0
+ind2045_v12,Steel,2040,lignite,0.0,0.0
+ind2045_v12,Steel,2045,lignite,0.0,0.0
+ind2045_v12,Steel,2050,lignite,0.0,0.0
+ind2045_v12,Steel,2030,solid biomass and biogas,0.0,0.0
+ind2045_v12,Steel,2035,solid biomass and biogas,0.0,0.0
+ind2045_v12,Steel,2040,solid biomass and biogas,0.0,0.0
+ind2045_v12,Steel,2045,solid biomass and biogas,0.0,0.0
+ind2045_v12,Steel,2050,solid biomass and biogas,0.0,0.0
+ind2045_v12,Steel,2030,other,0.0,0.0
+ind2045_v12,Steel,2035,other,0.0,0.0
+ind2045_v12,Steel,2040,other,0.0,0.0
+ind2045_v12,Steel,2045,other,0.0,0.0
+ind2045_v12,Steel,2050,other,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,wind,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,wind,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,wind,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,wind,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,wind,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,solar,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,solar,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,solar,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,solar,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,solar,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,hydro,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,hydro,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,hydro,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,hydro,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,hydro,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,nuclear,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,nuclear,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,nuclear,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,nuclear,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,nuclear,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,electricity,1010.3,32.8
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,electricity,1169.0,9.2
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,electricity,1324.5,2.3
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,electricity,1415.4,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,electricity,1492.9,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,hydrogen,68.7,32.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,hydrogen,68.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,hydrogen,68.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,hydrogen,68.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,hydrogen,68.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil gas,149.5,80.7
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil gas,61.3,20.6
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil gas,36.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil gas,25.8,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil gas,14.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,biomethane and synthetic methane,7.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,biomethane and synthetic methane,3.1,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,biomethane and synthetic methane,6.1,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,biomethane and synthetic methane,6.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,biomethane and synthetic methane,5.5,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,fossil oil,465.7,320.9
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,fossil oil,372.3,252.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,fossil oil,220.2,97.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,fossil oil,114.2,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,fossil oil,46.8,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,synthetic and biogenic liquids,1.4,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,synthetic and biogenic liquids,61.4,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,synthetic and biogenic liquids,100.7,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,synthetic and biogenic liquids,108.3,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,methanol,5.9,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,methanol,5.9,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,methanol,5.9,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,methanol,5.9,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,methanol,5.9,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,hard coal,12.4,6.4
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,hard coal,8.6,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,hard coal,4.8,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,hard coal,2.4,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,hard coal,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,lignite,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,lignite,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,lignite,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,lignite,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,lignite,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,solid biomass and biogas,123.5,0.1
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,solid biomass and biogas,214.4,10.8
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,solid biomass and biogas,220.5,22.1
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,solid biomass and biogas,221.8,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,solid biomass and biogas,224.6,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2030,other,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2035,other,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2040,other,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2045,other,0.0,0.0
+ind2045_v12,"Other industrial processes (cement, ammonia, chemicals)",2050,other,0.0,0.0
+ind2045_v12,Land transport,2030,wind,0.0,0.0
+ind2045_v12,Land transport,2035,wind,0.0,0.0
+ind2045_v12,Land transport,2040,wind,0.0,0.0
+ind2045_v12,Land transport,2045,wind,0.0,0.0
+ind2045_v12,Land transport,2050,wind,0.0,0.0
+ind2045_v12,Land transport,2030,solar,0.0,0.0
+ind2045_v12,Land transport,2035,solar,0.0,0.0
+ind2045_v12,Land transport,2040,solar,0.0,0.0
+ind2045_v12,Land transport,2045,solar,0.0,0.0
+ind2045_v12,Land transport,2050,solar,0.0,0.0
+ind2045_v12,Land transport,2030,hydro,0.0,0.0
+ind2045_v12,Land transport,2035,hydro,0.0,0.0
+ind2045_v12,Land transport,2040,hydro,0.0,0.0
+ind2045_v12,Land transport,2045,hydro,0.0,0.0
+ind2045_v12,Land transport,2050,hydro,0.0,0.0
+ind2045_v12,Land transport,2030,nuclear,0.0,0.0
+ind2045_v12,Land transport,2035,nuclear,0.0,0.0
+ind2045_v12,Land transport,2040,nuclear,0.0,0.0
+ind2045_v12,Land transport,2045,nuclear,0.0,0.0
+ind2045_v12,Land transport,2050,nuclear,0.0,0.0
+ind2045_v12,Land transport,2030,electricity,287.7,9.3
+ind2045_v12,Land transport,2035,electricity,554.6,4.4
+ind2045_v12,Land transport,2040,electricity,929.2,1.6
+ind2045_v12,Land transport,2045,electricity,1124.0,0.0
+ind2045_v12,Land transport,2050,electricity,1124.0,0.0
+ind2045_v12,Land transport,2030,hydrogen,0.0,0.0
+ind2045_v12,Land transport,2035,hydrogen,0.0,0.0
+ind2045_v12,Land transport,2040,hydrogen,0.0,0.0
+ind2045_v12,Land transport,2045,hydrogen,0.0,0.0
+ind2045_v12,Land transport,2050,hydrogen,0.0,0.0
+ind2045_v12,Land transport,2030,fossil gas,0.0,0.0
+ind2045_v12,Land transport,2035,fossil gas,0.0,0.0
+ind2045_v12,Land transport,2040,fossil gas,0.0,0.0
+ind2045_v12,Land transport,2045,fossil gas,0.0,0.0
+ind2045_v12,Land transport,2050,fossil gas,0.0,0.0
+ind2045_v12,Land transport,2030,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Land transport,2035,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Land transport,2040,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Land transport,2045,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Land transport,2050,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Land transport,2030,fossil oil,2426.4,1671.7
+ind2045_v12,Land transport,2035,fossil oil,1645.8,1113.9
+ind2045_v12,Land transport,2040,fossil oil,442.3,194.8
+ind2045_v12,Land transport,2045,fossil oil,0.0,0.0
+ind2045_v12,Land transport,2050,fossil oil,0.0,0.0
+ind2045_v12,Land transport,2030,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Land transport,2035,synthetic and biogenic liquids,6.2,0.0
+ind2045_v12,Land transport,2040,synthetic and biogenic liquids,123.3,0.0
+ind2045_v12,Land transport,2045,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Land transport,2050,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Land transport,2030,methanol,0.0,0.0
+ind2045_v12,Land transport,2035,methanol,0.0,0.0
+ind2045_v12,Land transport,2040,methanol,0.0,0.0
+ind2045_v12,Land transport,2045,methanol,0.0,0.0
+ind2045_v12,Land transport,2050,methanol,0.0,0.0
+ind2045_v12,Land transport,2030,hard coal,0.0,0.0
+ind2045_v12,Land transport,2035,hard coal,0.0,0.0
+ind2045_v12,Land transport,2040,hard coal,0.0,0.0
+ind2045_v12,Land transport,2045,hard coal,0.0,0.0
+ind2045_v12,Land transport,2050,hard coal,0.0,0.0
+ind2045_v12,Land transport,2030,lignite,0.0,0.0
+ind2045_v12,Land transport,2035,lignite,0.0,0.0
+ind2045_v12,Land transport,2040,lignite,0.0,0.0
+ind2045_v12,Land transport,2045,lignite,0.0,0.0
+ind2045_v12,Land transport,2050,lignite,0.0,0.0
+ind2045_v12,Land transport,2030,solid biomass and biogas,0.0,0.0
+ind2045_v12,Land transport,2035,solid biomass and biogas,0.0,0.0
+ind2045_v12,Land transport,2040,solid biomass and biogas,0.0,0.0
+ind2045_v12,Land transport,2045,solid biomass and biogas,0.0,0.0
+ind2045_v12,Land transport,2050,solid biomass and biogas,0.0,0.0
+ind2045_v12,Land transport,2030,other,0.0,0.0
+ind2045_v12,Land transport,2035,other,0.0,0.0
+ind2045_v12,Land transport,2040,other,0.0,0.0
+ind2045_v12,Land transport,2045,other,0.0,0.0
+ind2045_v12,Land transport,2050,other,0.0,0.0
+ind2045_v12,Shipping,2030,wind,0.0,0.0
+ind2045_v12,Shipping,2035,wind,0.0,0.0
+ind2045_v12,Shipping,2040,wind,0.0,0.0
+ind2045_v12,Shipping,2045,wind,0.0,0.0
+ind2045_v12,Shipping,2050,wind,0.0,0.0
+ind2045_v12,Shipping,2030,solar,0.0,0.0
+ind2045_v12,Shipping,2035,solar,0.0,0.0
+ind2045_v12,Shipping,2040,solar,0.0,0.0
+ind2045_v12,Shipping,2045,solar,0.0,0.0
+ind2045_v12,Shipping,2050,solar,0.0,0.0
+ind2045_v12,Shipping,2030,hydro,0.0,0.0
+ind2045_v12,Shipping,2035,hydro,0.0,0.0
+ind2045_v12,Shipping,2040,hydro,0.0,0.0
+ind2045_v12,Shipping,2045,hydro,0.0,0.0
+ind2045_v12,Shipping,2050,hydro,0.0,0.0
+ind2045_v12,Shipping,2030,nuclear,0.0,0.0
+ind2045_v12,Shipping,2035,nuclear,0.0,0.0
+ind2045_v12,Shipping,2040,nuclear,0.0,0.0
+ind2045_v12,Shipping,2045,nuclear,0.0,0.0
+ind2045_v12,Shipping,2050,nuclear,0.0,0.0
+ind2045_v12,Shipping,2030,electricity,17.4,0.6
+ind2045_v12,Shipping,2035,electricity,17.4,0.1
+ind2045_v12,Shipping,2040,electricity,17.4,0.0
+ind2045_v12,Shipping,2045,electricity,17.4,0.0
+ind2045_v12,Shipping,2050,electricity,13.3,0.0
+ind2045_v12,Shipping,2030,hydrogen,0.0,0.0
+ind2045_v12,Shipping,2035,hydrogen,0.0,0.0
+ind2045_v12,Shipping,2040,hydrogen,0.0,0.0
+ind2045_v12,Shipping,2045,hydrogen,0.0,0.0
+ind2045_v12,Shipping,2050,hydrogen,0.0,0.0
+ind2045_v12,Shipping,2030,fossil gas,459.5,248.0
+ind2045_v12,Shipping,2035,fossil gas,460.2,154.4
+ind2045_v12,Shipping,2040,fossil gas,414.8,0.0
+ind2045_v12,Shipping,2045,fossil gas,384.2,0.0
+ind2045_v12,Shipping,2050,fossil gas,267.9,0.0
+ind2045_v12,Shipping,2030,biomethane and synthetic methane,23.7,0.0
+ind2045_v12,Shipping,2035,biomethane and synthetic methane,23.2,0.0
+ind2045_v12,Shipping,2040,biomethane and synthetic methane,68.5,0.0
+ind2045_v12,Shipping,2045,biomethane and synthetic methane,99.0,0.0
+ind2045_v12,Shipping,2050,biomethane and synthetic methane,100.4,0.0
+ind2045_v12,Shipping,2030,fossil oil,0.0,0.0
+ind2045_v12,Shipping,2035,fossil oil,0.0,0.0
+ind2045_v12,Shipping,2040,fossil oil,0.0,0.0
+ind2045_v12,Shipping,2045,fossil oil,0.0,0.0
+ind2045_v12,Shipping,2050,fossil oil,0.0,0.0
+ind2045_v12,Shipping,2030,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Shipping,2035,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Shipping,2040,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Shipping,2045,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Shipping,2050,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Shipping,2030,methanol,0.2,0.0
+ind2045_v12,Shipping,2035,methanol,0.0,0.0
+ind2045_v12,Shipping,2040,methanol,0.1,0.0
+ind2045_v12,Shipping,2045,methanol,0.1,0.0
+ind2045_v12,Shipping,2050,methanol,109.2,0.0
+ind2045_v12,Shipping,2030,hard coal,0.0,0.0
+ind2045_v12,Shipping,2035,hard coal,0.0,0.0
+ind2045_v12,Shipping,2040,hard coal,0.0,0.0
+ind2045_v12,Shipping,2045,hard coal,0.0,0.0
+ind2045_v12,Shipping,2050,hard coal,0.0,0.0
+ind2045_v12,Shipping,2030,lignite,0.0,0.0
+ind2045_v12,Shipping,2035,lignite,0.0,0.0
+ind2045_v12,Shipping,2040,lignite,0.0,0.0
+ind2045_v12,Shipping,2045,lignite,0.0,0.0
+ind2045_v12,Shipping,2050,lignite,0.0,0.0
+ind2045_v12,Shipping,2030,solid biomass and biogas,0.0,0.0
+ind2045_v12,Shipping,2035,solid biomass and biogas,0.0,0.0
+ind2045_v12,Shipping,2040,solid biomass and biogas,0.0,0.0
+ind2045_v12,Shipping,2045,solid biomass and biogas,0.0,0.0
+ind2045_v12,Shipping,2050,solid biomass and biogas,0.0,0.0
+ind2045_v12,Shipping,2030,other,0.0,0.0
+ind2045_v12,Shipping,2035,other,0.0,0.0
+ind2045_v12,Shipping,2040,other,0.0,0.0
+ind2045_v12,Shipping,2045,other,0.0,0.0
+ind2045_v12,Shipping,2050,other,0.0,0.0
+ind2045_v12,Aviation,2030,wind,0.0,0.0
+ind2045_v12,Aviation,2035,wind,0.0,0.0
+ind2045_v12,Aviation,2040,wind,0.0,0.0
+ind2045_v12,Aviation,2045,wind,0.0,0.0
+ind2045_v12,Aviation,2050,wind,0.0,0.0
+ind2045_v12,Aviation,2030,solar,0.0,0.0
+ind2045_v12,Aviation,2035,solar,0.0,0.0
+ind2045_v12,Aviation,2040,solar,0.0,0.0
+ind2045_v12,Aviation,2045,solar,0.0,0.0
+ind2045_v12,Aviation,2050,solar,0.0,0.0
+ind2045_v12,Aviation,2030,hydro,0.0,0.0
+ind2045_v12,Aviation,2035,hydro,0.0,0.0
+ind2045_v12,Aviation,2040,hydro,0.0,0.0
+ind2045_v12,Aviation,2045,hydro,0.0,0.0
+ind2045_v12,Aviation,2050,hydro,0.0,0.0
+ind2045_v12,Aviation,2030,nuclear,0.0,0.0
+ind2045_v12,Aviation,2035,nuclear,0.0,0.0
+ind2045_v12,Aviation,2040,nuclear,0.0,0.0
+ind2045_v12,Aviation,2045,nuclear,0.0,0.0
+ind2045_v12,Aviation,2050,nuclear,0.0,0.0
+ind2045_v12,Aviation,2030,electricity,0.0,0.0
+ind2045_v12,Aviation,2035,electricity,0.0,0.0
+ind2045_v12,Aviation,2040,electricity,0.0,0.0
+ind2045_v12,Aviation,2045,electricity,0.0,0.0
+ind2045_v12,Aviation,2050,electricity,0.0,0.0
+ind2045_v12,Aviation,2030,hydrogen,0.0,0.0
+ind2045_v12,Aviation,2035,hydrogen,0.0,0.0
+ind2045_v12,Aviation,2040,hydrogen,0.0,0.0
+ind2045_v12,Aviation,2045,hydrogen,0.0,0.0
+ind2045_v12,Aviation,2050,hydrogen,0.0,0.0
+ind2045_v12,Aviation,2030,fossil gas,0.0,0.0
+ind2045_v12,Aviation,2035,fossil gas,0.0,0.0
+ind2045_v12,Aviation,2040,fossil gas,0.0,0.0
+ind2045_v12,Aviation,2045,fossil gas,0.0,0.0
+ind2045_v12,Aviation,2050,fossil gas,0.0,0.0
+ind2045_v12,Aviation,2030,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Aviation,2035,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Aviation,2040,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Aviation,2045,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Aviation,2050,biomethane and synthetic methane,0.0,0.0
+ind2045_v12,Aviation,2030,fossil oil,699.0,481.6
+ind2045_v12,Aviation,2035,fossil oil,696.4,471.3
+ind2045_v12,Aviation,2040,fossil oil,546.6,240.7
+ind2045_v12,Aviation,2045,fossil oil,371.5,0.0
+ind2045_v12,Aviation,2050,fossil oil,210.7,0.0
+ind2045_v12,Aviation,2030,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Aviation,2035,synthetic and biogenic liquids,2.6,0.0
+ind2045_v12,Aviation,2040,synthetic and biogenic liquids,152.4,0.0
+ind2045_v12,Aviation,2045,synthetic and biogenic liquids,327.5,0.0
+ind2045_v12,Aviation,2050,synthetic and biogenic liquids,488.3,0.0
+ind2045_v12,Aviation,2030,methanol,0.0,0.0
+ind2045_v12,Aviation,2035,methanol,0.0,0.0
+ind2045_v12,Aviation,2040,methanol,0.0,0.0
+ind2045_v12,Aviation,2045,methanol,0.0,0.0
+ind2045_v12,Aviation,2050,methanol,0.0,0.0
+ind2045_v12,Aviation,2030,hard coal,0.0,0.0
+ind2045_v12,Aviation,2035,hard coal,0.0,0.0
+ind2045_v12,Aviation,2040,hard coal,0.0,0.0
+ind2045_v12,Aviation,2045,hard coal,0.0,0.0
+ind2045_v12,Aviation,2050,hard coal,0.0,0.0
+ind2045_v12,Aviation,2030,lignite,0.0,0.0
+ind2045_v12,Aviation,2035,lignite,0.0,0.0
+ind2045_v12,Aviation,2040,lignite,0.0,0.0
+ind2045_v12,Aviation,2045,lignite,0.0,0.0
+ind2045_v12,Aviation,2050,lignite,0.0,0.0
+ind2045_v12,Aviation,2030,solid biomass and biogas,0.0,0.0
+ind2045_v12,Aviation,2035,solid biomass and biogas,0.0,0.0
+ind2045_v12,Aviation,2040,solid biomass and biogas,0.0,0.0
+ind2045_v12,Aviation,2045,solid biomass and biogas,0.0,0.0
+ind2045_v12,Aviation,2050,solid biomass and biogas,0.0,0.0
+ind2045_v12,Aviation,2030,other,0.0,0.0
+ind2045_v12,Aviation,2035,other,0.0,0.0
+ind2045_v12,Aviation,2040,other,0.0,0.0
+ind2045_v12,Aviation,2045,other,0.0,0.0
+ind2045_v12,Aviation,2050,other,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,wind,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,wind,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,wind,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,wind,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,wind,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,solar,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,solar,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,solar,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,solar,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,solar,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,hydro,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,hydro,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,hydro,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,hydro,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,hydro,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,nuclear,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,nuclear,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,nuclear,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,nuclear,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,nuclear,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,electricity,2362.4,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,electricity,3144.1,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,electricity,3536.7,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,electricity,3543.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,electricity,3602.5,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,hydrogen,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,hydrogen,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,hydrogen,95.7,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,hydrogen,220.4,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,hydrogen,199.6,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,fossil gas,1432.4,773.2
+ind2045_v12,Heat supply (buildings and industry),2035,fossil gas,677.9,227.4
+ind2045_v12,Heat supply (buildings and industry),2040,fossil gas,245.2,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,fossil gas,129.7,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,fossil gas,96.8,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,biomethane and synthetic methane,73.8,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,biomethane and synthetic methane,34.2,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,biomethane and synthetic methane,40.5,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,biomethane and synthetic methane,33.4,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,biomethane and synthetic methane,36.3,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,fossil oil,28.8,19.8
+ind2045_v12,Heat supply (buildings and industry),2035,fossil oil,19.2,13.0
+ind2045_v12,Heat supply (buildings and industry),2040,fossil oil,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,fossil oil,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,fossil oil,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,synthetic and biogenic liquids,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,methanol,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,methanol,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,methanol,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,methanol,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,methanol,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,hard coal,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,hard coal,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,hard coal,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,hard coal,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,hard coal,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,lignite,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,lignite,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,lignite,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,lignite,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,lignite,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,solid biomass and biogas,741.2,0.6
+ind2045_v12,Heat supply (buildings and industry),2035,solid biomass and biogas,720.3,36.2
+ind2045_v12,Heat supply (buildings and industry),2040,solid biomass and biogas,542.1,54.3
+ind2045_v12,Heat supply (buildings and industry),2045,solid biomass and biogas,382.8,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,solid biomass and biogas,267.7,0.0
+ind2045_v12,Heat supply (buildings and industry),2030,other,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2035,other,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2040,other,0.0,0.0
+ind2045_v12,Heat supply (buildings and industry),2045,other,0.1,0.0
+ind2045_v12,Heat supply (buildings and industry),2050,other,16.9,0.0

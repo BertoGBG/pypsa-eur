@@ -22,11 +22,13 @@ FIG2 = [
     ("ui_v12", "Unlimited imports (reference)", "#2a78d6", "-", None),
     ("ui_v12_ltcp", "Unlimited imports, land transport\nat current policies", "#7f7f7f", ":", ".."),
     ("ui_current_policies", "Unlimited imports, current policies", "#17a2b8", "--", "///"),
+    ("ui_current_policies_ep875", "Unlimited imports, current policies,\ncars 87.5 % (EP vote)", "#0e6e7e", "-.", "xxx"),
     ("late_v12", "Independent by 2050", "#b3529f", "-", None),
     ("ind2045_v12", "Independent by 2045", "#e69f00", "-", None),
     ("ind2040_v12", "Independent by 2040", "#8c564b", "-", None),
     ("early_v12", "Independent by 2036", "#008300", "-", None),
     ("cp_ind2045_v12", "Current policies,\nindependent by 2045", "#d4a017", "--", "///"),
+    ("cp_ind2045_v12_ep875", "Current policies, cars 87.5 %,\nindependent by 2045", "#8a6a10", "-.", "xxx"),
 ]
 
 
@@ -41,7 +43,7 @@ def fig_cost(s, out):
     runs = [r for r in FIG2 if r[0] in p]
     cum = (p * 5).sum() / 1e3
     ref = cum["ui_v12"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.8, 3.6), facecolor="white", gridspec_kw={"width_ratios": [1.05, 1.3]})
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 4.0), facecolor="white", gridspec_kw={"width_ratios": [1.05, 1.3]})
     ax = axes[0]
     y = np.arange(len(runs) + 2)
     rows = [(r, lab, col, ls, h) for r, lab, col, ls, h in runs]

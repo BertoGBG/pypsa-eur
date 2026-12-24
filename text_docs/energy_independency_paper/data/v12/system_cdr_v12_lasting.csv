@@ -194,3 +194,68 @@ early_v12,liquids,2035,biomass to liquid,0.0
 early_v12,liquids,2040,biomass to liquid,0.0
 early_v12,liquids,2045,biomass to liquid,0.0
 early_v12,liquids,2050,biomass to liquid,0.0
+ind2045_v12,removal,2030,afforestation,0.0
+ind2045_v12,removal,2035,afforestation,66.7
+ind2045_v12,removal,2040,afforestation,69.9
+ind2045_v12,removal,2045,afforestation,69.9
+ind2045_v12,removal,2050,afforestation,75.7
+ind2045_v12,removal,2030,perennial crops,0.0
+ind2045_v12,removal,2035,perennial crops,9.4
+ind2045_v12,removal,2040,perennial crops,9.8
+ind2045_v12,removal,2045,perennial crops,9.7
+ind2045_v12,removal,2050,perennial crops,14.3
+ind2045_v12,removal,2030,biochar,0.0
+ind2045_v12,removal,2035,biochar,0.0
+ind2045_v12,removal,2040,biochar,0.0
+ind2045_v12,removal,2045,biochar,0.0
+ind2045_v12,removal,2050,biochar,0.0
+ind2045_v12,removal,2030,enhanced rock weathering,0.0
+ind2045_v12,removal,2035,enhanced rock weathering,8.9
+ind2045_v12,removal,2040,enhanced rock weathering,35.7
+ind2045_v12,removal,2045,enhanced rock weathering,0.0
+ind2045_v12,removal,2050,enhanced rock weathering,35.7
+ind2045_v12,storage,2030,fossil fuels,0.0
+ind2045_v12,storage,2035,fossil fuels,5.3
+ind2045_v12,storage,2040,fossil fuels,30.5
+ind2045_v12,storage,2045,fossil fuels,37.7
+ind2045_v12,storage,2050,fossil fuels,3.9
+ind2045_v12,storage,2030,industrial processes,0.0
+ind2045_v12,storage,2035,industrial processes,58.3
+ind2045_v12,storage,2040,industrial processes,99.8
+ind2045_v12,storage,2045,industrial processes,111.2
+ind2045_v12,storage,2050,industrial processes,99.0
+ind2045_v12,storage,2030,biomass (BECCS),0.0
+ind2045_v12,storage,2035,biomass (BECCS),36.4
+ind2045_v12,storage,2040,biomass (BECCS),49.7
+ind2045_v12,storage,2045,biomass (BECCS),60.7
+ind2045_v12,storage,2050,biomass (BECCS),58.9
+ind2045_v12,storage,2030,direct air capture,0.0
+ind2045_v12,storage,2035,direct air capture,0.0
+ind2045_v12,storage,2040,direct air capture,0.0
+ind2045_v12,storage,2045,direct air capture,1.5
+ind2045_v12,storage,2050,direct air capture,88.1
+ind2045_v12,liquids,2030,fossil oil (refined),3684.1
+ind2045_v12,liquids,2035,fossil oil (refined),2792.8
+ind2045_v12,liquids,2040,fossil oil (refined),1248.6
+ind2045_v12,liquids,2045,fossil oil (refined),512.6
+ind2045_v12,liquids,2050,fossil oil (refined),272.7
+ind2045_v12,liquids,2030,electrobiofuels (biomass + H$_2$),0.0
+ind2045_v12,liquids,2035,electrobiofuels (biomass + H$_2$),0.0
+ind2045_v12,liquids,2040,electrobiofuels (biomass + H$_2$),340.0
+ind2045_v12,liquids,2045,electrobiofuels (biomass + H$_2$),451.8
+ind2045_v12,liquids,2050,electrobiofuels (biomass + H$_2$),629.9
+ind2045_v12,liquids,2030,crop-based biofuels,0.0
+ind2045_v12,liquids,2035,crop-based biofuels,0.0
+ind2045_v12,liquids,2040,crop-based biofuels,0.0
+ind2045_v12,liquids,2045,crop-based biofuels,0.0
+ind2045_v12,liquids,2050,crop-based biofuels,0.0
+ind2045_v12,liquids,2030,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ind2045_v12,liquids,2035,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ind2045_v12,liquids,2040,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ind2045_v12,liquids,2045,Fischer-Tropsch (CO$_2$ + H$_2$),0.0
+ind2045_v12,liquids,2050,Fischer-Tropsch (CO$_2$ + H$_2$),1.9
+ind2045_v12,liquids,2030,biomass to liquid,0.0
+ind2045_v12,liquids,2035,biomass to liquid,10.5
+ind2045_v12,liquids,2040,biomass to liquid,8.1
+ind2045_v12,liquids,2045,biomass to liquid,0.0
+ind2045_v12,liquids,2050,biomass to liquid,0.0

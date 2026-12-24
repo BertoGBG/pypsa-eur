@@ -33,7 +33,11 @@ SYS_ALL = {"ui_v12": ("unlimited imports (reference)", "#2a78d6"),
            "late_v12": ("independent from 2050", "#b3529f"), "ind2045_v12": ("independent from 2045", "#e69f00"),
            "ind2040_v12": ("independent from 2040", "#8c564b"), "early_v12": ("independent from 2036", "#008300"),
            "ui_v12_ltcp": ("unlimited imports, land transport at current policies", "#7f7f7f"),
-           "cp_ind2045_v12": ("current policies, independent from 2045", "#d4a017")}
+           "cp_ind2045_v12": ("current policies, independent from 2045", "#d4a017"),
+           # 2026-12-24: car standards as voted by the European Parliament (87.5 % from 2035)
+           "ui_current_policies_ep875": ("unlimited imports, current policies, cars 87.5 %", "#0e6e7e"),
+           "ui_v12_ltcp_ep875": ("unlimited imports, land transport at current policies, cars 87.5 %", "#4d4d4d"),
+           "cp_ind2045_v12_ep875": ("current policies, cars 87.5 %, independent from 2045", "#8a6a10")}
 SYS = dict(SYS_ALL)   # restricted in main() to the systems with dispatch results
 YEARS = [2030, 2035, 2040, 2045, 2050]
 # main payback figure (2026-12-15 storyline): independence by 2036 and by 2045 on the least-cost path, vs the reference
@@ -373,8 +377,9 @@ def payback(fit, d, hist):
     b = d[d.case == "model"].set_index(["run", "year"])
     sysc = (b.capex_bn + b.opex_capacity_run_bn)
     rows = []
-    for s in ("early_v12", "ind2040_v12", "ind2045_v12", "late_v12", "cp_ind2045_v12"):
-        ref = "ui_current_policies" if s.startswith("cp_") else "ui_v12"   # each independence case vs its own reference
+    for s in ("early_v12", "ind2040_v12", "ind2045_v12", "late_v12", "cp_ind2045_v12", "cp_ind2045_v12_ep875"):
+        # each independence case vs its own reference (current policies with the same car standard)
+        ref = ("ui_current_policies" + ("_ep875" if s.endswith("_ep875") else "")) if s.startswith("cp_") else "ui_v12"
         for y in YEARS:
             if (s, y) not in sysc.index or (ref, y) not in sysc.index:
                 continue
