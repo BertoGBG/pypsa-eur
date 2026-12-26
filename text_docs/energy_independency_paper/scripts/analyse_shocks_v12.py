@@ -37,7 +37,12 @@ SYS_ALL = {"ui_v12": ("unlimited imports (reference)", "#2a78d6"),
            # 2026-12-24: car standards as voted by the European Parliament (87.5 % from 2035)
            "ui_current_policies_ep875": ("unlimited imports, current policies, cars 87.5 %", "#0e6e7e"),
            "ui_v12_ltcp_ep875": ("unlimited imports, land transport at current policies, cars 87.5 %", "#4d4d4d"),
-           "cp_ind2045_v12_ep875": ("current policies, cars 87.5 %, independent from 2045", "#8a6a10")}
+           "cp_ind2045_v12_ep875": ("current policies, cars 87.5 %, independent from 2045", "#8a6a10"),
+           # 2026-12-26: without the land-sink (LULUCF) correction of the climate path
+           "lulucfoff_ui_v12": ("unlimited imports, no land-sink correction", "#7fb3e8"),
+           "lulucfoff_ui_current_policies": ("current policies, no land-sink correction", "#8fd3dc"),
+           "lulucfoff_early_v12": ("independent from 2036, no land-sink correction", "#7cc47c"),
+           "lulucfoff_ind2045_v12": ("independent from 2045, no land-sink correction", "#f2c46d")}
 SYS = dict(SYS_ALL)   # restricted in main() to the systems with dispatch results
 YEARS = [2030, 2035, 2040, 2045, 2050]
 # main payback figure (2026-12-15 storyline): independence by 2036 and by 2045 on the least-cost path, vs the reference
@@ -377,9 +382,14 @@ def payback(fit, d, hist):
     b = d[d.case == "model"].set_index(["run", "year"])
     sysc = (b.capex_bn + b.opex_capacity_run_bn)
     rows = []
-    for s in ("early_v12", "ind2040_v12", "ind2045_v12", "late_v12", "cp_ind2045_v12", "cp_ind2045_v12_ep875"):
-        # each independence case vs its own reference (current policies with the same car standard)
-        ref = ("ui_current_policies" + ("_ep875" if s.endswith("_ep875") else "")) if s.startswith("cp_") else "ui_v12"
+    for s in ("early_v12", "ind2040_v12", "ind2045_v12", "late_v12", "cp_ind2045_v12", "cp_ind2045_v12_ep875",
+              "lulucfoff_early_v12", "lulucfoff_ind2045_v12"):
+        # each independence case vs its own reference (current policies with the same car standard; the reference
+        # without the land-sink correction for the cases without it)
+        if s.startswith("lulucfoff_"):
+            ref = "lulucfoff_ui_v12"
+        else:
+            ref = ("ui_current_policies" + ("_ep875" if s.endswith("_ep875") else "")) if s.startswith("cp_") else "ui_v12"
         for y in YEARS:
             if (s, y) not in sysc.index or (ref, y) not in sysc.index:
                 continue
