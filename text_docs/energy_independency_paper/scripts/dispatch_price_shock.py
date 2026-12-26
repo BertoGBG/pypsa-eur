@@ -102,7 +102,17 @@ V11_SPEC = {
     "v11_2022": {"gas": ("+", 126.0), "oil": ("+", 14.0)},
 }
 V11_CASES = list(V11_SPEC)
-for _c in V11_CASES:
+# v14 (2026-12-26): gas-heavy cases, so that gas is solved over the same range as oil (the x4 cases reach about +125
+# EUR/MWh on oil but only about +75 on gas, the model gas price being lower); absolute increments, real 2025 EUR/MWh.
+V14_SPEC = {
+    "v14_g65": {"gas": ("+", 65.0)},
+    "v14_g130": {"gas": ("+", 130.0)},
+    "v14_g130o40": {"gas": ("+", 130.0), "oil": ("+", 40.0)},
+    "v14_g130b2": {"gas": ("+", 130.0), "bio": ("x", 2.0)},
+}
+V14_CASES = list(V14_SPEC)
+SHOCK_SPEC = {**V11_SPEC, **V14_SPEC}
+for _c in V11_CASES + V14_CASES:
     CASES.setdefault(_c, {})
 
 
@@ -261,7 +271,7 @@ def main():
     ap.add_argument("--year", type=int, default=2035)
     ap.add_argument("--out", required=True)
     ap.add_argument("--cases", nargs="*", default=DEFAULT_CASES,
-                    help='case names, "grid" for the 8 gas x oil grid points, "v10" or "v11" for the paper cases')
+                    help='case names, "grid" for the 8 gas x oil grid points, "v10", "v11" or "v14" for the paper cases')
     ap.add_argument("--save-dir", default=None, help="export each solved dispatch network here")
     ap.add_argument("runs", nargs="+")
     a = ap.parse_args()
@@ -271,6 +281,8 @@ def main():
         a.cases = V10_CASES
     elif a.cases == ["v11"]:
         a.cases = V11_CASES
+    elif a.cases == ["v14"]:
+        a.cases = V14_CASES
     opts = solver_options()
     mopts = model_options()
     print("model options", mopts, flush=True)
@@ -292,8 +304,8 @@ def main():
                                     & n.generators.bus.map(n.buses.unit).isin(NO_SLACK_UNITS)]
             n.remove("Generator", sl)
             prices = {}
-            if case in V11_SPEC:
-                apply_v11(n, V11_SPEC[case])
+            if case in SHOCK_SPEC:
+                apply_v11(n, SHOCK_SPEC[case])
             for f in FUELS:
                 g = n.generators.index[n.generators.carrier == f]
                 if f in CASES[case]:

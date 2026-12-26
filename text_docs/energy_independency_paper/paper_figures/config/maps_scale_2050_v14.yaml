@@ -1,0 +1,8 @@
+# Price colour scales for the 2050 balance maps of paper v14 (2026-12-26), fitted to the 2050 prices of the v14 systems
+# (10th-90th percentiles across regions: electricity 36-89 EUR/MWh, hydrogen 56-83 EUR/MWh, stored CO2 129-146 EUR/t;
+# the stored-CO2 map shows the CO2 price minus the price of stored CO2, i.e. the value of storing a tonne)
+plotting:
+  balance_map:
+    AC: {vmin: 30, vmax: 110}
+    H2: {vmin: 55, vmax: 95}
+    co2_stored: {vmin: 110, vmax: 150}
