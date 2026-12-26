@@ -1,7 +1,7 @@
 """
 Check of the v14 2050 balance maps (2026-12-26): recomputes the regional price shown in each map exactly as
 scripts/plot_balance_map.py does (snapshot-weighted mean of the bus marginal price, averaged per location; stored CO2
-minus the CO2-limit dual) and counts the regions outside the colour scale of maps_scale_2050_v14.yaml.
+minus the CO2-limit dual) and counts the regions outside the colour scale of maps_scale_2050_v14.yaml (read).
 Usage (repo root, pixi): python text_docs/energy_independency_paper/cluster/check_map_scales_v14.py run1 run2 ...
 """
 import sys
@@ -11,7 +11,11 @@ import pypsa
 sys.path.insert(0, ".")
 from scripts.co2_budget import co2_limit_name  # noqa: E402
 
-SCALE = {"AC": (30, 110), "H2": (55, 95), "co2 stored": (110, 150)}
+import yaml  # noqa: E402
+
+_bm = yaml.safe_load(open("text_docs/energy_independency_paper/paper_figures/config/maps_scale_2050_v14.yaml"))["plotting"]["balance_map"]
+SCALE = {"AC": (_bm["AC"]["vmin"], _bm["AC"]["vmax"]), "H2": (_bm["H2"]["vmin"], _bm["H2"]["vmax"]),
+         "co2 stored": (_bm["co2_stored"]["vmin"], _bm["co2_stored"]["vmax"])}   # the scales of the maps themselves
 for r in sys.argv[1:]:
     n = pypsa.Network(f"results/{r}/networks/solved_2050.nc")
     w = n.snapshot_weightings.generators

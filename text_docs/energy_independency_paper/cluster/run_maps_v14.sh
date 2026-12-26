@@ -4,7 +4,7 @@
 # cases without the correction (supplement); scales fitted to 2050 (maps_scale_2050_v14.yaml). Plotting only.
 set -o pipefail
 cd /home/albal/workspace/pypsa-eur_AA/pypsa-eur
-export KMP_AFFINITY=disabled
+export KMP_AFFINITY=disabled OMP_NUM_THREADS=1
 P=$HOME/.pixi/bin/pixi
 RUNS="lulucfoff_ui_current_policies ui_current_policies early_v12 ind2045_v12 lulucfoff_early_v12 lulucfoff_ind2045_v12"
 T=""
@@ -16,3 +16,5 @@ mkdir -p text_docs/v12_extract/maps_v14
 for r in $RUNS; do for c in AC H2 co2_stored; do
   cp results/$r/maps/static/balance_map_${c}_2050.pdf text_docs/v12_extract/maps_v14/${r}_2050_${c}.pdf; done; done
 ls text_docs/v12_extract/maps_v14
+# check (2026-12-26): regions outside the scales, computed as in the maps
+$P run python text_docs/energy_independency_paper/cluster/check_map_scales_v14.py $RUNS
