@@ -980,6 +980,301 @@ def add_battery_constraints(n: pypsa.Network) -> None:
     add_charger_ratio_constraints(n, chargers, "Link-charger_ratio")
 
 
+def add_land_transport_share_constraints(n: pypsa.Network) -> None:
+    """
+    Endogenous land transport: the shares of the powertrains of each node add up
+    to one, sum_k p_nom_k / lt_peak_k = 1 over all powertrain links (new and
+    existing vintages) drawing into the node's land-transport bus (see
+    _add_land_transport_endogenous in prepare_sector_network).
+    """
+    if "lt_peak" not in n.links.columns:
+        return
+    pt = n.links[n.links.lt_peak.notna() & (n.links.lt_peak > 0)]
+    if pt.empty:
+        return
+    ext = pt[pt.p_nom_extendable]
+    fixed = (pt.loc[~pt.p_nom_extendable, "p_nom"] / pt.loc[~pt.p_nom_extendable, "lt_peak"]).groupby(
+        pt.loc[~pt.p_nom_extendable, "bus1"]
+    ).sum()
+    p_nom = n.model["Link-p_nom"]
+    for bus, links in ext.groupby("bus1"):
+        lhs = sum(p_nom.loc[name] / links.at[name, "lt_peak"] for name in links.index)
+        rhs = 1.0 - float(fixed.get(bus, 0.0))
+        n.model.add_constraints(lhs == rhs, name=f"Link-lt_share-{bus}")
+    logger.info(f"land transport: powertrain shares add up to one at {ext.bus1.nunique()} nodes")
+
+
+def _first_horizon(n: pypsa.Network, default: int) -> int:
+    """First planning horizon of the run (top-level ``planning_horizons``, or under ``scenario`` in older configs)."""
+    h = n.config.get("planning_horizons") or n.config.get("scenario", {}).get("planning_horizons") or [default]
+    h = h if isinstance(h, list | tuple) else [h]
+    return int(min(int(x) for x in h))
+
+
+def _land_transport_powertrains(n: pypsa.Network) -> pd.DataFrame:
+    """Powertrain links of the endogenous land transport and their current horizon."""
+    if "lt_peak" not in n.links.columns:
+        return pd.DataFrame()
+    pt = n.links[n.links.lt_peak.notna() & (n.links.lt_peak > 0)]
+    return pt
+
+
+def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
+    """
+    Endogenous land transport: the zero-emission share bounds as bounds on the
+    total combustion-vehicle capacity (new link plus existing, possibly retiring
+    cohorts): lt_ice_min <= sum p_nom(ICE) <= lt_ice_max, with the bounds of the
+    current horizon's new ICE link (lt_ice_* = (1 - zero-emission share) x the ICE
+    capacity that would serve the whole demand).
+
+    sector.land_transport_endogenous.zero_emission_share_scope:
+      node   - per node (default);
+      europe - for Europe as a whole, a fleet average: the bounds summed over all
+               nodes, so they are weighted by each node's demand. The first planning
+               horizon keeps the per-node bounds, so that all runs share the base year.
+    """
+    pt = _land_transport_powertrains(n)
+    if pt.empty or "lt_ice_min" not in pt.columns:
+        return
+    ice = pt[pt.carrier == "land transport ICE"]
+    if ice.empty:
+        return
+    current = ice[ice.build_year == ice.build_year.max()]
+    current = current[current.lt_ice_min.notna()]
+    if current.empty:
+        return
+    cfg = n.config["sector"].get("land_transport_endogenous", {})
+    year = int(current.build_year.max())
+    europe = cfg.get("zero_emission_share_scope", "europe") == "europe" and year > _first_horizon(n, year)
+    p_nom = n.model["Link-p_nom"]
+    terms, lo, hi, count = [], 0.0, 0.0, 0
+    for bus, row in current.set_index("bus1").iterrows():
+        links = ice[ice.bus1 == bus]
+        ext = links.index[links.p_nom_extendable]
+        fixed = float(links.loc[~links.p_nom_extendable, "p_nom"].sum())
+        if europe:
+            if not ext.empty:
+                terms.append(p_nom.loc[ext].sum())
+            lo += float(row.lt_ice_min) - fixed
+            hi += float(row.lt_ice_max) - fixed
+            continue
+        if ext.empty:
+            continue
+        lhs = p_nom.loc[ext].sum()
+        n.model.add_constraints(lhs >= float(row.lt_ice_min) - fixed, name=f"Link-lt_ice_min-{bus}")
+        if np.isfinite(row.lt_ice_max):
+            n.model.add_constraints(lhs <= float(row.lt_ice_max) - fixed, name=f"Link-lt_ice_max-{bus}")
+        count += 1
+    if europe:
+        if terms:
+            lhs = sum(terms)
+            n.model.add_constraints(lhs >= lo, name="Link-lt_ice_min-Europe")
+            if np.isfinite(hi):
+                n.model.add_constraints(lhs <= hi, name="Link-lt_ice_max-Europe")
+        logger.info(f"land transport: combustion-vehicle bounds for Europe as a whole ({len(current)} nodes, fleet average)")
+    else:
+        logger.info(f"land transport: combustion-vehicle bounds at {count} nodes")
+
+
+def add_land_transport_sales_constraints(n: pypsa.Network) -> None:
+    """
+    Endogenous land transport: zero-emission share of the vehicles bought in the horizon (battery-electric plus
+    fuel-cell among all new vehicles), for Europe as a whole like the EU CO2 standards (fleet average of new
+    vehicles), weighted by each node's demand:
+
+      sum_i W_i * sum_(k new ZEV) p_nom_k / lt_peak_k  >=  s_min * sum_i W_i * sum_(k new) p_nom_k / lt_peak_k
+      (and <= s_max), W_i = annual fuel use of node i if all its vehicles were ICE (its distance driven).
+
+    sector.land_transport_endogenous.min_zero_emission_sales_share / max_zero_emission_sales_share, per horizon
+    (the share of the sales of the five years up to the horizon). Not applied in the first planning horizon.
+    """
+    cfg = n.config["sector"].get("land_transport_endogenous", {})
+    pt = _land_transport_powertrains(n)
+    if pt.empty:
+        return
+    year = int(pt.build_year.max())
+    if year <= _first_horizon(n, year):
+        return
+    s_min = cfg.get("min_zero_emission_sales_share") or {}
+    s_max = cfg.get("max_zero_emission_sales_share") or {}
+    lo = float(get(s_min, year)) if s_min else 0.0
+    hi = float(get(s_max, year)) if s_max else 1.0
+    if lo <= 0 and hi >= 1:
+        return
+    new = pt[pt.p_nom_extendable & (pt.build_year == year)]
+    if new.empty:
+        return
+    w = n.snapshot_weightings.generators
+    # node weight: annual fuel use of the node's fleet if it were all ICE (else any powertrain of the node)
+    ref = pt[pt.build_year == year]
+    weight = {}
+    for bus, links in ref.groupby("bus1"):
+        k = links.index[links.carrier == "land transport ICE"]
+        k = k[0] if len(k) else links.index[0]
+        prof = n.links_t.p_max_pu[k] if k in n.links_t.p_max_pu.columns else pd.Series(n.links.at[k, "p_max_pu"], index=w.index)
+        weight[bus] = float((prof * w).sum() * n.links.at[k, "lt_peak"])
+    p_nom = n.model["Link-p_nom"]
+    zev = new.carrier.isin(["land transport EV", "land transport fuel cell"])
+    coef = pd.Series({l: weight[new.at[l, "bus1"]] / new.at[l, "lt_peak"] for l in new.index}) / 1e6
+    total = sum(p_nom.loc[l] * coef[l] for l in new.index)
+    zero = sum(p_nom.loc[l] * coef[l] for l in new.index[zev])
+    if lo > 0:
+        n.model.add_constraints(zero - lo * total >= 0, name="Link-lt_sales_zev_min-Europe")
+    if hi < 1:
+        n.model.add_constraints(zero - hi * total <= 0, name="Link-lt_sales_zev_max-Europe")
+    logger.info(f"land transport {year}: zero-emission share of new vehicles in Europe between {lo:.0%} and {hi:.0%}")
+
+
+def add_land_transport_renewal(n: pypsa.Network) -> None:
+    """
+    Endogenous land transport: fleet renewal of the horizon, per node, as shares of
+    the fleet (p_nom / lt_peak; shares set by set_land_transport_retirement):
+
+      new = sum_new p_nom / lt_peak       (vehicles bought in the horizon)
+      gap = 1 - sum_old p_nom_max / lt_peak   (vehicles removed by the backstop lifetime)
+
+    - Cap (vehicle market): new <= max(lt_renew_max_share, gap); never below what the
+      backstop removed, so it cannot make the model infeasible.
+    - Soft maximum age: the overdue cohorts (lt_overdue, free to retire) must retire
+      as far as the cap allows,
+        sum_overdue (p_nom_max - p_nom) / lt_peak >= min(overdue share, max(cap - gap, 0)),
+      the rest drives on into the next horizon. Without a cap all overdue vehicles retire.
+    - Floor (optional, lt_renew_min_share): new >= min(floor, 1 - non-retirable cohorts).
+    """
+    pt = _land_transport_powertrains(n)
+    if pt.empty:
+        return
+    cols = [c for c in ("lt_renew_min_share", "lt_renew_max_share") if c in pt.columns]
+    new = pt[pt[cols].notna().any(axis=1) & pt.p_nom_extendable] if cols else pt.iloc[:0]
+    if new.empty:
+        new = pt[pt.p_nom_extendable & (pt.build_year == pt.build_year.max())]
+    if new.empty:
+        return
+    old = pt.drop(new.index)
+    cap_old = old.p_nom_max.where(old.p_nom_extendable, old.p_nom)
+    existing = (cap_old / old.lt_peak).groupby(old.bus1).sum()
+    fixed_old = old[~old.p_nom_extendable]
+    fixed = (fixed_old.p_nom / fixed_old.lt_peak).groupby(fixed_old.bus1).sum()
+    if "lt_overdue" in old.columns:
+        due = old[(old.lt_overdue == 1) & old.p_nom_extendable]
+    else:
+        due = old.iloc[:0]
+    p_nom = n.model["Link-p_nom"]
+    # soft maximum age (vehicles past it forced out up to the cap): off by default since 2026-12-14, when the
+    # planned renewal (renewal_min) replaced it; vehicles past the maximum age still retire for free
+    soft_max_age = bool(n.config["sector"].get("land_transport_endogenous", {}).get("soft_max_age", False))
+    count = n_due = 0
+    for bus, links in new.groupby("bus1"):
+        lhs = sum(p_nom.loc[name] / links.at[name, "lt_peak"] for name in links.index)
+        gap = max(0.0, 1.0 - float(existing.get(bus, 0.0)))
+        cap = None
+        if "lt_renew_max_share" in links and links.lt_renew_max_share.notna().any():
+            cap = max(float(links.lt_renew_max_share.dropna().iloc[0]), gap)
+            n.model.add_constraints(lhs <= cap, name=f"Link-lt_renew_max-{bus}")
+        if "lt_renew_min_share" in links and links.lt_renew_min_share.notna().any():
+            rhs = min(
+                float(links.lt_renew_min_share.dropna().iloc[0]),
+                max(0.0, 1.0 - float(fixed.get(bus, 0.0))),
+            )
+            n.model.add_constraints(lhs >= rhs, name=f"Link-lt_renew_min-{bus}")
+        d = due[due.bus1 == bus] if soft_max_age else due.iloc[:0]
+        if not d.empty:
+            share_due = float((d.p_nom_max / d.lt_peak).sum())
+            room = share_due if cap is None else max(cap - gap, 0.0)
+            rhs = min(share_due, room)
+            if rhs > 0:
+                kept = sum(p_nom.loc[name] / d.at[name, "lt_peak"] for name in d.index)
+                n.model.add_constraints(share_due - kept >= rhs, name=f"Link-lt_overdue-{bus}")
+                n_due += 1
+        count += 1
+    logger.info(
+        f"land transport: fleet renewal at {count} nodes, overdue vehicles retiring up to the cap at {n_due} nodes"
+    )
+
+
+def add_land_transport_retirement_cost(n: pypsa.Network) -> None:
+    """
+    Endogenous land transport: retiring existing vehicle cohorts costs their residual
+    value, lt_retire_now per MW and year (set by set_land_transport_retirement). Each
+    retirable cohort's capacity p_nom is a variable between 0 and its existing
+    capacity p_nom_max; the retired capacity is a non-negative variable,
+    retired = p_nom_max - p_nom, and lt_retire_now * retired is added to the
+    objective, so that the objective stays the total system cost.
+    """
+    pt = _land_transport_powertrains(n)
+    if pt.empty or "lt_retire_now" not in pt.columns:
+        return
+    ret = pt[pt.lt_retire_now.notna() & pt.p_nom_extendable]
+    if ret.empty:
+        return
+    p_nom = n.model["Link-p_nom"].loc[ret.index]
+    dim = p_nom.dims[0]
+    idx = pd.Index(ret.index, name=dim)
+    retired = n.model.add_variables(lower=0, coords=[idx], name="Link-lt_retired")
+    cap = xr.DataArray(ret.p_nom_max.values, coords={dim: ret.index})
+    n.model.add_constraints(p_nom + retired == cap, name="Link-lt_retired_definition")
+    cost = xr.DataArray(ret.lt_retire_now.values, coords={dim: ret.index})
+    n.model.objective = n.model.objective.expression + (cost * retired).sum()
+    logger.info(f"land transport: retirement cost (residual value) on {len(ret)} cohorts")
+
+
+def add_land_transport_ratio_constraints(n: pypsa.Network) -> None:
+    """
+    Endogenous land transport: EV batteries and chargers with the BEV share.
+
+    - EV battery store (smart charging) and V2G belong to a BEV cohort: each
+      extendable one (the new one of the horizon, or a retirable existing one) is tied
+      to the BEV link of the same EV battery bus and build year,
+      capacity = lt_ratio * p_nom(BEV), as add_EVs sizes them with the electric share;
+      so they retire with their cohort.
+    - Chargers are infrastructure with their own lifetime: per node, the chargers of
+      all build years cover the BEVs of all cohorts,
+      sum p_nom(charger) >= lt_charger_full * sum_BEV p_nom / lt_peak,
+      with lt_charger_full the charger capacity at full BEV share (number of cars x
+      charge rate, as add_EVs). Replacing old BEVs by new ones needs no new chargers.
+    """
+    links = n.links
+    bev = links[(links.carrier == "land transport EV") & links.lt_peak.notna()] if "lt_peak" in links else links.iloc[:0]
+    if bev.empty:
+        return
+    p_nom = n.model["Link-p_nom"]
+    count = 0
+    ext_bev = bev[bev.p_nom_extendable]
+    bev_of = {(b0, by): name for name, b0, by in zip(ext_bev.index, ext_bev.bus0, ext_bev.build_year)}
+    for c, attr, bus_col in (("Link", "p", "bus0"), ("Store", "e", "bus")):
+        df = n.static(c)
+        if "lt_ratio" not in df.columns:
+            continue
+        sel = df.index[df.lt_ratio.notna() & df[f"{attr}_nom_extendable"]]
+        for name in sel:
+            key = (df.at[name, bus_col], df.at[name, "build_year"])
+            if key not in bev_of:
+                continue
+            lhs = n.model[f"{c}-{attr}_nom"].loc[name] - float(df.at[name, "lt_ratio"]) * p_nom.loc[bev_of[key]]
+            n.model.add_constraints(lhs == 0, name=f"{c}-lt_ratio-{name}")
+            count += 1
+    n_ch = 0
+    if "lt_charger_full" in links.columns:
+        ch = links[(links.carrier == "BEV charger") & links.lt_charger_full.notna()]
+        for ev_bus, chs in ch.groupby("bus1"):
+            ext = chs.index[chs.p_nom_extendable]
+            if ext.empty:
+                continue
+            full = float(chs.loc[ext, "lt_charger_full"].iloc[0])
+            b = bev[bev.bus0 == ev_bus]
+            b_ext, b_fix = b[b.p_nom_extendable], b[~b.p_nom_extendable]
+            rhs_fixed = full * float((b_fix.p_nom / b_fix.lt_peak).sum()) - float(chs.loc[~chs.p_nom_extendable, "p_nom"].sum())
+            lhs = p_nom.loc[ext].sum()
+            if not b_ext.empty:
+                lhs = lhs - sum((full / b_ext.at[i, "lt_peak"]) * p_nom.loc[i] for i in b_ext.index)
+            n.model.add_constraints(lhs >= rhs_fixed, name=f"Link-lt_chargers-{ev_bus}")
+            n_ch += 1
+    logger.info(
+        f"land transport: {count} EV battery and V2G capacities tied to their BEV cohort; "
+        f"chargers cover the BEV fleet at {n_ch} nodes"
+    )
+
+
 def add_lossy_bidirectional_link_constraints(n: pypsa.Network) -> None:
     if not n.links.p_nom_extendable.any() or not any(n.links.get("reversed", [])):
         return
@@ -1220,6 +1515,12 @@ def extra_functionality(
     add_TES_energy_to_power_ratio_constraints(n)
     add_TES_charger_ratio_constraints(n)
     add_battery_constraints(n)
+    add_land_transport_share_constraints(n)
+    add_land_transport_ratio_constraints(n)
+    add_land_transport_ice_constraints(n)
+    add_land_transport_sales_constraints(n)
+    add_land_transport_renewal(n)
+    add_land_transport_retirement_cost(n)
     add_lossy_bidirectional_link_constraints(n)
     add_pipe_retrofit_constraint(n)
     if n._multi_invest:

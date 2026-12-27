@@ -29,6 +29,7 @@ import xarray as xr
 from scripts._helpers import (
     get,
     get_snapshots,
+    set_land_transport_retirement,
 )
 from scripts.add_electricity import flatten
 from scripts.add_existing_baseyear import add_build_year_to_new_assets
@@ -114,11 +115,19 @@ def add_brownfield(
                 ],
             )
 
+        # endogenous land transport: vehicle cohorts and their chargers, EV batteries
+        # and V2G are carried over at any size (a small node's cohort would otherwise
+        # vanish from the fleet and be replaced by new vehicles); only zeros are dropped
+        lt = pd.Series(False, index=c.static.index)
+        for col in ("lt_peak", "lt_ratio", "lt_charger_full"):
+            if col in c.static.columns:
+                lt |= c.static[col].notna()
+        threshold = pd.Series(capacity_threshold, index=c.static.index).where(~lt, 1e-6)
         n_p.remove(
             c.name,
             c.static.index[
                 (c.static[f"{attr}_nom_extendable"] & ~c.static.index.isin(chp_heat))
-                & (c.static[f"{attr}_nom_opt"] < capacity_threshold)
+                & (c.static[f"{attr}_nom_opt"] < threshold)
             ],
         )
 
@@ -484,6 +493,10 @@ def main(
         h2_retrofit=params.sector["H2_retrofit"],
         h2_retrofit_capacity_per_ch4=params.sector["H2_retrofit_capacity_per_CH4"],
         capacity_threshold=params.existing_capacities["threshold_capacity"],
+    )
+    # endogenous land transport: existing cohorts may retire early, market cap of the horizon
+    set_land_transport_retirement(
+        n, current_horizon, horizons[horizons.index(current_horizon) - 1]
     )
     update_transmission_limit(
         n, get(params.electricity["transmission_limit"], current_horizon)

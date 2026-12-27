@@ -374,6 +374,101 @@ class _SolidBiomassImportConfig(BaseModel):
     )
 
 
+class _LandTransportEndogenousConfig(BaseModel):
+    """Configuration for `sector.land_transport_endogenous` settings."""
+
+    enable: bool = Field(
+        False,
+        description="Endogenous land transport: the model chooses the shares of battery-electric, fuel-cell and combustion vehicles, fixed in every snapshot, instead of the exogenous land_transport_*_share. Vehicles carry no cost (combustion is the reference); BEV and FCEV carry their charging and refuelling infrastructure.",
+    )
+    electric: bool = Field(True, description="Allow battery-electric vehicles.")
+    fuel_cell: bool = Field(True, description="Allow fuel-cell vehicles.")
+    ice: bool = Field(True, description="Allow combustion vehicles.")
+    max_zero_emission_share: float | dict[int, float] = Field(
+        default_factory=lambda: {2020: 0, 2025: 0.05, 2030: 1, 2035: 1, 2040: 1, 2045: 1, 2050: 1},
+        description="Upper bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (policy or fleet bound; the retirement limit between horizons applies in addition).",
+    )
+    min_zero_emission_share: float | dict[int, float] = Field(
+        default_factory=lambda: {2020: 0, 2025: 0.05, 2030: 0, 2035: 0, 2040: 0, 2045: 0, 2050: 0},
+        description="Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum).",
+    )
+    zero_emission_share_scope: Literal["node", "europe"] = Field(
+        "europe",
+        description="Where min_zero_emission_share and max_zero_emission_share apply: per node, or for Europe as a whole (a fleet average, weighted by each node's demand; the first planning horizon keeps the per-node bounds so that all runs share the base year).",
+    )
+    min_zero_emission_sales_share: dict[int, float] = Field(
+        default_factory=lambda: {2030: 0.42, 2035: 0.82, 2040: 1.0, 2045: 1.0, 2050: 1.0},
+        description="Minimum share of battery-electric plus fuel-cell vehicles among the vehicles bought in each horizon (the sales of the five years up to it), for Europe as a whole and weighted by demand: the EU CO2 standards for cars and vans (Regulation (EU) 2023/851), -55 % in 2030 (about 55 % zero-emission sales, 15 % in 2024, so 42 % on average in 2026-2030) and -100 % from 2035 (82 % in 2031-2035). Not applied in the first planning horizon.",
+    )
+    max_zero_emission_sales_share: dict[int, float] = Field(
+        default_factory=lambda: {2030: 1.0, 2035: 1.0, 2040: 1.0, 2045: 1.0, 2050: 1.0},
+        description="Maximum share of zero-emission vehicles among the vehicles bought in each horizon, Europe-wide; equal to the minimum it pins the sales to a path (e.g. the market following the standards exactly).",
+    )
+    vehicle_lifetime: float = Field(
+        20,
+        description="Maximum vehicle age (years), for the existing fleet and new vehicles of every powertrain: vehicles leave the fleet at this age (link lifetime); in the base year the existing vehicles at or beyond it are replaced by the base year's new vehicles. EV batteries and V2G retire with their vehicles.",
+    )
+    min_retirement_age: float = Field(
+        0,
+        description="Optional youngest age (years) at which a vehicle may be retired before vehicle_lifetime. 0 (default): any age, at its residual value, so the oldest vehicles are retired first.",
+    )
+    max_age_extension: float = Field(
+        0,
+        description="Years a vehicle may drive beyond vehicle_lifetime (soft maximum age, with soft_max_age). 0 (default): vehicles leave at vehicle_lifetime.",
+    )
+    renewal_min: float = Field(
+        0,
+        description="Optional planned fleet renewal per year, share of the fleet. 0 (default): no planned renewal; the renewal follows from the retirement ages.",
+    )
+    renewal_max: float = Field(
+        0.067,
+        description="Maximum fleet renewal per year, share of each region's fleet (capacity of the vehicle market): 6.7 %/yr, about 20 million new cars a year for the about 300 million cars of the model countries, about a quarter above the highest observed share of new cars in the car fleet (5.5 %/yr in 2013-2024, about 16 million; Eurostat road_eqr_carpda, road_eqs_carage). Never below the vehicles reaching vehicle_lifetime. 0 disables it.",
+    )
+    soft_max_age: bool = Field(
+        False,
+        description="Force the vehicles past vehicle_lifetime to retire as far as renewal_max allows (soft maximum age). Off by default: the planned renewal (renewal_min) sets the turnover; vehicles past the maximum age retire for free.",
+    )
+    early_retirement: bool = Field(
+        True,
+        description="Allow existing vehicles below the maximum age to retire early, paying early_retirement_cost (vehicles at or beyond the maximum age always retire for free).",
+    )
+    early_retirement_cost: str | float = Field(
+        "residual_value",
+        description="Cost of retiring a vehicle early: 'residual_value' is its purchase value (technology-data investment of its powertrain) depreciated linearly to zero at residual_value_life years of age, so the oldest vehicles are retired first; a number is a fixed value per retired vehicle (e.g. a scrappage incentive). Spread over the years of the horizon.",
+    )
+    residual_value_life: float = Field(
+        20,
+        description="Age (years) at which a vehicle has no residual value (linear depreciation), equal to vehicle_lifetime: every vehicle retired before it leaves the fleet costs its residual value (a scrappage incentive).",
+    )
+    car_ages_file: str = Field(
+        "data/existing_infrastructure/car_ages.csv",
+        description="CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv; default: ACEA, Vehicles on European roads, 2024); empty: uniform ages over the vehicle lifetime.",
+    )
+    charging_infrastructure_cost: float = Field(
+        74.0,
+        description="Annualised cost of the charging infrastructure incl. O&M, currency per MWh/yr of BEV electricity, charged to the BEV charger (bottom-up from the siting and power mix of chargers, NOW 2024, Agora 2022, ICCT 2025; 74 at a 30-year charger lifetime and 7 %).",
+    )
+    charger_lifetime: float = Field(
+        30,
+        description="Charger lifetime (years) if technology-data has no 'Charging infrastructure slow (purely) battery electric vehicles passenger cars' row (technology-data: 30). Chargers are sized for the BEVs of all cohorts together, so replacing BEVs reuses them.",
+    )
+    fcev_vehicle_premium: bool = Field(
+        True,
+        description="Charge fuel-cell vehicles the difference of their annualised cost to combustion vehicles from technology-data (passenger cars).",
+    )
+    h2_station_capex: float = Field(
+        2000.0, description="Hydrogen refuelling station investment, currency per kg/day of capacity."
+    )
+    h2_station_lifetime: float = Field(30, description="Hydrogen refuelling station lifetime (years); 30 as the technology-data refuelling rows.")
+    h2_station_maintenance: float = Field(
+        0.3, description="Hydrogen refuelling station maintenance, currency per kg dispensed."
+    )
+    h2_station_electricity: float = Field(
+        0.09, description="Electricity use of hydrogen refuelling (compression, cooling), MWh_el per MWh_H2."
+    )
+    discount_rate: float = Field(0.07, description="Discount rate for the refuelling station and the vehicle annuities.")
+
+
 class _CorridorConfig(BaseModel):
     """Configuration for the candidate corridors of one carrier."""
 
@@ -698,6 +793,11 @@ class SectorConfig(BaseModel):
             2050: 0,
         },
         description="The share of vehicles that uses internal combustion engines (ICE) in a given year. What is not EV or FCEV is oil-fuelled ICE.",
+    )
+
+    land_transport_endogenous: _LandTransportEndogenousConfig = Field(
+        default_factory=_LandTransportEndogenousConfig,
+        description="Endogenous choice of land-transport powertrains (see `_LandTransportEndogenousConfig`).",
     )
 
     transport_electric_efficiency: float = Field(

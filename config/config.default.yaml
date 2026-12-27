@@ -846,6 +846,58 @@ sector:
     2040: 0.3
     2045: 0.15
     2050: 0
+  land_transport_endogenous:
+    enable: false
+    electric: true
+    fuel_cell: true
+    ice: true
+    max_zero_emission_share:
+      2020: 0
+      2025: 0.05
+      2030: 1
+      2035: 1
+      2040: 1
+      2045: 1
+      2050: 1
+    min_zero_emission_share:
+      2020: 0
+      2025: 0.05
+      2030: 0
+      2035: 0
+      2040: 0
+      2045: 0
+      2050: 0
+    zero_emission_share_scope: europe
+    min_zero_emission_sales_share:
+      2030: 0.42
+      2035: 0.82
+      2040: 1.0
+      2045: 1.0
+      2050: 1.0
+    max_zero_emission_sales_share:
+      2030: 1.0
+      2035: 1.0
+      2040: 1.0
+      2045: 1.0
+      2050: 1.0
+    vehicle_lifetime: 20
+    min_retirement_age: 0
+    max_age_extension: 0
+    renewal_min: 0
+    renewal_max: 0.067
+    soft_max_age: false
+    early_retirement: true
+    early_retirement_cost: residual_value
+    residual_value_life: 20
+    car_ages_file: data/existing_infrastructure/car_ages.csv
+    charging_infrastructure_cost: 74.0
+    charger_lifetime: 30
+    fcev_vehicle_premium: true
+    h2_station_capex: 2000.0
+    h2_station_lifetime: 30
+    h2_station_maintenance: 0.3
+    h2_station_electricity: 0.09
+    discount_rate: 0.07
   transport_electric_efficiency: 53.19
   transport_fuel_cell_efficiency: 30.003
   transport_ice_efficiency: 16.0712
