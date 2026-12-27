@@ -9,7 +9,7 @@ P=$HOME/.pixi/bin/pixi
 RUNS="lulucfoff_ui_current_policies ui_current_policies early_v12 ind2045_v12 lulucfoff_early_v12 lulucfoff_ind2045_v12"
 T=""
 for r in $RUNS; do for c in AC H2 co2_stored; do T="$T results/$r/maps/static/balance_map_${c}_2050.pdf"; done; done
-$P run snakemake $T --cores 8 --allowed-rules plot_balance_map --forcerun plot_balance_map --nolock --rerun-incomplete \
+$P run snakemake $T --cores ${SLURM_CPUS_PER_TASK:-8} --allowed-rules plot_balance_map --forcerun plot_balance_map --nolock --rerun-incomplete \
   --configfile config/config.ei_base.yaml config/config.weekend_batch_50_1095seg.yaml config/test_ei/v11.yaml \
   text_docs/energy_independency_paper/paper_figures/config/maps_scale_2050_v14.yaml
 mkdir -p text_docs/v12_extract/maps_v14
