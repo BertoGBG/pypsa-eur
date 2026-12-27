@@ -558,6 +558,34 @@ for start in ("  \\begin{tabular}{lrrrrrrr}\n    \\toprule\n    Scenario & 2025"
     wrap(start)
 s = "\\sloppy\n" + s
 s = "% Supplement of paper v14 (2026-12-27), written by make_supplement_v14.py (model repository) from supplemental_body.tex;\n% edit the generator, not this file.\n" + s
+# ---------------------------------------------------------------- new structure (Parts I-IV, Notes S1-S10)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from supplement_v14_structure import restructure  # noqa: E402
+
+icn = pd.read_csv(f"{D}/industry_energy_cost_v14_nocredit.csv")
+icn = icn[(icn.category != "internal") & ~icn.category.str.startswith("memo")]
+IC = icn.groupby(["product", "run", "year"]).EUR_per_unit.sum()
+ic = lambda prod, r, y: f"{IC[(prod, r, y)]:,.0f}"
+M4 = ["lulucfoff_ui_current_policies", "ui_current_policies", "early_v12", "ind2045_v12"]
+rng = lambda prod, y, runs=M4: f"{min(IC[(prod, r, y)] for r in runs):,.0f}--{max(IC[(prod, r, y)] for r in runs):,.0f}"
+industry_text = (
+    r"""\mainfig{fig:prices}{}{4} gives the binding constraints, the prices of energy and the levelised production cost of
+ammonia, steel and cement of the four systems; the costs follow the fuel each product depends on and the price of fossil
+carbon it pays. Ammonia follows hydrogen: in 2035 independence by 2036 raises it to """ + ic("ammonia", "early_v12", 2035) +
+    r"""~EUR/t, against """ + rng("ammonia", 2035, M4[:2] + M4[3:]) + r"""~EUR/t in the other systems, and by 2050 all four are at """ +
+    rng("ammonia", 2050) + r"""~EUR/t. Steel follows the price of fossil carbon on coal: it costs least where coal pays no \co{}
+price, """ + ic("steel", "early_v12", 2035) + r"""~EUR/t with independence by 2036 in 2035, when the import cap binds instead of
+the \co{} limit, and most under current policies without the correction in 2035, """ + ic("steel", "lulucfoff_ui_current_policies", 2035) +
+    r"""~EUR/t, when the like-for-like constraint adds its price to coal; by 2050 it costs """ + rng("steel", 2050) +
+    r"""~EUR/t in every system. Cement pays for the process \co{} of its kilns: """ + ic("cement", "ui_current_policies", 2040) +
+    r"""~EUR/t in 2040 under current policies with the correction, where the \co{} price peaks at 456~EUR/t, against """ +
+    f"{min(IC[('cement', r, 2040)] for r in M4 if r != 'ui_current_policies'):,.0f}--{max(IC[('cement', r, 2040)] for r in M4 if r != 'ui_current_policies'):,.0f}" +
+    r"""~EUR/t in the other systems; in 2050 it is cheapest under current policies without the correction, """ +
+    ic("cement", "lulucfoff_ui_current_policies", 2050) + r"""~EUR/t, and dearest in the independent systems, """ +
+    f"{min(IC[('cement', r, 2050)] for r in ('early_v12', 'ind2045_v12')):,.0f}--{max(IC[('cement', r, 2050)] for r in ('early_v12', 'ind2045_v12')):,.0f}" +
+    r"""~EUR/t, where the price of fossil \co{} is highest.""")
+s = restructure(s, {"cp_ind_vs_cp": f"{cum['cp_ind2045_v12'] - cum['lulucfoff_ui_current_policies']:.2f}",
+                    "industry_text": industry_text})
 open(os.path.join(P, "supplemental_body_v14.tex"), "w").write(s)
 print("wrote supplemental_body_v14.tex", len(s.splitlines()), "lines")
 print(f"S10 check: 2022 fit error from 2035 max {e22[late].max():.2f} bn ({100 * r22[late].max():.2f}%), 2030 max {100 * r22[~late].max():.2f}%; gob4 {100 * g4.max():.2f}%; g130 {100 * g130.max():.2f}%; eig max {fm.H_max_eigenvalue.max():.2e}")
