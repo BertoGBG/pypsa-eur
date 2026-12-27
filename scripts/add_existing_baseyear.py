@@ -1120,7 +1120,10 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
         shares.index = ice
     else:
         shares = pd.DataFrame(1.0 / len(years), index=ice, columns=years)
-    group = {y: min(baseyear - 5 * ((baseyear - y) // 5), baseyear - 1) for y in shares.columns}
+    group = {
+        y: min(baseyear - 5 * ((baseyear - y) // 5), baseyear - 1)
+        for y in shares.columns
+    }
     grouped = shares.T.groupby(group).sum().T
     for build_year in grouped.columns:
         if build_year + lifetime <= baseyear:
@@ -1147,7 +1150,17 @@ def add_existing_land_transport(n: pypsa.Network, baseyear: int, options: dict) 
             lifetime=link_lifetime,
             **dyn,
         )
-        for col in ("lt_peak", "lt_lifetime", "lt_max_age", "lt_min_age", "lt_renew_min", "lt_renew_max", "lt_price", "lt_value_life", "lt_retire_value"):
+        for col in (
+            "lt_peak",
+            "lt_lifetime",
+            "lt_max_age",
+            "lt_min_age",
+            "lt_renew_min",
+            "lt_renew_max",
+            "lt_price",
+            "lt_value_life",
+            "lt_retire_value",
+        ):
             if col in links.columns:
                 n.links.loc[names, col] = links.loc[ice, col].values
     retired = grouped.columns[grouped.columns + lifetime <= baseyear]

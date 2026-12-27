@@ -993,20 +993,31 @@ def add_land_transport_share_constraints(n: pypsa.Network) -> None:
     if pt.empty:
         return
     ext = pt[pt.p_nom_extendable]
-    fixed = (pt.loc[~pt.p_nom_extendable, "p_nom"] / pt.loc[~pt.p_nom_extendable, "lt_peak"]).groupby(
-        pt.loc[~pt.p_nom_extendable, "bus1"]
-    ).sum()
+    fixed = (
+        (
+            pt.loc[~pt.p_nom_extendable, "p_nom"]
+            / pt.loc[~pt.p_nom_extendable, "lt_peak"]
+        )
+        .groupby(pt.loc[~pt.p_nom_extendable, "bus1"])
+        .sum()
+    )
     p_nom = n.model["Link-p_nom"]
     for bus, links in ext.groupby("bus1"):
-        lhs = sum(p_nom.loc[name] / links.at[name, "lt_peak"] for name in links.index)
+        lhs = _lt_weighted_sum(p_nom, 1.0 / links.lt_peak)
         rhs = 1.0 - float(fixed.get(bus, 0.0))
         n.model.add_constraints(lhs == rhs, name=f"Link-lt_share-{bus}")
-    logger.info(f"land transport: powertrain shares add up to one at {ext.bus1.nunique()} nodes")
+    logger.info(
+        f"land transport: powertrain shares add up to one at {ext.bus1.nunique()} nodes"
+    )
 
 
 def _first_horizon(n: pypsa.Network, default: int) -> int:
     """First planning horizon of the run (top-level ``planning_horizons``, or under ``scenario`` in older configs)."""
-    h = n.config.get("planning_horizons") or n.config.get("scenario", {}).get("planning_horizons") or [default]
+    h = (
+        n.config.get("planning_horizons")
+        or n.config.get("scenario", {}).get("planning_horizons")
+        or [default]
+    )
     h = h if isinstance(h, list | tuple) else [h]
     return int(min(int(x) for x in h))
 
@@ -1017,6 +1028,20 @@ def _land_transport_powertrains(n: pypsa.Network) -> pd.DataFrame:
         return pd.DataFrame()
     pt = n.links[n.links.lt_peak.notna() & (n.links.lt_peak > 0)]
     return pt
+
+
+def _lt_weighted_sum(
+    var: linopy.Variable, weights: pd.Series
+) -> linopy.LinearExpression:
+    """
+    sum_k weights_k * var_k as one vectorised expression (a Python sum of scalar selections leaves
+    conflicting coordinates, an error under linopy's v1 semantics).
+    """
+    dim = var.dims[0]
+    w = xr.DataArray(
+        weights.to_numpy(dtype=float), coords={dim: weights.index.to_numpy()}, dims=dim
+    )
+    return (var.loc[weights.index] * w).sum()
 
 
 def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
@@ -1045,7 +1070,9 @@ def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
         return
     cfg = n.config["sector"].get("land_transport_endogenous", {})
     year = int(current.build_year.max())
-    europe = cfg.get("zero_emission_share_scope", "europe") == "europe" and year > _first_horizon(n, year)
+    europe = cfg.get(
+        "zero_emission_share_scope", "europe"
+    ) == "europe" and year > _first_horizon(n, year)
     p_nom = n.model["Link-p_nom"]
     terms, lo, hi, count = [], 0.0, 0.0, 0
     for bus, row in current.set_index("bus1").iterrows():
@@ -1061,9 +1088,13 @@ def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
         if ext.empty:
             continue
         lhs = p_nom.loc[ext].sum()
-        n.model.add_constraints(lhs >= float(row.lt_ice_min) - fixed, name=f"Link-lt_ice_min-{bus}")
+        n.model.add_constraints(
+            lhs >= float(row.lt_ice_min) - fixed, name=f"Link-lt_ice_min-{bus}"
+        )
         if np.isfinite(row.lt_ice_max):
-            n.model.add_constraints(lhs <= float(row.lt_ice_max) - fixed, name=f"Link-lt_ice_max-{bus}")
+            n.model.add_constraints(
+                lhs <= float(row.lt_ice_max) - fixed, name=f"Link-lt_ice_max-{bus}"
+            )
         count += 1
     if europe:
         if terms:
@@ -1071,7 +1102,9 @@ def add_land_transport_ice_constraints(n: pypsa.Network) -> None:
             n.model.add_constraints(lhs >= lo, name="Link-lt_ice_min-Europe")
             if np.isfinite(hi):
                 n.model.add_constraints(lhs <= hi, name="Link-lt_ice_max-Europe")
-        logger.info(f"land transport: combustion-vehicle bounds for Europe as a whole ({len(current)} nodes, fleet average)")
+        logger.info(
+            f"land transport: combustion-vehicle bounds for Europe as a whole ({len(current)} nodes, fleet average)"
+        )
     else:
         logger.info(f"land transport: combustion-vehicle bounds at {count} nodes")
 
@@ -1111,18 +1144,33 @@ def add_land_transport_sales_constraints(n: pypsa.Network) -> None:
     for bus, links in ref.groupby("bus1"):
         k = links.index[links.carrier == "land transport ICE"]
         k = k[0] if len(k) else links.index[0]
-        prof = n.links_t.p_max_pu[k] if k in n.links_t.p_max_pu.columns else pd.Series(n.links.at[k, "p_max_pu"], index=w.index)
+        prof = (
+            n.links_t.p_max_pu[k]
+            if k in n.links_t.p_max_pu.columns
+            else pd.Series(n.links.at[k, "p_max_pu"], index=w.index)
+        )
         weight[bus] = float((prof * w).sum() * n.links.at[k, "lt_peak"])
     p_nom = n.model["Link-p_nom"]
     zev = new.carrier.isin(["land transport EV", "land transport fuel cell"])
-    coef = pd.Series({l: weight[new.at[l, "bus1"]] / new.at[l, "lt_peak"] for l in new.index}) / 1e6
-    total = sum(p_nom.loc[l] * coef[l] for l in new.index)
-    zero = sum(p_nom.loc[l] * coef[l] for l in new.index[zev])
+    coef = (
+        pd.Series(
+            {k: weight[new.at[k, "bus1"]] / new.at[k, "lt_peak"] for k in new.index}
+        )
+        / 1e6
+    )
+    total = _lt_weighted_sum(p_nom, coef)
+    zero = _lt_weighted_sum(p_nom, coef[zev]) if zev.any() else 0
     if lo > 0:
-        n.model.add_constraints(zero - lo * total >= 0, name="Link-lt_sales_zev_min-Europe")
+        n.model.add_constraints(
+            zero - lo * total >= 0, name="Link-lt_sales_zev_min-Europe"
+        )
     if hi < 1:
-        n.model.add_constraints(zero - hi * total <= 0, name="Link-lt_sales_zev_max-Europe")
-    logger.info(f"land transport {year}: zero-emission share of new vehicles in Europe between {lo:.0%} and {hi:.0%}")
+        n.model.add_constraints(
+            zero - hi * total <= 0, name="Link-lt_sales_zev_max-Europe"
+        )
+    logger.info(
+        f"land transport {year}: zero-emission share of new vehicles in Europe between {lo:.0%} and {hi:.0%}"
+    )
 
 
 def add_land_transport_renewal(n: pypsa.Network) -> None:
@@ -1145,7 +1193,9 @@ def add_land_transport_renewal(n: pypsa.Network) -> None:
     if pt.empty:
         return
     cols = [c for c in ("lt_renew_min_share", "lt_renew_max_share") if c in pt.columns]
-    new = pt[pt[cols].notna().any(axis=1) & pt.p_nom_extendable] if cols else pt.iloc[:0]
+    new = (
+        pt[pt[cols].notna().any(axis=1) & pt.p_nom_extendable] if cols else pt.iloc[:0]
+    )
     if new.empty:
         new = pt[pt.p_nom_extendable & (pt.build_year == pt.build_year.max())]
     if new.empty:
@@ -1162,10 +1212,14 @@ def add_land_transport_renewal(n: pypsa.Network) -> None:
     p_nom = n.model["Link-p_nom"]
     # soft maximum age (vehicles past it forced out up to the cap): off by default since 2026-12-14, when the
     # planned renewal (renewal_min) replaced it; vehicles past the maximum age still retire for free
-    soft_max_age = bool(n.config["sector"].get("land_transport_endogenous", {}).get("soft_max_age", False))
+    soft_max_age = bool(
+        n.config["sector"]
+        .get("land_transport_endogenous", {})
+        .get("soft_max_age", False)
+    )
     count = n_due = 0
     for bus, links in new.groupby("bus1"):
-        lhs = sum(p_nom.loc[name] / links.at[name, "lt_peak"] for name in links.index)
+        lhs = _lt_weighted_sum(p_nom, 1.0 / links.lt_peak)
         gap = max(0.0, 1.0 - float(existing.get(bus, 0.0)))
         cap = None
         if "lt_renew_max_share" in links and links.lt_renew_max_share.notna().any():
@@ -1183,8 +1237,10 @@ def add_land_transport_renewal(n: pypsa.Network) -> None:
             room = share_due if cap is None else max(cap - gap, 0.0)
             rhs = min(share_due, room)
             if rhs > 0:
-                kept = sum(p_nom.loc[name] / d.at[name, "lt_peak"] for name in d.index)
-                n.model.add_constraints(share_due - kept >= rhs, name=f"Link-lt_overdue-{bus}")
+                kept = _lt_weighted_sum(p_nom, 1.0 / d.lt_peak)
+                n.model.add_constraints(
+                    share_due - kept >= rhs, name=f"Link-lt_overdue-{bus}"
+                )
                 n_due += 1
         count += 1
     logger.info(
@@ -1215,7 +1271,9 @@ def add_land_transport_retirement_cost(n: pypsa.Network) -> None:
     n.model.add_constraints(p_nom + retired == cap, name="Link-lt_retired_definition")
     cost = xr.DataArray(ret.lt_retire_now.values, coords={dim: ret.index})
     n.model.objective = n.model.objective.expression + (cost * retired).sum()
-    logger.info(f"land transport: retirement cost (residual value) on {len(ret)} cohorts")
+    logger.info(
+        f"land transport: retirement cost (residual value) on {len(ret)} cohorts"
+    )
 
 
 def add_land_transport_ratio_constraints(n: pypsa.Network) -> None:
@@ -1234,25 +1292,47 @@ def add_land_transport_ratio_constraints(n: pypsa.Network) -> None:
       charge rate, as add_EVs). Replacing old BEVs by new ones needs no new chargers.
     """
     links = n.links
-    bev = links[(links.carrier == "land transport EV") & links.lt_peak.notna()] if "lt_peak" in links else links.iloc[:0]
+    bev = (
+        links[(links.carrier == "land transport EV") & links.lt_peak.notna()]
+        if "lt_peak" in links
+        else links.iloc[:0]
+    )
     if bev.empty:
         return
     p_nom = n.model["Link-p_nom"]
     count = 0
     ext_bev = bev[bev.p_nom_extendable]
-    bev_of = {(b0, by): name for name, b0, by in zip(ext_bev.index, ext_bev.bus0, ext_bev.build_year)}
+    bev_of = {
+        (b0, by): name
+        for name, b0, by in zip(ext_bev.index, ext_bev.bus0, ext_bev.build_year)
+    }
     for c, attr, bus_col in (("Link", "p", "bus0"), ("Store", "e", "bus")):
         df = n.static(c)
         if "lt_ratio" not in df.columns:
             continue
         sel = df.index[df.lt_ratio.notna() & df[f"{attr}_nom_extendable"]]
-        for name in sel:
-            key = (df.at[name, bus_col], df.at[name, "build_year"])
-            if key not in bev_of:
-                continue
-            lhs = n.model[f"{c}-{attr}_nom"].loc[name] - float(df.at[name, "lt_ratio"]) * p_nom.loc[bev_of[key]]
-            n.model.add_constraints(lhs == 0, name=f"{c}-lt_ratio-{name}")
-            count += 1
+        tied = [
+            name
+            for name in sel
+            if (df.at[name, bus_col], df.at[name, "build_year"]) in bev_of
+        ]
+        if not tied:
+            continue
+        cohort = [
+            bev_of[(df.at[name, bus_col], df.at[name, "build_year"])] for name in tied
+        ]
+        ratio = xr.DataArray(
+            df.loc[tied, "lt_ratio"].to_numpy(dtype=float),
+            coords={p_nom.dims[0]: cohort},
+            dims=p_nom.dims[0],
+        )
+        lhs = (
+            n.model[f"{c}-{attr}_nom"]
+            .loc[tied]
+            .sub(p_nom.loc[cohort] * ratio, join="override")
+        )
+        n.model.add_constraints(lhs == 0, name=f"{c}-lt_ratio")
+        count += len(tied)
     n_ch = 0
     if "lt_charger_full" in links.columns:
         ch = links[(links.carrier == "BEV charger") & links.lt_charger_full.notna()]
@@ -1263,10 +1343,12 @@ def add_land_transport_ratio_constraints(n: pypsa.Network) -> None:
             full = float(chs.loc[ext, "lt_charger_full"].iloc[0])
             b = bev[bev.bus0 == ev_bus]
             b_ext, b_fix = b[b.p_nom_extendable], b[~b.p_nom_extendable]
-            rhs_fixed = full * float((b_fix.p_nom / b_fix.lt_peak).sum()) - float(chs.loc[~chs.p_nom_extendable, "p_nom"].sum())
+            rhs_fixed = full * float((b_fix.p_nom / b_fix.lt_peak).sum()) - float(
+                chs.loc[~chs.p_nom_extendable, "p_nom"].sum()
+            )
             lhs = p_nom.loc[ext].sum()
             if not b_ext.empty:
-                lhs = lhs - sum((full / b_ext.at[i, "lt_peak"]) * p_nom.loc[i] for i in b_ext.index)
+                lhs = lhs - _lt_weighted_sum(p_nom, full / b_ext.lt_peak)
             n.model.add_constraints(lhs >= rhs_fixed, name=f"Link-lt_chargers-{ev_bus}")
             n_ch += 1
     logger.info(

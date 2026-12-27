@@ -1071,7 +1071,9 @@ def _load_data_version(file: str | Path, validate: bool = True) -> pd.DataFrame:
     return data_versions
 
 
-def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int) -> None:
+def set_land_transport_retirement(
+    n, current_horizon: int, previous_horizon: int
+) -> None:
     """
     Endogenous land transport, after add_brownfield: fleet renewal of the horizon.
 
@@ -1102,11 +1104,19 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
     if pt.empty:
         return
     years = float(current_horizon - previous_horizon)
-    for col in ("lt_retire_now", "lt_renew_min_share", "lt_renew_max_share", "lt_overdue"):
+    for col in (
+        "lt_retire_now",
+        "lt_renew_min_share",
+        "lt_renew_max_share",
+        "lt_overdue",
+    ):
         links[col] = np.nan
     old = pt[links.loc[pt, "build_year"] < current_horizon]
     new = pt[links.loc[pt, "build_year"] >= current_horizon]
-    for rate, share in (("lt_renew_min", "lt_renew_min_share"), ("lt_renew_max", "lt_renew_max_share")):
+    for rate, share in (
+        ("lt_renew_min", "lt_renew_min_share"),
+        ("lt_renew_max", "lt_renew_max_share"),
+    ):
         if rate in links.columns:
             links.loc[new, share] = links.loc[new, rate] * years
     if old.empty:
@@ -1127,7 +1137,9 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
         value[(current_horizon - links.loc[old, "build_year"]) < min_age] = np.nan
     overdue = pd.Series(False, index=old)
     if "lt_max_age" in links.columns:
-        overdue = (links.loc[old, "build_year"] + links.loc[old, "lt_max_age"]) <= current_horizon
+        overdue = (
+            links.loc[old, "build_year"] + links.loc[old, "lt_max_age"]
+        ) <= current_horizon
         value[overdue] = 0.0
     links.loc[old, "lt_overdue"] = overdue.astype(float).values
     retirable = value.index[value.notna()]
@@ -1145,7 +1157,11 @@ def set_land_transport_retirement(n, current_horizon: int, previous_horizon: int
         df = n.static(c)
         if "lt_ratio" not in df.columns or not keys:
             continue
-        cand = df.index[df.lt_ratio.notna() & ~df[f"{attr}_nom_extendable"] & (df.build_year < current_horizon)]
+        cand = df.index[
+            df.lt_ratio.notna()
+            & ~df[f"{attr}_nom_extendable"]
+            & (df.build_year < current_horizon)
+        ]
         sel = [i for i in cand if (df.at[i, bus_col], df.at[i, "build_year"]) in keys]
         if not sel:
             continue

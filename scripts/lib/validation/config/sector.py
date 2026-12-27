@@ -385,11 +385,27 @@ class _LandTransportEndogenousConfig(BaseModel):
     fuel_cell: bool = Field(True, description="Allow fuel-cell vehicles.")
     ice: bool = Field(True, description="Allow combustion vehicles.")
     max_zero_emission_share: float | dict[int, float] = Field(
-        default_factory=lambda: {2020: 0, 2025: 0.05, 2030: 1, 2035: 1, 2040: 1, 2045: 1, 2050: 1},
+        default_factory=lambda: {
+            2020: 0,
+            2025: 0.05,
+            2030: 1,
+            2035: 1,
+            2040: 1,
+            2045: 1,
+            2050: 1,
+        },
         description="Upper bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (policy or fleet bound; the retirement limit between horizons applies in addition).",
     )
     min_zero_emission_share: float | dict[int, float] = Field(
-        default_factory=lambda: {2020: 0, 2025: 0.05, 2030: 0, 2035: 0, 2040: 0, 2045: 0, 2050: 0},
+        default_factory=lambda: {
+            2020: 0,
+            2025: 0.05,
+            2030: 0,
+            2035: 0,
+            2040: 0,
+            2045: 0,
+            2050: 0,
+        },
         description="Lower bound of the share of battery-electric plus fuel-cell vehicles per planning horizon (e.g. a regulatory minimum).",
     )
     zero_emission_share_scope: Literal["node", "europe"] = Field(
@@ -397,7 +413,13 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Where min_zero_emission_share and max_zero_emission_share apply: per node, or for Europe as a whole (a fleet average, weighted by each node's demand; the first planning horizon keeps the per-node bounds so that all runs share the base year).",
     )
     min_zero_emission_sales_share: dict[int, float] = Field(
-        default_factory=lambda: {2030: 0.42, 2035: 0.82, 2040: 1.0, 2045: 1.0, 2050: 1.0},
+        default_factory=lambda: {
+            2030: 0.42,
+            2035: 0.82,
+            2040: 1.0,
+            2045: 1.0,
+            2050: 1.0,
+        },
         description="Minimum share of battery-electric plus fuel-cell vehicles among the vehicles bought in each horizon (the sales of the five years up to it), for Europe as a whole and weighted by demand: the EU CO2 standards for cars and vans (Regulation (EU) 2023/851), -55 % in 2030 (about 55 % zero-emission sales, 15 % in 2024, so 42 % on average in 2026-2030) and -100 % from 2035 (82 % in 2031-2035). Not applied in the first planning horizon.",
     )
     max_zero_emission_sales_share: dict[int, float] = Field(
@@ -441,8 +463,8 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Age (years) at which a vehicle has no residual value (linear depreciation), equal to vehicle_lifetime: every vehicle retired before it leaves the fleet costs its residual value (a scrappage incentive).",
     )
     car_ages_file: str = Field(
-        "data/existing_infrastructure/car_ages.csv",
-        description="CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv; default: ACEA, Vehicles on European roads, 2024); empty: uniform ages over the vehicle lifetime.",
+        "",
+        description="Optional CSV with the age distribution of the existing fleet: shares per country (columns) and build year (index), in the format of PyPSA-Eur PR #960's car_ages.csv, e.g. from the ACEA report Vehicles on European roads (not redistributable); empty: uniform ages over the vehicle lifetime.",
     )
     charging_infrastructure_cost: float = Field(
         74.0,
@@ -457,16 +479,25 @@ class _LandTransportEndogenousConfig(BaseModel):
         description="Charge fuel-cell vehicles the difference of their annualised cost to combustion vehicles from technology-data (passenger cars).",
     )
     h2_station_capex: float = Field(
-        2000.0, description="Hydrogen refuelling station investment, currency per kg/day of capacity."
+        2000.0,
+        description="Hydrogen refuelling station investment, currency per kg/day of capacity.",
     )
-    h2_station_lifetime: float = Field(30, description="Hydrogen refuelling station lifetime (years); 30 as the technology-data refuelling rows.")
+    h2_station_lifetime: float = Field(
+        30,
+        description="Hydrogen refuelling station lifetime (years); 30 as the technology-data refuelling rows.",
+    )
     h2_station_maintenance: float = Field(
-        0.3, description="Hydrogen refuelling station maintenance, currency per kg dispensed."
+        0.3,
+        description="Hydrogen refuelling station maintenance, currency per kg dispensed.",
     )
     h2_station_electricity: float = Field(
-        0.09, description="Electricity use of hydrogen refuelling (compression, cooling), MWh_el per MWh_H2."
+        0.09,
+        description="Electricity use of hydrogen refuelling (compression, cooling), MWh_el per MWh_H2.",
     )
-    discount_rate: float = Field(0.07, description="Discount rate for the refuelling station and the vehicle annuities.")
+    discount_rate: float = Field(
+        0.07,
+        description="Discount rate for the refuelling station and the vehicle annuities.",
+    )
 
 
 class _CorridorConfig(BaseModel):

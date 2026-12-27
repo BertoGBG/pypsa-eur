@@ -3054,9 +3054,7 @@ def _add_land_transport_endogenous(
     # exogenous loads (a load of driven distance with time-dependent efficiencies
     # would not stay balanced after averaging).
     service = nodes + " land transport"
-    n.add(
-        "Bus", service, location=nodes, carrier="land transport", unit="share"
-    )
+    n.add("Bus", service, location=nodes, carrier="land transport", unit="share")
 
     def temp_eff(base, lower_factor, upper_factor):
         return get_temp_efficency(

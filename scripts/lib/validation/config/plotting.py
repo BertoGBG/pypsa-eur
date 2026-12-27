@@ -744,9 +744,9 @@ _TECH_COLORS: dict[str, str] = {
     "BEV charger": "#baf238",
     "V2G": "#e5ffa8",
     "land transport": "#7fbf7b",
-            "land transport ICE": "#8c8c8c",
-            "H2 refuelling": "#d68fc8",
-            "land transport EV": "#baf238",
+    "land transport ICE": "#8c8c8c",
+    "H2 refuelling": "#d68fc8",
+    "land transport EV": "#baf238",
     "land transport demand": "#38baf2",
     "EV battery": "#baf238",
     # all battery variation:

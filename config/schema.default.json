@@ -5467,8 +5467,8 @@
               "type": "number"
             },
             "car_ages_file": {
-              "default": "data/existing_infrastructure/car_ages.csv",
-              "description": "CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv; default: ACEA, Vehicles on European roads, 2024); empty: uniform ages over the vehicle lifetime.",
+              "default": "",
+              "description": "Optional CSV with the age distribution of the existing fleet: shares per country (columns) and build year (index), in the format of PyPSA-Eur PR #960's car_ages.csv, e.g. from the ACEA report Vehicles on European roads (not redistributable); empty: uniform ages over the vehicle lifetime.",
               "type": "string"
             },
             "charging_infrastructure_cost": {
@@ -9227,8 +9227,8 @@
           "type": "number"
         },
         "car_ages_file": {
-          "default": "data/existing_infrastructure/car_ages.csv",
-          "description": "CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv; default: ACEA, Vehicles on European roads, 2024); empty: uniform ages over the vehicle lifetime.",
+          "default": "",
+          "description": "Optional CSV with the age distribution of the existing fleet: shares per country (columns) and build year (index), in the format of PyPSA-Eur PR #960's car_ages.csv, e.g. from the ACEA report Vehicles on European roads (not redistributable); empty: uniform ages over the vehicle lifetime.",
           "type": "string"
         },
         "charging_infrastructure_cost": {
@@ -13922,8 +13922,8 @@
               "type": "number"
             },
             "car_ages_file": {
-              "default": "data/existing_infrastructure/car_ages.csv",
-              "description": "CSV with the age distribution of the existing fleet (shares per country and build year, format of PyPSA-Eur PR #960's car_ages.csv; default: ACEA, Vehicles on European roads, 2024); empty: uniform ages over the vehicle lifetime.",
+              "default": "",
+              "description": "Optional CSV with the age distribution of the existing fleet: shares per country (columns) and build year (index), in the format of PyPSA-Eur PR #960's car_ages.csv, e.g. from the ACEA report Vehicles on European roads (not redistributable); empty: uniform ages over the vehicle lifetime.",
               "type": "string"
             },
             "charging_infrastructure_cost": {
