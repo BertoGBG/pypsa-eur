@@ -432,6 +432,8 @@ and the historical prices of oil and gas (World Bank \citep{worldbank_cmo_2026,w
 \clearpage
 """)
     t = "".join(out)
+    t = re.sub(r"runs of this\s+version", "runs", t)
+    assert not re.search(r"this\s+version", t), re.search(r".{60}this\s+version.{30}", t, re.S).group(0)
     leftovers = [t[max(0, m.start() - 80):m.end() + 20] for m in re.finditer(r"Notes? S1[1-6]\b|note:S1[1-6]\b", t)]
     assert not leftovers, leftovers
     return t
