@@ -127,7 +127,7 @@ sectors and \hyperref[note:S6]{Note S6} gives the formulation.
     Shipping & PyPSA-Eur: fuel shares set exogenously & new: endogenous choice of oil, methanol and LNG; LNG with liquefaction and methane slip (S2.3) \\
     Aviation & PyPSA-Eur: kerosene from the European pool of liquid hydrocarbons & unchanged \\
     Industry & process heat by temperature \citep{pypsa_eur_pr611,pypsa_eur_pr1943}; routes of steel and cement \citep{pypsa_eur_pr1719} & unchanged in the model; levelised production cost of ammonia, steel and cement for the analysis (S2.4) \\
-    Biomass and first-generation biofuels & PyPSA-Eur potentials \citep{ruiz_enspreso_2015}, biofuels a fixed use phased out by 2040; perennialisation \citep{fernandes_cdr_2026} & biofuels capped at their 2019 use and used only if chosen, sharing their land with perennial crops; their cultivation emissions counted (S2.6) \\
+    Biomass and first-generation biofuels & PyPSA-Eur potentials \citep{ruiz_enspreso_2015}, biofuels a fixed use phased out by 2040; perennialisation \citep{fernandes_cdr_2026} & new: cultivation (upstream) emissions of first-generation biofuels; biofuels capped at their 2019 use and used only if chosen, sharing their land with perennial crops (S2.6) \\
     Carbon dioxide removal & afforestation, perennialisation, rock weathering and biochar \citep{fernandes_cdr_2026,kalweit_cdr_mga_2026}; direct air capture and bioenergy with carbon capture of PyPSA-Eur & afforestation potential from the growth of new forest per region, with rotation age, cost and crediting, instead of national carbon densities of existing forests (S2.7) \\
     Climate path & \co{} limit of PyPSA-Eur, about 1.7\,\textdegree C & new: correction for the projected shortfall of the land sink; like-for-like balance of fossil carbon (S3) \\
     Energy independence & -- & new: total import cap, limits per fuel from the target year, limit on biomass imports, no imports of hydrogen derivatives (S4) \\
@@ -200,7 +200,9 @@ production cost of ammonia, steel and cement, as follows.
 """ + demote(industry_method).strip() + "\n\n" + sub("2.5", "Hydrogen and the hydrogen ramp") + h2ramp.strip() + "\n\n" +
                sub("2.6", "Biomass, first-generation biofuels and perennialisation") + r"""
 Solid biomass and biogas, their potentials and uses follow PyPSA-Eur and the ENSPRESO data \citep{ruiz_enspreso_2015};
-imports of solid biomass are limited as described in \hyperref[note:S4]{Note S4}.
+imports of solid biomass are limited as described in \hyperref[note:S4]{Note S4}. New in this paper, first-generation biofuels
+carry the emissions of growing their crops that the model does not count elsewhere (last paragraph of this section); in
+PyPSA-Eur they are carbon-neutral.
 
 """ + N[6].strip() + "\n\n" + sub("2.7", "Carbon dioxide removal and geological storage") + r"""
 Novel carbon removal follows Fernandes et al.\ \citep{fernandes_cdr_2026}: afforestation of transitional woodland and shrub
