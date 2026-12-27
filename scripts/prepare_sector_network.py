@@ -2888,7 +2888,7 @@ def add_land_transport(
             cf_industry=cf_industry,
             options=options,
             spatial=spatial,
-            investment_year=investment_year,
+            investment_year=current_horizon,
         )
         return
 
