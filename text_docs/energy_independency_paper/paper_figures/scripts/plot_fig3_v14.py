@@ -28,8 +28,8 @@ plt.rcParams.update({"font.family": ["Helvetica", "DejaVu Sans"], "font.size": 8
 INK, INK2, MUTED, GRID = "#1a1a1a", "#52514e", "#8a8984", "#e6e5e1"
 SYS = [("lulucfoff_ui_current_policies", "Current policies", "#5f6b73"),
        ("ui_current_policies", "Current policies +\nland-sink correction", "#17a2b8"),
-       ("early_v12", "Independent by 2036", "#008300"),
-       ("ind2045_v12", "Independent by 2045", "#e69f00")]
+       ("early_v12", "Independent by 2036 +\nland-sink correction", "#008300"),
+       ("ind2045_v12", "Independent by 2045 +\nland-sink correction", "#e69f00")]
 # FIG3_YEARS / FIG3_NAME (environment): the supplement draws every year (2030-2050) under another name
 MAP_YEARS = [int(y) for y in os.environ.get("FIG3_YEARS", "2035,2045,2050").split(",")]
 NAME = os.environ.get("FIG3_NAME", "main_v14_fig3_shock_fuels")

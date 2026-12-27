@@ -18,8 +18,8 @@ ash = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ash)
 V14 = {"lulucfoff_ui_current_policies": ("current policies", "#5f6b73"),
        "ui_current_policies": ("current policies + land-sink correction", "#17a2b8"),
-       "early_v12": ("independent by 2036", "#008300"),
-       "ind2045_v12": ("independent by 2045", "#e69f00")}
+       "early_v12": ("independent by 2036 + land-sink correction", "#008300"),
+       "ind2045_v12": ("independent by 2045 + land-sink correction", "#e69f00")}
 ash.SYS.clear()
 ash.SYS.update(V14)
 d = ash.load("../dispatch_v12")

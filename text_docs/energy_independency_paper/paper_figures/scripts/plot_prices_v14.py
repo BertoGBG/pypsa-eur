@@ -38,7 +38,7 @@ src, out = sys.argv[1], sys.argv[2]
 Y = [2025, 2030, 2035, 2040, 2045, 2050]
 # main cases first (2026-12-06): reference, independence by 2036 (fast), by 2045 (slow); then two comparisons
 COLS = [("lulucfoff_ui_current_policies", "Current policies"), ("ui_current_policies", "Current policies +\nland-sink correction"),
-        ("early_v12", "Independent by 2036"), ("ind2045_v12", "Independent by 2045")]
+        ("early_v12", "Independent by 2036 +\nland-sink correction"), ("ind2045_v12", "Independent by 2045 +\nland-sink correction")]
 INK, GRID = "#333333", "#e6e6e6"
 summ = pd.read_csv(f"{src}/v14/summary_v14.csv").set_index(["run", "year"])
 st = pd.read_csv(f"{src}/v14/nodal_prices_v14_carriers.csv").set_index(["run", "carrier", "year"])

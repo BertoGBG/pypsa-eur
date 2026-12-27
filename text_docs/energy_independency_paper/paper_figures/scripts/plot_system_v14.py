@@ -83,7 +83,7 @@ SCEN = {"fast": [("ui_fast", "Unlimited imports"), ("early_fast", "Early indepen
                 ("ind2045_v12", "Independent by 2045")],
         "v14": [("lulucfoff_ui_current_policies", "Current policies"),
                 ("ui_current_policies", "Current policies +\nland-sink correction"),
-                ("early_v12", "Independent by 2036"), ("ind2045_v12", "Independent by 2045")]}[WHICH]
+                ("early_v12", "Independent by 2036 +\nland-sink correction"), ("ind2045_v12", "Independent by 2045 +\nland-sink correction")]}[WHICH]
 CAT = [  # category, colour: official PyPSA-Eur tech_colors (config/plotting.default.yaml) since 2026-12-08
     ("wind", "#235ebc"), ("solar", "#f9d002"), ("hydro", "#298c81"), ("nuclear", "#ff8c00"),
     ("electricity", "#110d63"), ("hydrogen", "#bf13a0"),

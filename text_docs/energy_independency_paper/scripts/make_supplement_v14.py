@@ -108,8 +108,7 @@ systems have the same fleet, since the vehicle standards fix their sales and no 
 \end{figure}
 
 """
-a, b = section(9)
-s = s[:b] + fig9 + s[b:]
+# (fig9 is placed in Note S15, below)
 
 # ---------------------------------------------------------------- S10: price shocks with the v14 cases and fit
 fit = pd.read_csv("data/shock_fit_v14.csv").set_index(["system", "year"])
@@ -305,6 +304,166 @@ that site, so its volume does not compete one to one with the removals.
 a, b = section(14)
 s = s[:a] + s14 + s[b:]
 
+# ---------------------------------------------------------------- S15: current policies, results by sector
+fd = pd.read_csv(f"{D}/final_demand_v14.csv")
+S15R = ["lulucfoff_ui_current_policies", "ui_current_policies", "cp_ind2045_v12", "early_v12", "ind2045_v12"]
+fd = fd[fd.run.isin(S15R)]
+G = lambda sec, inp: fd[(fd.sector == sec) & fd.input.isin(inp)].groupby(["run", "year"]).TWh.sum()
+lt_oil = G("Land transport", ["fossil oil"])
+av_f, av_n = G("Aviation", ["fossil oil"]), G("Aviation", ["non-fossil liquids"])
+sh_all = fd[fd.sector == "Shipping"].groupby(["run", "year"]).TWh.sum()
+sh_fos = G("Shipping", ["fossil gas", "fossil oil"])
+st_coal, st_h2 = G("Steel", ["coal"]), G("Steel", ["hydrogen"])
+ely = {}
+for r in S15R:
+    c = pd.read_csv(f"{D}/capacities_{r}.csv")
+    ely[r] = c[(c.iloc[:, 0] == "Link") & (c.iloc[:, 1] == "H2 Electrolysis")].iloc[0, 2:].astype(float) / 1e3
+lte14 = pd.read_csv(f"{D}/lte_results_v14.csv").set_index(["run", "year"])
+cap = (-summ.mu_import_cap).fillna(0)
+
+
+def zev(r, y):
+    rr = "ui_current_policies" if r == "cp_ind2045_v12" else r     # the vehicle standards fix the fleet of current policies
+    return 100 * (lte14.loc[(rr, y), "BEV"] + lte14.loc[(rr, y), "FCEV"])
+
+
+def scrap(r, y):
+    rr = "ui_current_policies" if r == "cp_ind2045_v12" else r
+    v = lte14.loc[(rr, y), "retired early"]
+    return 0.0 if pd.isna(v) else 100 * v              # no early scrapping under current policies
+
+
+IND = [("Zero-emission share of the car fleet, \\%", (2035, 2040), zev, 0),
+       ("Fleet scrapped early, \\%", (2035, 2040), scrap, 0),
+       ("Fossil oil in land transport, TWh", (2035, 2040), lambda r, y: lt_oil.get((r, y), 0.0), 0),
+       ("Non-fossil share of aviation fuel, \\%", (2035, 2040, 2050), lambda r, y: 100 * av_n.get((r, y), 0) / (av_n.get((r, y), 0) + av_f.get((r, y), 0)), 0),
+       ("Non-fossil share of ship fuel, \\%", (2035, 2040, 2050), lambda r, y: 100 * (1 - sh_fos.get((r, y), 0) / sh_all[(r, y)]), 0),
+       ("Electrolysis, GW of electricity input", (2035, 2040, 2050), lambda r, y: ely[r][str(y)], 0),
+       ("Coal in steel, TWh", (2035, 2040, 2045), lambda r, y: st_coal.get((r, y), 0.0), 0),
+       ("Hydrogen in steel, TWh", (2035, 2040, 2050), lambda r, y: st_h2.get((r, y), 0.0), 0),
+       ("Direct air capture, \\mtco", (2050,), lambda r, y: summ.loc[(r, y), "dac_Mt"], 0),
+       ("Price of the import cap, EUR/t\\co{}", (2035, 2040, 2045), lambda r, y: cap.get((r, y), 0.0), 0)]
+trs = []
+for lab, yrs, f, dd in IND:
+    for k, y in enumerate(yrs):
+        trs.append(f"    {lab if k == 0 else ''} & {y} & " + " & ".join(num(f(r, y), dd) for r in S15R) + r" \\")
+pm = pd.concat([pd.read_csv(f"{D}/policy_mandates_v14.csv"), pd.read_csv("data/v12/policy_mandates_v12.csv").query("run == 'ui_v12'")])
+pm = pm.drop_duplicates(["run", "year"]).set_index(["run", "year"])
+PMR = S15R + ["ui_v12"]
+PLAB = {"lulucfoff_ui_current_policies": "Current policies", "ui_current_policies": "Current policies + correction",
+        "cp_ind2045_v12": "Current policies + correction, independent by 2045", "early_v12": "Independent by 2036 + correction",
+        "ind2045_v12": "Independent by 2045 + correction", "ui_v12": "Least-cost path, unlimited imports + correction"}
+brows = []
+for k, cl in ((1, "(1) electrolytic hydrogen"), (2, "(2) non-fossil liquids"), (3, "(3) non-fossil liquids, methane, methanol")):
+    brows.append(f"    \\multicolumn{{6}}{{l}}{{\\textit{{{cl}}}}} \\\\")
+    for r in PMR:
+        cells = []
+        for y in (2030, 2035, 2040, 2045, 2050):
+            lhs, rhs = pm.loc[(r, y), f"lhs{k}"], pm.loc[(r, y), f"rhs{k}"]
+            t = f"{lhs:,.0f} / {rhs:,.0f}"
+            cells.append(f"\\textbf{{{t}}}" if lhs < rhs - 0.5 else t)
+        brows.append(f"    \\quad {PLAB[r]} & " + " & ".join(cells) + r" \\")
+pmv = lambda r, y, k: (pm.loc[(r, y), f"lhs{k}"], pm.loc[(r, y), f"rhs{k}"])
+p = lambda run, carrier, y: pd.read_csv(f"{D}/nodal_prices_v14_carriers.csv").set_index(["run", "carrier", "year"])["mean"][(run, carrier, y)]
+res15 = r"""\subsection*{Results}
+\paragraph{Cost of current policies.} Over 2025--2050, current policies with the land-sink correction cost """ + \
+    f"{cum['ui_current_policies']:.2f}~trillion euros, {cum['ui_current_policies'] - cum['ui_v12']:.2f}~trillion ({100 * (cum['ui_current_policies'] / cum['ui_v12'] - 1):.1f}\\%) more than the least-cost path with unlimited imports and the same correction (the reference of the other notes); " + \
+    r"""with only the policy for land transport the extra cost is 1.08~trillion euros, so the sector mandates for aviation, shipping
+and industrial hydrogen add 0.04~trillion and almost all of the extra cost comes from the slower electrification of cars.
+In the model run the zero-emission share of the fleet is 14, 31, 54, 84 and 96\% in 2030--2050, compared with 26, 49, 81,
+100 and 100\% in the reference, and the price of fossil \co{} reaches 456~EUR/t in 2040, compared with 342. Without the
+correction, current policies cost """ + f"{cum['lulucfoff_ui_current_policies']:.2f}" + r"""~trillion euros (\hyperref[note:S16]{Note S16}).
+With the 2035 target for cars voted by the European Parliament, an 87.5\% cut instead of 100\% (zero-emission share of the
+new vehicles 74.5\% in 2031--2035 and 87.5\% afterwards), the extra cost over the reference rises to 1.53~trillion euros,
+5.3\%, of which 1.50~trillion with the policy for land transport alone. The fleet is then 29, 49, 75 and 85\% zero-emission in
+2035--2050, land transport still uses 495~TWh of liquid fuels in 2050 (121~TWh with the standard in force), and the price of
+fossil \co{} reaches 516~EUR/t in 2040. The final value will follow the agreement between Parliament and Council.
+
+\paragraph{Independence imposed on current policies.} Combined with the import limits, independence under current policies
+is feasible by 2050, at 0.12~trillion euros more than current policies with the correction, and by 2045, at """ + \
+    f"{cum['cp_ind2045_v12'] - cum['ui_current_policies']:.2f}~trillion ({100 * (cum['cp_ind2045_v12'] / cum['ui_current_policies'] - 1):.1f}\\%); " + \
+    r"""by 2040 and 2036 it is infeasible in its independence year. On the least-cost path the same targets cost 0.10, 0.21, 0.44 and
+1.28~trillion euros against the reference (Table~\ref{tab:independence_year}): imposed on the sector policies in force,
+independence by 2045 costs about twice as much. The difference is the car fleet, which the vehicle standards fix. In 2040,
+when the import cap binds, land transport under current policies still burns """ + \
+    f"{lt_oil[('cp_ind2045_v12', 2040)]:,.0f}~TWh of fossil oil, against {lt_oil[('ind2045_v12', 2040)]:,.0f}~TWh with independence by 2045 on the least-cost path; the cap is priced at {cap[('cp_ind2045_v12', 2040)]:.0f}~EUR/t\\co{{}} instead of {cap[('ind2045_v12', 2040)]:.0f}, " + \
+    f"and hydrogen costs {p('cp_ind2045_v12', 'H2', 2040):.0f}~EUR/MWh and oil products {p('cp_ind2045_v12', 'kerosene for aviation', 2040):.0f}~EUR/MWh, against {p('ind2045_v12', 'H2', 2040):.0f} and {p('ind2045_v12', 'kerosene for aviation', 2040):.0f}. " + \
+    f"Independence then adds {cost.loc[2040, 'cp_ind2045_v12'] - cost.loc[2040, 'ui_current_policies']:.0f}, {cost.loc[2045, 'cp_ind2045_v12'] - cost.loc[2045, 'ui_current_policies']:.0f} and {cost.loc[2050, 'cp_ind2045_v12'] - cost.loc[2050, 'ui_current_policies']:.0f}~billion euros a year to current policies in 2040, 2045 and 2050." + \
+    r"""
+
+\paragraph{How the sectors would have to change.} Table~\ref{tab:v14_sectors} compares, sector by sector, current policies
+without and with the correction, current policies with independence by 2045, and the two independence pathways, in which
+every sector follows its least-cost path; Figure~\ref{fig:v14_transport} shows the car fleet. Land transport changes most.
+Under current policies the fleet is """ + f"{zev('ui_current_policies', 2035):.0f}\\% zero-emission in 2035 and {zev('ui_current_policies', 2040):.0f}\\% in 2040; with independence by 2045 it is {zev('ind2045_v12', 2035):.0f} and {zev('ind2045_v12', 2040):.0f}\\%, and with independence by 2036 {zev('early_v12', 2035):.0f} and {zev('early_v12', 2040):.0f}\\%. " + \
+    r"""On the least-cost path the model sells only zero-emission vehicles from 2030, five years before the standards require it,
+and it scraps old combustion cars at their residual value, """ + f"{scrap('ind2045_v12', 2035):.0f} and {scrap('ind2045_v12', 2040):.0f}\\% of the fleet in 2035 and 2040 for independence by 2045 and {scrap('early_v12', 2035):.0f} and {scrap('early_v12', 2040):.0f}\\% for independence by 2036; " + \
+    r"""EU policy has no scrappage scheme. The fuel mandates need little change. Table~\ref{tab:cp_bind} evaluates their three
+constraints on every system, the independent systems, which have no mandate, with the shares of current policies.
+Independence by 2036 exceeds the minimum of constraint (2) from 2035, seven times over in that year
+(""" + f"{pmv('early_v12', 2035, 2)[0]:,.0f} against {pmv('early_v12', 2035, 2)[1]:,.0f}~TWh), that of constraint (3) in 2035 and 2040 and that of constraint (1) from 2040; independence by 2045 falls short of all three before 2040. Both independent systems fall short of constraint (3) in 2045 and 2050, when they keep European gas in ships: {pmv('ind2045_v12', 2050, 3)[0]:,.0f}--{pmv('early_v12', 2050, 3)[0]:,.0f}~TWh of non-fossil liquids, methane and methanol in 2050 against a minimum of {pmv('ind2045_v12', 2050, 3)[1]:,.0f}~TWh. " + \
+    r"""The fully non-fossil shipping that FuelEU Maritime requires by 2050 is thus the one mandate that conflicts with keeping
+European gas, while the mandates for aviation fuel and industrial hydrogen are met without being imposed from 2040. Because the
+fuels are pooled, the shares in the final demand of each sector (Table~\ref{tab:v14_sectors}) show where the fuels are burnt,
+not whether a mandate is met. Electrolysis grows faster with independence by 2036, """ + f"{ely['early_v12']['2035']:.0f}~GW by 2035 against {ely['ui_current_policies']['2035']:.0f}~GW under current policies; " + \
+    r"""steel stays on European coal in blast furnaces until 2045 in the independent systems, where the carbon price of current
+policies moves it to hydrogen by 2040, so independence needs no early switch of steel but the coal mines and furnaces to keep
+running; and the European oil that the independent systems keep in 2050 is balanced by """ + \
+    f"{summ.loc[('early_v12', 2050), 'dac_Mt']:.0f}--{summ.loc[('ind2045_v12', 2050), 'dac_Mt']:.0f}~\\mtco{{}} of direct air capture, against {summ.loc[('lulucfoff_ui_current_policies', 2050), 'dac_Mt']:.0f}--{summ.loc[('ui_current_policies', 2050), 'dac_Mt']:.0f}~\\mtco{{}} under current policies, a volume for which EU law sets no target. " + \
+    r"""To reach independence by 2045 at least cost, the sector policies would therefore have to change mainly for cars, with
+zero-emission sales from 2030 and the scrapping of old combustion cars from 2035, and for removals from the air; to reach it
+by 2036, every change would have to come earlier and be larger.
+
+\begin{table}[htbp]
+  \centering
+  \caption{How the sectors differ between current policies and independence: current policies without (CP) and with the
+  land-sink correction (CP+c), current policies with the correction and independence by 2045 (CP+c, I2045), and
+  independence by 2036 and 2045 with the correction on the least-cost path (I2036, I2045). The fleet of current policies
+  with independence is that of current policies, fixed by the vehicle standards. Shares of aviation and ship fuel: final
+  demand of the sector (the mandates are met on the pooled fuels, Table~\ref{tab:cp_bind}).}
+  \label{tab:v14_sectors}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Indicator & Year & CP & CP+c & CP+c, I2045 & I2036 & I2045 \\
+    \midrule
+""" + "\n".join(trs) + r"""
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{The three constraints of the mandates, production / minimum, TWh per year, on every system; the systems
+  without mandates are evaluated with the shares of current policies. Bold: production below the minimum.}
+  \label{tab:cp_bind}
+  \scriptsize
+  \begin{tabular}{lrrrrr}
+    \toprule
+    & 2030 & 2035 & 2040 & 2045 & 2050 \\
+    \midrule
+""" + "\n".join(brows) + r"""
+    \bottomrule
+  \end{tabular}
+\end{table}
+""" + "\n" + fig9[fig9.index("\\begin{figure}"):]
+a, b = section(15)
+body = s[a:b]
+i0 = body.index("\\paragraph{Results.}")
+i1 = body.index("\\begin{table}[htbp]\n  \\centering\n  \\caption{Mandates of the scenario")
+j0 = body.index("\\begin{table}[htbp]", body.index("\\label{tab:cp}"))
+j1 = body.index("\\end{table}", j0) + len("\\end{table}")
+assert "tab:cp_bind" in body[j0:j1]
+tabcp = body[i1:j0]
+body = body[:i0] + tabcp.rstrip() + "\n\n" + res15 + body[j1:]
+body = body.replace("""Table~\\ref{tab:cp_bind} compares them with the reference: the minima exceed the production of
+the reference for hydrogen until 2045, where the minimum includes the electrolytic hydrogen of the synthetic fuels that the
+scenario makes, and for aviation and shipping in every horizon; in 2050 only constraint~(3) falls short, and slightly, so
+the 2050 systems stay comparable. In the current-policy run""", """Table~\\ref{tab:cp_bind} (Results) evaluates them on every system of the paper, each with its own use of
+hydrogen and its own demand for aviation and ship fuel; the systems without mandates are evaluated with the shares of current
+policies. In the current-policy run""")
+assert "compares them with the reference" not in body
+body = body.replace("Note S15. Scenario with current policies", "Note S15. Current policies: modelling, and the sector changes that independence requires")
+s = s[:a] + body + s[b:]
 # ---------------------------------------------------------------- S16: the land sink
 PAIRS = [("ui_v12", "lulucfoff_ui_v12", "Least-cost path, unlimited imports"), ("ui_current_policies", "lulucfoff_ui_current_policies", "Current policies"),
          ("early_v12", "lulucfoff_early_v12", "Independent by 2036"), ("ind2045_v12", "lulucfoff_ind2045_v12", "Independent by 2045")]

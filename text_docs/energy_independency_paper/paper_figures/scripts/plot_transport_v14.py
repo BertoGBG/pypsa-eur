@@ -24,8 +24,8 @@ def fig_transport(lte, out):
     lte["ZEV"] = 100 * (lte["BEV"] + lte["FCEV"])
     runs = [("lulucfoff_ui_current_policies", "Current policies", "#5f6b73", "--"),
             ("ui_current_policies", "Current policies + land-sink correction", "#17a2b8", "-"),
-            ("early_v12", "Independent by 2036", "#008300", "-"),
-            ("ind2045_v12", "Independent by 2045", "#e69f00", "-")]   # the four systems of paper v14
+            ("early_v12", "Independent by 2036 + land-sink correction", "#008300", "-"),
+            ("ind2045_v12", "Independent by 2045 + land-sink correction", "#e69f00", "-")]   # the four systems of paper v14
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.1), facecolor="white")
     ax = axes[0]
     for r, lab, col, ls in runs:

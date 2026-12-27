@@ -17,8 +17,8 @@ D, OUT = sys.argv[1], sys.argv[2]
 # CO2 price in 2050 (CO2 limit dual) and like-for-like dual, data/v14/summary_v14.csv
 R = [("lulucfoff_ui_current_policies", "(a) Current policies (CO$_2$ price 177 EUR/t, like-for-like 90 EUR/t)"),
      ("ui_current_policies", "(b) Current policies + land-sink correction (348 EUR/t)"),
-     ("early_v12", "(c) Independent by 2036 (405 EUR/t)"),
-     ("ind2045_v12", "(d) Independent by 2045 (423 EUR/t)")]
+     ("early_v12", "(c) Independent by 2036 + land-sink correction (405 EUR/t)"),
+     ("ind2045_v12", "(d) Independent by 2045 + land-sink correction (423 EUR/t)")]
 fig, axs = plt.subplots(len(R), 1, figsize=(11, 4.4 * len(R)))
 for ax, (r, ti) in zip(axs, R):
     pg = fitz.open(f"{D}/cdr_merit_{r}.pdf")[0]
