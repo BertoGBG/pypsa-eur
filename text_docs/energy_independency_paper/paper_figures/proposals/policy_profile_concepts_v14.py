@@ -78,8 +78,8 @@ assert abs(V["CP"][2035]["av"] - 20) < 0.5 and abs(V["CP"][2030]["h2"] - 42) < 0
 LEGIS = [("zev", "Zero-emission share\nof new vehicles", "CO2 standards", "%"),
          ("scrap", "Early scrapping\n(share of the fleet)", "none allowed", "%"),
          ("h2", "Electrolytic share of\nindustrial hydrogen", "RED III", "%"),
-         ("av", "Non-fossil fuel per\naviation fuel", "ReFuelEU Aviation", "%"),
-         ("sh", "Non-fossil fuel per\nship fuel", "FuelEU Maritime", "%")]
+         ("av", "Non-fossil share of\naviation fuel", "ReFuelEU Aviation", "%"),
+         ("sh", "Non-fossil share of\nship fuel", "FuelEU Maritime", "%")]
 OTHER = [("ely", "Electrolysis", "GW"), ("steel_h2", "Hydrogen in steel", "TWh"), ("dac", "Direct air capture", "Mt")]
 
 # ---------------------------------------------------------------- A: policy scorecard
@@ -116,11 +116,14 @@ for (bk, btitle), x0 in zip(blocks, x0s):
                 tcol = MUTED if kind == "outcome" else INK
             else:
                 v = V[bk][y][k]
+                surplus = k in ("av", "sh") and v > 100.5    # pooled fuels: non-fossil supply above the sector's whole demand
+                if k in ("av", "sh"):
+                    v = min(v, 100.0)
                 if max(abs(v), abs(ref)) < 1.0:          # both below one unit (%, GW, TWh, Mt): about the same
                     ratio = 1.0
                 else:
                     ratio = np.inf if ref <= 0 else v / ref
-                face, txt, style, tcol = bin_colour(ratio), fmt(v), "normal", INK
+                face, txt, style, tcol = bin_colour(ratio), ("100+" if surplus else fmt(v)), "normal", INK
                 if face in ("#2c6aa0", "#c4472d"):
                     tcol = "white"
             ax.add_patch(Rectangle((x0 + j * cw + 0.04, yy + 0.04), cw - 0.08, 0.92, facecolor=face, edgecolor="white", lw=0))
@@ -137,7 +140,9 @@ ax.axis("off")
 ax.legend(handles=[Patch(facecolor=c, label=l) for *_, c, l in BINS], loc="lower center", bbox_to_anchor=(0.6, -0.1), ncol=5,
           frameon=False, fontsize=7.8, title="Independence compared with current policy (far below: < ½×; about the same: ±10 %; far above: > 2× or a new requirement)",
           title_fontsize=7.8)
-fig.subplots_adjust(left=0.01, right=0.99, top=0.97, bottom=0.1)
+fig.text(0.01, 0.012, "Aviation and ship fuel are counted as the mandates count them on the pooled European fuels: non-fossil liquids per aviation fuel, and the non-fossil "
+         "fuels left after aviation's required share per ship fuel. 100+: they exceed the whole demand of the sector.", fontsize=7.2, color=INK2, ha="left", va="bottom")
+fig.subplots_adjust(left=0.01, right=0.99, top=0.97, bottom=0.13)
 fig.savefig(f"{OUT}/concept_A_scorecard.png", dpi=200, facecolor="white")
 plt.close(fig)
 
