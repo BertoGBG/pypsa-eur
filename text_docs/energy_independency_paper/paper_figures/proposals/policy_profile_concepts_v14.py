@@ -2,11 +2,16 @@
 Concept figures (2026-12-29): the policies that independence would need, against the exogenous settings of current
 policies, for independence by 2036 and 2045 (proposals for one figure; not yet in the paper).
 
-Levers with a current-policy setting (Note S5, tab:cp), measured as the mandate counts them (policy_mandates_v14.csv,
-lte_results_v14.csv): zero-emission share of new vehicles (CO2 standards), early scrapping (none allowed), electrolytic
-share of industrial hydrogen (RED III, constraint 1), non-fossil liquids per aviation fuel (ReFuelEU, constraint 2) and
-non-fossil fuels per ship fuel after the aviation quota (FuelEU, constraint 3). Fuels are pooled, so aviation and ship
-values can exceed 100 %: European non-fossil production covering the requirement more than once.
+Levers with a current-policy setting (Note S5, tab:cp): zero-emission share of new vehicles (CO2 standards), early
+scrapping (none allowed), electrolytic share of industrial hydrogen (RED III), non-fossil share of aviation fuel
+(ReFuelEU) and of ship fuel (FuelEU). Current policy: the mandated share, a direct demand of the sector. Independence
+(2026-12-29, uniform attribution): the fuels are pooled, so every user of a pool gets the pool's share, the same for
+all sectors and never above 100 %: hydrogen = electrolytic share of the hydrogen supply, electrolysis / (electrolysis +
+SMR) from the final_demand_v14 rows "_supply|Hydrogen|electricity" and "...|gas" (not the "_hydrogen" SMR share, whose
+total includes hydrogen pipeline flows); aviation = non-fossil share of the oil pool; ships = their oil, gas and methanol at the
+non-fossil share of each pool (oil and gas split in final_demand_v14 by the share of the bus supply; methanol from
+data/v14/pool_shares_v14.csv, scripts/pool_shares_v14.py; until it exists methanol counts as non-fossil and the cells
+where it matters are marked provisional); electricity for LNG liquefaction is not ship fuel.
 Levers without a setting (electrolysis, hydrogen in steel, direct air capture) are compared with the outcome of current
 policies with the land-sink correction (ui_current_policies).
 
@@ -41,14 +46,30 @@ fd = pd.read_csv(f"{D}/final_demand_v14.csv")
 RUNS = {"CP": "ui_current_policies", "I36": "early_v12", "I45": "ind2045_v12"}
 
 
+FDS = fd.groupby(["run", "year", "sector", "input"]).TWh.sum()
+POOL = pd.read_csv(f"{D}/pool_shares_v14.csv").set_index(["run", "year"]) if os.path.exists(f"{D}/pool_shares_v14.csv") else None
+
+
+def tw(r, y, sec, inp):
+    return float(FDS.get((r, y, sec, inp), 0.0))
+
+
 def lever(r, y):
-    x, l = m.loc[(r, y)], lte.loc[(r, y)]
+    l = lte.loc[(r, y)]
     new = l["new vehicles (share of fleet)"]
+    av_n, av_f = tw(r, y, "Aviation", "non-fossil liquids"), tw(r, y, "Aviation", "fossil oil")
+    nfl, fo = tw(r, y, "Shipping", "non-fossil liquids"), tw(r, y, "Shipping", "fossil oil")
+    bm, fg = tw(r, y, "Shipping", "biomethane and synthetic methane"), tw(r, y, "Shipping", "fossil gas")
+    me = tw(r, y, "Shipping", "methanol")
+    el, smr = tw(r, y, "_supply|Hydrogen|electricity", "H2 Electrolysis"), tw(r, y, "_supply|Hydrogen|gas", "SMR")
+    r_me = float(POOL.loc[(r, y), "nonfossil_methanol"]) if POOL is not None else 1.0
+    ship = nfl + fo + bm + fg + me                                   # ship fuel, without electricity for liquefaction
     return {"zev": 100 * (1 - l["ICE new"] / new) if new > 1e-9 else np.nan,
             "scrap": 0.0 if pd.isna(l["retired early"]) else 100 * l["retired early"],
-            "h2": 100 * x.q * x.lhs1 / x.rhs1,
-            "av": 100 * x.lhs2 / x.K,
-            "sh": max(0.0, 100 * (x.lhs3 - x.s_av * x.K) / x.S)}
+            "h2": 100 * el / (el + smr) if el + smr > 0 else np.nan,
+            "av": 100 * av_n / (av_n + av_f) if av_n + av_f > 0 else np.nan,
+            "sh": 100 * (nfl + bm + r_me * me) / ship if ship > 0 else np.nan,
+            "sh_prov": POOL is None and me > 0.02 * ship}
 
 
 def law(y):
@@ -73,7 +94,7 @@ V = {k: {y: lever(r, y) | other(k, y) for y in Y} for k, r in RUNS.items()}
 LAW = {y: law(y) for y in Y}
 # sanity: current policies meet each binding setting exactly
 assert abs(V["CP"][2030]["zev"] - 42) < 0.5 and abs(V["CP"][2035]["zev"] - 82) < 0.5
-assert abs(V["CP"][2035]["av"] - 20) < 0.5 and abs(V["CP"][2030]["h2"] - 42) < 0.5
+assert all(0 <= V[k][y][x] <= 100.0001 for k in V for y in Y for x in ("h2", "av", "sh"))   # uniform shares stay within 0-100 %
 
 LEGIS = [("zev", "Zero-emission share\nof new vehicles", "CO2 standards", "%"),
          ("scrap", "Early scrapping\n(share of the fleet)", "none allowed", "%"),
@@ -123,7 +144,7 @@ for (bk, btitle), x0 in zip(blocks, x0s):
                     ratio = 1.0
                 else:
                     ratio = np.inf if ref <= 0 else v / ref
-                face, txt, style, tcol = bin_colour(ratio), ("100+" if surplus else fmt(v)), "normal", INK
+                face, txt, style, tcol = bin_colour(ratio), fmt(v) + ("*" if k == "sh" and V[bk][y].get("sh_prov") else ""), "normal", INK
                 if face in ("#2c6aa0", "#c4472d"):
                     tcol = "white"
             ax.add_patch(Rectangle((x0 + j * cw + 0.04, yy + 0.04), cw - 0.08, 0.92, facecolor=face, edgecolor="white", lw=0))
@@ -140,9 +161,10 @@ ax.axis("off")
 ax.legend(handles=[Patch(facecolor=c, label=l) for *_, c, l in BINS], loc="lower center", bbox_to_anchor=(0.6, -0.1), ncol=5,
           frameon=False, fontsize=7.8, title="Independence compared with current policy (far below: < ½×; about the same: ±10 %; far above: > 2× or a new requirement)",
           title_fontsize=7.8)
-fig.text(0.01, 0.012, "Aviation and ship fuel are counted as the mandates count them on the pooled European fuels: non-fossil liquids per aviation fuel, and the non-fossil "
-         "fuels left after aviation's required share per ship fuel. 100+: they exceed the whole demand of the sector.", fontsize=7.2, color=INK2, ha="left", va="bottom")
-fig.subplots_adjust(left=0.01, right=0.99, top=0.97, bottom=0.13)
+fig.text(0.01, 0.008, "Hydrogen, aviation and ship fuel: current policy = the mandated share, a direct demand of the sector; independence = the non-fossil (electrolytic) share\n"
+         "of the pooled fuel (hydrogen, oil, gas, methanol), the same for every user of the pool; ship fuel without the electricity for LNG liquefaction."
+         + ("  *: provisional, methanol counted as non-fossil." if POOL is None else ""), fontsize=7.2, color=INK2, ha="left", va="bottom", linespacing=1.4)
+fig.subplots_adjust(left=0.01, right=0.99, top=0.97, bottom=0.15)
 fig.savefig(f"{OUT}/concept_A_scorecard.png", dpi=200, facecolor="white")
 plt.close(fig)
 
