@@ -88,12 +88,30 @@ def restructure(s, v):
     shock_fit = shock_fit.replace("Figure~\\ref{fig:v14_shock_maps_all} shows the surface over the prices of gas and oil for the four systems\nand every year, Figure~\\ref{fig:shock_ternary} the cost of one price doubling shared between the three fuels, and\nFigure~\\ref{fig:shock_hist} the historical shocks replayed on each system.",
                                   "The results are in \\hyperref[note:S9.5]{Note S9.5}.")
     industry_method = o12[:o12.index("\\subsection*{Results}")]
+    # 2026-12-29: high-value chemicals moved to the introduction of S2.4; the formula named levelised cost of production
+    hvc = "\nHigh-value chemicals are not included in the cost comparison: their only\ninput in the model is naphtha from the oil bus, so their cost follows the\nprice of oil (\\mainfig{fig:prices}{}{4}).\n"
+    assert industry_method.count(hvc) == 1, "high-value chemicals paragraph not found"
+    industry_method = industry_method.replace(hvc, "")
+    ch = "\\subsection*{Endogenous and exogenous choices}\n"
+    assert industry_method.count(ch) == 1, "industry choices heading not found"
+    industry_method = industry_method.replace(ch, ch + "Table~\\ref{tab:industry_repr} lists, for each product, what the model chooses and what is fixed.\n")
+    for a, b in (("\\subsection*{Formula}\nFor a product $k$, the production chain $\\mathcal{L}_k$ is the set of links",
+                  "\\subsection*{Levelised cost of production}\nFor a product $k$, the levelised cost of production $C_k$ is computed over its production chain\n$\\mathcal{L}_k$, the set of links"),):
+        assert industry_method.count(a) == 1, a[:40]
+        industry_method = industry_method.replace(a, b)
     cp_results = between(o15, "\\subsection*{Results}", "\\paragraph{How the sectors would have to change.}")
     cp_sectors = "\\paragraph{How the sectors would have to change.}" + between(o15, "\\paragraph{How the sectors would have to change.}")
     three = "\\paragraph{From one constraint per sector to three constraints.}" + between(o15, "\\paragraph{From one constraint per sector to three constraints.}", "\\paragraph{Buildings, power and carbon removal.}")
     three = three.replace("""Table~\\ref{tab:cp_bind} (Results) evaluates them on every system of the paper""", """Table~\\ref{tab:cp_bind} (\\hyperref[note:S9.6]{Note S9.6}) evaluates them on every system of the paper""")
     N[9] = re.sub(r"In the runs of this\s+version the model chooses", "The model chooses", N[9])
     lte = N[9].replace("in the scenario with current policies it sells exactly that share (\\snote{5}).", "in the scenario with current policies it sells exactly that share (\\hyperref[note:S5]{Note S5}).")
+    # 2026-12-29: the cultivation emissions of first-generation biofuels stated briefly, as an assumption
+    old_ef = N[6][N[6].index("The biofuels are not carbon-neutral:"):N[6].index("Food and feed production lost on converted\nland is not modelled.")]
+    N[6] = N[6].replace(old_ef, (
+        "For first-generation biofuels we assume emission factors for growing their crops: 0.091~\\tco{}e/MWh for bioethanol\n"
+        "and 0.066~\\tco{}e/MWh for biodiesel, mixed per node by the national production (field N$_2$O, soil acidification and\n"
+        "imported nitrogen fertiliser, the parts the model does not count elsewhere; EU-average inputs of the JRC data for the\n"
+        "RED default values \\citep{edwards_jrc_2019}). Solid biomass and biogas carry no such factor. "))
     afforestation = demote(N[5]).replace("This note improves the afforestation method of Fernandes et al.", "We improve the afforestation method of Fernandes et al.")
     lines = demote(N[13]).replace("feasible scenarios of version 12 (top: least-cost path;", "all feasible runs (top: least-cost path;")
     out = [head.rstrip() + "\n\n"]
@@ -110,30 +128,30 @@ data (Note S10).
 
 \subsection*{Existing work and what this paper adds}
 The model is PyPSA-Eur in its sector-coupled form, and several of its components come from earlier work. Table~\ref{tab:components}
-lists, for each component, the work it builds on and what this paper adds or changes; \hyperref[note:S2]{Note S2} describes the
-sectors and \hyperref[note:S6]{Note S6} gives the formulation.
+gives the setting of each component in this paper, with the work it builds on; what this paper adds or changes is marked as
+such. \hyperref[note:S2]{Note S2} describes the sectors and \hyperref[note:S6]{Note S6} gives the formulation.
 
 \begin{table}[htbp]
   \centering
-  \caption{Components of the model: earlier work and what this paper adds or changes.}
+  \caption{Components of the model and their setting in this paper. What this paper adds or changes is marked as new or changed.}
   \label{tab:components}
   \scriptsize
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}X}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X}
     \toprule
-    Component & Earlier work & Added or changed in this paper \\
+    Component & Setting in this paper \\
     \midrule
-    Electricity, heat, networks & PyPSA-Eur \citep{horsch_pypsa-eur_2018,brown_synergies_2018,victoria_speed_2022}; hydrogen and \co{} networks \citep{neumann_potential_2023,hofmann_networks_2025} & brownfield pathway 2025--2050 with myopic foresight; power grid at most 1.25 times today's volume by 2050; hydrogen ramp (S2.5) \\
-    Land transport & choice of powertrain \citep{kalweit_endogenous_2025}; fleet turnover \citep{zeyen_burdens_2025,pypsa_eur_pr960} & renewal of the fleet chosen by the model, with early scrapping at the residual value and a market cap; vehicle standards as a European minimum; chargers sized with the fleet and costed; vehicle costs as differences (S2.2) \\
-    Shipping & PyPSA-Eur: fuel shares set exogenously & new: endogenous choice of oil, methanol and LNG; LNG with liquefaction and methane slip (S2.3) \\
-    Aviation & PyPSA-Eur: kerosene from the European pool of liquid hydrocarbons & unchanged \\
-    Industry & process heat by temperature \citep{pypsa_eur_pr611,pypsa_eur_pr1943}; routes of steel and cement \citep{pypsa_eur_pr1719} & unchanged in the model; levelised production cost of ammonia, steel and cement for the analysis (S2.4) \\
-    Biomass and first-generation biofuels & PyPSA-Eur potentials \citep{ruiz_enspreso_2015}, biofuels a fixed use phased out by 2040; perennialisation \citep{fernandes_cdr_2026} & new: cultivation (upstream) emissions of first-generation biofuels; biofuels capped at their 2019 use and used only if chosen, sharing their land with perennial crops (S2.6) \\
-    Carbon dioxide removal & afforestation, perennialisation, rock weathering and biochar \citep{fernandes_cdr_2026,kalweit_cdr_mga_2026}; direct air capture and bioenergy with carbon capture of PyPSA-Eur & afforestation potential from the growth of new forest per region, with rotation age, cost and crediting, instead of national carbon densities of existing forests (S2.7) \\
-    Climate path & \co{} limit of PyPSA-Eur, about 1.7\,\textdegree C & new: correction for the projected shortfall of the land sink; like-for-like balance of fossil carbon (S3) \\
-    Energy independence & -- & new: total import cap, limits per fuel from the target year, limit on biomass imports, no imports of hydrogen derivatives (S4) \\
-    Current policies & partly defaults of PyPSA-Eur and assumptions of the endogenous sectors above & representation of the policies in force for this paper: a mix of existing assumptions and new constraints (S5) \\
-    Price shocks & -- & new: dispatch with fixed capacities, response surface, measures of exposure (S7) \\
-    Techno-economic data & technology-data \citep{technology_data} & costs in euros of 2025 (S10) \\
+    Electricity, heat, networks & PyPSA-Eur \citep{horsch_pypsa-eur_2018,brown_synergies_2018,victoria_speed_2022}, with hydrogen and \co{} networks \citep{neumann_potential_2023,hofmann_networks_2025}; brownfield pathway 2025--2050 with myopic foresight; power grid at most 1.25 times today's volume by 2050; hydrogen ramp (S2.5) \\
+    Land transport & choice of powertrain \citep{kalweit_endogenous_2025} and fleet turnover \citep{zeyen_burdens_2025,pypsa_eur_pr960}; \emph{changed in this paper:} renewal of the fleet chosen by the model, with early scrapping at the residual value and a market cap; vehicle standards as a European minimum; chargers sized with the fleet and costed; vehicle costs as differences (S2.2) \\
+    Shipping & \emph{new in this paper:} endogenous choice of oil, methanol and LNG, with liquefaction and methane slip for LNG; in PyPSA-Eur the fuel shares are set exogenously (S2.3) \\
+    Aviation & kerosene from the European pool of liquid hydrocarbons, as in PyPSA-Eur \\
+    Industry & process heat by temperature \citep{pypsa_eur_pr611,pypsa_eur_pr1943} and routes of steel and cement \citep{pypsa_eur_pr1719}, as in PyPSA-Eur; for the analysis, the levelised cost of production of ammonia, steel and cement (S2.4) \\
+    Biomass and first-generation biofuels & potentials of PyPSA-Eur \citep{ruiz_enspreso_2015}; first-generation biofuels capped at their 2019 use and used only if chosen, with assumed emission factors for growing their crops; they share their land with perennial crops \citep{fernandes_cdr_2026} (S2.6) \\
+    Carbon dioxide removal & afforestation, perennialisation, rock weathering and biochar \citep{fernandes_cdr_2026,kalweit_cdr_mga_2026}, direct air capture and bioenergy with carbon capture of PyPSA-Eur; \emph{changed in this paper:} afforestation potential from the growth of new forest per region, with rotation age, cost and crediting, instead of national carbon densities of existing forests (S2.7) \\
+    Climate path & \co{} limit of PyPSA-Eur, about 1.7\,\textdegree C; \emph{new in this paper:} correction for the projected shortfall of the land sink and like-for-like balance of fossil carbon (S3) \\
+    Energy independence & \emph{new in this paper:} total import cap, limits per fuel from the target year, limit on biomass imports, no imports of hydrogen derivatives (S4) \\
+    Current policies & \emph{set up for this paper:} a mix of defaults of PyPSA-Eur, the assumptions of the endogenous sectors above and new constraints (S5) \\
+    Price shocks & \emph{new in this paper:} dispatch with fixed capacities, response surface, measures of exposure (S7) \\
+    Techno-economic data & technology-data \citep{technology_data}, costs in euros of 2025 (S10) \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -195,14 +213,13 @@ sectors. Aviation uses kerosene from the European pool of liquid hydrocarbons, a
 """ + N[7].strip() + "\n\n" + sub("2.4", "Industry") + r"""
 Industrial process heat is supplied by temperature level \citep{pypsa_eur_pr611,pypsa_eur_pr1943}, and the routes of steel
 and cement are endogenous \citep{pypsa_eur_pr1719}; this paper does not change them. For the analysis we compute the levelised
-production cost of ammonia, steel and cement, as follows.
+cost of production of ammonia, steel and cement, as follows. High-value chemicals are not included: their only input in the
+model is naphtha from the oil bus, so their cost follows the price of oil (\mainfig{fig:prices}{}{4}).
 
 """ + demote(industry_method).strip() + "\n\n" + sub("2.5", "Hydrogen and the hydrogen ramp") + h2ramp.strip() + "\n\n" +
                sub("2.6", "Biomass, first-generation biofuels and perennialisation") + r"""
 Solid biomass and biogas, their potentials and uses follow PyPSA-Eur and the ENSPRESO data \citep{ruiz_enspreso_2015};
-imports of solid biomass are limited as described in \hyperref[note:S4]{Note S4}. New in this paper, first-generation biofuels
-carry the emissions of growing their crops that the model does not count elsewhere (last paragraph of this section); in
-PyPSA-Eur they are carbon-neutral.
+imports of solid biomass are limited as described in \hyperref[note:S4]{Note S4}.
 
 """ + N[6].strip() + "\n\n" + sub("2.7", "Carbon dioxide removal and geological storage") + r"""
 Novel carbon removal follows Fernandes et al.\ \citep{fernandes_cdr_2026}: afforestation of transitional woodland and shrub

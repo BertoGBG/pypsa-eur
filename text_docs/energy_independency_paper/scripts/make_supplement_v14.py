@@ -569,7 +569,7 @@ ic = lambda prod, r, y: f"{IC[(prod, r, y)]:,.0f}"
 M4 = ["lulucfoff_ui_current_policies", "ui_current_policies", "early_v12", "ind2045_v12"]
 rng = lambda prod, y, runs=M4: f"{min(IC[(prod, r, y)] for r in runs):,.0f}--{max(IC[(prod, r, y)] for r in runs):,.0f}"
 industry_text = (
-    r"""\mainfig{fig:prices}{}{4} gives the binding constraints, the prices of energy and the levelised production cost of
+    r"""\mainfig{fig:prices}{}{4} gives the binding constraints, the prices of energy and the levelised cost of production of
 ammonia, steel and cement of the four systems; the costs follow the fuel each product depends on and the price of fossil
 carbon it pays. Ammonia follows hydrogen: in 2035 independence by 2036 raises it to """ + ic("ammonia", "early_v12", 2035) +
     r"""~EUR/t, against """ + rng("ammonia", 2035, M4[:2] + M4[3:]) + r"""~EUR/t in the other systems, and by 2050 all four are at """ +
