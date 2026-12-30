@@ -5,7 +5,8 @@ Figure 2 of paper v14 (2026-12-27): the cost of the transition and its exposure 
     the legend.
 (b) Trade-off path: cumulative system cost against current policies (without the land-sink correction) since 2025 (x)
     and the extra system cost of a 2022-type shock in that year (y: gas +126, oil +14 EUR/MWh, real 2025, applied to
-    the whole supply with all capacities fixed and the operation re-optimised; solved, dispatch_price_shock.py).
+    the whole supply with all capacities fixed and the operation re-optimised; solved, dispatch_price_shock.py), 2025-2050
+    from the common starting point; the vertical axis is broken because a shock costs far more in 2025-2030.
 Inputs: data/v14/summary_v14.csv, ../dispatch_v12/<run>_<year>.csv.
 Usage (from text_docs/energy_independency_paper): python3 paper_figures/scripts/plot_fig2_v14.py <out_dir>
 """
@@ -35,7 +36,7 @@ SYS = [("lulucfoff_ui_current_policies", "Current policies", "#5f6b73", "--"),
 HATCH = {"cp_ind2045_v12": "////"}
 BASE = SYS[0][0]
 YEARS = [2025, 2030, 2035, 2040, 2045, 2050]
-SHOCK_YEARS = [2030, 2035, 2040, 2045, 2050]
+SHOCK_YEARS = [2025, 2030, 2035, 2040, 2045, 2050]   # 2025 added 2026-12-30 (run_dispatch_2025_v14.sh)
 s = pd.read_csv("data/v14/summary_v14.csv").set_index(["run", "year"])
 cost = s.system_cost_bn.unstack("run")
 capex = s.capex_bn.unstack("run")
@@ -66,7 +67,9 @@ def lighten(hexc, f):
     return tuple(1 - (1 - c) * (1 - f))
 
 
-fig, (a, b) = plt.subplots(1, 2, figsize=(12.4, 5.0), facecolor="white", gridspec_kw={"width_ratios": [1.15, 1.0], "wspace": 0.2})
+fig = plt.figure(figsize=(12.4, 5.0), facecolor="white")
+gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.2)
+a = fig.add_subplot(gs[0])
 # ---------------------------------------------------------------- (a) absolute annual cost
 w = 0.84 / len(SYS)
 for k, (r, lab, c, _) in enumerate(SYS):
@@ -80,27 +83,57 @@ a.set_ylim(0, 1200)
 a.set_ylabel("Annual system cost, bn EUR")
 a.set_title("a   Annual system cost (darker: capital; lighter: fuels and operation)", loc="left", color=INK, fontweight="bold")
 style(a)
-# ---------------------------------------------------------------- (b) trade-off path, 2035-2050; year shown by marker shape
-PATH_YEARS = [2035, 2040, 2045, 2050]          # in 2030 every system is near the same point (caption)
-MARK = {2035: "o", 2040: "s", 2045: "^", 2050: "D"}
-for r, lab, c, ls in SYS:
-    xs = cumd.loc[PATH_YEARS, r].values
-    ys = shock.loc[[(r, y) for y in PATH_YEARS]].values
-    b.plot(xs, ys, color=c, ls=ls, lw=1.8, zorder=3)
-    for y, xv, yv in zip(PATH_YEARS, xs, ys):
-        b.plot(xv, yv, MARK[y], ms=7.5 if MARK[y] != "D" else 6.5, color=c, mec="white", mew=1.0, zorder=4)
-b.axvline(0, color=MUTED, lw=0.7, zorder=1)
+# ---------------------------------------------------------------- (b) trade-off path 2025-2050; year shown by marker shape
+PATH_YEARS = [2025, 2030, 2035, 2040, 2045, 2050]
+MARK = {2025: "*", 2030: "v", 2035: "o", 2040: "s", 2045: "^", 2050: "D"}
+MS = {"*": 11, "D": 6.5}
+early = shock.loc[[(r, y) for r, *_ in SYS for y in (2025, 2030)]]
+late = shock.loc[[(r, y) for r, *_ in SYS for y in PATH_YEARS[2:]]]
+lo_top = 10 * np.ceil((late.max() + 10) / 10)                 # top of the lower band
+broken = early.min() - lo_top > 40                              # break the axis only if 2025-2030 sit far above
+if broken:
+    gsb = gs[1].subgridspec(2, 1, height_ratios=[1.25, 2.7], hspace=0.07)
+    bt = fig.add_subplot(gsb[0])
+    b = fig.add_subplot(gsb[1], sharex=bt)
+    axes_b = (bt, b)
+else:
+    b = fig.add_subplot(gs[1])
+    bt, axes_b = b, (b,)
+for ax in axes_b:
+    for r, lab, c, ls in SYS:
+        xs = cumd.loc[PATH_YEARS, r].values
+        ys = shock.loc[[(r, y) for y in PATH_YEARS]].values
+        ax.plot(xs, ys, color=c, ls=ls, lw=1.8, zorder=3)
+        for y, xv, yv in zip(PATH_YEARS, xs, ys):
+            ax.plot(xv, yv, MARK[y], ms=MS.get(MARK[y], 7.5), color=c, mec="white", mew=1.0, zorder=4)
+    ax.axvline(0, color=MUTED, lw=0.7, zorder=1)
+    style(ax, grid="both")
+if broken:
+    bt.set_ylim(5 * np.floor((early.min() - 4) / 5), 5 * np.ceil((early.max() + 4) / 5))
+    e25 = shock.loc[[(r, 2025) for r, *_ in SYS]]
+    e30 = shock.loc[[(r, 2030) for r, *_ in SYS]]
+    bt.text(0.33, 0.5, f"2025 (\u2605): {e25.min():.0f}\u2013{e25.max():.0f} bn EUR in every system\n"
+                       f"2030 (\u25bc): {e30.min():.0f}\u2013{e30.max():.0f} bn EUR", transform=bt.transAxes, fontsize=7.6,
+            color=INK2, ha="left", va="center", linespacing=1.5)
+    b.set_ylim(30, lo_top)
+    bt.spines["bottom"].set_visible(False)
+    b.spines["top"].set_visible(False)
+    bt.tick_params(axis="x", bottom=False, labelbottom=False)
+    for ax, y0, k in ((bt, 0.0, 2.7 / 1.25), (b, 1.0, 1.0)):        # break marks on the vertical axis
+        ax.plot((-0.012, 0.012), (y0 - 0.012 * k, y0 + 0.012 * k), transform=ax.transAxes, color=MUTED, lw=0.9, clip_on=False)
+else:
+    b.set_ylim(30, 10 * np.ceil((shock.max() + 10) / 10))
 b.text(0.02, 0.03, "left and down: cheaper than current policies, less exposed", transform=b.transAxes, fontsize=7.4,
        color=INK2, ha="left")
 b.set_xlabel("Cumulative cost against current policies since 2025, trn EUR")
 b.set_ylabel("Extra cost of a 2022-type price shock in that year, bn EUR")
+if broken:
+    b.yaxis.set_label_coords(-0.085, (1.25 + 2.7 + 0.07) / 2 / 2.7)  # centred on both bands
 b.set_xlim(-0.5, 1.25)
-b.set_ylim(30, 220)
-b.set_title("b   Cost against exposure along the transition", loc="left", color=INK, fontweight="bold")
-style(b, grid="both")
-b.legend(handles=[Line2D([], [], ls="", marker=MARK[y], ms=7 if MARK[y] != "D" else 6, color=INK2, mec="white", label=str(y))
+bt.set_title("b   Cost against exposure along the transition", loc="left", color=INK, fontweight="bold")
+b.legend(handles=[Line2D([], [], ls="", marker=MARK[y], ms=MS.get(MARK[y], 7) * 0.92, color=INK2, mec="white", label=str(y))
                   for y in PATH_YEARS], loc="upper right", frameon=False, fontsize=7.6, title="year", title_fontsize=7.6,
-         ncol=4, handletextpad=0.2, columnspacing=0.8)
+          ncol=3, handletextpad=0.2, columnspacing=0.8)
 # ---------------------------------------------------------------- one legend for both panels
 from matplotlib.legend_handler import HandlerTuple  # noqa: E402
 hh = [(Patch(facecolor=c, edgecolor="white", hatch=HATCH.get(r)), Line2D([], [], color=c, ls=ls, lw=2.0)) for r, lab, c, ls in SYS]

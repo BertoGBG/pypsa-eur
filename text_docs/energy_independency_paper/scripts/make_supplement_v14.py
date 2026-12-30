@@ -311,8 +311,12 @@ fd = fd[fd.run.isin(S15R)]
 G = lambda sec, inp: fd[(fd.sector == sec) & fd.input.isin(inp)].groupby(["run", "year"]).TWh.sum()
 lt_oil = G("Land transport", ["fossil oil"])
 av_f, av_n = G("Aviation", ["fossil oil"]), G("Aviation", ["non-fossil liquids"])
-sh_all = fd[fd.sector == "Shipping"].groupby(["run", "year"]).TWh.sum()
-sh_fos = G("Shipping", ["fossil gas", "fossil oil"])
+# ship fuel (2026-12-30): oil, gas and methanol, without the electricity of LNG liquefaction; each pool's non-fossil share
+# applies to every user (oil and gas split in final_demand_v14; methanol from pool_shares_v14.csv)
+pool = pd.read_csv(f"{D}/pool_shares_v14.csv").set_index(["run", "year"])
+sh_fuel = G("Shipping", ["fossil oil", "non-fossil liquids", "fossil gas", "biomethane and synthetic methane", "methanol"])
+sh_nf = G("Shipping", ["non-fossil liquids", "biomethane and synthetic methane"]) \
+    + G("Shipping", ["methanol"]).mul(pool.nonfossil_methanol, fill_value=0).reindex(sh_fuel.index, fill_value=0)
 st_coal, st_h2 = G("Steel", ["coal"]), G("Steel", ["hydrogen"])
 ely = {}
 for r in S15R:
@@ -337,7 +341,7 @@ IND = [("Zero-emission share of the car fleet, \\%", (2035, 2040), zev, 0),
        ("Fleet scrapped early, \\%", (2035, 2040), scrap, 0),
        ("Fossil oil in land transport, TWh", (2035, 2040), lambda r, y: lt_oil.get((r, y), 0.0), 0),
        ("Non-fossil share of aviation fuel, \\%", (2035, 2040, 2050), lambda r, y: 100 * av_n.get((r, y), 0) / (av_n.get((r, y), 0) + av_f.get((r, y), 0)), 0),
-       ("Non-fossil share of ship fuel, \\%", (2035, 2040, 2050), lambda r, y: 100 * (1 - sh_fos.get((r, y), 0) / sh_all[(r, y)]), 0),
+       ("Non-fossil share of ship fuel, \\%", (2035, 2040, 2050), lambda r, y: 100 * sh_nf.get((r, y), 0) / sh_fuel[(r, y)], 0),
        ("Electrolysis, GW of electricity input", (2035, 2040, 2050), lambda r, y: ely[r][str(y)], 0),
        ("Coal in steel, TWh", (2035, 2040, 2045), lambda r, y: st_coal.get((r, y), 0.0), 0),
        ("Hydrogen in steel, TWh", (2035, 2040, 2050), lambda r, y: st_h2.get((r, y), 0.0), 0),
@@ -418,8 +422,9 @@ by 2036, every change would have to come earlier and be larger.
   \caption{How the sectors differ between current policies and independence: current policies without (CP) and with the
   land-sink correction (CP+c), current policies with the correction and independence by 2045 (CP+c, I2045), and
   independence by 2036 and 2045 with the correction on the least-cost path (I2036, I2045). The fleet of current policies
-  with independence is that of current policies, fixed by the vehicle standards. Shares of aviation and ship fuel: final
-  demand of the sector (the mandates are met on the pooled fuels, Table~\ref{tab:cp_bind}).}
+  with independence is that of current policies, fixed by the vehicle standards. Shares of aviation and ship fuel: the
+  non-fossil share of each pooled fuel (oil, gas, methanol), the same for every user of the pool; ship fuel without the
+  electricity for LNG liquefaction (the mandates are met on the pooled fuels, Table~\ref{tab:cp_bind}).}
   \label{tab:v14_sectors}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{llrrrrr}

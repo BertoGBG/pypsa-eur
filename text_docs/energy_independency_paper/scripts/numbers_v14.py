@@ -85,6 +85,17 @@ for r in ALL:
 sh = pd.DataFrame(rows).set_index(["run", "year"])
 sh["switching %"] = 100 * (1 - sh["2022 shock bn (solved, whole supply)"] / sh["2022 first-order bn"])
 md(sh, "Imports and the 2022-type shock (solved)", "{:.1f}")
+# 2026-12-30: starting point of Fig 2b, the 2022-type shock on the 2025 networks (run_dispatch_2025_v14.sh)
+s25 = {}
+for r in ALL:
+    try:
+        d = pd.read_csv(f"../dispatch_v12/{r}_2025.csv").set_index("case")
+    except FileNotFoundError:
+        continue
+    assert d.loc["model", "condition"] == "optimal" and d.loc["v11_2022", "condition"] == "optimal", r
+    s25[NAME[r]] = {"2022 shock bn (2025)": float(d.loc["v11_2022", "opex_bn"] - d.loc["model", "opex_bn"]),
+                    "% of system cost 2025": 100 * float(d.loc["v11_2022", "opex_bn"] - d.loc["model", "opex_bn"]) / cost.loc[2025, r]}
+md(pd.DataFrame(s25).T, "2022-type shock in 2025 (starting point of Fig 2b)", "{:.1f}")
 calm = cost.loc[YS, MAIN].sub(cost.loc[YS, "lulucfoff_ui_current_policies"], axis=0)
 shock = calm.copy()
 for r in MAIN:

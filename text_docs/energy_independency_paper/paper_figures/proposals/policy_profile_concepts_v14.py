@@ -92,6 +92,15 @@ def other(k, y):
 
 V = {k: {y: lever(r, y) | other(k, y) for y in Y} for k, r in RUNS.items()}
 LAW = {y: law(y) for y in Y}
+# Ships in the unit of FuelEU Maritime (2026-12-30): cut of the well-to-wake GHG intensity against 91.16 gCO2e/MJ,
+# 6/14.5/31/62/80 % in 2030-2050 (Regulation (EU) 2023/1805; it prescribes no fuel share). Independence: non-fossil share
+# x (91.16 - 18)/91.16, non-fossil fuel at 18 gCO2e/MJ as in Note S5 (whose minimum share s_sh is the same cut divided by it).
+I_REF, I_G = 91.16, 18.0
+FUELEU_CUT = {2030: 6.0, 2035: 14.5, 2040: 31.0, 2045: 62.0, 2050: 80.0}
+for y in Y:
+    LAW[y]["sh"] = FUELEU_CUT[y]
+    for k in V:
+        V[k][y]["sh"] *= (I_REF - I_G) / I_REF
 # sanity: current policies meet each binding setting exactly
 assert abs(V["CP"][2030]["zev"] - 42) < 0.5 and abs(V["CP"][2035]["zev"] - 82) < 0.5
 assert all(0 <= V[k][y][x] <= 100.0001 for k in V for y in Y for x in ("h2", "av", "sh"))   # uniform shares stay within 0-100 %
@@ -100,7 +109,7 @@ LEGIS = [("zev", "Zero-emission share\nof new vehicles", "CO2 standards", "%"),
          ("scrap", "Early scrapping\n(share of the fleet)", "none allowed", "%"),
          ("h2", "Electrolytic share of\nindustrial hydrogen", "RED III", "%"),
          ("av", "Non-fossil share of\naviation fuel", "ReFuelEU Aviation", "%"),
-         ("sh", "Non-fossil share of\nship fuel", "FuelEU Maritime", "%")]
+         ("sh", "GHG-intensity cut\nof ship fuel", "FuelEU Maritime", "%")]
 OTHER = [("ely", "Electrolysis", "GW"), ("steel_h2", "Hydrogen in steel", "TWh"), ("dac", "Direct air capture", "Mt")]
 
 # ---------------------------------------------------------------- A: policy scorecard
@@ -133,7 +142,7 @@ for (bk, btitle), x0 in zip(blocks, x0s):
         for j, y in enumerate(Y):
             ref = LAW[y][k] if kind == "law" else V["CP"][y][k]
             if bk == "CP":
-                face, txt, style = "#f6f5f2", ("none" if (k == "scrap") else fmt(ref)), ("italic" if kind == "outcome" else "normal")
+                face, txt, style = "#f6f5f2", ("none" if k == "scrap" else f"{round(ref, 1):g}" if kind == "law" else fmt(ref)), ("italic" if kind == "outcome" else "normal")
                 tcol = MUTED if kind == "outcome" else INK
             else:
                 v = V[bk][y][k]
@@ -161,8 +170,8 @@ ax.axis("off")
 ax.legend(handles=[Patch(facecolor=c, label=l) for *_, c, l in BINS], loc="lower center", bbox_to_anchor=(0.6, -0.1), ncol=5,
           frameon=False, fontsize=7.8, title="Independence compared with current policy (far below: < ½×; about the same: ±10 %; far above: > 2× or a new requirement)",
           title_fontsize=7.8)
-fig.text(0.01, 0.008, "Hydrogen, aviation and ship fuel: current policy = the mandated share, a direct demand of the sector; independence = the non-fossil (electrolytic) share\n"
-         "of the pooled fuel (hydrogen, oil, gas, methanol), the same for every user of the pool; ship fuel without the electricity for LNG liquefaction."
+fig.text(0.01, 0.008, "Hydrogen and aviation: current policy = the mandated share, a direct demand of the sector; independence = the non-fossil (electrolytic) share of the pooled fuel,\n"
+         "the same for every user of the pool. Ships: FuelEU cuts the GHG intensity (no fuel share); independence = non-fossil share of the ship fuel x 0.8 (non-fossil fuel at 18 gCO2e/MJ)."
          + ("  *: provisional, methanol counted as non-fossil." if POOL is None else ""), fontsize=7.2, color=INK2, ha="left", va="bottom", linespacing=1.4)
 fig.subplots_adjust(left=0.01, right=0.99, top=0.97, bottom=0.15)
 fig.savefig(f"{OUT}/concept_A_scorecard.png", dpi=200, facecolor="white")
@@ -222,7 +231,7 @@ def reach(series, level):
 MILE = [("zev", "Zero-emission new vehicles", [(82, 2035), (100, 2040)]),
         ("h2", "Electrolytic industrial hydrogen", [(42, 2030), (60, 2035)]),
         ("av", "Non-fossil aviation fuel", [(20, 2035), (34, 2040), (42, 2045), (70, 2050)]),
-        ("sh", "Non-fossil ship fuel", [(18, 2035), (39, 2040), (77, 2045), (100, 2050)])]
+        ("sh", "Ship fuel: GHG-intensity cut", [(14.5, 2035), (31, 2040), (62, 2045), (80, 2050)])]
 fig, ax = plt.subplots(figsize=(11.2, 5.0), facecolor="white")
 yy, ticks, labels = 0.0, [], []
 for k, lab, miles in MILE:

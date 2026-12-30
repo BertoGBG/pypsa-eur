@@ -321,6 +321,16 @@
 | ('CP+corr Ind2045', 2045) |               0   |               0   |                   0   |                                   77.6 |                           7.7 |                  81.3 |                    0   |           4.5 |
 | ('CP+corr Ind2045', 2050) |               0   |               0   |                   0   |                                   59   |                           6   |                  60.8 |                    0   |           3   |
 
+### 2022-type shock in 2025 (starting point of Fig 2b)
+
+|                 |   2022 shock bn (2025) |   % of system cost 2025 |
+|:----------------|-----------------------:|------------------------:|
+| CP              |                  320.6 |                    30.8 |
+| CP+corr         |                  320.6 |                    30.8 |
+| Ind2036         |                  319.1 |                    30.5 |
+| Ind2045         |                  319.1 |                    30.5 |
+| CP+corr Ind2045 |                  319.1 |                    30.5 |
+
 ### Annual cost vs CP in a calm and a 2022-type year, bn EUR
 
 |   year |   ('calm year', 'CP') |   ('calm year', 'CP+corr') |   ('calm year', 'Ind2036') |   ('calm year', 'Ind2045') |   ('2022-type year', 'CP') |   ('2022-type year', 'CP+corr') |   ('2022-type year', 'Ind2036') |   ('2022-type year', 'Ind2045') |

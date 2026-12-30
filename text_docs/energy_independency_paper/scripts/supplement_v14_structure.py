@@ -263,7 +263,7 @@ Norway and the United Kingdom, whose own policies are similar but not identical.
     Climate & European Climate Law & \co{} limit of the climate path, net zero in 2050; with the land-sink correction, net $-129$~\mtco{} in 2050 (S3) & PyPSA-Eur path of about 1.7\,\textdegree C \citep{victoria_speed_2022}; correction new (S3) \\
     Cars, vans, trucks, buses & Regulations (EU) 2023/851, 2024/1610 & zero-emission share of new vehicles exactly 42, 82, 100, 100, 100\%; no early scrapping & this paper: minimum in all runs (S2.2), exact share and no scrapping in this scenario \\
     Aviation & ReFuelEU Aviation, Regulation (EU) 2023/2405 & non-fossil liquids $\geq s_{\mathrm{av}}$ = 6, 20, 34, 42, 70\% of aviation fuel (constraint 2) & new constraint on the aviation demand of PyPSA-Eur \citep{neumann_potential_2023} \\
-    Shipping & FuelEU Maritime, Regulation (EU) 2023/1805 & non-fossil fuels $\geq s_{\mathrm{sh}}$ = 7.5, 18, 39, 77, 100\% of ship fuel (constraint 3) & new constraint on the shipping demand of PyPSA-Eur \citep{neumann_potential_2023}, with the endogenous fuels of S2.3 \\
+    Shipping & FuelEU Maritime, Regulation (EU) 2023/1805 & well-to-wake GHG intensity cut by 6, 14.5, 31, 62, 80\% (no fuel share prescribed), modelled as non-fossil fuels $\geq s_{\mathrm{sh}}$ = 7.5, 18, 39, 77, 100\% of ship fuel with non-fossil fuel at 18~gCO$_2$e/MJ (constraint 3) & new constraint on the shipping demand of PyPSA-Eur \citep{neumann_potential_2023}, with the endogenous fuels of S2.3 \\
     Industrial hydrogen & RED~III, Directive (EU) 2023/2413, Art.~22a & electrolytic hydrogen $\geq q$ = 42, 60, 60, 60, 60\% of industrial hydrogen (constraint 1) & new constraint \\
     Steel, cement, chemicals & EU ETS & through the \co{} limit, routes endogenous & PyPSA-Eur \citep{neumann_potential_2023,pypsa_eur_pr1719} \\
     Buildings & EPBD (recast) & exogenous renovation & PyPSA-Eur \citep{zeyen_heat_2021} \\
@@ -311,7 +311,9 @@ reference $I_{\mathrm{ref}} = 91.16$~gCO$_2$e/MJ reduced by $r$ = 6, 14.5, 31, 6
 on voyages within the EU and half of the energy on voyages to and from it \citep{eu_fueleu_2023}. With fossil fuel at
 $I_{\mathrm{ref}}$ and non-fossil fuel at $I_{g}$ = 18~gCO$_2$e/MJ, an 80\% saving (renewable fuels of non-biological origin
 must save at least 70\% \citep{eu_red3_2023}), the intensity limit becomes a minimum non-fossil share of ship fuel,
-$s_{\mathrm{sh}} = r\,I_{\mathrm{ref}}/(I_{\mathrm{ref}}-I_g)$: 7.5, 18, 39, 77 and 100\%. It applies to the whole shipping
+$s_{\mathrm{sh}} = r\,I_{\mathrm{ref}}/(I_{\mathrm{ref}}-I_g)$: 7.5, 18, 39, 77 and 100\%. The regulation prescribes no fuel
+share: the 100\% of 2050 follows from the assumed saving, and with non-fossil fuels that save 90\% the share would be 89\%,
+while below an 80\% saving the cut of 2050 cannot be met with non-fossil fuels alone. It applies to the whole shipping
 demand of the model, the fuel bunkered in Europe: if inbound and outbound voyages use similar energy, the energy the regulation
 covers (intra-EU voyages plus half of the inbound and half of the outbound ones) equals the fuel bunkered in Europe (intra-EU
 plus outbound). Ships keep their endogenous choice between oil, methanol and LNG (\hyperref[note:S2.3]{Note S2.3}); non-fossil
